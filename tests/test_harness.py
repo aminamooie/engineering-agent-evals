@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import shutil
+import socket
 from collections import Counter
 from pathlib import Path
 
@@ -15,6 +16,14 @@ from engevals.tools import VARIANTS
 @pytest.fixture(scope="module")
 def cases() -> list[Instance]:
     return harness.load_cases()
+
+
+def test_no_test_can_reach_the_network() -> None:
+    # conftest.no_network guards every test; 192.0.2.1 is a documentation address that routes nowhere.
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s, pytest.raises(AssertionError, match="reach the network"):
+        s.connect(("192.0.2.1", 9))
+    with pytest.raises(AssertionError, match="reach the network"):
+        socket.getaddrinfo("example.invalid", 443)
 
 
 def test_a_changed_case_set_is_refused(tmp_path: Path) -> None:

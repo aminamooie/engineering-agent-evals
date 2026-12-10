@@ -1,9 +1,31 @@
 from __future__ import annotations
 
+import socket
+from typing import Any
+
 import numpy as np
+import pytest
 
 from engevals import series
 from engevals.instances import Instance, Record, Revision, Truth, round_sig
+
+
+@pytest.fixture(autouse=True)
+def no_network(monkeypatch: pytest.MonkeyPatch) -> None:
+    """No test may reach the network: a name lookup or an internet connection fails the test."""
+
+    def refuse(*args: Any, **kwargs: Any) -> Any:
+        raise AssertionError(f"a test tried to reach the network: {args[:2]}")
+
+    real_connect = socket.socket.connect
+
+    def connect(self: socket.socket, address: Any) -> Any:
+        if self.family in (socket.AF_INET, socket.AF_INET6):
+            refuse(address)
+        return real_connect(self, address)
+
+    monkeypatch.setattr(socket, "getaddrinfo", refuse)
+    monkeypatch.setattr(socket.socket, "connect", connect)
 
 
 def make_instance(
