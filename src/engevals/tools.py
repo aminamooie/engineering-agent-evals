@@ -96,6 +96,7 @@ SCHEMAS: dict[str, dict[str, Any]] = {
             "alpha_m2_s": NUM_OR_NULL,
             "alpha_std_m2_s": NUM_OR_NULL,
             "alpha_over_thickness2_per_s": NUM_OR_NULL,
+            "alpha_over_thickness2_std_per_s": NUM_OR_NULL,
             "thickness_m": NUM_OR_NULL,
             "thickness_std_m": NUM_OR_NULL,
             "model": {"type": ["string", "null"], "enum": ["adiabatic", "heat_loss", None]},
@@ -348,11 +349,9 @@ class ToolEnv:
         return self._simulate(theta, a)
 
     def _simulate(self, theta: float, a: dict[str, Any]) -> dict[str, Any]:
-        alpha, thickness, t_end = a["alpha_m2_s"], a["thickness_m"], a["t_end_s"]
-        bi, pulse, n = float(a.get("bi", 0.0)), float(a.get("pulse_s", 0.0)), int(a.get("n_cells", 40))
+        s = sim_settings(theta, a)
+        alpha, thickness, t_end, bi, pulse, n, dt = s["alpha"], s["thickness"], s["t_end"], s["bi"], s["pulse"], s["n"], s["dt"]
         rannacher = bool(a.get("rannacher", True))
-        dx = thickness / n
-        dt = float(a["dt_s"]) if "dt_s" in a else (dx * dx / (2.0 * alpha) if theta == numerics.EXPLICIT else t_end / 200.0)
         scale = alpha / thickness**2
         fo_end, dfo = t_end * scale, dt * scale
         steps = math.ceil(t_end / dt - 1e-9)
@@ -418,6 +417,17 @@ class ToolEnv:
     def _report(self, a: dict[str, Any]) -> dict[str, Any]:
         self.ended = True
         return {"received": True, "note": "the run has ended"}
+
+
+def sim_settings(theta: float, a: dict[str, Any]) -> dict[str, Any]:
+    """A simulator call's settings with the documented defaults filled in, exactly as the tool runs them."""
+    alpha, thickness, t_end = float(a["alpha_m2_s"]), float(a["thickness_m"]), float(a["t_end_s"])
+    n = int(a.get("n_cells", 40))
+    dx = thickness / n
+    default_dt = dx * dx / (2.0 * alpha) if theta == numerics.EXPLICIT else t_end / 200.0
+    dt = float(a.get("dt_s", default_dt))
+    bi, pulse = float(a.get("bi", 0.0)), float(a.get("pulse_s", 0.0))
+    return {"alpha": alpha, "thickness": thickness, "t_end": t_end, "bi": bi, "pulse": pulse, "n": n, "dt": dt}
 
 
 def stability_report(n: int, bi: float, dfo: float, theta: float) -> dict[str, Any]:
