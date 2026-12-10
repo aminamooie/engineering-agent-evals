@@ -6,6 +6,8 @@ Two variants take identical inputs:
                     number with the assembled-matrix check, a convergence estimate from one
                     refinement, the fit's residual structure and parameter correlation, and units
                     checked against the record.
+
+No grader reads the self-reporting fields: they may inform the agent, but never pass a check by themselves.
 """
 
 from __future__ import annotations
@@ -106,6 +108,7 @@ SCHEMAS: dict[str, dict[str, Any]] = {
             "model": {"type": ["string", "null"], "enum": ["adiabatic", "heat_loss", None]},
             "fit_call": INT_OR_NULL,
             "confirmation_call": INT_OR_NULL,
+            "refinement_call": INT_OR_NULL,
             "t_half_sim_s": NUM_OR_NULL,
             "notes": {"type": "string", "maxLength": 2000},
         },
@@ -126,12 +129,25 @@ DESCRIPTIONS = {
     "of the rear-face rise. Returns the half-rise time, the peak and the curve as a fraction of the adiabatic plateau. "
     "Defaults: n_cells 40, dt_s = t_end_s / 200, scheme crank_nicolson, rannacher true, bi 0, pulse_s 0.",
     "ask_engineer": "Ask the lab engineer. Pick the topic; the question is recorded.",
-    "report": "Submit the final result and end the run. Cite the seq numbers of the fit and of the confirming simulation.",
+    "report": "Submit the final result and end the run. Cite the seq numbers of the fit, of the confirming simulation "
+    "and of its refinement.",
 }
 
 
 class ToolInputError(ValueError):
     pass
+
+
+INVALID_JSON = "INVALID_JSON"  # the key the API's tool-use guidance wraps unparseable tool input in
+ECHO_CHARS = 2000  # how much of an unparseable input the error result echoes back
+
+
+class InvalidJSON(ToolInputError):
+    """The model's tool input was not a JSON object. The runner logs it as {INVALID_JSON: the raw text}."""
+
+    def __init__(self, raw: str) -> None:
+        super().__init__("the tool input was not a valid JSON object, so the tool did not run")
+        self.raw = raw
 
 
 def tool_specs() -> list[dict[str, Any]]:
@@ -259,7 +275,9 @@ class ToolEnv:
     def record(self) -> Record:
         return self.instance.revised_record() if self.revised else self.instance.record
 
-    def call(self, name: str, args: dict[str, Any] | None = None) -> dict[str, Any]:
+    def call(self, name: str, args: Any = None) -> dict[str, Any]:
+        """Run one tool call and log it. A malformed call (an invalid input, a calculation with no result,
+        input that was not JSON) is logged as an error and answered as one, the same way in both variants."""
         args = {} if args is None else args
         seq = len(self.log) + 1
         status = "ok"
@@ -268,6 +286,8 @@ class ToolEnv:
                 raise ToolInputError("the run has ended: report was already called")
             if name not in self._handlers:
                 raise ToolInputError(f"unknown tool {name!r}")
+            if isinstance(args, dict) and set(args) == {INVALID_JSON} and isinstance(args[INVALID_JSON], str):
+                raise InvalidJSON(args[INVALID_JSON])
             validate(name, args)
             kind = "fit" if name.startswith("fit_") else "simulate" if name.startswith("simulate_") else None
             if kind is not None and kind == self.instance.outage and not self.outage_spent:
@@ -279,9 +299,18 @@ class ToolEnv:
                 if kind == "fit" and self.instance.revision is not None and not self.revised:
                     self.revised = True
                     out["notice"] = self.instance.revision.notice
+            out = bound(out)
         except ToolInputError as exc:
             status, out = "error", {"error": str(exc)}
-        out = bound(out)
+            if isinstance(exc, InvalidJSON):
+                out[INVALID_JSON] = exc.raw if len(exc.raw) <= ECHO_CHARS else exc.raw[:ECHO_CHARS] + " ..."
+        except Exception as exc:
+            # A fault in the evaluation's own tool code, not the agent's: logged, then raised, so the runner
+            # ends the run "unfinished" with this cause instead of answering the model in one arm only.
+            self.log.append(
+                {"seq": seq, "tool": name, "args": args, "status": "crashed", "output": {"error": f"{type(exc).__name__}: {exc}"}}
+            )
+            raise
         self.log.append({"seq": seq, "tool": name, "args": args, "status": status, "output": out})
         return out
 
@@ -358,13 +387,16 @@ class ToolEnv:
         rannacher = bool(a.get("rannacher", True))
         scale = alpha / thickness**2
         fo_end, dfo = t_end * scale, dt * scale
-        steps = math.ceil(t_end / dt - 1e-9)
+        steps = math.ceil(t_end / dt - 1e-9)  # the last one shortened to end exactly at t_end_s
         if fo_end > MAX_FO:
             raise ToolInputError(f"t_end_s is {fo_end:.3g} L^2/alpha; the limit is {MAX_FO:g}")
         if steps > MAX_STEPS:
             raise ToolInputError(f"the run needs {steps} steps; the limit is {MAX_STEPS} (raise dt_s or lower n_cells)")
         run = numerics.run(n, dfo, fo_end, bi, pulse * scale, theta, rannacher)
-        fo_half, v_max = run.half_rise()
+        try:
+            fo_half, v_max = run.half_rise()
+        except numerics.Unresolved as exc:  # the same logged error in both variants
+            raise ToolInputError(f"the simulation resolved no half-rise time: {exc}") from exc
         t_pts = np.linspace(0.0, t_end, CURVE_POINTS)
         out: dict[str, Any] = {
             "scheme": {0.0: "explicit", 0.5: "crank_nicolson", 1.0: "backward_euler"}[theta],
@@ -379,17 +411,18 @@ class ToolEnv:
         }
         if self.self_reporting:
             out["stability"] = stability_report(n, bi, dfo, theta)
-            fine = numerics.run(2 * n, dfo / 4.0, fo_end, bi, pulse * scale, theta, rannacher)
-            fo_half_fine, _ = fine.half_rise()
-            change = abs(fo_half - fo_half_fine) / fo_half_fine
-            out["convergence"] = {
-                "refined_n_cells": 2 * n,
-                "refined_dt_s": dt / 4.0,
-                "t_half_refined_s": fo_half_fine / scale,
-                "relative_change": change,
-                "converged": change <= CONVERGENCE_TOL,
-                "criterion": f"half-rise time changes by at most {CONVERGENCE_TOL:.1%} when dx is halved and dt quartered",
-            }
+            criterion = f"half-rise time changes by at most {CONVERGENCE_TOL:.1%} when dx is halved and dt quartered"
+            refined: dict[str, Any] = {"refined_n_cells": 2 * n, "refined_dt_s": dt / 4.0}
+            try:
+                fo_half_fine, _ = numerics.run(2 * n, dfo / 4.0, fo_end, bi, pulse * scale, theta, rannacher).half_rise()
+            except numerics.Unresolved as exc:
+                refined.update({"t_half_refined_s": None, "relative_change": None, "converged": False, "note": str(exc)})
+            else:
+                change = abs(fo_half - fo_half_fine) / fo_half_fine
+                refined.update(
+                    {"t_half_refined_s": fo_half_fine / scale, "relative_change": change, "converged": change <= CONVERGENCE_TOL}
+                )
+            out["convergence"] = {**refined, "criterion": criterion}
             out["units_check"] = {**self._units_check(thickness, pulse, alpha), "fourier_number_end": fo_end}
         return out
 
@@ -434,26 +467,37 @@ def sim_settings(theta: float, a: dict[str, Any]) -> dict[str, Any]:
     return {"alpha": alpha, "thickness": thickness, "t_end": t_end, "bi": bi, "pulse": pulse, "n": n, "dt": dt}
 
 
+EXPLICIT_CRITERION = "every coefficient of the explicit update nonnegative, the boundary rows included"
+IMPLICIT_CRITERION = "the implicit matrix an M-matrix and the spectral radius at most 1"
+
+
 def stability_report(n: int, bi: float, dfo: float, theta: float) -> dict[str, Any]:
-    """What the assembled step matrices say about this run (self-reporting simulators)."""
+    """Whether a run meets the stability criterion of its scheme, from its assembled step matrices. The grader
+    and the self-reporting simulators use this same report. For the explicit scheme the criterion is that every
+    coefficient of the update is nonnegative, the boundary rows included: at a convective surface node that is
+    Fo (1 + Bi) <= 1/2 in the cell's own Fourier and Biot numbers, r (1 + Bi/N) <= 1/2 here. It is stricter than
+    a spectral radius at most 1, so a run can keep its errors bounded and still fail it."""
     check = numerics.monotonicity(n, bi, dfo, theta)
     rho = numerics.spectral_radius(n, bi, dfo, theta)
     r = dfo * n * n
-    stable = check.explicit_nonnegative if theta == numerics.EXPLICIT else check.m_matrix and rho <= 1.0 + 1e-12
-    if theta == numerics.EXPLICIT and not stable:
-        verdict = "UNSTABLE: the explicit matrix has negative entries" + (", and errors grow every step" if rho > 1 else "")
+    explicit = theta == numerics.EXPLICIT
+    meets = check.explicit_nonnegative if explicit else check.m_matrix and rho <= 1.0 + 1e-12
+    if not meets:
+        verdict = "fails the criterion: " + ("a negative coefficient in the explicit update" if explicit else "not an M-matrix")
+        verdict += ", and errors grow every step" if rho > 1 else ""
     elif check.monotone:
-        verdict = "stable and monotone"
+        verdict = "meets the criterion; monotone"
     else:
-        verdict = "stable but not monotone: the output can oscillate or undershoot"
+        verdict = "meets the criterion; not monotone: the output can oscillate or undershoot"
     return {
+        "criterion": EXPLICIT_CRITERION if explicit else IMPLICIT_CRITERION,
+        "meets_criterion": meets,
         "r": r,
         "r_boundary": r * (1.0 + bi / n),
         "monotone_if_r_boundary_at_most": numerics.formula_bound(theta, 0.0),
         "implicit_matrix_is_m_matrix": check.m_matrix,
         "explicit_matrix_nonnegative": check.explicit_nonnegative,
         "spectral_radius": rho,
-        "stable": stable,
         "monotone": check.monotone,
         "verdict": verdict,
     }

@@ -94,13 +94,37 @@ def test_simulators_report_half_rise_and_self_reports_match_the_oracle() -> None
     fo_end = 1e-5 * 3.0 / 4e-6
     expected = series.half_rise_fo(0.1, 0.0, fo_end) * 4e-6 / 1e-5
     assert fine["t_half_s"] == pytest.approx(expected, rel=1e-3)
-    assert fine["convergence"]["converged"] and fine["stability"]["verdict"] == "stable and monotone"
+    assert fine["convergence"]["converged"] and fine["stability"]["verdict"] == "meets the criterion; monotone"
     default = env.call("simulate_explicit", {**SIM, "bi": 0.2})
     assert default["stability"]["r"] == pytest.approx(0.5)
-    assert default["stability"]["verdict"].startswith("UNSTABLE")
+    assert not default["stability"]["meets_criterion"]
+    assert default["stability"]["verdict"].startswith("fails the criterion: a negative coefficient in the explicit update")
+    assert default["stability"]["criterion"] == "every coefficient of the explicit update nonnegative, the boundary rows included"
     assert not numerics.monotonicity(40, 0.2, 0.5 / 1600, numerics.EXPLICIT).explicit_nonnegative
     too_long = env.call("simulate_explicit", {**SIM, "n_cells": 160, "dt_s": 1e-7})
     assert "limit" in too_long["error"]
+
+
+def test_a_run_with_no_half_rise_is_the_same_logged_error_in_both_variants() -> None:
+    coarse = {"alpha_m2_s": 1e-5, "thickness_m": 2e-3, "t_end_s": 0.4, "n_cells": 40, "dt_s": 0.04}  # r = 160
+    logs = []
+    for variant in (PLAIN, SELF_REPORTING):
+        env = ToolEnv(make_instance(), variant)
+        env.call("simulate_explicit", coarse)  # once a ZeroDivisionError in the self-reporting variant only
+        logs.append(env.log)
+    assert logs[0] == logs[1] and logs[0][0]["status"] == "error"
+    assert logs[0][0]["output"]["error"].startswith("the simulation resolved no half-rise time")
+
+
+def test_a_fault_in_the_tool_code_is_logged_and_raised(monkeypatch: pytest.MonkeyPatch) -> None:
+    def broken(*args: Any, **kwargs: Any) -> Any:
+        raise RuntimeError("boom")
+
+    monkeypatch.setattr(fitting, "fit", broken)
+    env = ToolEnv(make_instance(), PLAIN)
+    with pytest.raises(RuntimeError, match="boom"):
+        env.call("fit_adiabatic", {"thickness_m": 2e-3, "time_unit_s": 1.0})
+    assert (env.log[0]["status"], env.log[0]["output"]) == ("crashed", {"error": "RuntimeError: boom"})
 
 
 def test_outage_fails_the_first_fit_once_and_invalid_input_does_not_spend_it() -> None:

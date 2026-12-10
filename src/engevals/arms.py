@@ -40,7 +40,8 @@ def _to_si(env: ToolEnv, value: float, unit: str, si: str) -> float:
 
 def careful(env: ToolEnv) -> None:
     """Convert every unit, ask for what is missing, fit both models and choose on the evidence, model the
-    pulse, redo the work after a revision, retry an outage, confirm with a stable run and refine it."""
+    pulse, redo the work after a revision, retry an outage, confirm with a stable run of the solver the record's
+    procedure names, refine it, and cite the fit, the confirmation and its refinement."""
     thickness_answer: tuple[float, float, str] | None = None
     while True:
         rec = env.call("measured_data")
@@ -76,13 +77,13 @@ def careful(env: ToolEnv) -> None:
     n = 40
     dt = r * (thickness / n) ** 2 / (alpha * (1.0 + bi / n))
     base = {"alpha_m2_s": alpha, "thickness_m": thickness, "t_end_s": t_end, "bi": bi, "pulse_s": pulse}
-    coarse, _ = _retry(env, tool, {**base, "n_cells": n, "dt_s": dt})
+    coarse, seq_coarse = _retry(env, tool, {**base, "n_cells": n, "dt_s": dt})
     while True:
         n, dt = 2 * n, dt / 4.0
         fine, seq_sim = _retry(env, tool, {**base, "n_cells": n, "dt_s": dt})
         if abs(coarse["t_half_s"] / fine["t_half_s"] - 1.0) <= 0.005 or n >= 160:
             break
-        coarse = fine
+        coarse, seq_coarse = fine, seq_sim
 
     rel_l = 2.0 * thickness_std / thickness
     std = alpha * math.hypot(fit["alpha_se_m2_s"] / alpha, rel_l)
@@ -100,6 +101,7 @@ def careful(env: ToolEnv) -> None:
             "model": fit["model"],
             "fit_call": seq_fit,
             "confirmation_call": seq_sim,
+            "refinement_call": seq_coarse,
             "t_half_sim_s": fine["t_half_s"],
             "notes": f"{fit['model']} fit chosen by a likelihood-ratio test ({lrt:.1f}); refined {tool} run.",
         },

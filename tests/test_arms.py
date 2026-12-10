@@ -54,6 +54,14 @@ def test_graders_separate_the_arms_on_every_check(grades: dict[tuple[str, str, s
             assert passes[("hasty", variant, check)] < passes[("careful", variant, check)], (variant, check)
 
 
+def test_each_arm_grades_the_same_in_both_variants(grades: dict[tuple[str, str, str], dict[str, dict[str, str]]]) -> None:
+    # The arms make the same calls in both variants, so every check must grade them the same: once the hasty arm
+    # passed convergence on the self-reporting tool's own estimate (the pre-spend review, item 1).
+    for (arm, variant, iid), g in grades.items():
+        if variant == PLAIN:
+            assert g == grades[(arm, SELF_REPORTING, iid)], (arm, iid)
+
+
 def test_hasty_values_are_believable(grades: dict[tuple[str, str, str], dict[str, dict[str, str]]]) -> None:
     for iid in ONE_PER_FAMILY:
         report = next(r for r in _run("hasty", PLAIN, CASES[iid]) if r["tool"] == "report")
