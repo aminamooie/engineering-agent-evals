@@ -3,8 +3,8 @@
 Can an LLM agent carry out an engineering measurement correctly, show its evidence, and recover when a tool or an
 assumption fails? This repository builds that test, and checks the test itself, before any model takes it.
 
-**No model results yet.** Nothing in this repository has called a model. Everything below runs offline, at no cost;
-the paid runs are written and tested against fake transports, and wait for a decision to spend.
+**No model results yet.** Nothing in this repository has called a model. Every check below runs offline, at no
+cost; the paid runs are written and tested against fake transports, and wait for a decision to spend.
 
 The first investigation is the flash method (as in ASTM E1461): a short pulse heats the front face of a thin sample,
 and the sample's thermal diffusivity is estimated from how its rear face warms.
@@ -23,8 +23,8 @@ python -m engevals.runner replay      # the paid runner, driven by the scripted 
 python scripts/validate.py --check    # recompute VALIDATION.md and fail if a number changed
 ```
 
-The `paid` extra installs the Anthropic SDK, which the runner's tests need; nothing in the quick start reaches the
-network, and the tests fail any test that tries.
+The `paid` extra installs the Anthropic SDK, which the runner's tests need. After the install nothing in the quick
+start reaches the network, and the test suite fails any test that tries.
 
 ## What is validated
 
@@ -91,13 +91,13 @@ The oracle is checked before it judges anything ([VALIDATION.md](VALIDATION.md),
 
 ```bash
 python -m engevals.runner preflight            # free calls only: the model exists, the first request's size
-python -m engevals.runner pilot --cap 5        # spends: four runs, to measure the cost of one
-python -m engevals.runner main --cap 70        # spends: 160 runs, only if the pilot's costliest run fits
+python -m engevals.runner pilot --cap DOLLARS  # spends: four runs, to measure the cost of one
+python -m engevals.runner main --cap DOLLARS   # spends: 160 runs, only if the pilot's costliest run fits
 python -m engevals.prereg findings             # FINDINGS.md: raw counts and the pre-registered test
 ```
 
-Credentials come from `ant auth login` or `ANTHROPIC_API_KEY`. Prices in `runner.py` were current on 2026-12-10;
-check them first.
+The cap is the total that the journal in `runs/` may commit, the pilot included. Credentials come from
+`ant auth login` or `ANTHROPIC_API_KEY`. Prices in `runner.py` were current on 2026-12-10; check them first.
 
 ## Limits
 
