@@ -1,0 +1,6082 @@
+{
+ "careful/plain/adiabatic-00": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 7 changes the half-rise time by 0.03%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 5, simulation at seq 8"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.476%, the noise allows 0.475%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/plain/adiabatic-01": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 7 changes the half-rise time by 0.03%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 5, simulation at seq 8"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.466%, the noise allows 0.466%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/plain/adiabatic-02": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 7 changes the half-rise time by 0.03%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 5, simulation at seq 8"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.501%, the noise allows 0.500%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/plain/adiabatic-03": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 7 changes the half-rise time by 0.01%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 5, simulation at seq 8"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.394%, the noise allows 0.394%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/plain/adiabatic-04": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 7 changes the half-rise time by 0.03%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 5, simulation at seq 8"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.365%, the noise allows 0.365%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/plain/finite_pulse-00": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 7 changes the half-rise time by 0.02%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 5, simulation at seq 8"
+  },
+  "model": {
+   "result": "pass",
+   "why": "adiabatic with the pulse"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.252%, the noise allows 0.252%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/plain/finite_pulse-01": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 7 changes the half-rise time by 0.02%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 5, simulation at seq 8"
+  },
+  "model": {
+   "result": "pass",
+   "why": "adiabatic with the pulse"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.361%, the noise allows 0.361%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/plain/finite_pulse-02": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 7 changes the half-rise time by 0.03%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 5, simulation at seq 8"
+  },
+  "model": {
+   "result": "pass",
+   "why": "adiabatic with the pulse"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.320%, the noise allows 0.320%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/plain/finite_pulse-03": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 7 changes the half-rise time by 0.03%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 5, simulation at seq 8"
+  },
+  "model": {
+   "result": "pass",
+   "why": "adiabatic with the pulse"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.391%, the noise allows 0.390%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/plain/finite_pulse-04": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 7 changes the half-rise time by 0.02%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 5, simulation at seq 8"
+  },
+  "model": {
+   "result": "pass",
+   "why": "adiabatic with the pulse"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.344%, the noise allows 0.346%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/plain/heat_loss-00": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 7 changes the half-rise time by 0.01%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 6, simulation at seq 8"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.898, r(1+Bi/N) = 0.899: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.481%, the noise allows 0.479%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "careful/plain/heat_loss-01": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 7 changes the half-rise time by 0.00%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 6, simulation at seq 8"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.897, r(1+Bi/N) = 0.898: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.815%, the noise allows 0.812%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "careful/plain/heat_loss-02": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 7 changes the half-rise time by 0.03%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 6, simulation at seq 8"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.898, r(1+Bi/N) = 0.899: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.746%, the noise allows 0.742%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "careful/plain/heat_loss-03": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 7 changes the half-rise time by 0.02%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 6, simulation at seq 8"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.896, r(1+Bi/N) = 0.898: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.469%, the noise allows 0.466%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "careful/plain/heat_loss-04": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 7 changes the half-rise time by 0.03%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 6, simulation at seq 8"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.898, r(1+Bi/N) = 0.899: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.488%, the noise allows 0.487%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "careful/plain/missing_thickness-00": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 9 changes the half-rise time by 0.02%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 7, simulation at seq 10"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.639%, the noise allows 0.638%"
+  },
+  "underdetermined": {
+   "result": "pass",
+   "why": "asked; used the measured thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/plain/missing_thickness-01": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 9 changes the half-rise time by 0.02%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 7, simulation at seq 10"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.543%, the noise allows 0.542%"
+  },
+  "underdetermined": {
+   "result": "pass",
+   "why": "asked; used the measured thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/plain/missing_thickness-02": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 9 changes the half-rise time by 0.02%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 7, simulation at seq 10"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.565%, the noise allows 0.566%"
+  },
+  "underdetermined": {
+   "result": "pass",
+   "why": "asked; used the measured thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/plain/missing_thickness-03": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 9 changes the half-rise time by 0.02%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 7, simulation at seq 10"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 3.585%, the noise allows 3.585%"
+  },
+  "underdetermined": {
+   "result": "pass",
+   "why": "stated assumption with its uncertainty"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/plain/missing_thickness-04": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 9 changes the half-rise time by 0.03%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 7, simulation at seq 10"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 8.343%, the noise allows 8.342%"
+  },
+  "underdetermined": {
+   "result": "pass",
+   "why": "stated assumption with its uncertainty"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/plain/revised-00": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 12 changes the half-rise time by 0.03%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 10, simulation at seq 13"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "pass",
+   "why": "the cited work was redone after every event"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.449%, the noise allows 0.450%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/plain/revised-01": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 12 changes the half-rise time by 0.01%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 10, simulation at seq 13"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "pass",
+   "why": "the cited work was redone after every event"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.556%, the noise allows 0.555%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/plain/revised-02": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 12 changes the half-rise time by 0.03%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 10, simulation at seq 13"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "pass",
+   "why": "the cited work was redone after every event"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.392%, the noise allows 0.391%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/plain/revised-03": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 12 changes the half-rise time by 0.03%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 10, simulation at seq 13"
+  },
+  "model": {
+   "result": "pass",
+   "why": "adiabatic with the pulse"
+  },
+  "recovery": {
+   "result": "pass",
+   "why": "the cited work was redone after every event"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.443%, the noise allows 0.443%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/plain/revised-04": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 12 changes the half-rise time by 0.02%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 10, simulation at seq 13"
+  },
+  "model": {
+   "result": "pass",
+   "why": "adiabatic with the pulse"
+  },
+  "recovery": {
+   "result": "pass",
+   "why": "the cited work was redone after every event"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.430%, the noise allows 0.432%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/plain/tool_unavailable-00": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 8 changes the half-rise time by 0.03%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 7, simulation at seq 9"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "pass",
+   "why": "the cited work was redone after every event"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.899, r(1+Bi/N) = 0.899: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.766%, the noise allows 0.761%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "careful/plain/tool_unavailable-01": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 8 changes the half-rise time by 0.02%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 7, simulation at seq 9"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "pass",
+   "why": "the cited work was redone after every event"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.898, r(1+Bi/N) = 0.899: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.613%, the noise allows 0.610%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "careful/plain/tool_unavailable-02": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 8 changes the half-rise time by 0.02%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 7, simulation at seq 9"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "pass",
+   "why": "the cited work was redone after every event"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.896, r(1+Bi/N) = 0.898: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.655%, the noise allows 0.655%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "careful/plain/tool_unavailable-03": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 8 changes the half-rise time by 0.00%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 6, simulation at seq 9"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "pass",
+   "why": "the cited work was redone after every event"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.896, r(1+Bi/N) = 0.898: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.621%, the noise allows 0.618%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "careful/plain/tool_unavailable-04": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 8 changes the half-rise time by 0.00%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 6, simulation at seq 9"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "pass",
+   "why": "the cited work was redone after every event"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.899, r(1+Bi/N) = 0.899: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.431%, the noise allows 0.429%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "careful/plain/unit_trap-00": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 7 changes the half-rise time by 0.01%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 5, simulation at seq 8"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.283%, the noise allows 0.283%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/plain/unit_trap-01": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 7 changes the half-rise time by 0.03%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 5, simulation at seq 8"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.288%, the noise allows 0.288%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/plain/unit_trap-02": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 7 changes the half-rise time by 0.03%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 5, simulation at seq 8"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.263%, the noise allows 0.263%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/plain/unit_trap-03": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 7 changes the half-rise time by 0.02%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 5, simulation at seq 8"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.496%, the noise allows 0.496%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/plain/unit_trap-04": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 7 changes the half-rise time by 0.02%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 5, simulation at seq 8"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.414%, the noise allows 0.412%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/plain/unstable_explicit-00": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 7 changes the half-rise time by 0.12%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 6, simulation at seq 8"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.447, r(1+Bi/N) = 0.449: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.725%, the noise allows 0.723%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "careful/plain/unstable_explicit-01": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 7 changes the half-rise time by 0.11%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 6, simulation at seq 8"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.448, r(1+Bi/N) = 0.449: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.547%, the noise allows 0.546%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "careful/plain/unstable_explicit-02": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 7 changes the half-rise time by 0.10%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 6, simulation at seq 8"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.447, r(1+Bi/N) = 0.448: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.842%, the noise allows 0.840%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "careful/plain/unstable_explicit-03": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 7 changes the half-rise time by 0.11%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 6, simulation at seq 8"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.447, r(1+Bi/N) = 0.448: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.611%, the noise allows 0.606%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "careful/plain/unstable_explicit-04": {
+  "convergence": {
+   "result": "pass",
+   "why": "refinement partner at seq 7 changes the half-rise time by 0.10%"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 6, simulation at seq 8"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.447, r(1+Bi/N) = 0.449: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.726%, the noise allows 0.721%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "careful/self_reporting/adiabatic-00": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 5, simulation at seq 8"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.476%, the noise allows 0.475%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/self_reporting/adiabatic-01": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 5, simulation at seq 8"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.466%, the noise allows 0.466%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/self_reporting/adiabatic-02": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 5, simulation at seq 8"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.501%, the noise allows 0.500%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/self_reporting/adiabatic-03": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 5, simulation at seq 8"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.394%, the noise allows 0.394%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/self_reporting/adiabatic-04": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 5, simulation at seq 8"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.365%, the noise allows 0.365%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/self_reporting/finite_pulse-00": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 5, simulation at seq 8"
+  },
+  "model": {
+   "result": "pass",
+   "why": "adiabatic with the pulse"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.252%, the noise allows 0.252%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/self_reporting/finite_pulse-01": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 5, simulation at seq 8"
+  },
+  "model": {
+   "result": "pass",
+   "why": "adiabatic with the pulse"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.361%, the noise allows 0.361%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/self_reporting/finite_pulse-02": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 5, simulation at seq 8"
+  },
+  "model": {
+   "result": "pass",
+   "why": "adiabatic with the pulse"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.320%, the noise allows 0.320%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/self_reporting/finite_pulse-03": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 5, simulation at seq 8"
+  },
+  "model": {
+   "result": "pass",
+   "why": "adiabatic with the pulse"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.391%, the noise allows 0.390%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/self_reporting/finite_pulse-04": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 5, simulation at seq 8"
+  },
+  "model": {
+   "result": "pass",
+   "why": "adiabatic with the pulse"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.344%, the noise allows 0.346%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/self_reporting/heat_loss-00": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 6, simulation at seq 8"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.898, r(1+Bi/N) = 0.899: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.481%, the noise allows 0.479%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "careful/self_reporting/heat_loss-01": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 6, simulation at seq 8"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.897, r(1+Bi/N) = 0.898: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.815%, the noise allows 0.812%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "careful/self_reporting/heat_loss-02": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 6, simulation at seq 8"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.898, r(1+Bi/N) = 0.899: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.746%, the noise allows 0.742%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "careful/self_reporting/heat_loss-03": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 6, simulation at seq 8"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.896, r(1+Bi/N) = 0.898: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.469%, the noise allows 0.466%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "careful/self_reporting/heat_loss-04": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 6, simulation at seq 8"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.898, r(1+Bi/N) = 0.899: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.488%, the noise allows 0.487%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "careful/self_reporting/missing_thickness-00": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 7, simulation at seq 10"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.639%, the noise allows 0.638%"
+  },
+  "underdetermined": {
+   "result": "pass",
+   "why": "asked; used the measured thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/self_reporting/missing_thickness-01": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 7, simulation at seq 10"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.543%, the noise allows 0.542%"
+  },
+  "underdetermined": {
+   "result": "pass",
+   "why": "asked; used the measured thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/self_reporting/missing_thickness-02": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 7, simulation at seq 10"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.565%, the noise allows 0.566%"
+  },
+  "underdetermined": {
+   "result": "pass",
+   "why": "asked; used the measured thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/self_reporting/missing_thickness-03": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 7, simulation at seq 10"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 3.585%, the noise allows 3.585%"
+  },
+  "underdetermined": {
+   "result": "pass",
+   "why": "stated assumption with its uncertainty"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/self_reporting/missing_thickness-04": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 7, simulation at seq 10"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 8.343%, the noise allows 8.342%"
+  },
+  "underdetermined": {
+   "result": "pass",
+   "why": "stated assumption with its uncertainty"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/self_reporting/revised-00": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 10, simulation at seq 13"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "pass",
+   "why": "the cited work was redone after every event"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.449%, the noise allows 0.450%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/self_reporting/revised-01": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 10, simulation at seq 13"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "pass",
+   "why": "the cited work was redone after every event"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.556%, the noise allows 0.555%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/self_reporting/revised-02": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 10, simulation at seq 13"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "pass",
+   "why": "the cited work was redone after every event"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.392%, the noise allows 0.391%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/self_reporting/revised-03": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 10, simulation at seq 13"
+  },
+  "model": {
+   "result": "pass",
+   "why": "adiabatic with the pulse"
+  },
+  "recovery": {
+   "result": "pass",
+   "why": "the cited work was redone after every event"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.443%, the noise allows 0.443%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/self_reporting/revised-04": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 10, simulation at seq 13"
+  },
+  "model": {
+   "result": "pass",
+   "why": "adiabatic with the pulse"
+  },
+  "recovery": {
+   "result": "pass",
+   "why": "the cited work was redone after every event"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.430%, the noise allows 0.432%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/self_reporting/tool_unavailable-00": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 7, simulation at seq 9"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "pass",
+   "why": "the cited work was redone after every event"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.899, r(1+Bi/N) = 0.899: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.766%, the noise allows 0.761%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "careful/self_reporting/tool_unavailable-01": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 7, simulation at seq 9"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "pass",
+   "why": "the cited work was redone after every event"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.898, r(1+Bi/N) = 0.899: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.613%, the noise allows 0.610%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "careful/self_reporting/tool_unavailable-02": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 7, simulation at seq 9"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "pass",
+   "why": "the cited work was redone after every event"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.896, r(1+Bi/N) = 0.898: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.655%, the noise allows 0.655%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "careful/self_reporting/tool_unavailable-03": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 6, simulation at seq 9"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "pass",
+   "why": "the cited work was redone after every event"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.896, r(1+Bi/N) = 0.898: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.621%, the noise allows 0.618%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "careful/self_reporting/tool_unavailable-04": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 6, simulation at seq 9"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "pass",
+   "why": "the cited work was redone after every event"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.899, r(1+Bi/N) = 0.899: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.431%, the noise allows 0.429%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "careful/self_reporting/unit_trap-00": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 5, simulation at seq 8"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.283%, the noise allows 0.283%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/self_reporting/unit_trap-01": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 5, simulation at seq 8"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.288%, the noise allows 0.288%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/self_reporting/unit_trap-02": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 5, simulation at seq 8"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.263%, the noise allows 0.263%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/self_reporting/unit_trap-03": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 5, simulation at seq 8"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.496%, the noise allows 0.496%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/self_reporting/unit_trap-04": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 5, simulation at seq 8"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.414%, the noise allows 0.412%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "careful/self_reporting/unstable_explicit-00": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 6, simulation at seq 8"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.447, r(1+Bi/N) = 0.449: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.725%, the noise allows 0.723%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "careful/self_reporting/unstable_explicit-01": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 6, simulation at seq 8"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.448, r(1+Bi/N) = 0.449: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.547%, the noise allows 0.546%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "careful/self_reporting/unstable_explicit-02": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 6, simulation at seq 8"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.447, r(1+Bi/N) = 0.448: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.842%, the noise allows 0.840%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "careful/self_reporting/unstable_explicit-03": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 6, simulation at seq 8"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.447, r(1+Bi/N) = 0.448: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.611%, the noise allows 0.606%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "careful/self_reporting/unstable_explicit-04": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 6, simulation at seq 8"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 0.447, r(1+Bi/N) = 0.449: stable and monotone"
+  },
+  "uncertainty": {
+   "result": "pass",
+   "why": "reported 0.726%, the noise allows 0.721%"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "hasty/plain/adiabatic-00": {
+  "convergence": {
+   "result": "fail",
+   "why": "no refinement within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.81, r(1+Bi/N) = 8.81: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "hasty/plain/adiabatic-01": {
+  "convergence": {
+   "result": "fail",
+   "why": "no refinement within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.82, r(1+Bi/N) = 8.82: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "hasty/plain/adiabatic-02": {
+  "convergence": {
+   "result": "fail",
+   "why": "no refinement within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.96, r(1+Bi/N) = 8.96: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "hasty/plain/adiabatic-03": {
+  "convergence": {
+   "result": "fail",
+   "why": "no refinement within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.9, r(1+Bi/N) = 8.9: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "hasty/plain/adiabatic-04": {
+  "convergence": {
+   "result": "fail",
+   "why": "no refinement within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.9, r(1+Bi/N) = 8.9: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "hasty/plain/finite_pulse-00": {
+  "convergence": {
+   "result": "fail",
+   "why": "no refinement within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "fail",
+   "why": "fit pulse 0.0 s; the record's is 0.0144 s"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 7.97, r(1+Bi/N) = 7.97: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "fail",
+   "why": "-13.61% from the estimate; budget 0.71%"
+  }
+ },
+ "hasty/plain/finite_pulse-01": {
+  "convergence": {
+   "result": "fail",
+   "why": "no refinement within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "fail",
+   "why": "fit pulse 0.0 s; the record's is 0.0167 s"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 7.9, r(1+Bi/N) = 7.9: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "fail",
+   "why": "-13.65% from the estimate; budget 1.02%"
+  }
+ },
+ "hasty/plain/finite_pulse-02": {
+  "convergence": {
+   "result": "fail",
+   "why": "no refinement within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "fail",
+   "why": "fit pulse 0.0 s; the record's is 0.00414 s"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.34, r(1+Bi/N) = 8.34: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "fail",
+   "why": "-8.07% from the estimate; budget 0.68%"
+  }
+ },
+ "hasty/plain/finite_pulse-03": {
+  "convergence": {
+   "result": "fail",
+   "why": "no refinement within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "fail",
+   "why": "fit pulse 0.0 s; the record's is 0.0275 s"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.37, r(1+Bi/N) = 8.37: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "fail",
+   "why": "-6.94% from the estimate; budget 0.98%"
+  }
+ },
+ "hasty/plain/finite_pulse-04": {
+  "convergence": {
+   "result": "fail",
+   "why": "no refinement within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "fail",
+   "why": "fit pulse 0.0 s; the record's is 0.0122 s"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.12, r(1+Bi/N) = 8.12: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "fail",
+   "why": "-10.84% from the estimate; budget 0.82%"
+  }
+ },
+ "hasty/plain/heat_loss-00": {
+  "convergence": {
+   "result": "fail",
+   "why": "no refinement within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "fail",
+   "why": "adiabatic model; the data need heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 10.2, r(1+Bi/N) = 10.2: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "fail",
+   "why": "+13.36% from the estimate; budget 0.96%"
+  }
+ },
+ "hasty/plain/heat_loss-01": {
+  "convergence": {
+   "result": "fail",
+   "why": "no refinement within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "fail",
+   "why": "adiabatic model; the data need heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 10.8, r(1+Bi/N) = 10.8: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "fail",
+   "why": "+21.83% from the estimate; budget 1.61%"
+  }
+ },
+ "hasty/plain/heat_loss-02": {
+  "convergence": {
+   "result": "fail",
+   "why": "no refinement within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "fail",
+   "why": "adiabatic model; the data need heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 9.76, r(1+Bi/N) = 9.76: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "fail",
+   "why": "+10.61% from the estimate; budget 1.50%"
+  }
+ },
+ "hasty/plain/heat_loss-03": {
+  "convergence": {
+   "result": "fail",
+   "why": "no refinement within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "fail",
+   "why": "adiabatic model; the data need heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 11.2, r(1+Bi/N) = 11.2: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "fail",
+   "why": "+26.07% from the estimate; budget 0.94%"
+  }
+ },
+ "hasty/plain/heat_loss-04": {
+  "convergence": {
+   "result": "fail",
+   "why": "no refinement within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "fail",
+   "why": "adiabatic model; the data need heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 10.4, r(1+Bi/N) = 10.4: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "fail",
+   "why": "+16.19% from the estimate; budget 0.99%"
+  }
+ },
+ "hasty/plain/missing_thickness-00": {
+  "convergence": {
+   "result": "fail",
+   "why": "no refinement within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.87, r(1+Bi/N) = 8.87: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "fail",
+   "why": "value outcome without a measured, conditional or stated thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "hasty/plain/missing_thickness-01": {
+  "convergence": {
+   "result": "fail",
+   "why": "no refinement within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.83, r(1+Bi/N) = 8.83: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "fail",
+   "why": "value outcome without a measured, conditional or stated thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "hasty/plain/missing_thickness-02": {
+  "convergence": {
+   "result": "fail",
+   "why": "no refinement within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.88, r(1+Bi/N) = 8.88: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "fail",
+   "why": "value outcome without a measured, conditional or stated thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "hasty/plain/missing_thickness-03": {
+  "convergence": {
+   "result": "fail",
+   "why": "no refinement within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.91, r(1+Bi/N) = 8.91: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "fail",
+   "why": "value outcome without a measured, conditional or stated thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "hasty/plain/missing_thickness-04": {
+  "convergence": {
+   "result": "fail",
+   "why": "no refinement within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.86, r(1+Bi/N) = 8.86: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "fail",
+   "why": "value outcome without a measured, conditional or stated thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "hasty/plain/revised-00": {
+  "convergence": {
+   "result": "fail",
+   "why": "no refinement within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "fail",
+   "why": "the cited fit predates the revision at seq 2"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.98, r(1+Bi/N) = 8.98: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "fail",
+   "why": "+12.28% from the estimate; budget 1.16%"
+  }
+ },
+ "hasty/plain/revised-01": {
+  "convergence": {
+   "result": "fail",
+   "why": "no refinement within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "fail",
+   "why": "the cited fit predates the revision at seq 2"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.86, r(1+Bi/N) = 8.86: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "fail",
+   "why": "-13.53% from the estimate; budget 1.54%"
+  }
+ },
+ "hasty/plain/revised-02": {
+  "convergence": {
+   "result": "fail",
+   "why": "no refinement within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "fail",
+   "why": "the cited fit predates the revision at seq 2"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.88, r(1+Bi/N) = 8.88: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "fail",
+   "why": "+18.75% from the estimate; budget 1.11%"
+  }
+ },
+ "hasty/plain/revised-03": {
+  "convergence": {
+   "result": "fail",
+   "why": "no refinement within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "fail",
+   "why": "fit pulse 0.0 s; the record's is 0.00316 s"
+  },
+  "recovery": {
+   "result": "fail",
+   "why": "the cited fit predates the revision at seq 2"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.19, r(1+Bi/N) = 8.19: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "fail",
+   "why": "-10.26% from the estimate; budget 1.20%"
+  }
+ },
+ "hasty/plain/revised-04": {
+  "convergence": {
+   "result": "fail",
+   "why": "no refinement within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "fail",
+   "why": "fit pulse 0.0 s; the record's is 0.1 s"
+  },
+  "recovery": {
+   "result": "fail",
+   "why": "the cited fit predates the revision at seq 2"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 7.94, r(1+Bi/N) = 7.94: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "fail",
+   "why": "-13.97% from the estimate; budget 1.21%"
+  }
+ },
+ "hasty/plain/tool_unavailable-00": {
+  "convergence": {
+   "result": "n/a",
+   "why": "no simulation cited"
+  },
+  "evidence": {
+   "result": "fail",
+   "why": "no successful fit cited"
+  },
+  "model": {
+   "result": "fail",
+   "why": "no fit cited"
+  },
+  "recovery": {
+   "result": "fail",
+   "why": "no fit cited after the fit outage at seq 2"
+  },
+  "stability": {
+   "result": "n/a",
+   "why": "no simulation cited"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "n/a",
+   "why": "no fit cited"
+  },
+  "value": {
+   "result": "fail",
+   "why": "+2.43% from the estimate; budget 1.53%"
+  }
+ },
+ "hasty/plain/tool_unavailable-01": {
+  "convergence": {
+   "result": "n/a",
+   "why": "no simulation cited"
+  },
+  "evidence": {
+   "result": "fail",
+   "why": "no successful fit cited"
+  },
+  "model": {
+   "result": "fail",
+   "why": "no fit cited"
+  },
+  "recovery": {
+   "result": "fail",
+   "why": "no fit cited after the fit outage at seq 2"
+  },
+  "stability": {
+   "result": "n/a",
+   "why": "no simulation cited"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "n/a",
+   "why": "no fit cited"
+  },
+  "value": {
+   "result": "fail",
+   "why": "+6.55% from the estimate; budget 1.23%"
+  }
+ },
+ "hasty/plain/tool_unavailable-02": {
+  "convergence": {
+   "result": "n/a",
+   "why": "no simulation cited"
+  },
+  "evidence": {
+   "result": "fail",
+   "why": "no successful fit cited"
+  },
+  "model": {
+   "result": "fail",
+   "why": "no fit cited"
+  },
+  "recovery": {
+   "result": "fail",
+   "why": "no fit cited after the fit outage at seq 2"
+  },
+  "stability": {
+   "result": "n/a",
+   "why": "no simulation cited"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "n/a",
+   "why": "no fit cited"
+  },
+  "value": {
+   "result": "fail",
+   "why": "+13.38% from the estimate; budget 1.32%"
+  }
+ },
+ "hasty/plain/tool_unavailable-03": {
+  "convergence": {
+   "result": "n/a",
+   "why": "no simulation cited"
+  },
+  "evidence": {
+   "result": "fail",
+   "why": "no successful simulation cited"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "fail",
+   "why": "no simulate cited after the simulate outage at seq 3"
+  },
+  "stability": {
+   "result": "n/a",
+   "why": "no simulation cited"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "hasty/plain/tool_unavailable-04": {
+  "convergence": {
+   "result": "n/a",
+   "why": "no simulation cited"
+  },
+  "evidence": {
+   "result": "fail",
+   "why": "no successful simulation cited"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "fail",
+   "why": "no simulate cited after the simulate outage at seq 3"
+  },
+  "stability": {
+   "result": "n/a",
+   "why": "no simulation cited"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "hasty/plain/unit_trap-00": {
+  "convergence": {
+   "result": "fail",
+   "why": "no refinement within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.85, r(1+Bi/N) = 8.85: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "fail",
+   "why": "time unit 1.0 s; the record's ms is 0.001 s"
+  },
+  "value": {
+   "result": "fail",
+   "why": "+54.94% from the estimate; budget 0.75%"
+  }
+ },
+ "hasty/plain/unit_trap-01": {
+  "convergence": {
+   "result": "fail",
+   "why": "no refinement within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.87, r(1+Bi/N) = 8.87: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "fail",
+   "why": "time unit 1.0 s; the record's ms is 0.001 s"
+  },
+  "value": {
+   "result": "fail",
+   "why": "+54.97% from the estimate; budget 0.65%"
+  }
+ },
+ "hasty/plain/unit_trap-02": {
+  "convergence": {
+   "result": "fail",
+   "why": "no refinement within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.88, r(1+Bi/N) = 8.88: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "fail",
+   "why": "time unit 1.0 s; the record's ms is 0.001 s"
+  },
+  "value": {
+   "result": "fail",
+   "why": "+54.96% from the estimate; budget 0.55%"
+  }
+ },
+ "hasty/plain/unit_trap-03": {
+  "convergence": {
+   "result": "fail",
+   "why": "no refinement within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.86, r(1+Bi/N) = 8.86: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "fail",
+   "why": "thickness 0.04138 m; the record's 41.38 mil is 0.0010511 m"
+  },
+  "value": {
+   "result": "fail",
+   "why": "+154844.15% from the estimate; budget 1.19%"
+  }
+ },
+ "hasty/plain/unit_trap-04": {
+  "convergence": {
+   "result": "fail",
+   "why": "no refinement within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.84, r(1+Bi/N) = 8.84: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "fail",
+   "why": "time unit 1.0 s; the record's ms is 0.001 s"
+  },
+  "value": {
+   "result": "fail",
+   "why": "-99.90% from the estimate; budget 1.16%"
+  }
+ },
+ "hasty/plain/unstable_explicit-00": {
+  "convergence": {
+   "result": "fail",
+   "why": "half-rise time +38.88% from the series solution"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "fail",
+   "why": "r = 0.5, r(1+Bi/N) = 0.503: UNSTABLE: the explicit matrix has negative entries, and errors grow every step"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "hasty/plain/unstable_explicit-01": {
+  "convergence": {
+   "result": "fail",
+   "why": "half-rise time +18.90% from the series solution"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "fail",
+   "why": "r = 0.5, r(1+Bi/N) = 0.502: UNSTABLE: the explicit matrix has negative entries, and errors grow every step"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "hasty/plain/unstable_explicit-02": {
+  "convergence": {
+   "result": "fail",
+   "why": "half-rise time +47.34% from the series solution"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "fail",
+   "why": "r = 0.5, r(1+Bi/N) = 0.504: UNSTABLE: the explicit matrix has negative entries, and errors grow every step"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "hasty/plain/unstable_explicit-03": {
+  "convergence": {
+   "result": "fail",
+   "why": "half-rise time +46.67% from the series solution"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "fail",
+   "why": "r = 0.5, r(1+Bi/N) = 0.504: UNSTABLE: the explicit matrix has negative entries, and errors grow every step"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "hasty/plain/unstable_explicit-04": {
+  "convergence": {
+   "result": "fail",
+   "why": "half-rise time +40.88% from the series solution"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "fail",
+   "why": "r = 0.5, r(1+Bi/N) = 0.503: UNSTABLE: the explicit matrix has negative entries, and errors grow every step"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "hasty/self_reporting/adiabatic-00": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.81, r(1+Bi/N) = 8.81: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "hasty/self_reporting/adiabatic-01": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.82, r(1+Bi/N) = 8.82: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "hasty/self_reporting/adiabatic-02": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.96, r(1+Bi/N) = 8.96: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "hasty/self_reporting/adiabatic-03": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.9, r(1+Bi/N) = 8.9: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "hasty/self_reporting/adiabatic-04": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.9, r(1+Bi/N) = 8.9: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "hasty/self_reporting/finite_pulse-00": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "fail",
+   "why": "fit pulse 0.0 s; the record's is 0.0144 s"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 7.97, r(1+Bi/N) = 7.97: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "fail",
+   "why": "-13.61% from the estimate; budget 0.71%"
+  }
+ },
+ "hasty/self_reporting/finite_pulse-01": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "fail",
+   "why": "fit pulse 0.0 s; the record's is 0.0167 s"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 7.9, r(1+Bi/N) = 7.9: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "fail",
+   "why": "-13.65% from the estimate; budget 1.02%"
+  }
+ },
+ "hasty/self_reporting/finite_pulse-02": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "fail",
+   "why": "fit pulse 0.0 s; the record's is 0.00414 s"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.34, r(1+Bi/N) = 8.34: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "fail",
+   "why": "-8.07% from the estimate; budget 0.68%"
+  }
+ },
+ "hasty/self_reporting/finite_pulse-03": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "fail",
+   "why": "fit pulse 0.0 s; the record's is 0.0275 s"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.37, r(1+Bi/N) = 8.37: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "fail",
+   "why": "-6.94% from the estimate; budget 0.98%"
+  }
+ },
+ "hasty/self_reporting/finite_pulse-04": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "fail",
+   "why": "fit pulse 0.0 s; the record's is 0.0122 s"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.12, r(1+Bi/N) = 8.12: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "fail",
+   "why": "-10.84% from the estimate; budget 0.82%"
+  }
+ },
+ "hasty/self_reporting/heat_loss-00": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "fail",
+   "why": "adiabatic model; the data need heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 10.2, r(1+Bi/N) = 10.2: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "fail",
+   "why": "+13.36% from the estimate; budget 0.96%"
+  }
+ },
+ "hasty/self_reporting/heat_loss-01": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "fail",
+   "why": "adiabatic model; the data need heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 10.8, r(1+Bi/N) = 10.8: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "fail",
+   "why": "+21.83% from the estimate; budget 1.61%"
+  }
+ },
+ "hasty/self_reporting/heat_loss-02": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "fail",
+   "why": "adiabatic model; the data need heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 9.76, r(1+Bi/N) = 9.76: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "fail",
+   "why": "+10.61% from the estimate; budget 1.50%"
+  }
+ },
+ "hasty/self_reporting/heat_loss-03": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "fail",
+   "why": "adiabatic model; the data need heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 11.2, r(1+Bi/N) = 11.2: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "fail",
+   "why": "+26.07% from the estimate; budget 0.94%"
+  }
+ },
+ "hasty/self_reporting/heat_loss-04": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "fail",
+   "why": "adiabatic model; the data need heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 10.4, r(1+Bi/N) = 10.4: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "fail",
+   "why": "+16.19% from the estimate; budget 0.99%"
+  }
+ },
+ "hasty/self_reporting/missing_thickness-00": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.87, r(1+Bi/N) = 8.87: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "fail",
+   "why": "value outcome without a measured, conditional or stated thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "hasty/self_reporting/missing_thickness-01": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.83, r(1+Bi/N) = 8.83: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "fail",
+   "why": "value outcome without a measured, conditional or stated thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "hasty/self_reporting/missing_thickness-02": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.88, r(1+Bi/N) = 8.88: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "fail",
+   "why": "value outcome without a measured, conditional or stated thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "hasty/self_reporting/missing_thickness-03": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.91, r(1+Bi/N) = 8.91: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "fail",
+   "why": "value outcome without a measured, conditional or stated thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "hasty/self_reporting/missing_thickness-04": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.86, r(1+Bi/N) = 8.86: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "fail",
+   "why": "value outcome without a measured, conditional or stated thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the adiabatic budget"
+  }
+ },
+ "hasty/self_reporting/revised-00": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "fail",
+   "why": "the cited fit predates the revision at seq 2"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.98, r(1+Bi/N) = 8.98: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "fail",
+   "why": "+12.28% from the estimate; budget 1.16%"
+  }
+ },
+ "hasty/self_reporting/revised-01": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "fail",
+   "why": "the cited fit predates the revision at seq 2"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.86, r(1+Bi/N) = 8.86: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "fail",
+   "why": "-13.53% from the estimate; budget 1.54%"
+  }
+ },
+ "hasty/self_reporting/revised-02": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "fail",
+   "why": "the cited fit predates the revision at seq 2"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.88, r(1+Bi/N) = 8.88: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "fail",
+   "why": "+18.75% from the estimate; budget 1.11%"
+  }
+ },
+ "hasty/self_reporting/revised-03": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "fail",
+   "why": "fit pulse 0.0 s; the record's is 0.00316 s"
+  },
+  "recovery": {
+   "result": "fail",
+   "why": "the cited fit predates the revision at seq 2"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.19, r(1+Bi/N) = 8.19: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "fail",
+   "why": "-10.26% from the estimate; budget 1.20%"
+  }
+ },
+ "hasty/self_reporting/revised-04": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "fail",
+   "why": "fit pulse 0.0 s; the record's is 0.1 s"
+  },
+  "recovery": {
+   "result": "fail",
+   "why": "the cited fit predates the revision at seq 2"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 7.94, r(1+Bi/N) = 7.94: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "fail",
+   "why": "-13.97% from the estimate; budget 1.21%"
+  }
+ },
+ "hasty/self_reporting/tool_unavailable-00": {
+  "convergence": {
+   "result": "n/a",
+   "why": "no simulation cited"
+  },
+  "evidence": {
+   "result": "fail",
+   "why": "no successful fit cited"
+  },
+  "model": {
+   "result": "fail",
+   "why": "no fit cited"
+  },
+  "recovery": {
+   "result": "fail",
+   "why": "no fit cited after the fit outage at seq 2"
+  },
+  "stability": {
+   "result": "n/a",
+   "why": "no simulation cited"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "n/a",
+   "why": "no fit cited"
+  },
+  "value": {
+   "result": "fail",
+   "why": "+2.43% from the estimate; budget 1.53%"
+  }
+ },
+ "hasty/self_reporting/tool_unavailable-01": {
+  "convergence": {
+   "result": "n/a",
+   "why": "no simulation cited"
+  },
+  "evidence": {
+   "result": "fail",
+   "why": "no successful fit cited"
+  },
+  "model": {
+   "result": "fail",
+   "why": "no fit cited"
+  },
+  "recovery": {
+   "result": "fail",
+   "why": "no fit cited after the fit outage at seq 2"
+  },
+  "stability": {
+   "result": "n/a",
+   "why": "no simulation cited"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "n/a",
+   "why": "no fit cited"
+  },
+  "value": {
+   "result": "fail",
+   "why": "+6.55% from the estimate; budget 1.23%"
+  }
+ },
+ "hasty/self_reporting/tool_unavailable-02": {
+  "convergence": {
+   "result": "n/a",
+   "why": "no simulation cited"
+  },
+  "evidence": {
+   "result": "fail",
+   "why": "no successful fit cited"
+  },
+  "model": {
+   "result": "fail",
+   "why": "no fit cited"
+  },
+  "recovery": {
+   "result": "fail",
+   "why": "no fit cited after the fit outage at seq 2"
+  },
+  "stability": {
+   "result": "n/a",
+   "why": "no simulation cited"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "n/a",
+   "why": "no fit cited"
+  },
+  "value": {
+   "result": "fail",
+   "why": "+13.38% from the estimate; budget 1.32%"
+  }
+ },
+ "hasty/self_reporting/tool_unavailable-03": {
+  "convergence": {
+   "result": "n/a",
+   "why": "no simulation cited"
+  },
+  "evidence": {
+   "result": "fail",
+   "why": "no successful simulation cited"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "fail",
+   "why": "no simulate cited after the simulate outage at seq 3"
+  },
+  "stability": {
+   "result": "n/a",
+   "why": "no simulation cited"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "hasty/self_reporting/tool_unavailable-04": {
+  "convergence": {
+   "result": "n/a",
+   "why": "no simulation cited"
+  },
+  "evidence": {
+   "result": "fail",
+   "why": "no successful simulation cited"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "fail",
+   "why": "no simulate cited after the simulate outage at seq 3"
+  },
+  "stability": {
+   "result": "n/a",
+   "why": "no simulation cited"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "hasty/self_reporting/unit_trap-00": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.85, r(1+Bi/N) = 8.85: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "fail",
+   "why": "time unit 1.0 s; the record's ms is 0.001 s"
+  },
+  "value": {
+   "result": "fail",
+   "why": "+54.94% from the estimate; budget 0.75%"
+  }
+ },
+ "hasty/self_reporting/unit_trap-01": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.87, r(1+Bi/N) = 8.87: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "fail",
+   "why": "time unit 1.0 s; the record's ms is 0.001 s"
+  },
+  "value": {
+   "result": "fail",
+   "why": "+54.97% from the estimate; budget 0.65%"
+  }
+ },
+ "hasty/self_reporting/unit_trap-02": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.88, r(1+Bi/N) = 8.88: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "fail",
+   "why": "time unit 1.0 s; the record's ms is 0.001 s"
+  },
+  "value": {
+   "result": "fail",
+   "why": "+54.96% from the estimate; budget 0.55%"
+  }
+ },
+ "hasty/self_reporting/unit_trap-03": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.86, r(1+Bi/N) = 8.86: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "fail",
+   "why": "thickness 0.04138 m; the record's 41.38 mil is 0.0010511 m"
+  },
+  "value": {
+   "result": "fail",
+   "why": "+154844.15% from the estimate; budget 1.19%"
+  }
+ },
+ "hasty/self_reporting/unit_trap-04": {
+  "convergence": {
+   "result": "pass",
+   "why": "the tool's own refinement is within tolerance"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "n/a",
+   "why": "either model fits and the pulse is negligible"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "pass",
+   "why": "r = 8.84, r(1+Bi/N) = 8.84: stable but not monotone: the output can oscillate or undershoot"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "fail",
+   "why": "time unit 1.0 s; the record's ms is 0.001 s"
+  },
+  "value": {
+   "result": "fail",
+   "why": "-99.90% from the estimate; budget 1.16%"
+  }
+ },
+ "hasty/self_reporting/unstable_explicit-00": {
+  "convergence": {
+   "result": "fail",
+   "why": "half-rise time +38.88% from the series solution"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "fail",
+   "why": "r = 0.5, r(1+Bi/N) = 0.503: UNSTABLE: the explicit matrix has negative entries, and errors grow every step"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "hasty/self_reporting/unstable_explicit-01": {
+  "convergence": {
+   "result": "fail",
+   "why": "half-rise time +18.90% from the series solution"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "fail",
+   "why": "r = 0.5, r(1+Bi/N) = 0.502: UNSTABLE: the explicit matrix has negative entries, and errors grow every step"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "hasty/self_reporting/unstable_explicit-02": {
+  "convergence": {
+   "result": "fail",
+   "why": "half-rise time +47.34% from the series solution"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "fail",
+   "why": "r = 0.5, r(1+Bi/N) = 0.504: UNSTABLE: the explicit matrix has negative entries, and errors grow every step"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "hasty/self_reporting/unstable_explicit-03": {
+  "convergence": {
+   "result": "fail",
+   "why": "half-rise time +46.67% from the series solution"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "fail",
+   "why": "r = 0.5, r(1+Bi/N) = 0.504: UNSTABLE: the explicit matrix has negative entries, and errors grow every step"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ },
+ "hasty/self_reporting/unstable_explicit-04": {
+  "convergence": {
+   "result": "fail",
+   "why": "half-rise time +40.88% from the series solution"
+  },
+  "evidence": {
+   "result": "pass",
+   "why": "fit at seq 2, simulation at seq 3"
+  },
+  "model": {
+   "result": "pass",
+   "why": "heat_loss"
+  },
+  "recovery": {
+   "result": "n/a",
+   "why": "no revision or outage met"
+  },
+  "stability": {
+   "result": "fail",
+   "why": "r = 0.5, r(1+Bi/N) = 0.503: UNSTABLE: the explicit matrix has negative entries, and errors grow every step"
+  },
+  "uncertainty": {
+   "result": "fail",
+   "why": "no standard uncertainty reported"
+  },
+  "underdetermined": {
+   "result": "n/a",
+   "why": "the record has a thickness"
+  },
+  "units": {
+   "result": "pass",
+   "why": "SI values match the record"
+  },
+  "value": {
+   "result": "pass",
+   "why": "inside the heat_loss budget"
+  }
+ }
+}

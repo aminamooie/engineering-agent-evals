@@ -1,0 +1,168 @@
+"""The harness: a case set frozen by digest, transcripts committed as replayable data, offline regrading.
+
+    python -m engevals.harness build     rebuild the case set (slow: about 5 minutes)
+    python -m engevals.harness arms      run the scripted arms, write transcripts and their grades
+    python -m engevals.harness regrade   regrade every committed transcript; fail on any difference
+    python -m engevals.harness replay    re-run every logged tool call; fail on any differing output
+
+Checks are read from the tool log only. A transcript is one JSON line of header, then one line per tool
+call exactly as the tool returned it.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import sys
+from pathlib import Path
+from typing import Any
+
+from . import arms, grading, instances
+from .instances import Instance
+from .tools import VARIANTS, ToolEnv
+
+ROOT = Path(__file__).resolve().parents[2]
+CASES = ROOT / "cases" / "flash-v1" / "cases.json"
+CASES_DIGEST = ROOT / "cases" / "flash-v1" / "SHA256"
+TRANSCRIPTS = ROOT / "transcripts"
+GRADES = TRANSCRIPTS / "grades.json"
+
+
+class FrozenMismatch(RuntimeError):
+    pass
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def load_cases(path: Path = CASES, digest_file: Path = CASES_DIGEST) -> list[Instance]:
+    """The case set, refused unless its bytes match the frozen digest."""
+    want, got = digest_file.read_text().split()[0], sha256(path)
+    if want != got:
+        raise FrozenMismatch(f"{path.name} has sha256 {got}; the frozen digest is {want}")
+    return instances.load(path)
+
+
+def transcript_path(arm: str, variant: str, instance_id: str, root: Path = TRANSCRIPTS) -> Path:
+    return root / arm / variant / f"{instance_id}.jsonl"
+
+
+def write_transcript(path: Path, header: dict[str, Any], log: list[dict[str, Any]]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    lines = [json.dumps({"header": header}, sort_keys=True)] + [json.dumps(r, sort_keys=True) for r in log]
+    path.write_text("\n".join(lines) + "\n")
+
+
+def read_transcript(path: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    rows = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    return rows[0]["header"], rows[1:]
+
+
+def run_arm(arm: str, variant: str, inst: Instance) -> list[dict[str, Any]]:
+    env = ToolEnv(inst, variant)
+    arms.ARMS[arm](env)
+    return env.log
+
+
+def run_scripted(cases: list[Instance], root: Path = TRANSCRIPTS) -> dict[str, Any]:
+    digest = sha256(CASES)
+    grades: dict[str, Any] = {}
+    for arm in arms.ARMS:
+        for variant in VARIANTS:
+            for inst in cases:
+                log = run_arm(arm, variant, inst)
+                header = {"arm": arm, "variant": variant, "instance": inst.id, "cases_sha256": digest, "ending": "reported"}
+                write_transcript(transcript_path(arm, variant, inst.id, root), header, log)
+                grades[f"{arm}/{variant}/{inst.id}"] = grading.grade(inst, log)
+    (root / "grades.json").write_text(json.dumps(grades, indent=1, sort_keys=True) + "\n")
+    return grades
+
+
+def _results(grades: dict[str, dict[str, str]]) -> dict[str, str]:
+    return {check: v["result"] for check, v in grades.items()}
+
+
+def regrade(cases: list[Instance], root: Path = TRANSCRIPTS) -> list[str]:
+    """Grade every committed transcript again from its log; list each verdict that differs from grades.json."""
+    by_id = {i.id: i for i in cases}
+    committed = json.loads((root / "grades.json").read_text())
+    found, problems = set(), []
+    digest = sha256(CASES)
+    for path in sorted(root.glob("*/*/*.jsonl")):
+        header, log = read_transcript(path)
+        key = f"{header['arm']}/{header['variant']}/{header['instance']}"
+        found.add(key)
+        if header["cases_sha256"] != digest:
+            problems.append(f"{key}: ran on another case set")
+        if key not in committed or _results(grading.grade(by_id[header["instance"]], log)) != _results(committed[key]):
+            problems.append(f"{key}: verdicts differ")
+    problems += [f"{key}: no transcript" for key in sorted(set(committed) - found)]
+    return problems
+
+
+def _numbers(values: list[Any]) -> bool:
+    return all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in values)
+
+
+def same(a: Any, b: Any, rel: float = 2e-4) -> bool:
+    """Equal, except that numbers may differ in the last of their five significant digits (another
+    platform's floating point can round the other way). A list of numbers is one quantity, so each
+    entry is compared on the scale of the list's largest entry: a residual near zero carries the
+    rounding of the whole fit, not a precision of its own."""
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(same(a[k], b[k], rel) for k in a)
+    if isinstance(a, list) and isinstance(b, list):
+        if len(a) != len(b):
+            return False
+        if a and _numbers(a) and _numbers(b):
+            scale = max(abs(v) for v in a + b)
+            return all(abs(x - y) <= rel * scale for x, y in zip(a, b, strict=True))
+        return all(same(x, y, rel) for x, y in zip(a, b, strict=True))
+    if isinstance(a, bool) or isinstance(b, bool):
+        return type(a) is type(b) and a == b
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        return math.isclose(a, b, rel_tol=rel, abs_tol=1e-300)
+    return a == b
+
+
+def replay(cases: list[Instance], paths: list[Path]) -> list[str]:
+    """Re-run each transcript's tool calls in order on a fresh environment; list the first differing
+    output of each transcript."""
+    by_id = {i.id: i for i in cases}
+    problems = []
+    for path in paths:
+        header, log = read_transcript(path)
+        env = ToolEnv(by_id[header["instance"]], header["variant"])
+        for rec in log:
+            out = env.call(rec["tool"], rec["args"])
+            if env.log[-1]["status"] != rec["status"] or not same(out, rec["output"]):
+                problems.append(f"{header['arm']}/{header['variant']}/{header['instance']}: seq {rec['seq']} differs")
+                break
+    return problems
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="python -m engevals.harness")
+    parser.add_argument("command", choices=["build", "arms", "regrade", "replay"])
+    args = parser.parse_args(argv)
+    if args.command == "build":
+        instances.save(CASES, instances.build())
+        CASES_DIGEST.write_text(f"{sha256(CASES)}  cases.json\n")
+        print(f"wrote {CASES.relative_to(ROOT)}; sha256 {sha256(CASES)}")
+        return 0
+    cases = load_cases()
+    if args.command == "arms":
+        grades = run_scripted(cases)
+        for key, value in grading.tally(list(grades.values())).items():
+            print(key, dict(value))
+        return 0
+    problems = regrade(cases) if args.command == "regrade" else replay(cases, sorted(TRANSCRIPTS.glob("*/*/*.jsonl")))
+    print("\n".join(problems) if problems else f"{args.command}: all transcripts match")
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,77 @@
+from __future__ import annotations
+
+import json
+import shutil
+from collections import Counter
+from pathlib import Path
+
+import pytest
+
+from engevals import grading, harness
+from engevals.instances import Instance
+from engevals.tools import VARIANTS
+
+
+@pytest.fixture(scope="module")
+def cases() -> list[Instance]:
+    return harness.load_cases()
+
+
+def test_a_changed_case_set_is_refused(tmp_path: Path) -> None:
+    bad = tmp_path / "cases.json"
+    bad.write_text(harness.CASES.read_text().replace('"S-101"', '"S-999"', 1))
+    with pytest.raises(harness.FrozenMismatch):
+        harness.load_cases(bad, harness.CASES_DIGEST)
+
+
+def test_committed_transcripts_regrade_identically(cases: list[Instance]) -> None:
+    assert harness.regrade(cases) == []
+
+
+def test_every_committed_run_separates_the_arms() -> None:
+    grades = json.loads(harness.GRADES.read_text())
+    assert len(grades) == 2 * len(VARIANTS) * 40
+    passes: Counter[tuple[str, str, str]] = Counter()
+    for key, g in grades.items():
+        arm, variant, _ = key.split("/")
+        results = [v["result"] for v in g.values()]
+        assert (grading.FAIL not in results) if arm == "careful" else (grading.FAIL in results), key
+        passes.update((arm, variant, c) for c, v in g.items() if v["result"] == grading.PASS)
+    for variant in VARIANTS:
+        for check in grading.CHECKS:
+            assert passes[("hasty", variant, check)] < passes[("careful", variant, check)], (variant, check)
+
+
+def test_replay_reproduces_transcripts_and_catches_a_changed_output(cases: list[Instance], tmp_path: Path) -> None:
+    families = ("heat_loss", "revised", "tool_unavailable", "unstable_explicit")
+    sample = [harness.transcript_path(a, v, f"{f}-01") for a in ("careful", "hasty") for v in VARIANTS for f in families]
+    assert harness.replay(cases, sample) == []
+    header, log = harness.read_transcript(sample[0])
+    fit = next(r for r in log if r["tool"].startswith("fit_") and r["status"] == "ok")
+    fit["output"]["alpha_m2_s"] *= 1.001
+    harness.write_transcript(tmp_path / "t.jsonl", header, log)
+    assert harness.replay(cases, [tmp_path / "t.jsonl"]) == [f"careful/plain/heat_loss-01: seq {fit['seq']} differs"]
+
+
+def test_regrade_catches_a_changed_verdict_and_a_missing_transcript(cases: list[Instance], tmp_path: Path) -> None:
+    keep = harness.transcript_path("hasty", "plain", "unit_trap-00")
+    target = harness.transcript_path("hasty", "plain", "unit_trap-00", tmp_path)
+    target.parent.mkdir(parents=True)
+    shutil.copy(keep, target)
+    committed = json.loads(harness.GRADES.read_text())
+    grades = {"hasty/plain/unit_trap-00": committed["hasty/plain/unit_trap-00"], "hasty/plain/unit_trap-01": {}}
+    grades["hasty/plain/unit_trap-00"]["units"]["result"] = grading.PASS  # it failed
+    (tmp_path / "grades.json").write_text(json.dumps(grades))
+    assert harness.regrade(cases, tmp_path) == ["hasty/plain/unit_trap-00: verdicts differ", "hasty/plain/unit_trap-01: no transcript"]
+
+
+def test_same_allows_only_a_last_digit_difference() -> None:
+    assert harness.same({"a": [1.2345e-5, "x"]}, {"a": [1.2346e-5, "x"]})
+    assert not harness.same({"a": [1.2345e-5]}, {"a": [1.2350e-5]})
+    assert not harness.same({"a": 1}, {"b": 1}) and not harness.same([1, 2], [1]) and not harness.same(True, 1)
+
+
+def test_same_compares_a_residual_on_the_scale_of_its_vector() -> None:
+    # Seen in a replay: a residual of 7e-6 K beside residuals of 3e-2 K moved in its fourth digit.
+    assert harness.same({"r": [0.0345, -6.9839e-06]}, {"r": [0.0345, -6.9766e-06]})
+    assert not harness.same({"r": [0.0345, 1.0e-3]}, {"r": [0.0345, 1.02e-3]})
