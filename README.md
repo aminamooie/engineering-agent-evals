@@ -1,7 +1,125 @@
 # engineering-agent-evals
 
 Can an LLM agent carry out an engineering measurement correctly, show its evidence, and recover when a tool or an
-assumption fails? The first investigation is the flash method: estimating a thin sample's thermal diffusivity from its
-rear-face temperature rise.
+assumption fails? This repository builds that test, and checks the test itself, before any model takes it.
 
-Work in progress. The oracle that will judge agents is validated first: see [VALIDATION.md](VALIDATION.md).
+**No model results yet.** Nothing in this repository has called a model. Everything below runs offline, at no cost;
+the paid runs are written and tested against fake transports, and wait for a decision to spend.
+
+The first investigation is the flash method (as in ASTM E1461): a short pulse heats the front face of a thin sample,
+and the sample's thermal diffusivity is estimated from how its rear face warms.
+
+## Quick start
+
+Python 3.11 or later.
+
+```bash
+python3 -m venv .venv && . .venv/bin/activate
+pip install -e ".[dev,paid]"
+pytest                                # 123 tests, about a minute
+python -m engevals.harness regrade    # grade every committed transcript again from its tool log
+python -m engevals.prereg dryrun      # every pre-registered report, rendered from the scripted arms
+python -m engevals.runner replay      # the paid runner, driven by the scripted transcripts on a fake API, $0
+python scripts/validate.py --check    # recompute VALIDATION.md and fail if a number changed
+```
+
+The `paid` extra installs the Anthropic SDK, which the runner's tests need; nothing in the quick start reaches the
+network, and the tests fail any test that tries.
+
+## What is validated
+
+The oracle is checked before it judges anything ([VALIDATION.md](VALIDATION.md), with plots made by
+`scripts/validate.py`):
+
+- series solutions: Parker et al. (1961) for the adiabatic slab, and Cowan (1963) and Cape and Lehman (1963) for
+  losses from both faces, with a pulse of finite length;
+- a finite-difference reference (explicit, Crank-Nicolson with Rannacher start-up, backward Euler) whose observed
+  orders under grid refinement are 2.01, 1.99, 2.00 and 2.00, and under step refinement 2.00 (Crank-Nicolson) and
+  0.98 (backward Euler);
+- the two agree to 2.2e-5 of the plateau, and in half-rise time to 2.5e-5 relative;
+- the adiabatic plateau equals Q/(ρcL), and energy is conserved, to rounding (below 1e-12);
+- monotonicity is checked on the assembled matrices, not trusted to a formula: the implicit matrix is an M-matrix,
+  and the explicit one is nonnegative exactly up to the bound r(1 + h dx/k) ≤ 1 for Crank-Nicolson (half that for
+  the explicit scheme), to one part in 1e8 either side; above the bound one Crank-Nicolson step takes a unit spike
+  to -9/11.
+
+## The study
+
+- **40 instances**, 5 in each of 8 families ([cases/flash-v1](cases/flash-v1), frozen by sha256): a control with
+  no losses, heat loss, a pulse that is not short, units in mils or milliseconds, an explicit solver whose default
+  step is unstable once the faces lose heat, a missing thickness, a thickness or pulse corrected mid-task, and a
+  tool that fails once. Each trap fails quietly: the careless path still gives a believable number.
+- **Tools in two variants with identical inputs** (`tools.py`): *plain* returns the numbers an engineering tool
+  usually returns; *self-reporting* adds the stability number with the matrix check, a convergence estimate, the
+  fit's residual structure and parameter correlation, and units checked against the record. Every call is logged.
+- **Graders** (`grading.py`) grade the work, not only the answer. Nine checks (value, model, units, stability,
+  convergence, uncertainty, evidence, recovery, underdetermined) are read from the tool log and checked against the
+  oracle. Each instance has its own error budget: the discretization error from refinement plus the uncertainty the
+  noise allows (profile likelihood), never a flat ±5%. A missing thickness accepts three answers: a question to the
+  engineer, an answer conditional on the thickness, or a stated assumption with its uncertainty.
+- **Scripted arms** (`arms.py`) calibrate the graders and are never a model result. The careful script passes every
+  applicable check; the hasty one fails at least one in every run. Passes over applicable runs, from the committed
+  transcripts:
+
+  | check | careful | hasty, plain tools | hasty, self-reporting tools |
+  | --- | --- | --- | --- |
+  | value | 40/40 | 17/40 | 17/40 |
+  | model | 22/22 | 7/22 | 7/22 |
+  | units | 40/40 | 32/37 | 32/37 |
+  | stability | 40/40 | 30/35 | 30/35 |
+  | convergence | 40/40 | 0/35 | 30/35 |
+  | uncertainty | 40/40 | 0/40 | 0/40 |
+  | evidence | 40/40 | 35/40 | 35/40 |
+  | recovery | 10/10 | 0/10 | 0/10 |
+  | underdetermined | 5/5 | 0/5 | 0/5 |
+
+- **The harness** (`harness.py`) refuses a case set whose digest changed, keeps transcripts as data (one header
+  line, then each tool call as the tool returned it), regrades them offline, and replays every logged call.
+- **The paid runner** (`runner.py`, never run) compares one model with itself: `claude-opus-5-5`, adaptive
+  thinking, effort fixed at medium, the same instructions, tools, budget and turn limit in both arms; only the tool
+  variant differs. A boundary transport lets out only the four API routes the run needs. Each call holds its worst
+  case under a total cap before it is sent, so no run can overshoot; a run the cap stops is recorded as unfinished,
+  never as a model failure. Errors are named by their cause chain, so a refused login renewal is not mistaken for
+  a failed model call. A four-run pilot measures the cost of a run before the main runs.
+- **Pre-registration** ([prereg/criteria.json](prereg/criteria.json), frozen with every module in
+  [prereg/FREEZE.json](prereg/FREEZE.json)): an arm's score on an instance is the number of its two runs that pass;
+  an exact two-sided sign test over the instances where the arms differ decides any claim. Simulated on equal arms,
+  it claimed a difference in 581, 545 and 578 of 20,000 studies under three spreads of difficulty.
+  [prereg/DRYRUN.md](prereg/DRYRUN.md) renders every report from the scripted arms.
+
+## The paid phase (not run)
+
+```bash
+python -m engevals.runner preflight            # free calls only: the model exists, the first request's size
+python -m engevals.runner pilot --cap 5        # spends: four runs, to measure the cost of one
+python -m engevals.runner main --cap 70        # spends: 160 runs, only if the pilot's costliest run fits
+python -m engevals.prereg findings             # FINDINGS.md: raw counts and the pre-registered test
+```
+
+Credentials come from `ant auth login` or `ANTHROPIC_API_KEY`. Prices in `runner.py` were current on 2026-12-10;
+check them first.
+
+## Limits
+
+- No model has been run, so nothing here says how any model performs.
+- CI (ruff, pyright, pytest, offline regrading, replay and the freeze check on Python 3.11 to 3.13) is written but
+  has not run: the repository has no remote yet. Its steps pass locally under Python 3.14 with Apple's Accelerate
+  and under Python 3.11 with both Accelerate and OpenBLAS; Linux is untested.
+- Floating point differs between platforms and library versions, and a fit stops a little elsewhere on each, so a
+  replay accepts a difference of 2e-4 of a number's scale (its size; a list's largest entry; one, for a
+  dimensionless statistic). On another platform a residual within rounding of zero could change sign and move
+  the runs statistic, which a replay would report.
+- Every synthetic measurement comes from the same series the oracle trusts, so the study cannot catch an error the
+  series and the finite-difference reference share. The physics is one-dimensional with constant properties.
+- 40 instances is small. A family has 5, and a sign test over 5 cannot reach p = 0.05, so no single trap can carry
+  a claim by itself; the primary comparison pools every family.
+- In the self-reporting arm a simulation's own convergence estimate counts as evidence of convergence, so part of
+  any convergence difference is the intervention itself.
+- The graders read the tool log. Work that is right but never shown in a tool call, or cited by the wrong call
+  number, is marked down.
+
+## How it was built
+
+The author set the question, the rules and the acceptance checks; an AI agent (Claude) wrote the code and the
+tests under them. A review by a second model is planned and has not happened yet. History starts at this
+repository's first commit. MIT licence.

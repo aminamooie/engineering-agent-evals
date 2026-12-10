@@ -14,8 +14,8 @@ dependencies = ["numpy>=1.26", "scipy>=1.11"]
 
 [project.optional-dependencies]
 plots = ["matplotlib>=3.8"]
-paid = ["anthropic>=2.19,<3"]  # the runner relies on 2.19's transport and credential behaviour, read in its source
-dev = ["matplotlib>=3.8", "pytest>=8", "ruff>=0.6", "pyright>=1.1.380"]
+paid = ["anthropic>=2.19,<2.20"]  # the runner relies on 2.19's transport and credential behaviour, read in its source
+dev = ["matplotlib>=3.8", "pytest>=8", "ruff==0.17.6", "pyright==1.1.414"]  # pinned: a new release can add lints or restyle
 
 [tool.setuptools.packages.find]
 where = ["src"]
