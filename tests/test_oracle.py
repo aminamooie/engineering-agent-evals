@@ -8,8 +8,10 @@ import numpy as np
 import pytest
 from scipy.integrate import quad
 
+from engevals import fitting, harness
 from engevals import numerics as nm
 from engevals import series as s
+from engevals.instances import data_arrays
 
 BIOTS = [1e-6, 0.01, 0.1, 0.5, 2.0, 10.0]
 
@@ -83,6 +85,51 @@ def test_energy_balance_plateau_equals_q_over_rho_c_l() -> None:
         after = r.fo > pulse + 1e-12
         np.testing.assert_allclose(r.energy[after], 1.0, atol=1e-12)
         assert plateau * r.rear[-1] == pytest.approx(plateau, rel=1e-12)  # the slowest transient left is exp(-pi^2 4)
+
+
+@pytest.mark.parametrize("theta", [nm.EXPLICIT, nm.CRANK_NICOLSON, nm.BACKWARD_EULER])
+def test_a_run_ends_exactly_at_the_requested_time_and_integrates_the_source_to_it(theta: float) -> None:
+    # 0.03001 is not a whole number of steps of 0.000625; the run once took a whole last step to 0.030625.
+    assert nm.run(40, 0.000625, 0.03001, theta=theta).fo[-1] == 0.03001
+    # A pulse still on at the end: with no losses the energy put in is exactly the window's share of it.
+    r = nm.run(40, 0.0003, 0.03001, 0.0, 0.05, theta, track_energy=True)  # r = 0.48, stable for every theta
+    assert r.energy is not None and r.energy[-1] == pytest.approx(0.03001 / 0.05, rel=1e-12)
+
+
+def test_a_run_with_no_rise_has_no_half_rise_time() -> None:
+    unstable = nm.run(40, 0.1, 0.4, theta=nm.EXPLICIT)  # r = 160: the explicit scheme blows up
+    with pytest.raises(nm.Unresolved):
+        unstable.half_rise()
+
+
+def test_the_fit_covariance_matches_an_independent_qr_calculation() -> None:
+    # unit_trap-03's heat-loss fit: alpha, Bi and the amplitude differ in scale by 1e10, and a pseudo-inverse
+    # of the unscaled normal matrix once dropped a direction (alpha SE 4.36e-10, Bi~amplitude -1.0).
+    inst = next(i for i in harness.load_cases() if i.id == "unit_trap-03")
+    assert inst.oracle is not None
+    rec = inst.revised_record()
+    t, y = data_arrays(rec)
+    thickness, pulse = inst.oracle.thickness_m, rec.pulse_s()
+    f = fitting.fit(t, y, thickness, "heat_loss", pulse)
+
+    def resid(z: np.ndarray) -> np.ndarray:
+        return s.rise(t, math.exp(z[0]), thickness, z[1], pulse, z[2]) - y
+
+    x = np.array([math.log(f.alpha), f.bi, f.amplitude])
+    cols = []
+    for k in range(3):  # another step size than the fit's, and one-sided at Bi's bound of 0
+        step = np.zeros(3)
+        step[k] = 1e-5 * max(abs(float(x[k])), 1e-3)
+        lower = x - step if x[k] - step[k] >= 0.0 or k == 0 else x
+        cols.append((resid(x + step) - resid(lower)) / float(step[k] + (x - lower)[k]))
+    r = resid(x)
+    _, upper = np.linalg.qr(np.column_stack(cols))
+    inv = np.linalg.inv(upper)
+    cov = float(r @ r) / (t.size - 3) * inv @ inv.T
+    corr = cov / np.sqrt(np.outer(np.diag(cov), np.diag(cov)))
+    assert f.alpha_se == pytest.approx(f.alpha * math.sqrt(cov[0, 0]), rel=1e-4)
+    np.testing.assert_allclose(f.correlation, corr, atol=1e-4)
+    assert f.correlation[1, 2] == pytest.approx(0.9722, abs=1e-4)
 
 
 SAMPLE_FO = np.array([0.1, 0.15, 0.2, 0.3, 0.5])

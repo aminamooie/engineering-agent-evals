@@ -171,6 +171,10 @@ def spectral_radius(n_cells: int, bi: float, dfo: float, theta: float) -> float:
     return float(np.abs(g).max())
 
 
+class Unresolved(ValueError):
+    """The run has no half-rise time: it did not stay finite, or the rear face never rose from its start."""
+
+
 @dataclass(frozen=True)
 class Run:
     """Rear-face history of one simulation, in Fo units and fractions of the plateau."""
@@ -184,12 +188,15 @@ class Run:
         return np.interp(np.asarray(fo_points, dtype=np.float64), self.fo, self.rear)
 
     def half_rise(self) -> tuple[float, float]:
-        """(Fo, V_max): the first time the rear face reaches half its largest value in the run."""
+        """(Fo, V_max): the first time the rear face reaches half its largest value in the run, interpolated
+        between the two samples around it. Raises Unresolved when there is no such crossing after the start."""
+        if not bool(np.all(np.isfinite(self.rear))):
+            raise Unresolved("the run did not stay finite")
         v_max = float(self.rear.max())
         above = np.flatnonzero(self.rear >= 0.5 * v_max)
         i = int(above[0]) if above.size else 0
-        if i == 0:
-            return float(self.fo[0]), v_max
+        if v_max <= 0.0 or i == 0:
+            raise Unresolved("the rear face never rose above its starting value")
         f0, f1, v0, v1 = self.fo[i - 1], self.fo[i], self.rear[i - 1], self.rear[i]
         frac = (0.5 * v_max - v0) / (v1 - v0) if v1 != v0 else 0.0
         return float(f0 + frac * (f1 - f0)), v_max
@@ -234,11 +241,13 @@ def run(
     keep_states: bool = False,
     initial: FloatArray | None = None,
 ) -> Run:
-    """March the theta-scheme from Fo = 0 to fo_end.
+    """March the theta-scheme from Fo = 0 to exactly fo_end: full steps of dfo, then one shorter step for
+    whatever is left, so the run never describes a window longer than the one asked for.
 
     The pulse puts unit energy (the plateau, in these units) into the front half cell: all at
     Fo = 0 when pulse_fo = 0, otherwise at a constant rate over 0 < Fo < pulse_fo, integrated exactly
-    over each step. `initial` replaces the pulse with given nodal values (used by tests).
+    over each step, the shorter last one included. `initial` replaces the pulse with given nodal values
+    (used by tests).
     """
     if dfo <= 0 or fo_end <= 0:
         raise ValueError("dfo and fo_end must be > 0")
@@ -259,13 +268,18 @@ def run(
         s[0] = 2.0 * n_cells * (min(f1, pulse_fo) - f0) / pulse_fo
         return s
 
-    n_steps = max(1, math.ceil(fo_end / dfo - 1e-9))
+    full = math.floor(fo_end / dfo + 1e-9)  # whole steps inside the window
+    last = fo_end - full * dfo  # what they leave; under a billionth of a step is rounding, not a step
+    if last <= 1e-9 * dfo:
+        last = 0.0
     plan: list[tuple[_Stepper, int]] = []
-    if theta == CRANK_NICOLSON and rannacher and n_steps >= 2:
+    if theta == CRANK_NICOLSON and rannacher and full >= 2:
         plan.append((_Stepper(n_cells, bi, dfo / 2.0, BACKWARD_EULER), 4))
-        plan.append((_Stepper(n_cells, bi, dfo, theta), n_steps - 2))
-    else:
-        plan.append((_Stepper(n_cells, bi, dfo, theta), n_steps))
+        plan.append((_Stepper(n_cells, bi, dfo, theta), full - 2))
+    elif full > 0:
+        plan.append((_Stepper(n_cells, bi, dfo, theta), full))
+    if last > 0.0:
+        plan.append((_Stepper(n_cells, bi, last, theta), 1))
     total = sum(count for _, count in plan) + 1
     fo = np.empty(total)
     rear = np.empty(total)
@@ -276,10 +290,12 @@ def run(
         energy[0] = float(weights @ v) / n_cells
     if states is not None:
         states[0] = v
+    final = plan[-1][0] if last > 0.0 else None
     for stepper, count in plan:
         for _ in range(count):
-            v = stepper(v, source(t, t + stepper.k))
-            t += stepper.k
+            end = fo_end if stepper is final else t + stepper.k
+            v = stepper(v, source(t, end))
+            t = end
             i += 1
             fo[i], rear[i] = t, v[-1]
             if energy is not None:

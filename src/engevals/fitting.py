@@ -22,6 +22,7 @@ FloatArray = npt.NDArray[np.float64]
 CHI2_1_95 = 3.841458820694124
 BI_MAX = 20.0
 BI_FLOOR = 1e-9  # a fitted Bi below this is on its lower bound
+RCOND = 1e-10  # a scaled singular value below this fraction of the largest is a direction the data do not fix
 
 
 @dataclass(frozen=True)
@@ -85,9 +86,10 @@ def fit(t: FloatArray, y: FloatArray, thickness_m: float, model: str, pulse_s: f
     r = resid(x)
     dof = max(1, t.size - x.size)
     s2 = float(r @ r) / dof
-    jac = _jacobian(resid, x)
-    jac[:, 0] /= math.exp(x[0])  # d/d(alpha) from d/d(log alpha)
-    cov = s2 * np.linalg.pinv(jac.T @ jac)
+    cov_x = covariance(_jacobian(resid, x), s2)  # in the fitted parameters: log alpha, (Bi,) amplitude
+    to_si = np.ones(x.size)
+    to_si[0] = math.exp(x[0])  # d alpha / d log alpha
+    cov = cov_x * np.outer(to_si, to_si)
     se = np.sqrt(np.clip(np.diag(cov), 0.0, None))
     corr = cov / np.outer(se, se) if np.all(se > 0) else np.eye(x.size)
     bi = float(x[1]) if model == "heat_loss" else 0.0
@@ -103,6 +105,21 @@ def fit(t: FloatArray, y: FloatArray, thickness_m: float, model: str, pulse_s: f
         correlation=corr,
         params=names,
     )
+
+
+def covariance(jac: FloatArray, s2: float, rcond: float = RCOND) -> FloatArray:
+    """s2 (J^T J)^-1, computed from J with its columns scaled to unit length, by SVD.
+
+    The parameters' units differ by many orders of magnitude, so J^T J formed directly is too badly
+    conditioned for its inverse (a pseudo-inverse of it drops a well-determined direction). Scaling the
+    columns first leaves only the conditioning the data cause; a direction whose scaled singular value is
+    below rcond of the largest is left out. The scaling is undone on the result."""
+    norms = np.linalg.norm(jac, axis=0)
+    norms[norms == 0.0] = 1.0
+    _, sv, vt = np.linalg.svd(jac / norms, full_matrices=False)
+    keep = sv > rcond * sv[0]
+    inverse = (vt[keep].T / sv[keep] ** 2) @ vt[keep]
+    return s2 * inverse / np.outer(norms, norms)
 
 
 def _jacobian(resid: Callable[[FloatArray], FloatArray], x: FloatArray) -> FloatArray:
