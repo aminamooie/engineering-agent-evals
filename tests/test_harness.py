@@ -84,3 +84,13 @@ def test_same_compares_a_residual_on_the_scale_of_its_vector() -> None:
     # Seen in a replay: a residual of 7e-6 K beside residuals of 3e-2 K moved in its fourth digit.
     assert harness.same({"r": [0.0345, -6.9839e-06]}, {"r": [0.0345, -6.9766e-06]})
     assert not harness.same({"r": [0.0345, 1.0e-3]}, {"r": [0.0345, 1.02e-3]})
+
+
+def test_same_compares_a_dimensionless_statistic_on_the_scale_of_one() -> None:
+    # Seen replaying with another BLAS: a quarter's mean residual, in RMS units, moved in its third digit.
+    logged = {"residual_structure": {"mean_q3": 3.6234e-4}, "parameter_correlation": {"alpha~bi": -0.81234}, "bi": 0.0}
+    replayed = {"residual_structure": {"mean_q3": 3.6312e-4}, "parameter_correlation": {"alpha~bi": -0.81236}, "bi": 1.2e-9}
+    assert harness.same(logged, replayed)
+    assert not harness.same({"mean_q3": 0.36234}, {"mean_q3": 0.36312})  # 7.8e-4 is beyond 2e-4 of one
+    assert not harness.same({"rms_K": 3.6234e-4}, {"rms_K": 3.6312e-4})  # a quantity with a unit keeps its own scale
+    assert not harness.same({"bi": [0.01, 0.0]}, {"bi": [0.01, 0.0003]})  # a list under a unit-scaled key: scale one

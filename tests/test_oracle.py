@@ -82,7 +82,7 @@ def test_energy_balance_plateau_equals_q_over_rho_c_l() -> None:
         assert r.energy is not None
         after = r.fo > pulse + 1e-12
         np.testing.assert_allclose(r.energy[after], 1.0, atol=1e-12)
-        assert plateau * r.rear[-1] == pytest.approx(plateau, rel=1e-10)
+        assert plateau * r.rear[-1] == pytest.approx(plateau, rel=1e-12)  # the slowest transient left is exp(-pi^2 4)
 
 
 SAMPLE_FO = np.array([0.1, 0.15, 0.2, 0.3, 0.5])

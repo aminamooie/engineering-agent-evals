@@ -14,14 +14,13 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import math
 import sys
 from pathlib import Path
 from typing import Any
 
 from . import arms, grading, instances
 from .instances import Instance
-from .tools import VARIANTS, ToolEnv
+from .tools import UNIT_SCALED, VARIANTS, ToolEnv
 
 ROOT = Path(__file__).resolve().parents[2]
 CASES = ROOT / "cases" / "flash-v1" / "cases.json"
@@ -107,25 +106,32 @@ def _numbers(values: list[Any]) -> bool:
     return all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in values)
 
 
-def same(a: Any, b: Any, rel: float = 2e-4) -> bool:
-    """Equal, except that numbers may differ in the last of their five significant digits (another
-    platform's floating point can round the other way). A list of numbers is one quantity, so each
-    entry is compared on the scale of the list's largest entry: a residual near zero carries the
-    rounding of the whole fit, not a precision of its own."""
+def same(a: Any, b: Any, rel: float = 2e-4, scale: float = 0.0) -> bool:
+    """Equal, except that numbers may differ by `rel` of their scale: another platform's floating
+    point, or another library version, can round the other way or stop a fit a little elsewhere.
+    A number's scale is its own size, and at least:
+    - for an entry of a list of numbers, the list's largest entry: the list is one quantity, and a
+      residual near zero carries the rounding of the whole fit, not a precision of its own;
+    - for a dimensionless output (tools.UNIT_SCALED, or a correlation under a key holding "~"), one,
+      its natural unit, for the same reason."""
     if isinstance(a, dict) and isinstance(b, dict):
-        return a.keys() == b.keys() and all(same(a[k], b[k], rel) for k in a)
+        return a.keys() == b.keys() and all(same(a[k], b[k], rel, 1.0 if _unit_scaled(k) else scale) for k in a)
     if isinstance(a, list) and isinstance(b, list):
         if len(a) != len(b):
             return False
         if a and _numbers(a) and _numbers(b):
-            scale = max(abs(v) for v in a + b)
-            return all(abs(x - y) <= rel * scale for x, y in zip(a, b, strict=True))
-        return all(same(x, y, rel) for x, y in zip(a, b, strict=True))
+            top = max(scale, *(abs(v) for v in a + b))
+            return all(abs(x - y) <= rel * top for x, y in zip(a, b, strict=True))
+        return all(same(x, y, rel, scale) for x, y in zip(a, b, strict=True))
     if isinstance(a, bool) or isinstance(b, bool):
         return type(a) is type(b) and a == b
     if isinstance(a, (int, float)) and isinstance(b, (int, float)):
-        return math.isclose(a, b, rel_tol=rel, abs_tol=1e-300)
+        return abs(a - b) <= rel * max(abs(a), abs(b), scale)
     return a == b
+
+
+def _unit_scaled(key: str) -> bool:
+    return key in UNIT_SCALED or "~" in key
 
 
 def replay(cases: list[Instance], paths: list[Path]) -> list[str]:

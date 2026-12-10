@@ -31,6 +31,14 @@ def g(x: float) -> str:
     return f"{x:.3g}"
 
 
+ROUNDING = 1e-12  # the bound tests/test_oracle.py asserts for the energy and the plateau
+
+
+def rounding(x: float) -> str:
+    """An error at rounding level, as a bound: its digits differ between platforms and BLAS libraries."""
+    return f"< {ROUNDING:g}" if x < ROUNDING else g(x)
+
+
 def space_study() -> list[tuple[str, float, float, float, list[float]]]:
     rows = []
     for theta, r, bi, pulse in [(0.5, 1.0, 0.0, 0.0), (0.5, 0.9, 0.3, 0.03), (0.0, 0.4, 0.0, 0.0), (1.0, 1.0, 0.1, 0.0)]:
@@ -190,12 +198,13 @@ def render() -> str:
         "## Energy balance: the adiabatic plateau equals Q / (rho c L)",
         "",
         "With Bi = 0 the half-cell grid conserves sum(w_i V_i) dx exactly, so every step keeps the pulse's energy and the",
-        "late rear face settles on the plateau. N = 50, r = 1, Fo up to 4.",
+        "late rear face settles on the plateau. N = 50, r = 1, Fo up to 4. Both errors are rounding, whose digits differ",
+        "between platforms and BLAS libraries, so they are shown as the bound `tests/test_oracle.py` asserts.",
         "",
         "| case | max abs (energy - 1) after the pulse | abs(V_rear(Fo = 4) - 1) |",
         "| --- | --- | --- |",
     ]
-    out += [f"| {lab} | {g(de)} | {g(dp)} |" for lab, de, dp in energy]
+    out += [f"| {lab} | {rounding(de)} | {rounding(dp)} |" for lab, de, dp in energy]
     out += [
         "",
         "The series gives the plateau exactly: its Bi = 0 plateau mode has weight 1.",

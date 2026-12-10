@@ -61,12 +61,13 @@ Crank-Nicolson, N = 160, r (1 + h dx / k) = 1, against the series over 0.02 <= F
 ## Energy balance: the adiabatic plateau equals Q / (rho c L)
 
 With Bi = 0 the half-cell grid conserves sum(w_i V_i) dx exactly, so every step keeps the pulse's energy and the
-late rear face settles on the plateau. N = 50, r = 1, Fo up to 4.
+late rear face settles on the plateau. N = 50, r = 1, Fo up to 4. Both errors are rounding, whose digits differ
+between platforms and BLAS libraries, so they are shown as the bound `tests/test_oracle.py` asserts.
 
 | case | max abs (energy - 1) after the pulse | abs(V_rear(Fo = 4) - 1) |
 | --- | --- | --- |
-| instantaneous pulse | 7.17e-14 | 3.24e-14 |
-| pulse of Fo 0.05 | 7.48e-14 | 3.26e-14 |
+| instantaneous pulse | < 1e-12 | < 1e-12 |
+| pulse of Fo 0.05 | < 1e-12 | < 1e-12 |
 
 The series gives the plateau exactly: its Bi = 0 plateau mode has weight 1.
 

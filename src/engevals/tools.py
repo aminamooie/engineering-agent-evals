@@ -24,6 +24,10 @@ PLAIN, SELF_REPORTING = "plain", "self_reporting"
 VARIANTS = (PLAIN, SELF_REPORTING)
 MAX_OUTPUT_CHARS = 6000
 SIG_DIGITS = 5
+# Dimensionless outputs whose natural unit is one: the Biot number, the residual-structure statistics
+# (already in units of the residuals' RMS) and, under keys holding "~", parameter correlations. Near
+# zero such a number carries the rounding of the whole fit, so a replay compares it on the scale of one.
+UNIT_SCALED = frozenset({"bi", "lag1_autocorrelation", "runs_z", "mean_q1", "mean_q2", "mean_q3", "mean_q4"})
 MAX_CELLS, MAX_STEPS, MAX_FO = 160, 60_000, 20.0
 CURVE_POINTS = 41
 CONVERGENCE_TOL = 0.005  # relative change of the half-rise time under refinement, stated in the instructions
