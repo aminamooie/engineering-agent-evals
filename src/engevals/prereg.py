@@ -105,7 +105,8 @@ def holm(pvalues: dict[str, float]) -> dict[str, float]:
 
 def simulate(a: float, b: float, *, effect: float = 0.0, trials: int = 20000, instances: int = 40, seed: int = 2026) -> int:
     """Simulated studies in which a difference is claimed. Each instance has its own chance that a run passes,
-    drawn from Beta(a, b) and shared by both arms; arm B's chance is raised by `effect` (0 means equal arms)."""
+    drawn from Beta(a, b) and shared by both arms; arm B's chance is raised by `effect` and clipped at 1 (0 means
+    equal arms), so its mean rise is below `effect` wherever p can come within `effect` of 1."""
     rng = np.random.default_rng(seed)
     p = rng.beta(a, b, size=(trials, instances))
     score_a, score_b = rng.binomial(REPEATS, p), rng.binomial(REPEATS, np.minimum(1.0, p + effect))
@@ -210,6 +211,10 @@ def criteria() -> dict[str, Any]:
             "A turn whose tool input was not a JSON object is replayed to the API with that input as {INVALID_JSON: the "
             "text}, the same in both arms. Whether the API's check of replayed thinking accepts the replaced input cannot "
             "be tested without a paid call; if it refuses it, the run ends unfinished with its cause, and FINDINGS says so.",
+            "The uncertainty check allows a factor of 2 either way. Where the engineer measured the thickness, a report "
+            "that leaves out its +/-0.005 mm still states 0.70 to 0.75 of the allowed uncertainty on missing_thickness-00 "
+            "to -02, and passes; the check uses the engineer's +/-, but that share is inside the window "
+            "(tests/test_calibration.py).",
         ],
         "alpha": ALPHA,
         "allowance": {str(n): allowance(n) for n in range(1, 41)},
@@ -220,7 +225,8 @@ def criteria() -> dict[str, Any]:
         },
         "power_modelled": {
             "trials": trials,
-            "effect": "arm B's chance of a passing run raised by 0.2 on every instance, uniform difficulty",
+            "effect": "arm B's chance of a passing run raised by 0.2 and clipped at 1, min(1, p + 0.2), with p uniform "
+            "over the instances: a mean rise of 0.18, since instances with p above 0.8 rise by less",
             "claims": simulate(1.0, 1.0, effect=0.2, trials=trials),
         },
     }

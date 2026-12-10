@@ -160,10 +160,13 @@ def formula_bound(theta: float, beta: float) -> float:
 
 
 def spectral_radius(n_cells: int, bi: float, dfo: float, theta: float) -> float:
-    """2-norm amplification of one step, max |g(mu)| over the eigenvalues mu of A.
+    """Spectral radius of one step, max |g(mu)| over the eigenvalues mu of A.
 
     A is similar to a symmetric tridiagonal matrix (scale by the half-cell weights), so its
-    eigenvalues are real and <= 0; g(mu) = (1 + (1 - theta) k mu) / (1 - theta k mu).
+    eigenvalues are real and <= 0; g(mu) = (1 + (1 - theta) k mu) / (1 - theta k mu). The step
+    matrix is self-adjoint in the 2-norm weighted by the half-cell widths (1/2 at each face node,
+    1 inside), so this is also its norm in that weighted norm. It is not the step's plain 2-norm,
+    which is larger where the face nodes' rows differ from the interior's.
     """
     a = operator(n_cells, bi)
     mu = np.asarray(eigvalsh_tridiagonal(a.diag, np.sqrt(a.lower * a.upper)), dtype=np.float64)

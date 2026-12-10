@@ -132,6 +132,24 @@ def test_the_fit_covariance_matches_an_independent_qr_calculation() -> None:
     assert f.correlation[1, 2] == pytest.approx(0.9722, abs=1e-4)
 
 
+def test_a_heat_loss_fit_on_its_bound_is_the_adiabatic_fit_bit_for_bit_every_time() -> None:
+    # The pre-spend review's rerun of the scripted arms changed adiabatic-03's heat-loss fit in a fifth digit: on
+    # the bound Bi = 0 the optimizer's stopping point moves with where Accelerate's dot products find their operands
+    # in memory, and the solve with Bi = 0 started from it. It now starts where the adiabatic fit does.
+    inst = next(i for i in harness.load_cases() if i.id == "adiabatic-03")
+    t, y = data_arrays(inst.record)
+    thickness, pulse = 0.001991, inst.record.pulse_s()
+    adiabatic = fitting.fit(t, y, thickness, "adiabatic", pulse)
+    results = set()
+    for k in range(12):
+        churn = [np.empty(7 * j + 1) for j in range(k)]  # other addresses for the next fit's arrays
+        f = fitting.fit(t, y, thickness, "heat_loss", pulse)
+        results.add((f.alpha.hex(), f.bi.hex(), f.amplitude.hex(), f.residuals.tobytes()))
+        del churn
+    assert len(results) == 1
+    assert results.pop()[:3] == (adiabatic.alpha.hex(), (0.0).hex(), adiabatic.amplitude.hex())
+
+
 SAMPLE_FO = np.array([0.1, 0.15, 0.2, 0.3, 0.5])
 
 
@@ -233,3 +251,16 @@ def test_textbook_explicit_limit_fails_once_the_boundary_loses_heat() -> None:
     assert check.explicit_min_entry == pytest.approx(-bi / n)  # 1 - 2 r (1 + h dx / k) = -h dx / k
     assert nm.spectral_radius(n, bi, k, nm.EXPLICIT) > 1.0
     assert nm.spectral_radius(n, bi, 0.45 / n**2, nm.EXPLICIT) < 1.0
+
+
+@pytest.mark.parametrize("theta", [nm.EXPLICIT, nm.CRANK_NICOLSON, nm.BACKWARD_EULER])
+def test_the_spectral_radius_is_the_step_s_norm_weighted_by_the_half_cells_not_its_plain_norm(theta: float) -> None:
+    # The pre-spend review (item 18): the docstring called it the 2-norm amplification, which it is not.
+    n, bi = 80, 0.2
+    w = np.sqrt(np.r_[0.5, np.ones(n - 1), 0.5])
+    for r in (0.3, 0.5, 2.0):
+        m, e = nm.step_matrices(n, bi, r / n**2, theta)
+        step = np.linalg.solve(m.dense(), e.dense())
+        rho = nm.spectral_radius(n, bi, r / n**2, theta)
+        assert np.linalg.norm(w[:, None] * step / w[None, :], 2) == pytest.approx(rho, rel=1e-12)
+        assert np.linalg.norm(step, 2) > rho * (1 + 1e-3)

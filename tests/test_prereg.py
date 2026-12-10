@@ -4,6 +4,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 from engevals import grading, harness, prereg
@@ -82,6 +83,20 @@ def test_the_criteria_register_the_rules_the_limits_and_who_sets_them() -> None:
     assert "0.0289 mm" in criteria["thickness_uncertainty"]["assumed_floor"]
     assert "never pass a check by themselves" in criteria["same_act"]
     assert not any("counts as evidence of convergence" in limit for limit in criteria["known_limits"])
+
+
+def test_the_modelled_power_states_its_effect_as_simulated_clipped_at_one() -> None:
+    # The pre-spend review (item 17): min(1, p + 0.2) does not raise every instance by 0.2.
+    pytest.importorskip("anthropic")
+    p = (np.arange(100_000) + 0.5) / 100_000  # uniform difficulty
+    assert float(np.mean(np.minimum(1.0, p + 0.2) - p)) == pytest.approx(0.18, abs=1e-9)
+    effect = prereg.criteria()["power_modelled"]["effect"]
+    assert "clipped at 1" in effect and "0.18" in effect and "on every instance" not in effect
+
+
+def test_ci_checks_out_and_sets_up_python_with_the_v6_actions() -> None:
+    lines = (harness.ROOT / ".github/workflows/ci.yml").read_text().splitlines()
+    assert [line.split("uses:")[1].strip() for line in lines if "uses:" in line] == ["actions/checkout@v6", "actions/setup-python@v6"]
 
 
 def test_the_frozen_criteria_hold_the_rule_and_its_false_alarm_rate_on_equal_arms() -> None:

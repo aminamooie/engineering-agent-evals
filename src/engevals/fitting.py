@@ -76,12 +76,15 @@ def fit(t: FloatArray, y: FloatArray, thickness_m: float, model: str, pulse_s: f
     tight = {"x_scale": "jac", "ftol": 1e-14, "xtol": 1e-14, "gtol": 1e-14}
     x = least_squares(resid, x0, bounds=(lo, hi), **tight).x
     if model == "heat_loss" and x[1] < BI_FLOOR:
-        # Bi on its bound. Where the optimizer stops along the bound is rounding noise, and it differs
-        # between runs when the BLAS is not bit-reproducible, so solve the rest with Bi = 0 exactly.
+        # Bi on its bound: the answer is the adiabatic fit's, so take it, from the adiabatic fit's own start.
+        # Where this optimizer stopped is not reproducible: Accelerate's dot product rounds by where its
+        # operands sit in memory, which changes from call to call, and on the bound that moves the stopping
+        # point by about 1e-8. A start taken from it would carry that into the answer.
         def resid0(z: FloatArray) -> FloatArray:
             return _model(t, math.exp(z[0]), 0.0, z[1], thickness_m, pulse_s) - y
 
-        sub = least_squares(resid0, [x[0], x[2]], bounds=([-math.inf, 0.0], [math.inf, math.inf]), **tight).x
+        start = [math.log(alpha0), amp0]
+        sub = least_squares(resid0, start, bounds=([-math.inf, 0.0], [math.inf, math.inf]), **tight).x
         x = np.array([sub[0], 0.0, sub[1]])
     r = resid(x)
     dof = max(1, t.size - x.size)

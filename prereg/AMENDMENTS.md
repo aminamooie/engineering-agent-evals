@@ -172,3 +172,47 @@ by number; each change below comes with a test that fails on `2015973`.
   is fixed and re-frozen, dated, before the main runs.
 - **Why.** Four open holds with no finished run admitted the main runs, and nothing rendered the reports from real
   transcripts before data.
+
+## 16. 2026-12-10, before data: the power's wording, the norm's, the equations, and calibration (items 17 to 19)
+
+- **What changed.**
+  - `criteria.json` (`power_modelled`) said the modelled effect raised arm B's chance of a passing run "by 0.2 on
+    every instance". The simulation raises it to min(1, p + 0.2), a mean rise of 0.18 when p is uniform; the text
+    now says so. The simulated count is unchanged.
+  - `numerics.spectral_radius` was described as the step's "2-norm amplification". It is the step's norm in the
+    2-norm weighted by the half-cell widths; the plain 2-norm can be larger. The docstring says so, and a test
+    checks both.
+  - `EQUATIONS.md` writes out the equations the series solutions and the finite-difference reference use, each
+    derived from the heat equation, with its citation and the test that checks it. The forms have not been compared
+    with the papers, which are not in the repository; it says so.
+  - `tests/test_calibration.py` turns the review's counterexamples into tests. Each changes one thing in a careful
+    run that passes (a report that contradicts its fit, an absurd absolute alpha, a conditional answer without its
+    quantity, a vanishing uncertainty on an assumed thickness, a report that cites no work, the same calls without
+    the agent's refinement, a refined explicit run with a negative coefficient, an implicit confirmation where the
+    procedure names the explicit solver) and checks which checks fail, the same in both variants. One still passes,
+    and `criteria.json` registers it as a known limit: a report that leaves out a measured thickness's ±0.005 mm
+    states 0.70 to 0.75 of the uncertainty the check allows, inside its factor of 2.
+- **Why.** The power's description overstated the modelled effect, the norm's named the wrong norm, the cited
+  equations could not be checked offline, and the scripted arms' separation does not show that a grader catches a
+  near miss.
+
+## 17. 2026-12-10, before data: a rerun reproduces the scripted arms (prompted by a rerun)
+
+- **What changed.** A heat-loss fit whose Biot number lands on its bound of 0 ends with a solve at Bi = 0. That
+  solve started where the first optimizer stopped; it now starts where the adiabatic fit starts, so on the bound it
+  returns the adiabatic fit's alpha and amplitude, bit for bit.
+- **Why.** A rerun of `harness arms` changed careful `adiabatic-03` in both variants, in the fifth significant digit
+  of its heat-loss fit's residuals. The cause is not threads: the same happens with `VECLIB_MAXIMUM_THREADS=1`.
+  Apple's Accelerate, which numpy and scipy use here, rounds a dot product by where its operands sit in memory (one
+  401-long dot product gave two results across eight alignments), and those addresses change from call to call.
+  Inside scipy's `least_squares` that moved the stopping point on the bound by about 1e-8 of alpha, and the last
+  solve carried it into the answer.
+- **Measured after the change.** The `adiabatic-03` heat-loss fit, repeated 40 times in one process, gave one
+  result (it had given two). Of the 122 distinct fit calls the scripted arms make, each repeated 12 times with the
+  heap disturbed between repeats, 2 still gave two bit patterns, by at most 7e-11 of a parameter, and no rounded
+  output changed. Four reruns of both arms in fresh processes (other hash seeds, one with
+  `VECLIB_MAXIMUM_THREADS=1`, one from another heap layout) wrote byte-identical transcripts and grades.
+- **What a rerun can still change.** On this machine, a transcript only where one of those two fits puts a value
+  within about 1e-10 of a rounding edge of its 5 significant digits. On another platform or library version, the
+  last bits of any computed number; a replay accepts 2e-4 of a number's scale, and the grades must match exactly.
+  The README says this, in place of "one transcript of 160".

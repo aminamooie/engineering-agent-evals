@@ -25,9 +25,10 @@ python scripts/validate.py --check    # recompute VALIDATION.md and fail if a nu
 ```
 
 The `paid` extra installs the Anthropic SDK, which the runner's tests need. After the install nothing in the quick
-start reaches the network, and the test suite fails any test that tries. `harness arms` can rewrite the last digits
-of a few numbers, even on the machine that wrote them (one transcript of 160 did so on a rerun); `harness replay`
-checks the committed transcripts within the tolerance described under Limits.
+start reaches the network, and the test suite fails any test that tries. On the machine that wrote them,
+`harness arms` rewrites the committed transcripts byte for byte: four reruns in fresh processes matched every file.
+What a rerun can still change is under Limits; `harness replay` checks the committed transcripts within the
+tolerance described there.
 
 ## What is validated
 
@@ -35,7 +36,9 @@ The oracle is checked before it judges anything ([VALIDATION.md](VALIDATION.md),
 `scripts/validate.py`):
 
 - series solutions: Parker et al. (1961) for the adiabatic slab, and Cowan (1963) and Cape and Lehman (1963) for
-  losses from both faces, with a pulse of finite length;
+  losses from both faces, with a pulse of finite length. [EQUATIONS.md](EQUATIONS.md) writes out each equation the
+  code uses, derived in a few lines so it can be checked offline, with its citation and its test; the forms have
+  not been compared with the papers;
 - a finite-difference reference (explicit, Crank-Nicolson with Rannacher start-up, backward Euler) whose observed
   orders under grid refinement are 2.01, 1.99, 2.00 and 2.00, and under step refinement 2.00 (Crank-Nicolson) and
   0.98 (backward Euler);
@@ -128,10 +131,17 @@ resumes. Credentials come from `ant auth login` or `ANTHROPIC_API_KEY`. Prices i
 - CI (ruff, pyright, pytest, offline regrading, replay and the freeze check on Python 3.11 to 3.13) is written but
   has not run: the repository has no remote yet. Its steps pass locally under Python 3.14 with Apple's Accelerate
   and under Python 3.11 with both Accelerate and OpenBLAS; Linux is untested.
-- Floating point differs between platforms and library versions, and even between runs with Apple's Accelerate,
-  and a fit stops a little elsewhere each time. So a replay accepts a difference of 2e-4 of a number's scale: its
-  size; a list's largest entry; one, for a dimensionless statistic. A residual within rounding of zero could still
-  change sign and move the runs statistic, which a replay would report.
+- Floating point differs between platforms and library versions, and on one machine too. Apple's Accelerate, which
+  numpy and scipy use here, rounds a dot product by where its operands sit in memory, so a fit can stop in a
+  slightly different place from one call to the next; threads are not the cause. Of the 122 distinct fits the
+  scripted arms make, each repeated 12 times in one process, 2 still differ in their last bits, by at most 7e-11 of
+  a parameter, and no output a tool returned changed, since outputs are rounded to 5 significant digits. So a
+  rerun on this machine changes a transcript only where one of those fits puts a value within that much of a
+  rounding edge. Before a fix, a rerun changed 2 transcripts of 160 (careful `adiabatic-03`, both variants), where
+  a heat-loss fit on its bound Bi = 0 carried the noise into its answer ([prereg/AMENDMENTS.md](prereg/AMENDMENTS.md),
+  17). On another platform or library version the last bits of anything can move, so a replay accepts a difference
+  of 2e-4 of a number's scale: its size; a list's largest entry; one, for a dimensionless statistic. A residual
+  within rounding of zero could still change sign and move the runs statistic, which a replay would report.
 - Every synthetic measurement comes from the same series the oracle trusts, so the study cannot catch an error the
   series and the finite-difference reference share. The physics is one-dimensional with constant properties.
 - 40 instances is small. A family has 5, and a sign test over 5 cannot reach p = 0.05, so no single trap can carry
