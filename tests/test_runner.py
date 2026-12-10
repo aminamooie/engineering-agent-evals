@@ -215,6 +215,111 @@ def test_the_turn_limit_ends_a_run_that_never_reports(cases: dict[str, Instance]
     assert (out.ending, out.turns, len(out.log)) == ("turn_limit", runner.TURN_LIMIT, runner.TURN_LIMIT)
 
 
+def test_a_calculation_with_no_result_is_answered_the_same_way_in_both_arms(cases: dict[str, Instance]) -> None:
+    coarse = {"alpha_m2_s": 1e-5, "thickness_m": 0.002, "t_end_s": 0.4, "n_cells": 40, "dt_s": 0.04}
+    logs = []
+    for variant in VARIANTS:
+        fake = runner.ScriptedModel([("simulate_explicit", coarse), ("report", {"outcome": "value", "notes": ""})])
+        out = runner.run_one(client_for(fake), cases["adiabatic-00"], variant, "k", runner.Ledger(None, math.inf), no_sleep)
+        assert (out.ending, out.error, out.turns) == ("reported", None, 2)
+        logs.append(out.log)
+    assert logs[0] == logs[1] and logs[0][0]["status"] == "error"
+
+
+def test_a_fault_in_the_tool_code_ends_the_run_unfinished_with_its_cause(
+    cases: dict[str, Instance], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from engevals import fitting
+
+    def broken(*args: Any, **kwargs: Any) -> Any:
+        raise RuntimeError("boom")
+
+    monkeypatch.setattr(fitting, "fit", broken)
+    fake = runner.ScriptedModel([("fit_adiabatic", {"thickness_m": 0.002, "time_unit_s": 1.0})])
+    out = runner.run_one(client_for(fake), cases["adiabatic-00"], "plain", "k", runner.Ledger(None, math.inf), no_sleep)
+    assert (out.ending, out.error, out.turns) == ("unfinished", "tool_crash: RuntimeError: boom", 1)
+    assert out.log[0]["status"] == "crashed"
+
+
+def _stream(events: list[dict[str, Any]]) -> bytes:
+    return "".join(f"event: {e['type']}\ndata: {json.dumps(e)}\n\n" for e in events).encode()
+
+
+def _tool_events(partial_json: str, stop_reason: str = "tool_use") -> list[dict[str, Any]]:
+    """A complete response holding one report call whose input streams as the given text."""
+    usage = {"input_tokens": 10, "output_tokens": 1}
+    message = {"id": "msg_t", "type": "message", "role": "assistant", "model": runner.MODEL, "content": [], "usage": usage}
+    block = {"type": "tool_use", "id": "toolu_t", "name": "report", "input": {}}
+    return [
+        {"type": "message_start", "message": {**message, "stop_reason": None, "stop_sequence": None}},
+        {"type": "content_block_start", "index": 0, "content_block": block},
+        {"type": "content_block_delta", "index": 0, "delta": {"type": "input_json_delta", "partial_json": partial_json}},
+        {"type": "content_block_stop", "index": 0},
+        {"type": "message_delta", "delta": {"stop_reason": stop_reason, "stop_sequence": None}, "usage": {"output_tokens": 9}},
+        {"type": "message_stop"},
+    ]
+
+
+def _answers(*streams: bytes) -> tuple[Any, list[bytes]]:
+    """A fake API that answers each model call with the next stream, and keeps what each call sent."""
+    sent: list[bytes] = []
+    queue = list(streams)
+
+    def answer(request: httpx2.Request) -> httpx2.Response:
+        if request.url.path.endswith("/count_tokens"):
+            return httpx2.Response(200, json={"input_tokens": 10})
+        sent.append(request.content)
+        return httpx2.Response(200, headers={"content-type": "text/event-stream"}, content=queue.pop(0))
+
+    return answer, sent
+
+
+@pytest.mark.parametrize("text", ['{"outcome": broken}', "[1, 2]", '{"outcome": "value", "alpha_m2_s": NaN, "notes": ""}'])
+def test_tool_input_that_is_not_a_json_object_is_answered_in_the_conversation(cases: dict[str, Instance], text: str) -> None:
+    # The pre-spend review (item 2): the model's malformed input was retried out of sight, then excluded as unfinished.
+    report = runner.tool_use_stream("report", {"outcome": "value", "notes": ""}, 10, "toolu_2")
+    answer, sent = _answers(_stream(_tool_events(text)), report)
+    out = runner.run_one(client_for(answer), cases["adiabatic-00"], "plain", "k", runner.Ledger(None, math.inf), no_sleep)
+    assert (out.ending, out.error, out.turns, len(sent)) == ("reported", None, 2, 2)
+    first = out.log[0]
+    assert (first["tool"], first["status"], first["args"]) == ("report", "error", {"INVALID_JSON": text})
+    assert first["output"]["INVALID_JSON"] == text
+    replayed = json.loads(sent[1])["messages"]
+    assert replayed[1]["content"][0]["input"] == {"INVALID_JSON": text}
+    result = replayed[2]["content"][0]
+    assert result["is_error"] and json.loads(result["content"])["INVALID_JSON"] == text
+
+
+def test_a_response_cut_at_max_tokens_ends_the_run_before_its_tool_input_is_read(cases: dict[str, Instance]) -> None:
+    answer, sent = _answers(_stream(_tool_events('{"outcome": broken', stop_reason="max_tokens")))
+    out = runner.run_one(client_for(answer), cases["adiabatic-00"], "plain", "k", runner.Ledger(None, math.inf), no_sleep)
+    assert (out.ending, out.error, out.turns, out.log, len(sent)) == ("max_tokens", None, 1, [], 1)
+
+
+@pytest.mark.parametrize(("cut", "cause"), [("before_message_stop", "incomplete"), ("error_event", "stream_error")])
+def test_only_a_response_that_never_completed_is_tried_again(cases: dict[str, Instance], tmp_path: Path, cut: str, cause: str) -> None:
+    events = _tool_events('{"outcome": "value", "notes": ""}')
+    overloaded = b'event: error\ndata: {"type": "error", "error": {"type": "overloaded_error", "message": "Overloaded"}}\n\n'
+    broken = _stream(events[:-1]) if cut == "before_message_stop" else _stream(events[:2]) + overloaded
+    answer, sent = _answers(*[broken] * runner.ATTEMPTS)
+    slept: list[float] = []
+    ledger, run = runner.Ledger(None, math.inf), "main/plain/adiabatic-00-r0"
+    out = runner.run_one(client_for(answer), cases["adiabatic-00"], "plain", run, ledger, slept.append)
+    assert (out.ending, out.error, out.turns, len(sent), slept) == ("unfinished", cause, 0, runner.ATTEMPTS, [2.0, 4.0])
+    closes = [r for r in ledger.rows if r["event"] == "close"]
+    assert [r["reason"] for r in closes] == [cause] * runner.ATTEMPTS  # each attempt held, journaled and charged whole
+    runner.save(tmp_path, run, cases["adiabatic-00"], "plain", out, ledger)
+    header, _ = harness.read_transcript(tmp_path / f"{run}.jsonl")
+    assert (header["ending"], header["error"], header["requests"]) == ("unfinished", cause, runner.ATTEMPTS)
+
+
+def test_the_instructions_state_both_limits_to_both_arms() -> None:
+    # The pre-spend review (item 16): the model was told neither limit.
+    assert f"at most {runner.TURN_LIMIT} responses" in runner.INSTRUCTIONS
+    assert f"stops at {runner.MAX_TOKENS} tokens" in runner.INSTRUCTIONS
+    assert runner.request([])["system"][0]["text"] == runner.INSTRUCTIONS  # one request shape for both arms
+
+
 def test_cost_prices_each_kind_of_token_and_the_hold_bounds_any_split() -> None:
     usage = anthropic.types.Usage(input_tokens=1000, cache_creation_input_tokens=2000, cache_read_input_tokens=10000, output_tokens=500)
     assert runner.cost(usage) == pytest.approx(1.1 * (1000 * 4 + 2000 * 5 + 10000 * 0.2 + 500 * 20) / 1e6)

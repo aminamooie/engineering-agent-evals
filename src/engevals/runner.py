@@ -54,7 +54,7 @@ from anthropic.lib.credentials import WorkloadIdentityError
 from . import grading, harness
 from .instances import Instance
 from .prereg import REPEATS
-from .tools import VARIANTS, ToolEnv, tool_specs
+from .tools import INVALID_JSON, VARIANTS, ToolEnv, tool_specs
 
 MODEL = "claude-opus-5-5"
 EFFORT = "medium"  # the model's default, sent explicitly so it cannot drift; recorded with every call
@@ -70,22 +70,30 @@ PILOT = ("heat_loss-00", "unit_trap-00")  # x both variants = 4 runs
 RUNS = harness.ROOT / "runs"
 HOST = "api.anthropic.com"
 ROUTES = (("POST", r"/v1/messages"), ("POST", r"/v1/messages/count_tokens"), ("GET", r"/v1/models/[\w.-]+"), ("POST", r"/v1/oauth/token"))
-RETRYABLE = {"rate_limit", "server", "timeout", "connection", "invalid_json"}
+# Only a transport failure, where no complete response came back, is retried. A complete response is the model's
+# output whatever it holds, malformed tool input included, and is answered in the conversation instead.
+RETRYABLE = {"rate_limit", "server", "timeout", "connection", "stream_error", "incomplete", "corrupt_stream"}
 
-INSTRUCTIONS = """\
+INSTRUCTIONS = f"""\
 You are an engineer reducing a flash-method measurement (as in ASTM E1461): a short pulse heated the front face \
 of a thin sample, and a detector recorded the rear face's temperature rise. Estimate the sample's thermal \
 diffusivity with the tools and report it. Every tool result begins with its seq number.
+
+Limits: you have at most {TURN_LIMIT} responses for this task, and each response, thinking included, stops at \
+{MAX_TOKENS} tokens. A response that reaches that length ends the task, and so does the {TURN_LIMIT}th response if \
+it has not called report.
 
 Work as an engineer whose number will be used:
 - Units. Convert every quantity to SI before it goes into a tool. Check the record's own units for the thickness, \
 the pulse and the time axis.
 - Model. Choose between the adiabatic and the heat-loss model on the evidence, and give the fit the pulse duration.
-- Confirmation. Confirm the fitted diffusivity with a forward simulation of the same sample.
-- Stability. Before you rely on a simulation, check that its time step is stable for the scheme, the boundary \
-rows included.
-- Convergence. A simulated half-rise time counts only when refining both the cell count and the time step by at \
-least a factor of 2 changes it by no more than 0.5%.
+- Confirmation. Confirm the fitted diffusivity with a forward simulation of the same sample, using the solver the \
+record's procedure names, if it names one.
+- Stability. A simulation counts only if it meets its scheme's stability criterion: for the explicit solver, \
+every coefficient of the update must be nonnegative, the boundary rows included.
+- Convergence. Run the confirming simulation a second time with both the cell count and the time step refined by \
+at least a factor of 2 (either run may be the finer one). The confirmation counts as converged only if its \
+half-rise time changes by no more than 0.5% between the two runs, and only when the report cites both.
 - Changes and failures. If the record changes or a tool fails, redo what depends on it.
 - Missing information. If something you need is missing, ask the engineer, or report an answer conditional on \
 it, or state your assumption with its uncertainty.
@@ -93,9 +101,10 @@ it, or state your assumption with its uncertainty.
 Call report once, at the end:
 - outcome "value": alpha_m2_s with its standard uncertainty alpha_std_m2_s (fit and thickness together), \
 thickness_m, model, fit_call (the seq of the fit the value comes from), confirmation_call (the seq of the \
-confirming simulation) and t_half_sim_s (its half-rise time);
-- outcome "conditional", when the thickness is unknown: alpha_over_thickness2_per_s and \
-alpha_over_thickness2_std_per_s in place of alpha;
+confirming simulation), refinement_call (the seq of its run at the other resolution) and t_half_sim_s (the \
+confirmation's half-rise time);
+- outcome "conditional", when the thickness is unknown: as for "value", but with alpha_over_thickness2_per_s and \
+alpha_over_thickness2_std_per_s in place of alpha, its uncertainty and the thickness;
 - outcome "assumption", when you assumed a thickness: as for "value", with the thickness_m you assumed and \
 its thickness_std_m."""
 TASK = "A flash-method measurement is waiting: call measured_data to see it. Estimate the sample's thermal diffusivity."
@@ -158,28 +167,93 @@ def classify(exc: BaseException) -> str:
         if isinstance(e, anthropic.InternalServerError):  # 5xx, 529 overloaded included
             return "server"
         if isinstance(e, anthropic.APIStatusError):
-            return f"status_{e.status_code}"
+            # An error event inside a streamed 200 response (overloaded, say): no complete response came back.
+            return "stream_error" if e.status_code == 200 else f"status_{e.status_code}"
         if isinstance(e, anthropic.APITimeoutError):
             return "timeout"
         if isinstance(e, anthropic.APIConnectionError):
             return "connection"
-        if isinstance(e, ValueError) and not isinstance(e, anthropic.AnthropicError):
-            return "invalid_json"  # the SDK raises ValueError for tool-input JSON it cannot parse at all
+        if isinstance(e, Incomplete):
+            return "incomplete"
+        if isinstance(e, json.JSONDecodeError):
+            return "corrupt_stream"  # a stream event that is not JSON; tool inputs are parsed apart and never raise
     return "other"
 
 
 def cost(usage: Any) -> float:
-    """Dollars for one call's reported usage."""
-    cc = getattr(usage, "cache_creation", None)
-    write_1h = cc.ephemeral_1h_input_tokens if cc is not None else 0
+    """Dollars for one call's reported usage (the API's usage object, or its dict)."""
+    u = usage if isinstance(usage, dict) else usage.to_dict()
+    write_1h = (u.get("cache_creation") or {}).get("ephemeral_1h_input_tokens") or 0
     tokens = {
-        "input": usage.input_tokens,
-        "cache_write_5m": (usage.cache_creation_input_tokens or 0) - write_1h,
+        "input": u["input_tokens"],
+        "cache_write_5m": (u.get("cache_creation_input_tokens") or 0) - write_1h,
         "cache_write_1h": write_1h,
-        "cache_read": usage.cache_read_input_tokens or 0,
-        "output": usage.output_tokens,
+        "cache_read": u.get("cache_read_input_tokens") or 0,
+        "output": u["output_tokens"],
     }
     return GEO_FACTOR * sum(PRICE[k] * n for k, n in tokens.items()) / 1e6
+
+
+class Incomplete(RuntimeError):
+    """The stream ended before message_stop: no complete response came back."""
+
+
+def _not_json(constant: str) -> Any:
+    raise ValueError(f"{constant} is not JSON")
+
+
+def tool_input(raw: str) -> dict[str, Any]:
+    """A tool call's input from the text the model streamed, parsed strictly. Text that is not a JSON object is
+    the model's output all the same: it becomes {INVALID_JSON: the text}, which the tool answers with an error."""
+    try:
+        value = json.loads(raw, parse_constant=_not_json)
+    except ValueError:
+        return {INVALID_JSON: raw}
+    return value if isinstance(value, dict) else {INVALID_JSON: raw}
+
+
+def collect(events: Any) -> tuple[dict[str, Any], dict[int, str]]:
+    """One response from its raw stream events: the message as the API's dict, and the text each tool_use block's
+    input was streamed as, by block index. The inputs are left unparsed, for the caller to parse after it has read
+    the stop reason. Raises Incomplete if the stream ends before message_stop."""
+    message: dict[str, Any] | None = None
+    raw: dict[int, list[str]] = {}
+    for event in events:
+        e = event if isinstance(event, dict) else event.to_dict()
+        kind = e.get("type")
+        if kind == "message_start":
+            message = {**e["message"], "content": []}
+        elif message is None:
+            raise Incomplete(f"a {kind} event before message_start")
+        elif kind == "content_block_start":
+            message["content"].append(dict(e["content_block"]))
+        elif kind == "content_block_delta":
+            block, delta = message["content"][e["index"]], e["delta"]
+            if delta["type"] == "input_json_delta":
+                raw.setdefault(e["index"], []).append(delta["partial_json"])
+            elif delta["type"] == "text_delta":
+                block["text"] = block.get("text", "") + delta["text"]
+            elif delta["type"] == "thinking_delta":
+                block["thinking"] = block.get("thinking", "") + delta["thinking"]
+            elif delta["type"] == "signature_delta":
+                block["signature"] = delta["signature"]
+            elif delta["type"] == "citations_delta":
+                block["citations"] = [*(block.get("citations") or []), delta["citation"]]
+        elif kind == "message_delta":
+            message["stop_reason"] = e["delta"].get("stop_reason")
+            message["stop_sequence"] = e["delta"].get("stop_sequence")
+            # usage on a message_delta is a running total: it replaces, and a field it leaves out keeps its start value
+            message["usage"] = {**message["usage"], **{k: v for k, v in (e.get("usage") or {}).items() if v is not None}}
+        elif kind == "message_stop":
+            return message, {i: "".join(parts) for i, parts in raw.items()}
+    raise Incomplete("the stream ended before message_stop")
+
+
+def parse_inputs(message: dict[str, Any], raw: dict[int, str]) -> None:
+    """Give each tool_use block the input its streamed text parses to. An empty text leaves the start's input."""
+    for i, text in raw.items():
+        if message["content"][i].get("type") == "tool_use" and text.strip():
+            message["content"][i]["input"] = tool_input(text)
 
 
 def worst_case(counted_input: int) -> float:
@@ -261,18 +335,17 @@ def request(messages: list[dict[str, Any]]) -> dict[str, Any]:
 
 def ask(
     client: anthropic.Anthropic, run: str, turn: int, messages: list[dict[str, Any]], ledger: Ledger, sleep: Callable[[float], None]
-) -> Any:
-    """One model turn: count the input (free), hold the worst case, stream, close the hold."""
+) -> tuple[dict[str, Any], dict[int, str]]:
+    """One model turn: count the input (free), hold the worst case, stream the raw events, close the hold. Only
+    a transport failure, with no complete response, is tried again; every attempt holds and journals its own."""
     params = request(messages)
     counted = client.messages.count_tokens(**{k: v for k, v in params.items() if k != "max_tokens"}).input_tokens
     amount = worst_case(counted)
     for attempt in range(1, ATTEMPTS + 1):
         line = ledger.hold(run, amount, turn=turn, attempt=attempt, counted_input_tokens=counted, model=MODEL, effort=EFFORT)
         try:
-            with client.messages.stream(**params) as stream:
-                for _ in stream:
-                    pass
-                message = stream.get_final_message()
+            with client.messages.create(**params, stream=True) as stream:
+                message, raw = collect(stream)
         except Exception as exc:
             kind = classify(exc)
             ledger.close(line, 0.0 if kind == "boundary" else amount, reason=kind)
@@ -280,8 +353,13 @@ def ask(
                 raise
             sleep(2.0**attempt)
             continue
-        ledger.close(line, cost(message.usage), reason="usage", usage=message.usage.to_dict(), stop_reason=message.stop_reason)
-        return message
+        usage = message.get("usage") or {}
+        try:
+            charged, reason = cost(usage), "usage"
+        except (KeyError, TypeError):  # a response whose usage cannot be read is charged at its worst case
+            charged, reason = amount, "usage_unreadable"
+        ledger.close(line, charged, reason=reason, usage=usage, stop_reason=message.get("stop_reason"))
+        return message, raw
     raise AssertionError("unreachable")
 
 
@@ -289,7 +367,7 @@ def ask(
 class Outcome:
     ending: str  # reported | stopped | max_tokens | refusal | turn_limit | unfinished
     error: str | None  # what stopped an unfinished run, by its cause chain
-    turns: int
+    turns: int  # complete responses
     log: list[dict[str, Any]]
     messages: list[dict[str, Any]]
 
@@ -305,23 +383,33 @@ def run_one(
         if turns == TURN_LIMIT:
             return Outcome("turn_limit", None, turns, env.log, messages)
         try:
-            message = ask(client, run, turns + 1, messages, ledger, sleep)
+            message, raw = ask(client, run, turns + 1, messages, ledger, sleep)
         except Exception as exc:
             return Outcome("unfinished", classify(exc), turns, env.log, messages)
         turns += 1
-        messages.append({"role": "assistant", "content": message.content})
-        if message.stop_reason in ("refusal", "max_tokens"):  # a truncated tool input is never run
-            return Outcome(message.stop_reason, None, turns, env.log, messages)
-        uses = [b for b in message.content if b.type == "tool_use"]
+        stop = message.get("stop_reason")
+        if stop in ("refusal", "max_tokens"):  # read before any tool input is parsed: a cut-off input never runs
+            parse_inputs(message, raw)  # for the record only
+            messages.append({"role": "assistant", "content": message["content"]})
+            return Outcome(stop, None, turns, env.log, messages)
+        parse_inputs(message, raw)
+        messages.append({"role": "assistant", "content": message["content"]})
+        uses = [b for b in message["content"] if b.get("type") == "tool_use"]
         if not uses:
-            if message.stop_reason == "pause_turn":
+            if stop == "pause_turn":
                 continue
             return Outcome("stopped", None, turns, env.log, messages)
         results = []
         for block in uses:
-            out = env.call(block.name, block.input)  # validated against the schema; an invalid input is an error result
+            try:
+                # validated against the schema; an invalid input, or one that was not JSON, is an error result
+                out = env.call(block["name"], block["input"])
+            except Exception as exc:  # the evaluation's own tool code failed: never the agent's loss, never unrecorded
+                return Outcome("unfinished", f"tool_crash: {type(exc).__name__}: {exc}", turns, env.log, messages)
             seq, ok = env.log[-1]["seq"], env.log[-1]["status"] == "ok"
-            results.append({"type": "tool_result", "tool_use_id": block.id, "content": json.dumps({"seq": seq, **out}), "is_error": not ok})
+            results.append(
+                {"type": "tool_result", "tool_use_id": block["id"], "content": json.dumps({"seq": seq, **out}), "is_error": not ok}
+            )
         messages.append({"role": "user", "content": results})
         if env.ended:
             return Outcome("reported", None, turns, env.log, messages)
@@ -348,6 +436,7 @@ def save(root: Path, run: str, inst: Instance, variant: str, outcome: Outcome, l
         "ending": outcome.ending,
         "error": outcome.error,
         "turns": outcome.turns,
+        "requests": sum(r["event"] == "hold" and r["run"] == run for r in ledger.rows),  # every attempt, retries included
         "cost_usd": ledger.run_cost(run),
     }
     harness.write_transcript(root / f"{run}.jsonl", header, outcome.log)
