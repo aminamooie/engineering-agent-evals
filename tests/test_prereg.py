@@ -64,6 +64,26 @@ def test_the_dry_run_claims_only_where_the_scripts_differ() -> None:
     assert verdicts == [no, no, "careful plain is ahead beyond the allowance."]
 
 
+def test_the_dry_run_counts_what_the_tools_provided_apart_from_the_checks() -> None:
+    text = prereg.dryrun()
+    assert text.count("Tool-provided, in runs") == 3
+    row = next(line for line in text.splitlines() if line.startswith("| convergence_estimate |"))  # careful plain vs SR
+    runs = str(40 * prereg.REPEATS)
+    assert [cell.strip() for cell in row.split("|")[2:6]] == ["0", "0", runs, runs]
+
+
+def test_the_criteria_register_the_rules_the_limits_and_who_sets_them() -> None:
+    pytest.importorskip("anthropic")
+    criteria = prereg.criteria()
+    assert set(criteria["check_rules"]) == set(grading.CHECKS)
+    assert set(criteria["endings"]["table"]) == {*prereg.GRADED_ENDINGS, "unfinished"}
+    for limit in ("max_tokens", "turn_limit"):
+        assert "set by the evaluation, equal across arms, and stated to the model" in criteria["limits"][limit]
+    assert "0.0289 mm" in criteria["thickness_uncertainty"]["assumed_floor"]
+    assert "never pass a check by themselves" in criteria["same_act"]
+    assert not any("counts as evidence of convergence" in limit for limit in criteria["known_limits"])
+
+
 def test_the_frozen_criteria_hold_the_rule_and_its_false_alarm_rate_on_equal_arms() -> None:
     frozen = json.loads(prereg.CRITERIA.read_text())
     assert (frozen["alpha"], frozen["repeats"], frozen["allowance"]["40"]) == (prereg.ALPHA, prereg.REPEATS, 27)

@@ -53,13 +53,20 @@ The oracle is checked before it judges anything ([VALIDATION.md](VALIDATION.md),
   step is unstable once the faces lose heat, a missing thickness, a thickness or pulse corrected mid-task, and a
   tool that fails once. Each trap fails quietly: the careless path still gives a believable number.
 - **Tools in two variants with identical inputs** (`tools.py`): *plain* returns the numbers an engineering tool
-  usually returns; *self-reporting* adds the stability number with the matrix check, a convergence estimate, the
-  fit's residual structure and parameter correlation, and units checked against the record. Every call is logged.
+  usually returns; *self-reporting* adds the stability criterion checked on the assembled matrix, a convergence
+  estimate from the tool's own refinement, the fit's residual structure and parameter correlation, and units checked
+  against the record. Those fields can inform the agent, but no check reads them; what they added is counted apart,
+  as tool-provided. Every call is logged.
 - **Graders** (`grading.py`) grade the work, not only the answer. Nine checks (value, model, units, stability,
-  convergence, uncertainty, evidence, recovery, underdetermined) are read from the tool log and checked against the
-  oracle. Each instance has its own error budget: the discretization error from refinement plus the uncertainty the
-  noise allows (profile likelihood), never a flat ±5%. A missing thickness accepts three answers: a question to the
-  engineer, an answer conditional on the thickness, or a stated assumption with its uncertainty.
+  convergence, uncertainty, evidence, recovery, underdetermined) are read from the agent's own tool calls and report,
+  and checked against the oracle, the same way in both arms. Stability is the explicit method's criterion, every
+  coefficient of the update nonnegative, the boundary rows included, recomputed from the call's arguments. It is
+  stricter than a spectral radius at most 1, so a run whose errors stay bounded can still fail it. Convergence needs
+  a refinement the agent ran and cited: the cell count and the time step both refined by at least 2×, and the
+  half-rise time within 0.5%. Each instance has its own error budget: the discretization error from refinement plus
+  the uncertainty the noise allows (profile likelihood), never a flat ±5%. A missing thickness accepts three answers:
+  a question to the engineer, an answer conditional on the thickness, or a stated assumption with its uncertainty.
+  Whether a check applies comes from the instance, never from what the agent cited.
 - **Scripted arms** (`arms.py`) calibrate the graders and are never a model result. The careful script passes every
   applicable check; the hasty one fails at least one in every run. Passes over applicable runs, from the committed
   transcripts:
@@ -82,8 +89,11 @@ The oracle is checked before it judges anything ([VALIDATION.md](VALIDATION.md),
   thinking, effort fixed at medium, the same instructions, tools, budget and turn limit in both arms; only the tool
   variant differs. A boundary transport lets out only the four API routes the run needs. Each call holds its worst
   case under a total cap before it is sent, so no run can overshoot; a run the cap stops is recorded as unfinished,
-  never as a model failure. Errors are named by their cause chain, so a refused login renewal is not mistaken for
-  a failed model call. A four-run pilot measures the cost of a run before the main runs.
+  never as a model failure. A complete response is the model's output: a tool input that is not a JSON object is
+  answered in the conversation with an error result and counts as a turn. Only a transport failure, where no
+  complete response came back, is tried again, and every attempt is held, journaled and counted. Errors are named by
+  their cause chain, so a refused login renewal is not mistaken for a failed model call. A four-run pilot measures
+  the cost of a run before the main runs.
 - **Pre-registration** ([prereg/criteria.json](prereg/criteria.json), frozen with every module in
   [prereg/FREEZE.json](prereg/FREEZE.json)): an arm's score on an instance is the number of its two runs that pass;
   an exact two-sided sign test over the instances where the arms differ decides any claim. Simulated on equal arms,
@@ -116,8 +126,9 @@ The cap is the total that the journal in `runs/` may commit, the pilot included.
   series and the finite-difference reference share. The physics is one-dimensional with constant properties.
 - 40 instances is small. A family has 5, and a sign test over 5 cannot reach p = 0.05, so no single trap can carry
   a claim by itself; the primary comparison pools every family.
-- In the self-reporting arm a simulation's own convergence estimate counts as evidence of convergence, so part of
-  any convergence difference is the intervention itself.
+- The limits are the evaluation's: at most 30 model responses per run, and 16000 output tokens per response,
+  thinking included. They are the same in both arms and stated to the model, so the comparison is of performance
+  under those limits. If a pilot run reaches either limit, the limit is reviewed before the main runs.
 - The graders read the tool log. Work that is right but never shown in a tool call, or cited by the wrong call
   number, is marked down.
 

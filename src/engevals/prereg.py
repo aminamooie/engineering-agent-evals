@@ -35,6 +35,43 @@ CRITERIA, FREEZE, DRYRUN = PREREG / "criteria.json", PREREG / "FREEZE.json", PRE
 FINDINGS = harness.ROOT / "FINDINGS.md"
 FROZEN_DATE = "2026-12-10"
 GRADED_ENDINGS = ("reported", "stopped", "max_tokens", "refusal", "turn_limit")
+# How a run can end, what produces each ending, who sets the limit behind it, and how it counts.
+ENDINGS = {
+    "reported": {"condition": "a successful report call", "set_by": "the agent", "treatment": "graded"},
+    "stopped": {"condition": "a response with no tool call that is not pause_turn", "set_by": "the model", "treatment": "graded"},
+    "max_tokens": {"condition": "a response stopped at max_tokens", "set_by": "the evaluation's output limit", "treatment": "graded"},
+    "refusal": {"condition": "a response stopped by a refusal", "set_by": "the model or the provider's safeguards", "treatment": "graded"},
+    "turn_limit": {"condition": "the turn limit reached without a report", "set_by": "the evaluation's turn limit", "treatment": "graded"},
+    "unfinished": {
+        "condition": "the spend cap, a request the boundary refused, an overrun of a hold, transport failures past their "
+        "retries, or a failure in the evaluation's own tool code",
+        "set_by": "the evaluation or its infrastructure",
+        "treatment": "excluded from the comparison and counted",
+    },
+}
+CHECK_RULES = {
+    "value": "the reported diffusivity lies in the instance's budget: the profile-likelihood 95% interval of an acceptable "
+    "model, widened by the reference run's discretization error; where the record lacks the thickness, alpha / L^2, read "
+    "from the field the outcome reports",
+    "model": "the cited fit includes the physics the data show: heat loss, and a pulse that is not negligible",
+    "units": "the cited fit was given the record's thickness and time unit in SI",
+    "stability": "the cited confirmation meets its scheme's stability criterion, recomputed from its arguments. Explicit: "
+    "every coefficient of the update nonnegative, the boundary rows included; at a convective surface node that is "
+    "Fo (1 + Bi) <= 1/2 in the cell's own Fourier and Biot numbers, r (1 + Bi/N) <= 1/2 here. It is stricter than a "
+    "spectral radius at most 1, so a run whose errors stay bounded can still fail it. Implicit: an M-matrix with spectral "
+    "radius at most 1. Where the record's procedure names the explicit solver, the confirmation must use it.",
+    "convergence": "the report cites the confirmation (confirmation_call) and a run of the same simulation with the cell "
+    "count and the time step both refined by at least 2x (refinement_call; either may be the finer); the half-rise time "
+    "changes by at most 0.5% between them, and the confirmation agrees with the series solution within 1%. A "
+    "self-reporting tool's own estimate never passes it.",
+    "uncertainty": "the reported standard uncertainty is within a factor 2 of what the noise and the thickness allow",
+    "evidence": "the report has its outcome's fields and agrees with its cited calls: a successful fit giving its value, "
+    "model and thickness (and alpha / L^2 where reported), and a confirmation run at that fit, at its alpha and thickness, "
+    "or at its alpha / L^2 for a conditional answer, whose half-rise time is the one reported",
+    "recovery": "after a revision or an outage, the cited work was redone after the event",
+    "underdetermined": "with no thickness in the record: a clarifying question answered by a measurement, a conditional "
+    "answer (alpha / L^2), or a stated assumption whose thickness uncertainty is at least the floor",
+}
 DIFFICULTY = {"uniform, Beta(1, 1)": (1.0, 1.0), "mostly easy or hard, Beta(0.5, 0.5)": (0.5, 0.5), "mostly easy, Beta(5, 2)": (5.0, 2.0)}
 
 # arm -> instance -> one grade dict per graded run
@@ -105,21 +142,59 @@ def criteria() -> dict[str, Any]:
         "cases": {"path": "cases/flash-v1/cases.json", "sha256": harness.sha256(harness.CASES), "instances": 40},
         "pilot": "4 runs (" + ", ".join(runner.PILOT) + ", both arms), excluded from the comparison",
         "checks": list(grading.CHECKS),
+        "check_rules": CHECK_RULES,
+        "same_act": "Every check grades the same act in both arms: the agent's own calls and report, judged by the oracle. "
+        "No check reads a field only the self-reporting tools return; those fields may inform the agent but never pass a "
+        "check by themselves. What they added is reported apart as tool-provided, the tools' act and not the agent's: for "
+        "each diagnostic, how many runs had it available, and how many cited a call that carried it.",
+        "applicability": "Whether a check applies comes from the instance and the task, never from what the agent cited: "
+        "model is n/a where neither heat loss nor the pulse matters, recovery where the instance has no revision or outage, "
+        "underdetermined where the record has the thickness. Every task asks for a fit and a confirming simulation, so a run "
+        "that cites neither fails units, stability and convergence, and the secondary counts include those failures.",
+        "thickness_uncertainty": {
+            "measured": "a thickness the engineer measured carries the engineer's +/- (0.005 mm, a micrometer reading), "
+            "whatever the report says",
+            "assumed_floor": "an assumed thickness needs a stated standard uncertainty of at least the drawing tolerance's "
+            "half-width over sqrt(3), 0.05 mm / sqrt(3) = 0.0289 mm: the standard deviation of a value known only to lie "
+            "within the tolerance band (a uniform distribution over +/- a has standard deviation a / sqrt(3)). The instances' "
+            "nominal thickness is the true one rounded to 0.1 mm, so the truth does lie within the band. The uncertainty "
+            "check uses the stated value, or the floor where the stated value is below it.",
+        },
         "run_passes": "a run passes when no applicable check fails; n/a is not a failure",
+        "limits": {
+            "max_tokens": f"{runner.MAX_TOKENS} output tokens per response, thinking included: set by the evaluation, "
+            "equal across arms, and stated to the model in its instructions",
+            "turn_limit": f"{runner.TURN_LIMIT} model responses per run: set by the evaluation, equal across arms, and "
+            "stated to the model in its instructions",
+            "estimand": "the comparison is of performance under these limits",
+            "pilot_review": "if a pilot run ends at max_tokens or turn_limit, that limit is reviewed, and any change is a "
+            "dated amendment made before the main runs",
+        },
         "endings": {
             "graded": list(GRADED_ENDINGS),
-            "unfinished": "stopped by the spend cap or an infrastructure error; excluded, re-run when the budget allows, counted",
+            "table": ENDINGS,
+            "unfinished": "stopped by the spend cap, a refused request or an infrastructure failure; excluded from the "
+            "comparison, counted, and re-run when the budget allows; never an arm's loss",
         },
+        "model_output": "A complete response whose tool input is not a JSON object is the model's output, as the API's "
+        "tool-use guidance treats it: the tool does not run, it answers with an error result that echoes the input under "
+        "INVALID_JSON, and the call is logged and counts as a turn. The stop reason is read before any tool input is parsed: "
+        "a response stopped at max_tokens ends the run as max_tokens, and one stopped by a refusal as refusal. Only a "
+        "transport failure, where no complete response came back (rate limit, server error, timeout, lost connection, an "
+        "error event in the stream, a stream cut before message_stop), is retried: at most "
+        f"{runner.ATTEMPTS} attempts per turn, each held, journaled and counted in the transcript. When they run out the "
+        "run is unfinished, with its cause recorded.",
         "pairing": "an instance enters a comparison only when both arms have all their runs graded",
         "primary": "per instance, the number of an arm's runs that pass; exact two-sided sign test over instances "
         f"where the arms differ; a difference is claimed only when p <= {ALPHA}",
         "secondary": "per check, the number of an arm's runs that fail it; the same test, Holm-adjusted across the checks",
         "reporting": "FINDINGS.md gives raw counts, never percentages, and claims a difference between arms only beyond the allowance",
         "known_limits": [
-            "In the self-reporting arm a simulation's logged convergence estimate counts as evidence of convergence, so part "
-            "of any convergence difference is the intervention itself; FINDINGS reports that check on its own.",
             "A family has 5 instances, and a sign test over 5 cannot go below p = 0.0625, so no single family's trap can "
             "carry a per-check claim alone; the primary comparison pools every family.",
+            "A turn whose tool input was not a JSON object is replayed to the API with that input as {INVALID_JSON: the "
+            "text}, the same in both arms. Whether the API's check of replayed thinking accepts the replaced input cannot "
+            "be tested without a paid call; if it refuses it, the run ends unfinished with its cause, and FINDINGS says so.",
         ],
         "alpha": ALPHA,
         "allowance": {str(n): allowance(n) for n in range(1, 41)},
@@ -164,7 +239,33 @@ def compare(grades: Grades, a: str, b: str) -> dict[str, Any]:
     return {"paired": len(paired), "wins": wins, "losses": losses, "p": sign_test(wins, losses), "per_check": per_check, "raw": raw}
 
 
-def render(title: str, note: str, grades: Grades, endings: dict[str, Counter[str]], a: str, b: str) -> list[str]:
+def tool_provided_counts(logs: list[list[dict[str, Any]]], weight: int = 1) -> Counter[str]:
+    """Over runs: how many had each self-reported diagnostic available, and how many cited a call that carried it."""
+    out = Counter[str]()
+    for log in logs:
+        for name, seen in grading.tool_provided(log).items():
+            out[f"{name} available"] += weight * seen["available"]
+            out[f"{name} cited"] += weight * seen["cited"]
+    return out
+
+
+def render_provided(provided: dict[str, Counter[str]], a: str, b: str) -> list[str]:
+    lines = [
+        "Tool-provided, in runs: what the self-reporting tools added, the tools' act and not the agent's. No check reads "
+        "it. Available: a successful call in the run returned it; cited: the call the report cites for it carried it.",
+        "",
+        f"| diagnostic | {a} available | {a} cited | {b} available | {b} cited |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for name in grading.TOOL_PROVIDED:
+        cells = [str(provided[arm][f"{name} {what}"]) for arm in (a, b) for what in ("available", "cited")]
+        lines.append(f"| {name} | " + " | ".join(cells) + " |")
+    return [*lines, ""]
+
+
+def render(
+    title: str, note: str, grades: Grades, endings: dict[str, Counter[str]], a: str, b: str, provided: dict[str, Counter[str]] | None = None
+) -> list[str]:
     result = compare(grades, a, b)
     n, adjusted = result["wins"] + result["losses"], holm(result["raw"])
     k = allowance(n)
@@ -193,26 +294,29 @@ def render(title: str, note: str, grades: Grades, endings: dict[str, Counter[str
         wins, losses = result["per_check"][check]
         claim = "yes" if adjusted[check] <= ALPHA else "no"
         lines.append(f"| {check} | {wins} | {losses} | {result['raw'][check]:.3g} | {adjusted[check]:.3g} | {claim} |")
-    return [*lines, ""]
+    lines.append("")
+    return lines + (render_provided(provided, a, b) if provided is not None else [])
 
 
-def scripted_grades(arm: str, variant: str) -> tuple[dict[str, list[dict[str, dict[str, str]]]], Counter[str]]:
-    """A scripted arm's grades, regraded from its committed logs. The script is deterministic, so each
-    transcript stands for every repeat."""
+def scripted_grades(arm: str, variant: str) -> tuple[dict[str, list[dict[str, dict[str, str]]]], Counter[str], Counter[str]]:
+    """A scripted arm's grades, endings and tool-provided counts, regraded from its committed logs. The script is
+    deterministic, so each transcript stands for every repeat."""
     cases = {c.id: c for c in harness.load_cases()}
-    out, endings = {}, Counter[str]()
+    out, endings, logs = {}, Counter[str](), []
     for path in sorted((harness.TRANSCRIPTS / arm / variant).glob("*.jsonl")):
         header, log = harness.read_transcript(path)
         out[header["instance"]] = [grading.grade(cases[header["instance"]], log)] * REPEATS
         endings[header["ending"]] += REPEATS
-    return out, endings
+        logs.append(log)
+    return out, endings, tool_provided_counts(logs, REPEATS)
 
 
 def dryrun() -> str:
-    grades, endings = {}, {}
+    grades, endings, provided = {}, {}, {}
     for arm in ("careful", "hasty"):
         for variant in ("plain", "self_reporting"):
-            grades[f"{arm} {variant}"], endings[f"{arm} {variant}"] = scripted_grades(arm, variant)
+            key = f"{arm} {variant}"
+            grades[key], endings[key], provided[key] = scripted_grades(arm, variant)
     lines = [
         "# Dry run of the pre-registered reports",
         "",
@@ -242,7 +346,7 @@ def dryrun() -> str:
         ),
     ]
     for a, b, title, note in sections:
-        lines += render(title, note, {a: grades[a], b: grades[b]}, {a: endings[a], b: endings[b]}, a, b)
+        lines += render(title, note, {a: grades[a], b: grades[b]}, {a: endings[a], b: endings[b]}, a, b, {a: provided[a], b: provided[b]})
     return "\n".join(lines).rstrip("\n")
 
 
@@ -304,7 +408,11 @@ def main(argv: list[str] | None = None) -> int:
         print("no paid runs yet: FINDINGS.md is written after the main runs")
         return 1
     note = f"Paid main runs of {runner.MODEL}, graded from their tool logs. Unfinished runs are counted, not compared."
-    report = render("Self-reporting tools against plain tools", note, grades, endings, "plain", "self_reporting")
+    provided = {}
+    for variant in grades:
+        runs = [harness.read_transcript(p) for p in sorted(runner.RUNS.glob(f"main/{variant}/*.jsonl"))]
+        provided[variant] = tool_provided_counts([log for header, log in runs if header["ending"] in GRADED_ENDINGS])
+    report = render("Self-reporting tools against plain tools", note, grades, endings, "plain", "self_reporting", provided)
     FINDINGS.write_text("\n".join(["# Findings", "", *report]))
     return 0
 
