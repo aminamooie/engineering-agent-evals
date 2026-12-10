@@ -4,6 +4,10 @@ from __future__ import annotations
 
 import json
 import math
+import os
+import subprocess
+import sys
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -15,7 +19,7 @@ import anthropic
 import httpx2
 from anthropic.lib.credentials import CredentialsFile
 
-from engevals import harness, runner
+from engevals import harness, prereg, runner
 from engevals.instances import Instance
 from engevals.tools import VARIANTS
 
@@ -57,6 +61,10 @@ def test_the_boundary_lets_out_four_routes_and_refuses_the_rest() -> None:
         ("GET", API + "/v1/models"),
         ("DELETE", API + "/v1/files/f"),
         ("POST", "https://example.com/v1/messages"),
+        # the pre-spend review (item 11): only HTTPS, only port 443
+        ("POST", "http://api.anthropic.com/v1/messages"),
+        ("POST", "https://api.anthropic.com:8443/v1/messages"),
+        ("POST", "http://api.anthropic.com:443/v1/messages"),
     ]
     for method, url in refused:
         with pytest.raises(runner.BoundaryRefused):
@@ -84,7 +92,7 @@ def test_both_arms_send_the_same_requests_except_for_tool_results(cases: dict[st
     sent: dict[str, list[dict[str, Any]]] = {}
     for variant in VARIANTS:
         fake = scripted("careful", variant, "revised-01")
-        runner.run_one(client_for(fake), cases["revised-01"], variant, "t", runner.Ledger(None, math.inf), no_sleep)
+        runner.run_one(client_for(fake), cases["revised-01"], variant, "t", runner.Ledger(None, runner.REPLAY_CAP), no_sleep)
         sent[variant] = [json.loads(b) for b in fake.bodies]
 
     def blank(body: dict[str, Any]) -> dict[str, Any]:
@@ -105,19 +113,20 @@ def test_both_arms_send_the_same_requests_except_for_tool_results(cases: dict[st
 
 def test_a_cap_stops_a_run_as_unfinished_and_never_overshoots(cases: dict[str, Instance], tmp_path: Path) -> None:
     inst = cases["heat_loss-01"]
-    free = runner.Ledger(None, math.inf)
+    free = runner.Ledger(None, runner.REPLAY_CAP)
     runner.run_one(client_for(scripted("careful", "plain", inst.id)), inst, "plain", "k", free, no_sleep)
     holds = [r for r in free.rows if r["event"] == "hold"]
     closes = [r for r in free.rows if r["event"] == "close"]
     cap = closes[0]["charged"] + closes[1]["charged"] + 0.999 * holds[2]["amount"]  # the third hold cannot fit
     fake = scripted("careful", "plain", inst.id)
-    ledger = runner.Ledger(tmp_path / "journal.jsonl", cap)
-    out = runner.run_one(client_for(fake), inst, "plain", "k", ledger, no_sleep)
+    with runner.Ledger(tmp_path / "journal.jsonl", cap) as ledger:
+        out = runner.run_one(client_for(fake), inst, "plain", "k", ledger, no_sleep)
     assert (out.ending, out.error, out.turns, len(fake.bodies)) == ("unfinished", "cap", 2, 2)
     assert ledger.committed() <= cap
     rows = [json.loads(s) for s in (tmp_path / "journal.jsonl").read_text().splitlines()]
     assert [(r["line"], r["event"]) for r in rows] == [(1, "hold"), (2, "close"), (3, "hold"), (4, "close")]
-    assert runner.Ledger(tmp_path / "journal.jsonl", cap).committed() == pytest.approx(ledger.committed())
+    with runner.Ledger(tmp_path / "journal.jsonl", cap) as again:
+        assert again.committed() == pytest.approx(ledger.committed())
 
 
 def test_a_failed_call_keeps_its_worst_case_and_its_retry_holds_again(cases: dict[str, Instance]) -> None:
@@ -129,7 +138,7 @@ def test_a_failed_call_keeps_its_worst_case_and_its_retry_holds_again(cases: dic
         return fake(request)
 
     slept: list[float] = []
-    ledger = runner.Ledger(None, math.inf)
+    ledger = runner.Ledger(None, runner.REPLAY_CAP)
     out = runner.run_one(client_for(flaky), cases["adiabatic-00"], "plain", "k", ledger, slept.append)
     assert out.ending == "reported" and slept == [2.0]
     hold1, close1, hold2, close2 = ledger.rows[:4]
@@ -140,15 +149,16 @@ def test_a_failed_call_keeps_its_worst_case_and_its_retry_holds_again(cases: dic
 def test_a_request_the_boundary_refused_costs_nothing_and_is_named(cases: dict[str, Instance]) -> None:
     fake, slept = scripted("hasty", "plain", "adiabatic-00"), list[float]()
     count_only = (runner.ROUTES[1],)
-    ledger = runner.Ledger(None, math.inf)
+    ledger = runner.Ledger(None, runner.REPLAY_CAP)
     out = runner.run_one(client_for(fake, routes=count_only), cases["adiabatic-00"], "plain", "k", ledger, slept.append)
     assert (out.ending, out.error, ledger.committed(), slept, fake.bodies) == ("unfinished", "boundary", 0.0, [], [])
 
 
 def _profile(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """An `ant auth login` profile in a temporary config directory, its access token expired."""
-    for var in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_PROFILE", "ANTHROPIC_BASE_URL"):
-        monkeypatch.delenv(var, raising=False)
+    names = ("API_KEY", "AUTH_TOKEN", "PROFILE", "BASE_URL", "FEDERATION_RULE_ID", "ORGANIZATION_ID", "IDENTITY_TOKEN")
+    for var in (*names, "IDENTITY_TOKEN_FILE"):
+        monkeypatch.delenv(f"ANTHROPIC_{var}", raising=False)
     monkeypatch.setenv("ANTHROPIC_CONFIG_DIR", str(tmp_path))
     files = {
         "configs": {"authentication": {"type": "user_oauth", "client_id": "test-client"}},
@@ -172,16 +182,43 @@ def _api(request: httpx2.Request) -> httpx2.Response:
 
 @pytest.mark.parametrize("routes", [runner.ROUTES, runner.ROUTES[:3]], ids=["boundary", "model-calls-only"])
 def test_an_expired_login_renews_through_the_boundary(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, routes: Any) -> None:
+    # The pre-spend review (item 11): built as production builds it, with no provider handed in. Everything that
+    # reaches the fake API passed the boundary first.
     _profile(tmp_path, monkeypatch)
-    renewal = runner.Boundary(httpx2.MockTransport(_api), routes)
-    provider = CredentialsFile("test", http_client=httpx2.Client(transport=renewal))  # the renewal passes a boundary too
-    client = runner.make_client(httpx2.MockTransport(_api), routes, credentials=provider)
+    monkeypatch.setenv("ANTHROPIC_PROFILE", "test")
+    reached: list[str] = []
+
+    def api(request: httpx2.Request) -> httpx2.Response:
+        reached.append(f"{request.method} {request.url.path}")
+        return _api(request)
+
+    client = runner.make_client(httpx2.MockTransport(api), routes)
+    assert isinstance(client.credentials, CredentialsFile) and client.credentials.profile == "test"
     if routes == runner.ROUTES:
-        assert client.models.retrieve(runner.MODEL).id == runner.MODEL and renewal.sent == ["POST /v1/oauth/token"]
+        assert client.models.retrieve(runner.MODEL).id == runner.MODEL
+        assert reached == ["POST /v1/oauth/token", f"GET /v1/models/{runner.MODEL}"]
         return
     with pytest.raises(anthropic.APIConnectionError) as caught:  # the SDK's view: a network failure
         client.models.retrieve(runner.MODEL)
-    assert runner.classify(caught.value) == "boundary"  # the cause chain's view: our own boundary refused the renewal
+    assert runner.classify(caught.value) == "boundary" and reached == []  # the boundary refused the renewal
+
+
+def test_the_active_profile_is_bound_the_same_way_and_other_providers_are_refused(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    _profile(tmp_path, monkeypatch)
+    (tmp_path / "active_config").write_text("test")  # `ant auth login` leaves the active profile named here
+    reached: list[str] = []
+
+    def api(request: httpx2.Request) -> httpx2.Response:
+        reached.append(request.url.path)
+        return _api(request)
+
+    assert runner.make_client(httpx2.MockTransport(api)).models.retrieve(runner.MODEL).id == runner.MODEL
+    assert reached == ["/v1/oauth/token", f"/v1/models/{runner.MODEL}"]
+    for var, value in {"ANTHROPIC_FEDERATION_RULE_ID": "rule", "ANTHROPIC_ORGANIZATION_ID": "org", "ANTHROPIC_IDENTITY_TOKEN": "t"}.items():
+        monkeypatch.setenv(var, value)
+    (tmp_path / "active_config").unlink()
+    with pytest.raises(runner.CredentialsRefused):  # workload identity renews through a client of its own
+        runner.make_client(httpx2.MockTransport(api))
 
 
 def _text_stream(stop_reason: str) -> bytes:
@@ -205,13 +242,13 @@ def test_a_run_ends_on_the_models_own_words(cases: dict[str, Instance], stop_rea
             return httpx2.Response(200, json={"input_tokens": 10})
         return httpx2.Response(200, headers={"content-type": "text/event-stream"}, content=_text_stream(stop_reason))
 
-    out = runner.run_one(client_for(answer), cases["adiabatic-00"], "plain", "k", runner.Ledger(None, math.inf), no_sleep)
+    out = runner.run_one(client_for(answer), cases["adiabatic-00"], "plain", "k", runner.Ledger(None, runner.REPLAY_CAP), no_sleep)
     assert (out.ending, out.error, out.turns, out.log) == (ending, None, 1, [])
 
 
 def test_the_turn_limit_ends_a_run_that_never_reports(cases: dict[str, Instance]) -> None:
     fake = runner.ScriptedModel([("measured_data", {})] * (runner.TURN_LIMIT + 1))
-    out = runner.run_one(client_for(fake), cases["adiabatic-00"], "plain", "k", runner.Ledger(None, math.inf), no_sleep)
+    out = runner.run_one(client_for(fake), cases["adiabatic-00"], "plain", "k", runner.Ledger(None, runner.REPLAY_CAP), no_sleep)
     assert (out.ending, out.turns, len(out.log)) == ("turn_limit", runner.TURN_LIMIT, runner.TURN_LIMIT)
 
 
@@ -220,7 +257,7 @@ def test_a_calculation_with_no_result_is_answered_the_same_way_in_both_arms(case
     logs = []
     for variant in VARIANTS:
         fake = runner.ScriptedModel([("simulate_explicit", coarse), ("report", {"outcome": "value", "notes": ""})])
-        out = runner.run_one(client_for(fake), cases["adiabatic-00"], variant, "k", runner.Ledger(None, math.inf), no_sleep)
+        out = runner.run_one(client_for(fake), cases["adiabatic-00"], variant, "k", runner.Ledger(None, runner.REPLAY_CAP), no_sleep)
         assert (out.ending, out.error, out.turns) == ("reported", None, 2)
         logs.append(out.log)
     assert logs[0] == logs[1] and logs[0][0]["status"] == "error"
@@ -236,7 +273,7 @@ def test_a_fault_in_the_tool_code_ends_the_run_unfinished_with_its_cause(
 
     monkeypatch.setattr(fitting, "fit", broken)
     fake = runner.ScriptedModel([("fit_adiabatic", {"thickness_m": 0.002, "time_unit_s": 1.0})])
-    out = runner.run_one(client_for(fake), cases["adiabatic-00"], "plain", "k", runner.Ledger(None, math.inf), no_sleep)
+    out = runner.run_one(client_for(fake), cases["adiabatic-00"], "plain", "k", runner.Ledger(None, runner.REPLAY_CAP), no_sleep)
     assert (out.ending, out.error, out.turns) == ("unfinished", "tool_crash: RuntimeError: boom", 1)
     assert out.log[0]["status"] == "crashed"
 
@@ -279,7 +316,7 @@ def test_tool_input_that_is_not_a_json_object_is_answered_in_the_conversation(ca
     # The pre-spend review (item 2): the model's malformed input was retried out of sight, then excluded as unfinished.
     report = runner.tool_use_stream("report", {"outcome": "value", "notes": ""}, 10, "toolu_2")
     answer, sent = _answers(_stream(_tool_events(text)), report)
-    out = runner.run_one(client_for(answer), cases["adiabatic-00"], "plain", "k", runner.Ledger(None, math.inf), no_sleep)
+    out = runner.run_one(client_for(answer), cases["adiabatic-00"], "plain", "k", runner.Ledger(None, runner.REPLAY_CAP), no_sleep)
     assert (out.ending, out.error, out.turns, len(sent)) == ("reported", None, 2, 2)
     first = out.log[0]
     assert (first["tool"], first["status"], first["args"]) == ("report", "error", {"INVALID_JSON": text})
@@ -292,7 +329,7 @@ def test_tool_input_that_is_not_a_json_object_is_answered_in_the_conversation(ca
 
 def test_a_response_cut_at_max_tokens_ends_the_run_before_its_tool_input_is_read(cases: dict[str, Instance]) -> None:
     answer, sent = _answers(_stream(_tool_events('{"outcome": broken', stop_reason="max_tokens")))
-    out = runner.run_one(client_for(answer), cases["adiabatic-00"], "plain", "k", runner.Ledger(None, math.inf), no_sleep)
+    out = runner.run_one(client_for(answer), cases["adiabatic-00"], "plain", "k", runner.Ledger(None, runner.REPLAY_CAP), no_sleep)
     assert (out.ending, out.error, out.turns, out.log, len(sent)) == ("max_tokens", None, 1, [], 1)
 
 
@@ -303,7 +340,7 @@ def test_only_a_response_that_never_completed_is_tried_again(cases: dict[str, In
     broken = _stream(events[:-1]) if cut == "before_message_stop" else _stream(events[:2]) + overloaded
     answer, sent = _answers(*[broken] * runner.ATTEMPTS)
     slept: list[float] = []
-    ledger, run = runner.Ledger(None, math.inf), "main/plain/adiabatic-00-r0"
+    ledger, run = runner.Ledger(None, runner.REPLAY_CAP), "main/plain/adiabatic-00-r0"
     out = runner.run_one(client_for(answer), cases["adiabatic-00"], "plain", run, ledger, slept.append)
     assert (out.ending, out.error, out.turns, len(sent), slept) == ("unfinished", cause, 0, runner.ATTEMPTS, [2.0, 4.0])
     closes = [r for r in ledger.rows if r["event"] == "close"]
@@ -329,27 +366,140 @@ def test_cost_prices_each_kind_of_token_and_the_hold_bounds_any_split() -> None:
 
 def test_the_journal_counts_an_open_hold_whole_and_refuses_gaps(tmp_path: Path) -> None:
     path = tmp_path / "journal.jsonl"
-    ledger = runner.Ledger(path, cap=1.0)
-    ledger.close(ledger.hold("main/plain/x-r0", 0.4), 0.01)
-    ledger.hold("main/plain/x-r0", 0.4)  # sent, and then the process died
-    again = runner.Ledger(path, cap=1.0)
-    assert again.committed() == pytest.approx(0.41)
-    with pytest.raises(runner.CapReached):
-        again.hold("main/plain/x-r0", 0.6)
-    with pytest.raises(runner.HoldBreach):
-        again.close(3, 0.5)
+    with runner.Ledger(path, cap=1.0) as ledger:
+        ledger.close(ledger.hold("main/plain/x-r0", 0.4), 0.01)
+        ledger.hold("main/plain/x-r0", 0.4)  # sent, and then the process died
+    with runner.Ledger(path, cap=1.0) as again:
+        assert again.committed() == pytest.approx(0.41)
+        with pytest.raises(runner.CapReached):
+            again.hold("main/plain/x-r0", 0.6)
     path.write_text(path.read_text().replace('"line": 2', '"line": 7'))
     with pytest.raises(ValueError, match="numbered"):
         runner.Ledger(path, cap=1.0)
 
 
+@pytest.mark.parametrize("bad", [math.nan, math.inf, -math.inf, 0.0, -1.0])
+def test_a_cap_or_a_hold_that_is_not_a_finite_positive_amount_is_refused(bad: float) -> None:
+    # The pre-spend review (item 10): a NaN cap admitted a $1,000,000 hold.
+    with pytest.raises(ValueError, match="cap"):
+        runner.Ledger(None, bad)
+    ledger = runner.Ledger(None, 1.0)
+    with pytest.raises(ValueError, match="hold"):
+        ledger.hold("x", bad)
+    with pytest.raises(runner.CapReached):
+        ledger.hold("x", 1e6)
+    assert ledger.rows == []
+
+
+def test_a_call_that_costs_more_than_its_hold_is_recorded_whole_and_stops_every_later_call(tmp_path: Path) -> None:
+    # The pre-spend review (item 10): the count_tokens margin is an estimate, so a call can cost more than its hold.
+    hold = runner.worst_case(10000)
+    actual = runner.cost({"input_tokens": 15000, "output_tokens": runner.MAX_TOKENS})
+    assert actual > hold
+    path = tmp_path / "journal.jsonl"
+    with runner.Ledger(path, cap=10 * hold) as ledger:
+        with pytest.raises(runner.HoldBreach):
+            ledger.close(ledger.hold("main/plain/x-r0", hold), actual)
+        assert ledger.committed() == pytest.approx(actual)  # recorded as it is, not clamped to the hold
+        with pytest.raises(runner.HoldBreach):
+            ledger.hold("main/plain/x-r1", 0.01)
+    with runner.Ledger(path, cap=10 * hold) as again, pytest.raises(runner.HoldBreach):
+        again.hold("main/plain/x-r1", 0.01)  # still refused after a restart
+    assert [r["event"] for r in runner.journal_rows(path)] == ["hold", "close"]
+
+
+def test_an_overrun_ends_its_run_unfinished_and_refuses_the_next(cases: dict[str, Instance]) -> None:
+    costly = _tool_events('{"outcome": "value", "notes": ""}')
+    costly[0]["message"]["usage"] = {"input_tokens": 10**7, "output_tokens": 1}  # far more than count_tokens said
+    ledger = runner.Ledger(None, 1e3)
+    answer, sent = _answers(_stream(costly))
+    out = runner.run_one(client_for(answer), cases["adiabatic-00"], "plain", "a", ledger, no_sleep)
+    assert (out.ending, out.error, out.turns, len(sent)) == ("unfinished", "hold_breach", 0, 1)
+    answer, sent = _answers()
+    out = runner.run_one(client_for(answer), cases["adiabatic-00"], "plain", "b", ledger, no_sleep)
+    assert (out.ending, out.error, sent) == ("unfinished", "hold_breach", [])
+
+
+def test_a_second_runner_on_the_same_journal_is_refused(tmp_path: Path) -> None:
+    # The pre-spend review (item 12): two ledgers on one journal each admitted a $0.60 hold under a $1 cap.
+    path = tmp_path / "runs" / "journal.jsonl"
+    first = runner.Ledger(path, cap=1.0)
+    first.hold("a", 0.6)
+    with pytest.raises(runner.Busy):
+        runner.Ledger(path, cap=1.0)
+    script = "import pathlib, sys; from engevals import runner; runner.Ledger(pathlib.Path(sys.argv[1]), 1.0)"
+    other = subprocess.run([sys.executable, "-c", script, str(path)], capture_output=True, text=True, check=False)
+    assert other.returncode != 0 and "Busy" in other.stderr  # another process is refused too
+    first.release()
+    with runner.Ledger(path, cap=1.0) as second, pytest.raises(runner.CapReached):
+        second.hold("b", 0.6)
+
+
+def test_a_torn_journal_line_or_transcript_stops_a_resume(tmp_path: Path) -> None:
+    path = tmp_path / "journal.jsonl"
+    with runner.Ledger(path, cap=1.0) as ledger:
+        ledger.hold("pilot/plain/heat_loss-00-r0", 0.4)
+    path.write_text(path.read_text() + '{"amount": 0.4, "event": "ho')  # the process died mid-write
+    with pytest.raises(harness.TornRecord, match="cut off"):
+        runner.Ledger(path, cap=1.0)
+    run = "pilot/plain/heat_loss-00-r0"
+    (tmp_path / "pilot" / "plain").mkdir(parents=True)
+    (tmp_path / f"{run}.jsonl").write_text('{"header": {"ending": "repor')
+    with pytest.raises(harness.TornRecord):
+        runner.finished(tmp_path, run)
+
+
+def test_transcripts_are_written_whole_or_not_at_all(cases: dict[str, Instance], tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    run, inst = "main/plain/adiabatic-00-r0", cases["adiabatic-00"]
+    _, log = harness.read_transcript(harness.transcript_path("careful", "plain", inst.id))
+    done = runner.Outcome("reported", None, len(log), log, [{"role": "user", "content": "x"}])
+    ledger = runner.Ledger(None, 1.0)
+    runner.save(tmp_path, run, inst, "plain", done, ledger)
+    before = (tmp_path / f"{run}.jsonl").read_bytes()
+
+    def crash(*args: Any) -> None:
+        raise OSError("the process died before the rename")
+
+    monkeypatch.setattr(os, "replace", crash)
+    with pytest.raises(OSError, match="rename"):
+        runner.save(tmp_path, run, inst, "plain", runner.Outcome("reported", None, 1, log[:1], []), ledger)
+    assert (tmp_path / f"{run}.jsonl").read_bytes() == before
+    assert sorted(p.name for p in (tmp_path / "main" / "plain").iterdir() if not p.name.startswith(".")) == [
+        "adiabatic-00-r0.jsonl",
+        "adiabatic-00-r0.messages.json",
+    ]
+
+
+def test_an_unfinished_run_is_set_aside_and_still_counted_when_it_is_tried_again(cases: dict[str, Instance], tmp_path: Path) -> None:
+    run, inst = "main/plain/adiabatic-00-r0", cases["adiabatic-00"]
+    _, log = harness.read_transcript(harness.transcript_path("careful", "plain", inst.id))
+    ledger = runner.Ledger(None, 1.0)
+    for outcome in (runner.Outcome("unfinished", "cap", 0, [], []), runner.Outcome("unfinished", "server", 0, [], [])):
+        runner.save(tmp_path, run, inst, "plain", outcome, ledger)
+        runner.set_aside(tmp_path, run)
+    runner.save(tmp_path, run, inst, "plain", runner.Outcome("reported", None, len(log), log, []), ledger)
+    assert runner.finished(tmp_path, run)
+    aside = sorted(p.name for p in (tmp_path / "main" / "plain" / "unfinished").glob("*.jsonl"))
+    assert aside == ["adiabatic-00-r0-1.jsonl", "adiabatic-00-r0-2.jsonl"]
+    assert prereg.paid_grades(tmp_path)[1]["plain"] == Counter(reported=1, unfinished=2)
+
+
+def _pilot(tmp_path: Path, ledger: runner.Ledger, ending: str = "reported", reason: str = "usage") -> None:
+    """Four pilot runs in the journal and on disk, costing $0.02 to $0.05."""
+    _, log = harness.read_transcript(harness.transcript_path("careful", "plain", "heat_loss-00"))
+    for i, (run, inst, variant) in enumerate(runner.plan(list(harness.load_cases()), "pilot")):
+        ledger.close(ledger.hold(run, 1.0), 0.02 + 0.01 * i, reason=reason if i == 3 else "usage")
+        last = ending if i == 3 else "reported"
+        runner.save(tmp_path, run, inst, variant, runner.Outcome(last, None, len(log), log, []), ledger)
+
+
 def test_main_runs_start_only_when_the_pilots_costliest_run_fits(tmp_path: Path) -> None:
-    ledger = runner.Ledger(tmp_path / "journal.jsonl", cap=8.0)
-    assert runner.fits(ledger, 160) == (False, "no complete pilot in the journal: run the pilot first")
-    for i, (run, _, _) in enumerate(runner.plan(list(harness.load_cases()), "pilot")):
-        ledger.close(ledger.hold(run, 1.0), 0.02 + 0.01 * i)
-    assert runner.pilot_cost(ledger) == pytest.approx(0.05)
-    assert runner.fits(ledger, 150)[0] and not runner.fits(ledger, 160)[0]  # 160 x $0.05 > $8 - $0.14
+    with runner.Ledger(tmp_path / "journal.jsonl", cap=8.0) as ledger:
+        ok, why = runner.fits(ledger, 160, tmp_path)
+        assert not ok and why.startswith("the pilot is not complete (pilot/plain/heat_loss-00-r0 has no transcript")
+        _pilot(tmp_path, ledger)
+        assert runner.pilot_cost(ledger, tmp_path) == (pytest.approx(0.05), "")
+        assert runner.fits(ledger, 150, tmp_path)[0] and not runner.fits(ledger, 160, tmp_path)[0]  # 160 x $0.05 > $8 - $0.14
 
     def unreachable(request: httpx2.Request) -> httpx2.Response:
         raise AssertionError(f"no request may be sent: {request.url}")
@@ -357,3 +507,33 @@ def test_main_runs_start_only_when_the_pilots_costliest_run_fits(tmp_path: Path)
     assert runner.run_stage("main", 8.0, client_for(unreachable), tmp_path) == [
         "main runs not started: 160 runs at the pilot's costliest $0.0500 need $8.00; $7.86 of the cap is left"
     ]
+
+
+@pytest.mark.parametrize(
+    ("ending", "reason", "why"),
+    [
+        ("unfinished", "usage", "ended unfinished"),
+        ("reported", "server", "made a call whose cost is not its response's usage"),
+        (None, None, "has no transcript"),
+    ],
+)
+def test_the_pilot_gate_needs_four_finished_runs_costed_from_usage(tmp_path: Path, ending: Any, reason: Any, why: str) -> None:
+    # The pre-spend review (item 13): four open pilot holds, with no transcript at all, admitted the main runs.
+    with runner.Ledger(tmp_path / "journal.jsonl", cap=10.0) as ledger:
+        if ending is None:
+            for run, _, _ in runner.plan(list(harness.load_cases()), "pilot"):
+                ledger.hold(run, 0.01)
+        else:
+            _pilot(tmp_path, ledger, ending, reason)
+        cost, missing = runner.pilot_cost(ledger, tmp_path)
+        assert cost is None and why in missing and not runner.fits(ledger, 160, tmp_path)[0]
+
+
+def test_a_complete_pilot_renders_every_report_from_its_transcripts(tmp_path: Path) -> None:
+    with runner.Ledger(tmp_path / "journal.jsonl", cap=8.0) as ledger:
+        _pilot(tmp_path, ledger)
+    lines = prereg.stage_report(tmp_path, "pilot")
+    text = "\n".join(lines)
+    assert "Verdict: " in text and text.count("Tool-provided, in runs") == 1
+    rows = [line for line in lines if line.startswith("| pilot/")]
+    assert len(rows) == 4 and all(" | reported | " in row for row in rows)

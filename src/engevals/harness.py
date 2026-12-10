@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Any
@@ -49,14 +50,36 @@ def transcript_path(arm: str, variant: str, instance_id: str, root: Path = TRANS
     return root / arm / variant / f"{instance_id}.jsonl"
 
 
-def write_transcript(path: Path, header: dict[str, Any], log: list[dict[str, Any]]) -> None:
+class TornRecord(ValueError):
+    """A record file that a write did not finish: a line cut off, or not the JSON it should be."""
+
+
+def write_atomic(path: Path, text: str) -> None:
+    """Write text so that the path holds either its old bytes or all of the new ones, never a part: a temporary
+    file in the same folder, flushed to disk, then renamed over the path."""
     path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f".{path.name}.tmp")
+    with tmp.open("w") as f:
+        f.write(text)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp, path)
+
+
+def write_transcript(path: Path, header: dict[str, Any], log: list[dict[str, Any]]) -> None:
     lines = [json.dumps({"header": header}, sort_keys=True)] + [json.dumps(r, sort_keys=True) for r in log]
-    path.write_text("\n".join(lines) + "\n")
+    write_atomic(path, "\n".join(lines) + "\n")
 
 
 def read_transcript(path: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
-    rows = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    """A transcript's header and tool log. Raises TornRecord for a file a write did not finish."""
+    text = path.read_text()
+    try:
+        rows = [json.loads(line) for line in text.splitlines() if line.strip()]
+    except json.JSONDecodeError as exc:
+        raise TornRecord(f"{path}: a line is not JSON ({exc}): a write did not finish") from None
+    if not text.endswith("\n") or not rows or not isinstance(rows[0], dict) or "header" not in rows[0]:
+        raise TornRecord(f"{path}: cut off, or without its header line: a write did not finish")
     return rows[0]["header"], rows[1:]
 
 

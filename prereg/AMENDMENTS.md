@@ -67,7 +67,8 @@ by number; each change below comes with a test that fails on `2015973`.
   computed by SVD from the Jacobian in the fitted parameters (log alpha, Bi, the amplitude) with its columns scaled
   to unit length, leaving out only directions below 1e-10 of the largest scaled singular value, then converted to
   SI. A test checks it against an independent QR calculation on `unit_trap-03`'s heat-loss fit.
-- **Effect.** The fits' standard errors, and so the case set's, change; the case set is rebuilt (amendment 12).
+- **Effect.** The fits' standard errors, and so the case set's, change; the case set is rebuilt (see "Outputs
+  regenerated", below).
 
 ## 6. 2026-12-10, before data: reports must agree with their cited calls (items 5 and 6)
 
@@ -117,7 +118,7 @@ by number; each change below comes with a test that fails on `2015973`.
   steps, then one shorter step for what is left, with the pulse's energy integrated over that step too, so it ends
   exactly at the requested time.
 - **Effect.** The discretization terms in the case set change, from about the fourth significant digit; the case
-  set is rebuilt (amendment 12).
+  set is rebuilt (see "Outputs regenerated", below).
 
 ## 11. 2026-12-10, before data: limits and endings (item 16)
 
@@ -128,3 +129,46 @@ by number; each change below comes with a test that fails on `2015973`.
   infrastructure failures end a run unfinished: excluded, counted, and never an arm's loss. If a pilot run ends at
   either limit, that limit is reviewed, and any change is a dated amendment made before the main runs.
 - **Why.** The model was told neither limit, and who sets each one was not registered.
+
+## 12. 2026-12-10, before data: caps and holds (item 10)
+
+- **What changed.** A cap or a hold that is not a finite number of dollars above 0 is refused; a NaN cap had
+  admitted a $1,000,000 hold. The hold stays what it was, an estimate: the input `count_tokens` reports plus 10%,
+  at the cache-write rate, plus every output token `max_tokens` allows. `count_tokens` is itself an estimate, so the
+  README, the runner and `criteria.json` (`spend`) now call the hold an estimate and the cap not a hard one. A call
+  that costs more than its hold was journaled and raised, and the next call went ahead; it is still journaled at
+  its full cost, never clamped, and now no later hold is accepted, after a restart too, so its run and every later
+  one end unfinished (`hold_breach`) until someone looks.
+- **Why.** The README promised that no run could overshoot, on a bound that was never proven.
+
+## 13. 2026-12-10, before data: the boundary (item 11)
+
+- **What changed.** The boundary lets requests out only over HTTPS, on port 443, to the API host; it had checked
+  the host and the route only. `make_client` resolves the credentials as the SDK does and, for an `ant auth login`
+  profile, hands the provider an HTTP client that passes the same boundary, with the profile's headers and host.
+  Credentials it cannot route that way (workload identity from the environment) are refused. The renewal test now
+  builds the client as production does, with no provider handed in.
+- **Why.** In production the SDK renewed a login through a client of its own, outside the boundary; the test had
+  handed in a bounded provider that production never builds.
+
+## 14. 2026-12-10, before data: one runner at a time (item 12)
+
+- **What changed.** A stage holds an exclusive OS lock on its journal while it runs, and a second runner, in this
+  process or another, is refused. Each journal line is flushed to disk before the call it records is sent.
+  Transcripts and message files are written to a temporary file and renamed. On resume, a torn journal line or
+  transcript stops the runner with the file named, and a hold that never closed counts whole, as before. An
+  unfinished run's files are set aside, numbered, before it is tried again, and the endings count them. A stage
+  stops at its first run that ends unfinished.
+- **Why.** Two ledgers on one journal each admitted a $0.60 hold under a $1 cap, a partly written transcript broke
+  a resume, and a rerun overwrote the record of an unfinished attempt.
+
+## 15. 2026-12-10, before data: the pilot gate and the pilot's reports (item 13)
+
+- **What changed.** The main runs start only when all four pilot runs have a transcript with a graded ending and
+  every call each made was charged from its response's usage; otherwise the runner stops and says what is missing.
+  It had counted four pilot run names with holds as a complete pilot. A complete pilot writes `runs/PILOT.md`, every
+  report rendered from the pilot's transcripts, both arms the same way (`python -m engevals.prereg pilot` renders it
+  again). `criteria.json` (`pilot`) registers that the pilot stays out of the comparison and that a defect it shows
+  is fixed and re-frozen, dated, before the main runs.
+- **Why.** Four open holds with no finished run admitted the main runs, and nothing rendered the reports from real
+  transcripts before data.

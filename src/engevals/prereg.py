@@ -4,6 +4,7 @@
                                          simulated on equal arms), prereg/DRYRUN.md and prereg/FREEZE.json
     python -m engevals.prereg check      fail if a frozen file changed or the dry run renders differently
     python -m engevals.prereg dryrun     print the dry run: the scripted arms through every report
+    python -m engevals.prereg pilot      write runs/PILOT.md: every report, rendered from the pilot's transcripts
     python -m engevals.prereg findings   write FINDINGS.md from the paid main runs (there are none yet)
 
 The comparison is paired by instance. An arm's score on an instance is the number of its runs that fail no
@@ -140,7 +141,21 @@ def criteria() -> dict[str, Any]:
         "turn_limit": runner.TURN_LIMIT,
         "repeats": REPEATS,
         "cases": {"path": "cases/flash-v1/cases.json", "sha256": harness.sha256(harness.CASES), "instances": 40},
-        "pilot": "4 runs (" + ", ".join(runner.PILOT) + ", both arms), excluded from the comparison",
+        "pilot": "4 runs (" + ", ".join(runner.PILOT) + ", both arms), excluded from the comparison. The main runs start "
+        "only when all four have finished, each with a graded ending and every call charged from its response's usage, "
+        "and the costliest of them, times the runs left, fits in what is left of the cap; otherwise the runner stops and "
+        "asks. Before the main runs every report is rendered from the pilot's transcripts (runs/PILOT.md), both arms "
+        "the same way, and a defect the pilot shows is fixed and re-frozen, dated, before the main runs.",
+        "spend": "Each model call holds an estimate of its worst case under the cap before it is sent: the input "
+        f"count_tokens reports plus {runner.COUNT_MARGIN:.0%}, at the cache-write rate, plus max_tokens at the output rate, "
+        f"plus {runner.GEO_FACTOR - 1:.0%} for US-only inference. count_tokens is itself an estimate, so the hold is not a "
+        "proven bound and the cap is not a hard one. A call that costs more than its hold is journaled at its full cost, "
+        "never clamped, and no later call is sent. A cap or a hold must be a finite number of dollars above 0.",
+        "runner": "Requests leave only over HTTPS on port 443 to the API host, on four routes, and a login's token "
+        "renewal passes the same boundary. One runner at a time: a stage locks its journal. Transcripts are written whole "
+        "by a rename. On resume a torn journal line or transcript stops the runner, a hold that never closed counts "
+        "whole, and an unfinished run's files are set aside, still counted, before it is tried again. A stage stops at "
+        "its first unfinished run.",
         "checks": list(grading.CHECKS),
         "check_rules": CHECK_RULES,
         "same_act": "Every check grades the same act in both arms: the agent's own calls and report, judged by the oracle. "
@@ -350,13 +365,14 @@ def dryrun() -> str:
     return "\n".join(lines).rstrip("\n")
 
 
-def paid_grades(root: Path) -> tuple[Grades, dict[str, Counter[str]]]:
-    """The paid main runs' grades by arm and instance; an instance whose runs are not all graded is left out."""
+def paid_grades(root: Path, stage: str = "main", repeats: int = REPEATS) -> tuple[Grades, dict[str, Counter[str]]]:
+    """A stage's paid runs' grades by arm and instance; an instance whose runs are not all graded is left out. The
+    endings count every attempt: an unfinished one set aside when its run was tried again is counted too."""
     cases = {c.id: c for c in harness.load_cases()}
     grades: Grades = {v: {} for v in ("plain", "self_reporting")}
     endings: dict[str, Counter[str]] = {v: Counter() for v in grades}
     incomplete: set[str] = set()
-    for path in sorted(root.glob("main/*/*.jsonl")):
+    for path in sorted(root.glob(f"{stage}/*/*.jsonl")):
         header, log = harness.read_transcript(path)
         variant, iid = header["variant"], header["instance"]
         endings[variant][header["ending"]] += 1
@@ -364,9 +380,35 @@ def paid_grades(root: Path) -> tuple[Grades, dict[str, Counter[str]]]:
             grades[variant].setdefault(iid, []).append(grading.grade(cases[iid], log))
         else:
             incomplete.add(iid)
+    for path in sorted(root.glob(f"{stage}/*/unfinished/*.jsonl")):
+        endings[harness.read_transcript(path)[0]["variant"]]["unfinished"] += 1
     for variant in grades:
-        grades[variant] = {i: g for i, g in grades[variant].items() if i not in incomplete and len(g) == REPEATS}
+        grades[variant] = {i: g for i, g in grades[variant].items() if i not in incomplete and len(g) == repeats}
     return grades, endings
+
+
+def stage_report(root: Path, stage: str) -> list[str]:
+    """Every report on one stage's paid runs, both arms' files read and rendered the same way: the pre-registered
+    comparison, the tool-provided counts, and each run's ending, turns, requests and cost. The pilot's is rendered
+    before the main runs, and the pilot stays out of the comparison."""
+    from . import runner
+
+    cases = {c.id: c for c in harness.load_cases()}
+    grades, endings = paid_grades(root, stage, REPEATS if stage == "main" else 1)
+    runs = {v: [harness.read_transcript(p) for p in sorted(root.glob(f"{stage}/{v}/*.jsonl"))] for v in grades}
+    provided = {v: tool_provided_counts([log for header, log in runs[v] if header["ending"] in GRADED_ENDINGS]) for v in grades}
+    note = f"Paid {stage} runs of {runner.MODEL}, graded from their tool logs. Unfinished runs are counted, not compared."
+    if stage != "main":
+        note += " The pilot is not part of the comparison; this renders every report from its transcripts before the main runs."
+    lines = render("Self-reporting tools against plain tools", note, grades, endings, "plain", "self_reporting", provided)
+    lines += ["| run | ending | turns | requests | cost $ | passes |", "|---|---|---:|---:|---:|---|"]
+    for variant in grades:
+        for header, log in runs[variant]:
+            graded = header["ending"] in GRADED_ENDINGS
+            ok = "yes" if graded and passes(grading.grade(cases[header["instance"]], log)) else "no" if graded else "n/a"
+            row = [header.get("run", ""), header["ending"], header.get("turns", ""), header.get("requests", ""), header.get("cost_usd", "")]
+            lines.append("| " + " | ".join(f"{x:.4f}" if isinstance(x, float) else str(x) for x in row) + f" | {ok} |")
+    return lines
 
 
 def frozen_files() -> list[Path]:
@@ -384,7 +426,7 @@ def check() -> list[str]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m engevals.prereg")
-    parser.add_argument("command", choices=["freeze", "check", "dryrun", "findings"])
+    parser.add_argument("command", choices=["freeze", "check", "dryrun", "pilot", "findings"])
     args = parser.parse_args(argv)
     if args.command == "freeze":
         PREREG.mkdir(exist_ok=True)
@@ -403,17 +445,13 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     from . import runner
 
-    grades, endings = paid_grades(runner.RUNS)
-    if not any(endings.values()):
-        print("no paid runs yet: FINDINGS.md is written after the main runs")
+    stage = "main" if args.command == "findings" else "pilot"
+    if not any(paid_grades(runner.RUNS, stage)[1].values()):
+        print(f"no paid {stage} runs yet")
         return 1
-    note = f"Paid main runs of {runner.MODEL}, graded from their tool logs. Unfinished runs are counted, not compared."
-    provided = {}
-    for variant in grades:
-        runs = [harness.read_transcript(p) for p in sorted(runner.RUNS.glob(f"main/{variant}/*.jsonl"))]
-        provided[variant] = tool_provided_counts([log for header, log in runs if header["ending"] in GRADED_ENDINGS])
-    report = render("Self-reporting tools against plain tools", note, grades, endings, "plain", "self_reporting", provided)
-    FINDINGS.write_text("\n".join(["# Findings", "", *report]))
+    title, path = ("# Findings", FINDINGS) if stage == "main" else ("# Pilot", runner.RUNS / "PILOT.md")
+    harness.write_atomic(path, "\n".join([title, "", *stage_report(runner.RUNS, stage)]) + "\n")
+    print(f"wrote {path}")
     return 0
 
 

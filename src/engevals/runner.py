@@ -12,22 +12,31 @@ only the tool variant differs. The model never sees an instance id. Paid command
 credentials (`ant auth login`, or ANTHROPIC_API_KEY).
 
 Spend controls
-- Every request passes a boundary transport that lets out four routes to the API host: POST /v1/messages,
-  POST /v1/messages/count_tokens, GET /v1/models/{id} and POST /v1/oauth/token. It refuses anything else
-  before it leaves the machine.
+- Every request passes a boundary transport that lets out four routes, over HTTPS on port 443 to the API host
+  only: POST /v1/messages, POST /v1/messages/count_tokens, GET /v1/models/{id} and POST /v1/oauth/token. It
+  refuses anything else before it leaves the machine.
 - The renewal route is open on purpose. An `ant auth login` token expires and the SDK renews it with
   POST /v1/oauth/token. A boundary that let only model calls out would refuse the renewal, and the SDK raises
   that refusal as an APIConnectionError (TokenConnectionError), which reads like a failed model call. In
-  anthropic 2.19 the renewal uses the credentials provider's own HTTP client unless it is handed one; the tests
-  hand it the boundary and prove the route is open. `preflight` makes a free models.retrieve call before any
-  paid call, which renews an expired login and checks the model id.
-- Each model call holds its worst case under the cap before it is sent: the counted input tokens plus 10%,
-  all at the 5-minute cache-write rate, plus max_tokens at the output rate, plus 10% for US-only inference.
-  The hold is journaled first. A hold that would pass the cap is refused and the run ends "unfinished",
-  never as a model failure. A hold closes at the cost its usage reports, stays whole when no usage came back,
-  and is released only when the boundary refused the request. SDK retries are off, so each attempt holds its
-  own worst case.
-- A turn limit per run, a journal line per hold and per close, and every error named by its cause chain.
+  anthropic 2.19 a provider the SDK resolves for itself renews through an HTTP client of its own, which no
+  boundary sees. So make_client resolves the credentials as the SDK does and hands a login's provider an HTTP
+  client that passes the same boundary; credentials it cannot route that way are refused. `preflight` makes a
+  free models.retrieve call before any paid call, which renews an expired login and checks the model id.
+- Each model call holds an estimate of its worst case under the cap before it is sent: the input count_tokens
+  reports plus a 10% margin, all at the 5-minute cache-write rate, plus max_tokens at the output rate, plus 10%
+  for US-only inference. count_tokens is itself an estimate, so the hold is not a proven bound and the cap is
+  not a hard one. A call that costs more than its hold is journaled at its full cost, never clamped, and no
+  call is sent after it: its run and every later one end "unfinished" until someone looks.
+- The hold is journaled, and flushed to disk, before the call is sent. A hold that would pass the cap is
+  refused and the run ends "unfinished", never as a model failure. A hold closes at the cost its usage reports,
+  stays whole when no usage came back, and is released only when the boundary refused the request. SDK retries
+  are off, so each attempt holds its own worst case.
+- One runner at a time: a stage holds an exclusive lock on its journal while it runs, and a second runner is
+  refused. Transcripts are written to a temporary file and renamed. On resume a torn journal line or transcript
+  stops the runner, a hold that never closed counts whole, and an unfinished run's files are set aside, still
+  counted, before it is tried again.
+- A turn limit per run, a journal line per hold and per close, and every error named by its cause chain. A
+  stage stops at the first run that ends unfinished.
 - No server-side fallbacks: a fallback reruns a declined turn on another model, which would break a
   one-model comparison. A refusal ends the run as "refusal", counted for both arms.
 """
@@ -35,8 +44,10 @@ Spend controls
 from __future__ import annotations
 
 import argparse
+import fcntl
 import json
 import math
+import os
 import re
 import statistics
 import sys
@@ -45,15 +56,16 @@ import time
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import IO, Any
 
 import anthropic
 import httpx2
-from anthropic.lib.credentials import WorkloadIdentityError
+from anthropic.lib.credentials import CredentialsFile, StaticToken, WorkloadIdentityError, default_credentials
 
-from . import grading, harness
+from . import grading, harness, prereg
+from .harness import TornRecord
 from .instances import Instance
-from .prereg import REPEATS
+from .prereg import GRADED_ENDINGS, REPEATS
 from .tools import INVALID_JSON, VARIANTS, ToolEnv, tool_specs
 
 MODEL = "claude-opus-5-5"
@@ -68,7 +80,10 @@ GEO_FACTOR = 1.10  # US-only inference costs 10% more; always counted, so the le
 PRICE = {"input": 4.0, "cache_write_5m": 5.0, "cache_write_1h": 8.0, "cache_read": 0.20, "output": 20.0}
 PILOT = ("heat_loss-00", "unit_trap-00")  # x both variants = 4 runs
 RUNS = harness.ROOT / "runs"
+REPLAY_CAP = 1000.0  # dollars the $0 replay's in-memory ledger may model; nothing is spent
+TOKEN_TIMEOUT = 30.0  # seconds, for a login's token renewal
 HOST = "api.anthropic.com"
+API_URL = f"https://{HOST}"
 ROUTES = (("POST", r"/v1/messages"), ("POST", r"/v1/messages/count_tokens"), ("GET", r"/v1/models/[\w.-]+"), ("POST", r"/v1/oauth/token"))
 # Only a transport failure, where no complete response came back, is retried. A complete response is the model's
 # output whatever it holds, malformed tool input included, and is answered in the conversation instead.
@@ -116,15 +131,17 @@ class BoundaryRefused(httpx2.TransportError):
 
 
 class Boundary(httpx2.BaseTransport):
-    """Lets out only the listed routes to the API host; refuses everything else before it is sent."""
+    """Lets out only the listed routes, over HTTPS on port 443 to the API host; refuses everything else before it
+    is sent."""
 
     def __init__(self, inner: httpx2.BaseTransport, routes: tuple[tuple[str, str], ...] = ROUTES) -> None:
         self.inner, self.routes, self.sent = inner, routes, list[str]()
 
     def handle_request(self, request: httpx2.Request) -> httpx2.Response:
-        method, path = request.method, request.url.path
-        if request.url.host != HOST or not any(method == m and re.fullmatch(p, path) for m, p in self.routes):
-            raise BoundaryRefused(f"spend boundary refused {method} {request.url.host}{path}", request=request)
+        url, method, path = request.url, request.method, request.url.path
+        origin = url.scheme == "https" and url.host == HOST and url.port in (None, 443)
+        if not origin or not any(method == m and re.fullmatch(p, path) for m, p in self.routes):
+            raise BoundaryRefused(f"spend boundary refused {method} {url.scheme}://{url.host}:{url.port or ''}{path}", request=request)
         self.sent.append(f"{method} {path}")
         return self.inner.handle_request(request)
 
@@ -132,12 +149,41 @@ class Boundary(httpx2.BaseTransport):
         self.inner.close()
 
 
+class CredentialsRefused(RuntimeError):
+    """Credentials whose token requests could not be sent through the boundary."""
+
+
 def make_client(
     transport: httpx2.BaseTransport | None = None, routes: tuple[tuple[str, str], ...] = ROUTES, **kwargs: Any
 ) -> anthropic.Anthropic:
-    """An SDK client whose every request passes the boundary. Credentials resolve as the SDK documents."""
+    """An SDK client whose every request passes one boundary, a login's renewal included. Credentials resolve as
+    the SDK documents, unless the caller passes its own."""
     boundary = Boundary(transport if transport is not None else httpx2.HTTPTransport(), routes)
+    if not any(k in kwargs for k in ("api_key", "auth_token", "credentials", "config", "profile")):
+        kwargs = {**bounded_credentials(boundary), **kwargs}
     return anthropic.Anthropic(http_client=anthropic.DefaultHttpxClient(transport=boundary), max_retries=0, **kwargs)
+
+
+def bounded_credentials(boundary: Boundary) -> dict[str, Any]:
+    """The client arguments for the credentials the SDK would resolve, with a login's token requests sent through
+    the boundary. Left to itself, the SDK gives a provider it resolves an HTTP client of its own."""
+    base_url = os.environ.get("ANTHROPIC_BASE_URL")
+    resolved = default_credentials(base_url=base_url or API_URL)
+    if resolved is None or isinstance(resolved.provider, StaticToken):
+        return {}  # an API key or a fixed token: the client sends it itself, and nothing is renewed
+    if not isinstance(resolved.provider, CredentialsFile):
+        raise CredentialsRefused(
+            f"{type(resolved.provider).__name__} credentials would renew outside the spend boundary: "
+            "use `ant auth login` or ANTHROPIC_API_KEY"
+        )
+    renewal = httpx2.Client(transport=boundary, timeout=TOKEN_TIMEOUT)
+    args: dict[str, Any] = {
+        "credentials": CredentialsFile(resolved.provider.profile, http_client=renewal),
+        "default_headers": dict(resolved.extra_headers),  # what the SDK adds for a profile it resolves itself
+    }
+    if resolved.base_url and not base_url:
+        args["base_url"] = resolved.base_url
+    return args
 
 
 def classify(exc: BaseException) -> str:
@@ -154,6 +200,8 @@ def classify(exc: BaseException) -> str:
         return "boundary"
     if any(isinstance(e, CapReached) for e in chain):
         return "cap"
+    if any(isinstance(e, HoldBreach) for e in chain):
+        return "hold_breach"
     credentials = WorkloadIdentityError | anthropic.CredentialsError | anthropic.AuthenticationError | anthropic.PermissionDeniedError
     for e in chain:
         if isinstance(e, credentials):
@@ -268,19 +316,76 @@ class CapReached(RuntimeError):
 
 
 class HoldBreach(RuntimeError):
-    """A call cost more than its hold, so the margin is wrong: stop and look."""
+    """A call cost more than its hold, so the holds' estimate is wrong: no call is sent until someone looks."""
+
+
+class Busy(RuntimeError):
+    """Another runner holds the journal's lock."""
+
+
+def _dollars(x: Any) -> bool:
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x) and x > 0
+
+
+def journal_rows(path: Path) -> list[dict[str, Any]]:
+    """A journal's rows. Raises TornRecord for a line a write did not finish."""
+    text = path.read_text()
+    if text and not text.endswith("\n"):
+        raise TornRecord(
+            f"{path}: its last line was cut off mid-write. A cut hold was never sent, and a cut close leaves its hold "
+            "counted whole; move the line aside to resume."
+        )
+    try:
+        return [json.loads(s) for s in text.splitlines() if s.strip()]
+    except json.JSONDecodeError as exc:
+        raise TornRecord(f"{path}: a line is not JSON ({exc})") from None
 
 
 class Ledger:
-    """Money under a cap, journaled one numbered line per hold and per close, under one lock."""
+    """Money under a cap, journaled one numbered line per hold and per close. A journal on disk is locked for as
+    long as its Ledger is open (release() ends it), so a second runner on the same journal is refused."""
 
     def __init__(self, path: Path | None, cap: float) -> None:
-        self.path, self.cap, self.lock = path, cap, threading.Lock()
+        if not _dollars(cap):
+            raise ValueError(f"a cap must be a finite number of dollars above 0, not {cap!r}")
+        self.path, self.cap, self.lock = path, float(cap), threading.Lock()
         self.rows: list[dict[str, Any]] = []
-        if path is not None and path.exists():
-            self.rows = [json.loads(s) for s in path.read_text().splitlines() if s.strip()]
-        if [r["line"] for r in self.rows] != list(range(1, len(self.rows) + 1)):
-            raise ValueError(f"{path}: journal lines are not numbered 1..{len(self.rows)}")
+        self._lockfile: IO[str] | None = None
+        if path is None:
+            return
+        path.parent.mkdir(parents=True, exist_ok=True)
+        lockfile = path.with_name(path.name + ".lock").open("a")
+        try:
+            fcntl.flock(lockfile.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            lockfile.close()
+            raise Busy(f"{path} is in use by another runner: one runner at a time") from None
+        self._lockfile = lockfile
+        try:
+            self.rows = journal_rows(path) if path.exists() else []
+            if [r["line"] for r in self.rows] != list(range(1, len(self.rows) + 1)):
+                raise ValueError(f"{path}: journal lines are not numbered 1..{len(self.rows)}")
+        except BaseException:
+            self.release()
+            raise
+
+    def release(self) -> None:
+        """Give up the journal's lock."""
+        if self._lockfile is not None:
+            fcntl.flock(self._lockfile.fileno(), fcntl.LOCK_UN)
+            self._lockfile.close()
+            self._lockfile = None
+
+    def __enter__(self) -> Ledger:
+        return self
+
+    def __exit__(self, *exc: object) -> None:
+        self.release()
+
+    def breaches(self) -> list[int]:
+        """The holds whose call cost more than they held."""
+        held = {r["line"]: r["amount"] for r in self.rows if r["event"] == "hold"}
+        return [r["of"] for r in self.rows if r["event"] == "close" and r["charged"] > held[r["of"]]]
 
     def charges(self) -> dict[int, float]:
         """Each hold at its close's charge, or whole when it never closed (the worst case)."""
@@ -297,19 +402,29 @@ class Ledger:
     def _append(self, row: dict[str, Any]) -> int:
         row = {"line": len(self.rows) + 1, **row}
         if self.path is not None:
-            self.path.parent.mkdir(parents=True, exist_ok=True)
-            with self.path.open("a") as f:
+            with self.path.open("a") as f:  # on disk before the call it records is sent
                 f.write(json.dumps(row, sort_keys=True) + "\n")
+                f.flush()
+                os.fsync(f.fileno())
         self.rows.append(row)
         return row["line"]
 
     def hold(self, run: str, amount: float, **info: Any) -> int:
+        if not _dollars(amount):
+            raise ValueError(f"a hold must be a finite number of dollars above 0, not {amount!r}")
         with self.lock:
+            breached = self.breaches()
+            if breached:
+                raise HoldBreach(f"line {breached[0]}: a call cost more than its hold; no call is sent until someone looks")
             if self.committed() + amount > self.cap:
                 raise CapReached(f"a hold of ${amount:.4f} would pass the ${self.cap:.2f} cap; ${self.committed():.4f} is committed")
             return self._append({"event": "hold", "run": run, "amount": amount, **info})
 
     def close(self, line: int, charged: float, **info: Any) -> None:
+        """Close a hold at what the call cost. A charge above the hold is journaled as it is, never clamped, and
+        then raised: every later hold is refused."""
+        if not (_dollars(charged) or charged == 0):
+            raise ValueError(f"a charge must be a finite number of dollars, not {charged!r}")
         with self.lock:
             hold = self.rows[line - 1]
             if hold["event"] != "hold" or any(r["event"] == "close" and r["of"] == line for r in self.rows):
@@ -439,8 +554,23 @@ def save(root: Path, run: str, inst: Instance, variant: str, outcome: Outcome, l
         "requests": sum(r["event"] == "hold" and r["run"] == run for r in ledger.rows),  # every attempt, retries included
         "cost_usd": ledger.run_cost(run),
     }
+    # Both written whole or not at all, the transcript last: it is what marks the run as done.
+    harness.write_atomic(root / f"{run}.messages.json", json.dumps([_plain(m) for m in outcome.messages], indent=1) + "\n")
     harness.write_transcript(root / f"{run}.jsonl", header, outcome.log)
-    (root / f"{run}.messages.json").write_text(json.dumps([_plain(m) for m in outcome.messages], indent=1) + "\n")
+
+
+def set_aside(root: Path, run: str) -> None:
+    """Move an unfinished run's files out of the way of its next attempt, numbered, so it stays counted."""
+    path = root / f"{run}.jsonl"
+    if not path.exists():
+        return
+    folder = path.parent / "unfinished"
+    folder.mkdir(exist_ok=True)
+    k = 1 + len(list(folder.glob(f"{path.stem}-*.jsonl")))
+    os.replace(path, folder / f"{path.stem}-{k}.jsonl")
+    messages = root / f"{run}.messages.json"
+    if messages.exists():
+        os.replace(messages, folder / f"{path.stem}-{k}.messages.json")
 
 
 def plan(cases: list[Instance], stage: str) -> list[tuple[str, Instance, str]]:
@@ -455,21 +585,37 @@ def plan(cases: list[Instance], stage: str) -> list[tuple[str, Instance, str]]:
     return runs
 
 
-def pilot_cost(ledger: Ledger) -> float | None:
-    """The costliest pilot run, or None before the pilot has finished."""
-    runs = {r["run"] for r in ledger.rows if r["event"] == "hold" and r["run"].startswith("pilot/")}
-    return max(ledger.run_cost(run) for run in runs) if len(runs) == 2 * len(PILOT) else None
+def pilot_cost(ledger: Ledger, root: Path) -> tuple[float | None, str]:
+    """The costliest pilot run's cost, or None and what is missing. It counts only once all four pilot runs have
+    finished, each with a graded ending and every call it made charged from its response's usage."""
+    costs, missing = [], []
+    for run, _, _ in plan(harness.load_cases(), "pilot"):
+        path = root / f"{run}.jsonl"
+        ending = harness.read_transcript(path)[0]["ending"] if path.exists() else None
+        holds = [r for r in ledger.rows if r["event"] == "hold" and r["run"] == run]
+        reasons = [r.get("reason") for r in ledger.rows if r["event"] == "close" and r["run"] == run]
+        if ending is None:
+            missing.append(f"{run} has no transcript")
+        elif ending not in GRADED_ENDINGS:
+            missing.append(f"{run} ended {ending}")
+        elif not holds or len(reasons) != len(holds) or set(reasons) != {"usage"}:
+            missing.append(f"{run} made a call whose cost is not its response's usage")
+        else:
+            costs.append(ledger.run_cost(run))
+    return (None, "; ".join(missing)) if missing else (max(costs), "")
 
 
-def fits(ledger: Ledger, runs_left: int) -> tuple[bool, str]:
-    per_run, left = pilot_cost(ledger), ledger.cap - ledger.committed()
+def fits(ledger: Ledger, runs_left: int, root: Path) -> tuple[bool, str]:
+    per_run, why = pilot_cost(ledger, root)
     if per_run is None:
-        return False, "no complete pilot in the journal: run the pilot first"
+        return False, f"the pilot is not complete ({why}): finish it, or decide by a dated amendment"
+    left = ledger.cap - ledger.committed()
     need = per_run * runs_left
     return need <= left, f"{runs_left} runs at the pilot's costliest ${per_run:.4f} need ${need:.2f}; ${left:.2f} of the cap is left"
 
 
 def finished(root: Path, run: str) -> bool:
+    """Whether the run has a transcript with an ending other than unfinished. A torn one raises TornRecord."""
     path = root / f"{run}.jsonl"
     return path.exists() and harness.read_transcript(path)[0]["ending"] != "unfinished"
 
@@ -477,19 +623,29 @@ def finished(root: Path, run: str) -> bool:
 def run_stage(
     stage: str, cap: float, client: anthropic.Anthropic, root: Path = RUNS, sleep: Callable[[float], None] = time.sleep
 ) -> list[str]:
+    """Run the stage's runs that have not finished, in order, holding the journal's lock throughout. The stage stops
+    at the first run that ends unfinished: what stopped it (the cap, an overrun, the boundary, the network, the
+    tool code) needs a look before anything more is spent. A complete pilot renders every report into PILOT.md."""
     cases = harness.load_cases()
-    ledger = Ledger(root / "journal.jsonl", cap)
-    todo = [p for p in plan(cases, stage) if not finished(root, p[0])]
-    if stage == "main":
-        ok, why = fits(ledger, len(todo))
-        if not ok:
-            return [f"main runs not started: {why}"]
-    lines = []
-    for run, inst, variant in todo:
-        outcome = run_one(client, inst, variant, run, ledger, sleep)
-        save(root, run, inst, variant, outcome, ledger)
-        lines.append(f"{run}: {outcome.ending}{'' if outcome.error is None else ' (' + outcome.error + ')'}, {outcome.turns} turns")
-    return [*lines, f"committed ${ledger.committed():.4f} of the ${cap:.2f} cap"]
+    with Ledger(root / "journal.jsonl", cap) as ledger:
+        todo = [p for p in plan(cases, stage) if not finished(root, p[0])]
+        if stage == "main":
+            ok, why = fits(ledger, len(todo), root)
+            if not ok:
+                return [f"main runs not started: {why}"]
+        lines = []
+        for run, inst, variant in todo:
+            set_aside(root, run)
+            outcome = run_one(client, inst, variant, run, ledger, sleep)
+            save(root, run, inst, variant, outcome, ledger)
+            lines.append(f"{run}: {outcome.ending}{'' if outcome.error is None else ' (' + outcome.error + ')'}, {outcome.turns} turns")
+            if outcome.ending == "unfinished":
+                lines.append(f"{stage} stopped at its first unfinished run: look at the cause, then run the stage again to resume")
+                break
+        if stage == "pilot" and all(finished(root, run) for run, _, _ in plan(cases, "pilot")):
+            harness.write_atomic(root / "PILOT.md", "\n".join(["# Pilot", "", *prereg.stage_report(root, "pilot")]) + "\n")
+            lines.append(f"pilot complete: every report rendered from its transcripts in {root / 'PILOT.md'}")
+        return [*lines, f"committed ${ledger.committed():.4f} of the ${cap:.2f} cap"]
 
 
 # --- the $0 replay -------------------------------------------------------------------------------------------
@@ -535,7 +691,7 @@ def replay_one(cases: dict[str, Instance], path: Path) -> dict[str, Any]:
     header, log = harness.read_transcript(path)
     fake = ScriptedModel([(r["tool"], r["args"]) for r in log])
     client = make_client(httpx2.MockTransport(fake), api_key="replay")  # an explicit key: no credential lookup
-    ledger = Ledger(None, math.inf)
+    ledger = Ledger(None, REPLAY_CAP)
     inst = cases[header["instance"]]
     outcome = run_one(client, inst, header["variant"], "replay", ledger, sleep=lambda _: None)
     return {
@@ -592,7 +748,11 @@ def main(argv: list[str] | None = None) -> int:
         print("\n".join(replay_table(results)))
         print("\n".join(problems) if problems else f"all {len(results)} runs reproduced; the turn limit is {TURN_LIMIT}")
         return 1 if problems else 0
-    client = make_client()
+    try:
+        client = make_client()
+    except CredentialsRefused as exc:
+        print(exc)
+        return 2
     if args.command == "preflight":
         model = client.models.retrieve(MODEL)
         params = request([{"role": "user", "content": TASK}])
@@ -601,8 +761,13 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.cap is None:
         parser.error("pilot and main need --cap")
-    print("\n".join(run_stage(args.command, args.cap, client)))
-    return 0
+    try:
+        lines = run_stage(args.command, args.cap, client)
+    except (Busy, TornRecord, ValueError) as exc:  # a second runner, a torn record, a cap that is not a number
+        print(f"{args.command} not run: {exc}")
+        return 2
+    print("\n".join(lines))
+    return 1 if any(line.startswith(("main runs not started", f"{args.command} stopped")) for line in lines) else 0
 
 
 if __name__ == "__main__":

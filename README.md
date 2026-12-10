@@ -87,13 +87,19 @@ The oracle is checked before it judges anything ([VALIDATION.md](VALIDATION.md),
   line, then each tool call as the tool returned it), regrades them offline, and replays every logged call.
 - **The paid runner** (`runner.py`, never run) compares one model with itself: `claude-opus-5-5`, adaptive
   thinking, effort fixed at medium, the same instructions, tools, budget and turn limit in both arms; only the tool
-  variant differs. A boundary transport lets out only the four API routes the run needs. Each call holds its worst
-  case under a total cap before it is sent, so no run can overshoot; a run the cap stops is recorded as unfinished,
-  never as a model failure. A complete response is the model's output: a tool input that is not a JSON object is
-  answered in the conversation with an error result and counts as a turn. Only a transport failure, where no
-  complete response came back, is tried again, and every attempt is held, journaled and counted. Errors are named by
-  their cause chain, so a refused login renewal is not mistaken for a failed model call. A four-run pilot measures
-  the cost of a run before the main runs.
+  variant differs. A boundary transport lets out only the four API routes the run needs, over HTTPS on port 443,
+  and a login's token renewal passes the same boundary. Each call holds an estimate of its worst case under a total
+  cap before it is sent: the input that `count_tokens` reports plus a 10% margin, and every output token
+  `max_tokens` allows. `count_tokens` is itself an estimate, so the hold is not a proven bound and the cap is not a
+  hard one: a call that costs more than its hold is recorded at its full cost, and no call is sent after it. A run
+  the cap stops is recorded as unfinished, never as a model failure. A complete response is the model's output: a
+  tool input that is not a JSON object is answered in the conversation with an error result and counts as a turn.
+  Only a transport failure, where no complete response came back, is tried again, and every attempt is held,
+  journaled and counted. Errors are named by their cause chain, so a refused login renewal is not mistaken for a
+  failed model call. One runner at a time: a stage locks its journal, transcripts are written whole by a rename,
+  and a torn record stops a resume. A four-run pilot measures the cost of a run; the main runs start only once all
+  four pilot runs have a graded ending and a cost from their usage, and every report has been rendered from the
+  pilot's transcripts.
 - **Pre-registration** ([prereg/criteria.json](prereg/criteria.json), frozen with every module in
   [prereg/FREEZE.json](prereg/FREEZE.json)): an arm's score on an instance is the number of its two runs that pass;
   an exact two-sided sign test over the instances where the arms differ decides any claim. Simulated on equal arms,
@@ -104,13 +110,17 @@ The oracle is checked before it judges anything ([VALIDATION.md](VALIDATION.md),
 
 ```bash
 python -m engevals.runner preflight            # free calls only: the model exists, the first request's size
-python -m engevals.runner pilot --cap DOLLARS  # spends: four runs, to measure the cost of one
+python -m engevals.runner pilot --cap DOLLARS  # spends: four runs, to measure the cost of one; writes runs/PILOT.md
 python -m engevals.runner main --cap DOLLARS   # spends: 160 runs, only if the pilot's costliest run fits
 python -m engevals.prereg findings             # FINDINGS.md: raw counts and the pre-registered test
 ```
 
-The cap is the total that the journal in `runs/` may commit, the pilot included. Credentials come from
-`ant auth login` or `ANTHROPIC_API_KEY`. Prices in `runner.py` were current on 2026-12-10; check them first.
+The cap is the total that the journal in `runs/` may commit, the pilot included; it limits estimated holds, so
+it is not a hard cap. `runs/PILOT.md` renders every report from the pilot's transcripts, both arms the same way
+(`python -m engevals.prereg pilot` renders it again). The pilot is not part of the comparison, and a defect it shows
+is fixed and re-frozen, dated, before the main runs. A stage stops at its first unfinished run; running it again
+resumes. Credentials come from `ant auth login` or `ANTHROPIC_API_KEY`. Prices in `runner.py` were current on
+2026-12-10; check them first.
 
 ## Limits
 
