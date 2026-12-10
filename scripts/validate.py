@@ -36,8 +36,7 @@ def space_study() -> list[tuple[str, float, float, float, list[float]]]:
     for theta, r, bi, pulse in [(0.5, 1.0, 0.0, 0.0), (0.5, 0.9, 0.3, 0.03), (0.0, 0.4, 0.0, 0.0), (1.0, 1.0, 0.1, 0.0)]:
         exact = s.rear_face(SAMPLE_FO, bi, pulse)
         errs = [
-            float(np.abs(nm.run(n, r / n**2, 0.5 + 1e-12, bi, pulse, theta).sample(SAMPLE_FO) - exact).max())
-            for n in (20, 40, 80, 160)
+            float(np.abs(nm.run(n, r / n**2, 0.5 + 1e-12, bi, pulse, theta).sample(SAMPLE_FO) - exact).max()) for n in (20, 40, 80, 160)
         ]
         rows.append((SCHEMES[theta], r, bi, pulse, errs))
     return rows
@@ -55,7 +54,7 @@ def time_study() -> list[tuple[str, list[float]]]:
         ("backward Euler", 1.0, False),
     ]
     for label, theta, rann in cases:
-        vals =[nm.run(200, k, 0.4 + 1e-12, 0.1, 0.0, theta, rann).sample(sample) for k in STEPS]
+        vals = [nm.run(200, k, 0.4 + 1e-12, 0.1, 0.0, theta, rann).sample(sample) for k in STEPS]
         rows.append((label, [float(np.abs(vals[i] - vals[i + 1]).max()) for i in range(len(vals) - 1)]))
     return rows
 

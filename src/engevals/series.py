@@ -42,6 +42,7 @@ def find_root(f: Callable[[float], float], lo: float, hi: float, xtol: float = 1
     """Brent's method on a bracket [lo, hi] (scipy.optimize.brentq, typed)."""
     return float(_brentq(f, lo, hi, xtol=xtol, rtol=rtol))
 
+
 #: Each eigenvalue is bisected 60 times inside its own interval (j pi, (j + 1) pi), which leaves
 #: it within pi * 2**-60 (~3e-18) or a few units in the last place; tests hold it to this bound.
 EIGEN_XTOL = 1e-12

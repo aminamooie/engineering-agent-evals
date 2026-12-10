@@ -21,6 +21,7 @@ from . import series
 FloatArray = npt.NDArray[np.float64]
 CHI2_1_95 = 3.841458820694124
 BI_MAX = 20.0
+BI_FLOOR = 1e-9  # a fitted Bi below this is on its lower bound
 
 
 @dataclass(frozen=True)
@@ -71,8 +72,16 @@ def fit(t: FloatArray, y: FloatArray, thickness_m: float, model: str, pulse_s: f
 
         x0, lo, hi = [math.log(alpha0), 0.05, amp0], [-math.inf, 0.0, 0.0], [math.inf, BI_MAX, math.inf]
         names = ("alpha", "bi", "amplitude")
-    sol = least_squares(resid, x0, bounds=(lo, hi), x_scale="jac", ftol=1e-14, xtol=1e-14, gtol=1e-14)
-    x = sol.x
+    tight = {"x_scale": "jac", "ftol": 1e-14, "xtol": 1e-14, "gtol": 1e-14}
+    x = least_squares(resid, x0, bounds=(lo, hi), **tight).x
+    if model == "heat_loss" and x[1] < BI_FLOOR:
+        # Bi on its bound. Where the optimizer stops along the bound is rounding noise, and it differs
+        # between runs when the BLAS is not bit-reproducible, so solve the rest with Bi = 0 exactly.
+        def resid0(z: FloatArray) -> FloatArray:
+            return _model(t, math.exp(z[0]), 0.0, z[1], thickness_m, pulse_s) - y
+
+        sub = least_squares(resid0, [x[0], x[2]], bounds=([-math.inf, 0.0], [math.inf, math.inf]), **tight).x
+        x = np.array([sub[0], 0.0, sub[1]])
     r = resid(x)
     dof = max(1, t.size - x.size)
     s2 = float(r @ r) / dof

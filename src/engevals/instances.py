@@ -277,8 +277,7 @@ def _specialise(inst: Instance, k: int) -> Instance:
             return replace(inst, record=replace(rec, thickness=wrong), revision=Revision(rec.thickness, None, notice))
         wrong_pulse = round_sig(rec.pulse / 10.0, 3)
         notice = (
-            f"Correction from the lab: the laser log shows the pulse lasted {rec.pulse} ms, not {wrong_pulse} ms. "
-            "The record now shows it."
+            f"Correction from the lab: the laser log shows the pulse lasted {rec.pulse} ms, not {wrong_pulse} ms. The record now shows it."
         )
         return replace(inst, record=replace(rec, pulse=wrong_pulse), revision=Revision(None, rec.pulse, notice))
     if family == "tool_unavailable":

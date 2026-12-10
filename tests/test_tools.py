@@ -3,9 +3,10 @@ from __future__ import annotations
 import json
 from typing import Any
 
+import numpy as np
 import pytest
 
-from engevals import numerics, series
+from engevals import fitting, numerics, series
 from engevals.instances import Revision
 from engevals.tools import MAX_OUTPUT_CHARS, PLAIN, SELF_REPORTING, ToolEnv, bound, tool_specs
 
@@ -73,6 +74,18 @@ def test_fits_recover_the_truth_and_a_wrong_time_unit_scales_alpha() -> None:
     bad = env.call("fit_adiabatic", {"thickness_m": 2.0e-3, "time_unit_s": 1.0})
     assert good["alpha_m2_s"] == pytest.approx(1.0e-5, rel=2e-3)
     assert bad["alpha_m2_s"] == pytest.approx(good["alpha_m2_s"] / 1000.0, rel=1e-3)
+
+
+def test_a_heat_loss_fit_on_loss_free_data_pins_bi_to_its_bound() -> None:
+    # Where an optimizer stops along an active bound is rounding noise, and it differed between runs
+    # here (the BLAS is not bit-reproducible); the fit pins Bi to 0, so the same data give the same fit.
+    t = np.linspace(0.02, 2.0, 100)
+    y = series.rise(t, 1e-5, 2e-3, 0.0, 0.0, 1.0) + np.random.default_rng(0).normal(0.0, 0.01, t.size)
+    fits = [fitting.fit(t, y, 2e-3, "heat_loss") for _ in range(3)]
+    assert all(f.bi == 0.0 for f in fits)
+    for f in fits[1:]:
+        assert (f.alpha, f.alpha_se, f.bi_se) == pytest.approx((fits[0].alpha, fits[0].alpha_se, fits[0].bi_se), rel=1e-9)
+    assert fits[0].alpha == pytest.approx(fitting.fit(t, y, 2e-3, "adiabatic").alpha, rel=1e-8)
 
 
 def test_simulators_report_half_rise_and_self_reports_match_the_oracle() -> None:
