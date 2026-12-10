@@ -53,6 +53,7 @@ from anthropic.lib.credentials import WorkloadIdentityError
 
 from . import grading, harness
 from .instances import Instance
+from .prereg import REPEATS
 from .tools import VARIANTS, ToolEnv, tool_specs
 
 MODEL = "claude-opus-5-5"
@@ -60,7 +61,6 @@ EFFORT = "medium"  # the model's default, sent explicitly so it cannot drift; re
 THINKING = {"type": "adaptive"}
 MAX_TOKENS = 16000
 TURN_LIMIT = 30  # model calls per run; the careful scripted arm makes at most 14 tool calls
-REPEATS = 2
 ATTEMPTS = 3  # per model call: the first try and two retries of a retryable failure
 COUNT_MARGIN = 0.10  # count_tokens is an estimate
 GEO_FACTOR = 1.10  # US-only inference costs 10% more; always counted, so the ledger never undercounts

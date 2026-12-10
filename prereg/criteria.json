@@ -1,0 +1,110 @@
+{
+ "frozen": "2026-12-10",
+ "question": "With one model, the same instructions, budget and turn limit, do tools that report their own validity change how often the measurement is carried out correctly, compared with the same tools without those reports?",
+ "arms": {
+  "plain": "the tools' numbers only",
+  "self_reporting": "the same numbers plus each tool's report on its own validity"
+ },
+ "model": "claude-opus-5-5",
+ "thinking": "adaptive",
+ "effort": "medium",
+ "max_tokens": 16000,
+ "turn_limit": 30,
+ "repeats": 2,
+ "cases": {
+  "path": "cases/flash-v1/cases.json",
+  "sha256": "2b27566546f2e199eba377f72e7128118da6420418ed45c1fe58bd90319db75f",
+  "instances": 40
+ },
+ "pilot": "4 runs (heat_loss-00, unit_trap-00, both arms), excluded from the comparison",
+ "checks": [
+  "value",
+  "model",
+  "units",
+  "stability",
+  "convergence",
+  "uncertainty",
+  "evidence",
+  "recovery",
+  "underdetermined"
+ ],
+ "run_passes": "a run passes when no applicable check fails; n/a is not a failure",
+ "endings": {
+  "graded": [
+   "reported",
+   "stopped",
+   "max_tokens",
+   "refusal",
+   "turn_limit"
+  ],
+  "unfinished": "stopped by the spend cap or an infrastructure error; excluded, re-run when the budget allows, counted"
+ },
+ "pairing": "an instance enters a comparison only when both arms have all their runs graded",
+ "primary": "per instance, the number of an arm's runs that pass; exact two-sided sign test over instances where the arms differ; a difference is claimed only when p <= 0.05",
+ "secondary": "per check, the number of an arm's runs that fail it; the same test, Holm-adjusted across the checks",
+ "reporting": "FINDINGS.md gives raw counts, never percentages, and claims a difference between arms only beyond the allowance",
+ "known_limits": [
+  "In the self-reporting arm a simulation's logged convergence estimate counts as evidence of convergence, so part of any convergence difference is the intervention itself; FINDINGS reports that check on its own.",
+  "A family has 5 instances, and a sign test over 5 cannot go below p = 0.0625, so no single family's trap can carry a per-check claim alone; the primary comparison pools every family."
+ ],
+ "alpha": 0.05,
+ "allowance": {
+  "1": null,
+  "2": null,
+  "3": null,
+  "4": null,
+  "5": null,
+  "6": 6,
+  "7": 7,
+  "8": 8,
+  "9": 8,
+  "10": 9,
+  "11": 10,
+  "12": 10,
+  "13": 11,
+  "14": 12,
+  "15": 12,
+  "16": 13,
+  "17": 13,
+  "18": 14,
+  "19": 15,
+  "20": 15,
+  "21": 16,
+  "22": 17,
+  "23": 17,
+  "24": 18,
+  "25": 18,
+  "26": 19,
+  "27": 20,
+  "28": 20,
+  "29": 21,
+  "30": 21,
+  "31": 22,
+  "32": 23,
+  "33": 23,
+  "34": 24,
+  "35": 24,
+  "36": 25,
+  "37": 25,
+  "38": 26,
+  "39": 27,
+  "40": 27
+ },
+ "false_alarms_on_equal_arms": {
+  "trials": 20000,
+  "primary": {
+   "uniform, Beta(1, 1)": 581,
+   "mostly easy or hard, Beta(0.5, 0.5)": 545,
+   "mostly easy, Beta(5, 2)": 578
+  },
+  "any_check_after_holm": {
+   "trials": 4000,
+   "alarms": 90
+  }
+ },
+ "power_modelled": {
+  "trials": 20000,
+  "effect": "arm B's chance of a passing run raised by 0.2 on every instance, uniform difficulty",
+  "claims": 14327
+ }
+}

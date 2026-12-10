@@ -1,0 +1,75 @@
+from __future__ import annotations
+
+import json
+from collections import Counter
+from pathlib import Path
+
+import pytest
+
+from engevals import grading, harness, prereg
+from engevals.tools import VARIANTS
+
+
+def test_the_sign_test_is_exact_and_symmetric() -> None:
+    assert prereg.sign_test(0, 0) == 1.0 and prereg.sign_test(3, 3) == 1.0
+    assert prereg.sign_test(5, 0) == prereg.sign_test(0, 5) == pytest.approx(2 / 32)
+    assert prereg.sign_test(9, 1) == pytest.approx(2 * 11 / 1024)
+
+
+def test_the_allowance_is_the_fewest_wins_the_test_accepts() -> None:
+    assert [prereg.allowance(n) for n in (5, 6, 10, 40)] == [None, 6, 9, 27]
+    for n in range(6, 41):
+        k = prereg.allowance(n)
+        assert k is not None and prereg.sign_test(k, n - k) <= prereg.ALPHA < prereg.sign_test(k - 1, n - k + 1)
+
+
+def test_holm_adjusts_step_down() -> None:
+    assert prereg.holm({"a": 0.01, "b": 0.04, "c": 0.03}) == pytest.approx({"a": 0.03, "b": 0.06, "c": 0.06})
+
+
+def test_on_equal_arms_the_rule_keeps_its_false_alarm_rate_and_still_sees_an_effect() -> None:
+    trials = 4000
+    for a, b in prereg.DIFFICULTY.values():
+        assert prereg.simulate(a, b, trials=trials, seed=11) <= trials * prereg.ALPHA
+    assert prereg.simulate(1.0, 1.0, effect=0.2, trials=2000, seed=12) > 2000 // 2
+
+
+def test_compare_pairs_by_instance_and_leaves_out_an_unpaired_one() -> None:
+    ok = {c: {"result": grading.PASS, "why": ""} for c in grading.CHECKS}
+    bad = {**ok, "value": {"result": grading.FAIL, "why": ""}}
+    grades = {"A": {f"i{k}": [bad, bad] for k in range(8)}, "B": {f"i{k}": [ok, ok] for k in range(7)}}
+    result = prereg.compare(grades, "A", "B")
+    assert (result["paired"], result["wins"], result["losses"]) == (7, 7, 0) and result["p"] == pytest.approx(2 / 128)
+    assert result["per_check"]["value"] == (7, 0) and result["per_check"]["units"] == (0, 0)
+    lines = prereg.render("t", "n", grades, {"A": Counter(reported=16), "B": Counter(reported=14)}, "A", "B")
+    assert any("Verdict: B is ahead beyond the allowance" in line for line in lines)
+
+
+def test_an_instance_with_an_unfinished_run_is_counted_but_not_compared(tmp_path: Path) -> None:
+    for iid in ("adiabatic-00", "adiabatic-01"):
+        _, log = harness.read_transcript(harness.transcript_path("careful", "plain", iid))
+        for variant in VARIANTS:
+            for r in range(prereg.REPEATS):
+                ending = "unfinished" if (iid, variant, r) == ("adiabatic-00", "self_reporting", 1) else "reported"
+                header = {"variant": variant, "instance": iid, "ending": ending}
+                harness.write_transcript(tmp_path / "main" / variant / f"{iid}-r{r}.jsonl", header, log)
+    grades, endings = prereg.paid_grades(tmp_path)
+    assert {v: sorted(g) for v, g in grades.items()} == {"plain": ["adiabatic-01"], "self_reporting": ["adiabatic-01"]}
+    assert endings["self_reporting"] == Counter(reported=3, unfinished=1)
+
+
+def test_the_dry_run_claims_only_where_the_scripts_differ() -> None:
+    verdicts = [line.split("Verdict: ")[1] for line in prereg.dryrun().splitlines() if "Verdict: " in line]
+    no = "no difference beyond the allowance."
+    assert verdicts == [no, no, "careful plain is ahead beyond the allowance."]
+
+
+def test_the_frozen_criteria_hold_the_rule_and_its_false_alarm_rate_on_equal_arms() -> None:
+    frozen = json.loads(prereg.CRITERIA.read_text())
+    assert (frozen["alpha"], frozen["repeats"], frozen["allowance"]["40"]) == (prereg.ALPHA, prereg.REPEATS, 27)
+    alarms = frozen["false_alarms_on_equal_arms"]
+    assert all(n <= alarms["trials"] * prereg.ALPHA for n in alarms["primary"].values())
+
+
+def test_every_frozen_file_matches_and_the_dry_run_renders_the_same() -> None:
+    assert prereg.check() == []
