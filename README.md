@@ -17,6 +17,7 @@ Python 3.11 or later.
 python3 -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev,paid]"
 pytest                                # 123 tests, about a minute
+python -m engevals.harness arms       # run both scripted arms on every instance; rewrites transcripts/
 python -m engevals.harness regrade    # grade every committed transcript again from its tool log
 python -m engevals.prereg dryrun      # every pre-registered report, rendered from the scripted arms
 python -m engevals.runner replay      # the paid runner, driven by the scripted transcripts on a fake API, $0
@@ -24,7 +25,9 @@ python scripts/validate.py --check    # recompute VALIDATION.md and fail if a nu
 ```
 
 The `paid` extra installs the Anthropic SDK, which the runner's tests need. After the install nothing in the quick
-start reaches the network, and the test suite fails any test that tries.
+start reaches the network, and the test suite fails any test that tries. `harness arms` can rewrite the last digits
+of a few numbers, even on the machine that wrote them (one transcript of 160 did so on a rerun); `harness replay`
+checks the committed transcripts within the tolerance described under Limits.
 
 ## What is validated
 
@@ -105,10 +108,10 @@ The cap is the total that the journal in `runs/` may commit, the pilot included.
 - CI (ruff, pyright, pytest, offline regrading, replay and the freeze check on Python 3.11 to 3.13) is written but
   has not run: the repository has no remote yet. Its steps pass locally under Python 3.14 with Apple's Accelerate
   and under Python 3.11 with both Accelerate and OpenBLAS; Linux is untested.
-- Floating point differs between platforms and library versions, and a fit stops a little elsewhere on each, so a
-  replay accepts a difference of 2e-4 of a number's scale (its size; a list's largest entry; one, for a
-  dimensionless statistic). On another platform a residual within rounding of zero could change sign and move
-  the runs statistic, which a replay would report.
+- Floating point differs between platforms and library versions, and even between runs with Apple's Accelerate,
+  and a fit stops a little elsewhere each time. So a replay accepts a difference of 2e-4 of a number's scale: its
+  size; a list's largest entry; one, for a dimensionless statistic. A residual within rounding of zero could still
+  change sign and move the runs statistic, which a replay would report.
 - Every synthetic measurement comes from the same series the oracle trusts, so the study cannot catch an error the
   series and the finite-difference reference share. The physics is one-dimensional with constant properties.
 - 40 instances is small. A family has 5, and a sign test over 5 cannot reach p = 0.05, so no single trap can carry
