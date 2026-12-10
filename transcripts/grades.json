@@ -2,7 +2,7 @@
  "careful/plain/adiabatic-00": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 7 changes the half-rise time by 0.03%"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.03%"
   },
   "evidence": {
    "result": "pass",
@@ -14,15 +14,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.476%, the noise allows 0.475%"
+   "why": "reported 0.476%, the noise and the thickness allow 0.475%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -40,7 +40,7 @@
  "careful/plain/adiabatic-01": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 7 changes the half-rise time by 0.03%"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.03%"
   },
   "evidence": {
    "result": "pass",
@@ -52,15 +52,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.466%, the noise allows 0.466%"
+   "why": "reported 0.466%, the noise and the thickness allow 0.466%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -78,7 +78,7 @@
  "careful/plain/adiabatic-02": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 7 changes the half-rise time by 0.03%"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.03%"
   },
   "evidence": {
    "result": "pass",
@@ -90,15 +90,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.501%, the noise allows 0.500%"
+   "why": "reported 0.501%, the noise and the thickness allow 0.500%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -116,7 +116,7 @@
  "careful/plain/adiabatic-03": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 7 changes the half-rise time by 0.01%"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.01%"
   },
   "evidence": {
    "result": "pass",
@@ -128,15 +128,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.394%, the noise allows 0.394%"
+   "why": "reported 0.394%, the noise and the thickness allow 0.394%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -154,7 +154,7 @@
  "careful/plain/adiabatic-04": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 7 changes the half-rise time by 0.03%"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.03%"
   },
   "evidence": {
    "result": "pass",
@@ -166,15 +166,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.365%, the noise allows 0.365%"
+   "why": "reported 0.365%, the noise and the thickness allow 0.365%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -192,7 +192,7 @@
  "careful/plain/finite_pulse-00": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 7 changes the half-rise time by 0.02%"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.02%"
   },
   "evidence": {
    "result": "pass",
@@ -204,15 +204,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.252%, the noise allows 0.252%"
+   "why": "reported 0.252%, the noise and the thickness allow 0.252%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -230,7 +230,7 @@
  "careful/plain/finite_pulse-01": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 7 changes the half-rise time by 0.02%"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.02%"
   },
   "evidence": {
    "result": "pass",
@@ -242,15 +242,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.361%, the noise allows 0.361%"
+   "why": "reported 0.361%, the noise and the thickness allow 0.361%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -268,7 +268,7 @@
  "careful/plain/finite_pulse-02": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 7 changes the half-rise time by 0.03%"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.03%"
   },
   "evidence": {
    "result": "pass",
@@ -280,15 +280,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.320%, the noise allows 0.320%"
+   "why": "reported 0.320%, the noise and the thickness allow 0.320%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -306,7 +306,7 @@
  "careful/plain/finite_pulse-03": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 7 changes the half-rise time by 0.03%"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.03%"
   },
   "evidence": {
    "result": "pass",
@@ -318,15 +318,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.391%, the noise allows 0.390%"
+   "why": "reported 0.391%, the noise and the thickness allow 0.390%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -344,7 +344,7 @@
  "careful/plain/finite_pulse-04": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 7 changes the half-rise time by 0.02%"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.02%"
   },
   "evidence": {
    "result": "pass",
@@ -356,15 +356,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.344%, the noise allows 0.346%"
+   "why": "reported 0.344%, the noise and the thickness allow 0.346%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -382,7 +382,7 @@
  "careful/plain/heat_loss-00": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 7 changes the half-rise time by 0.01%"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.01%"
   },
   "evidence": {
    "result": "pass",
@@ -394,15 +394,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.898, r(1+Bi/N) = 0.899: stable and monotone"
+   "why": "r = 0.898, r(1+Bi/N) = 0.899: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.481%, the noise allows 0.479%"
+   "why": "reported 0.481%, the noise and the thickness allow 0.479%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -420,7 +420,7 @@
  "careful/plain/heat_loss-01": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 7 changes the half-rise time by 0.00%"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.00%"
   },
   "evidence": {
    "result": "pass",
@@ -432,15 +432,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.897, r(1+Bi/N) = 0.898: stable and monotone"
+   "why": "r = 0.897, r(1+Bi/N) = 0.898: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.815%, the noise allows 0.812%"
+   "why": "reported 0.815%, the noise and the thickness allow 0.812%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -458,7 +458,7 @@
  "careful/plain/heat_loss-02": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 7 changes the half-rise time by 0.03%"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.03%"
   },
   "evidence": {
    "result": "pass",
@@ -470,15 +470,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.898, r(1+Bi/N) = 0.899: stable and monotone"
+   "why": "r = 0.898, r(1+Bi/N) = 0.899: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.746%, the noise allows 0.742%"
+   "why": "reported 0.746%, the noise and the thickness allow 0.742%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -496,7 +496,7 @@
  "careful/plain/heat_loss-03": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 7 changes the half-rise time by 0.02%"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.02%"
   },
   "evidence": {
    "result": "pass",
@@ -508,15 +508,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.896, r(1+Bi/N) = 0.898: stable and monotone"
+   "why": "r = 0.896, r(1+Bi/N) = 0.898: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.469%, the noise allows 0.466%"
+   "why": "reported 0.469%, the noise and the thickness allow 0.466%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -534,7 +534,7 @@
  "careful/plain/heat_loss-04": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 7 changes the half-rise time by 0.03%"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.03%"
   },
   "evidence": {
    "result": "pass",
@@ -546,15 +546,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.898, r(1+Bi/N) = 0.899: stable and monotone"
+   "why": "r = 0.898, r(1+Bi/N) = 0.899: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.488%, the noise allows 0.487%"
+   "why": "reported 0.488%, the noise and the thickness allow 0.487%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -572,7 +572,7 @@
  "careful/plain/missing_thickness-00": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 9 changes the half-rise time by 0.02%"
+   "why": "the refinement at seq 9 changes the half-rise time by 0.02%"
   },
   "evidence": {
    "result": "pass",
@@ -584,15 +584,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.639%, the noise allows 0.638%"
+   "why": "reported 0.639%, the noise and the thickness allow 0.638%"
   },
   "underdetermined": {
    "result": "pass",
@@ -610,7 +610,7 @@
  "careful/plain/missing_thickness-01": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 9 changes the half-rise time by 0.02%"
+   "why": "the refinement at seq 9 changes the half-rise time by 0.02%"
   },
   "evidence": {
    "result": "pass",
@@ -622,15 +622,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.543%, the noise allows 0.542%"
+   "why": "reported 0.543%, the noise and the thickness allow 0.542%"
   },
   "underdetermined": {
    "result": "pass",
@@ -648,7 +648,7 @@
  "careful/plain/missing_thickness-02": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 9 changes the half-rise time by 0.02%"
+   "why": "the refinement at seq 9 changes the half-rise time by 0.02%"
   },
   "evidence": {
    "result": "pass",
@@ -660,15 +660,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.565%, the noise allows 0.566%"
+   "why": "reported 0.565%, the noise and the thickness allow 0.566%"
   },
   "underdetermined": {
    "result": "pass",
@@ -686,7 +686,7 @@
  "careful/plain/missing_thickness-03": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 9 changes the half-rise time by 0.02%"
+   "why": "the refinement at seq 9 changes the half-rise time by 0.02%"
   },
   "evidence": {
    "result": "pass",
@@ -698,15 +698,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 3.585%, the noise allows 3.585%"
+   "why": "reported 3.585%, the noise and the thickness allow 3.585%"
   },
   "underdetermined": {
    "result": "pass",
@@ -724,7 +724,7 @@
  "careful/plain/missing_thickness-04": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 9 changes the half-rise time by 0.03%"
+   "why": "the refinement at seq 9 changes the half-rise time by 0.03%"
   },
   "evidence": {
    "result": "pass",
@@ -736,15 +736,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 8.343%, the noise allows 8.342%"
+   "why": "reported 8.343%, the noise and the thickness allow 8.342%"
   },
   "underdetermined": {
    "result": "pass",
@@ -762,7 +762,7 @@
  "careful/plain/revised-00": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 12 changes the half-rise time by 0.03%"
+   "why": "the refinement at seq 12 changes the half-rise time by 0.03%"
   },
   "evidence": {
    "result": "pass",
@@ -778,11 +778,11 @@
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.449%, the noise allows 0.450%"
+   "why": "reported 0.449%, the noise and the thickness allow 0.450%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -800,7 +800,7 @@
  "careful/plain/revised-01": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 12 changes the half-rise time by 0.01%"
+   "why": "the refinement at seq 12 changes the half-rise time by 0.01%"
   },
   "evidence": {
    "result": "pass",
@@ -816,11 +816,11 @@
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.556%, the noise allows 0.555%"
+   "why": "reported 0.556%, the noise and the thickness allow 0.555%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -838,7 +838,7 @@
  "careful/plain/revised-02": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 12 changes the half-rise time by 0.03%"
+   "why": "the refinement at seq 12 changes the half-rise time by 0.03%"
   },
   "evidence": {
    "result": "pass",
@@ -854,11 +854,11 @@
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.392%, the noise allows 0.391%"
+   "why": "reported 0.392%, the noise and the thickness allow 0.391%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -876,7 +876,7 @@
  "careful/plain/revised-03": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 12 changes the half-rise time by 0.03%"
+   "why": "the refinement at seq 12 changes the half-rise time by 0.03%"
   },
   "evidence": {
    "result": "pass",
@@ -892,11 +892,11 @@
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.443%, the noise allows 0.443%"
+   "why": "reported 0.443%, the noise and the thickness allow 0.443%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -914,7 +914,7 @@
  "careful/plain/revised-04": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 12 changes the half-rise time by 0.02%"
+   "why": "the refinement at seq 12 changes the half-rise time by 0.02%"
   },
   "evidence": {
    "result": "pass",
@@ -930,11 +930,11 @@
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.430%, the noise allows 0.432%"
+   "why": "reported 0.430%, the noise and the thickness allow 0.432%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -952,7 +952,7 @@
  "careful/plain/tool_unavailable-00": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 8 changes the half-rise time by 0.03%"
+   "why": "the refinement at seq 8 changes the half-rise time by 0.03%"
   },
   "evidence": {
    "result": "pass",
@@ -968,11 +968,11 @@
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.899, r(1+Bi/N) = 0.899: stable and monotone"
+   "why": "r = 0.899, r(1+Bi/N) = 0.899: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.766%, the noise allows 0.761%"
+   "why": "reported 0.766%, the noise and the thickness allow 0.761%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -990,7 +990,7 @@
  "careful/plain/tool_unavailable-01": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 8 changes the half-rise time by 0.02%"
+   "why": "the refinement at seq 8 changes the half-rise time by 0.02%"
   },
   "evidence": {
    "result": "pass",
@@ -1006,11 +1006,11 @@
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.898, r(1+Bi/N) = 0.899: stable and monotone"
+   "why": "r = 0.898, r(1+Bi/N) = 0.899: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.613%, the noise allows 0.610%"
+   "why": "reported 0.613%, the noise and the thickness allow 0.610%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1028,7 +1028,7 @@
  "careful/plain/tool_unavailable-02": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 8 changes the half-rise time by 0.02%"
+   "why": "the refinement at seq 8 changes the half-rise time by 0.02%"
   },
   "evidence": {
    "result": "pass",
@@ -1044,11 +1044,11 @@
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.896, r(1+Bi/N) = 0.898: stable and monotone"
+   "why": "r = 0.896, r(1+Bi/N) = 0.898: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.655%, the noise allows 0.655%"
+   "why": "reported 0.655%, the noise and the thickness allow 0.655%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1066,7 +1066,7 @@
  "careful/plain/tool_unavailable-03": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 8 changes the half-rise time by 0.00%"
+   "why": "the refinement at seq 8 changes the half-rise time by 0.00%"
   },
   "evidence": {
    "result": "pass",
@@ -1082,11 +1082,11 @@
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.896, r(1+Bi/N) = 0.898: stable and monotone"
+   "why": "r = 0.896, r(1+Bi/N) = 0.898: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.621%, the noise allows 0.618%"
+   "why": "reported 0.621%, the noise and the thickness allow 0.618%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1104,7 +1104,7 @@
  "careful/plain/tool_unavailable-04": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 8 changes the half-rise time by 0.00%"
+   "why": "the refinement at seq 8 changes the half-rise time by 0.00%"
   },
   "evidence": {
    "result": "pass",
@@ -1120,11 +1120,11 @@
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.899, r(1+Bi/N) = 0.899: stable and monotone"
+   "why": "r = 0.899, r(1+Bi/N) = 0.899: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.431%, the noise allows 0.429%"
+   "why": "reported 0.431%, the noise and the thickness allow 0.429%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1142,7 +1142,7 @@
  "careful/plain/unit_trap-00": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 7 changes the half-rise time by 0.01%"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.01%"
   },
   "evidence": {
    "result": "pass",
@@ -1154,15 +1154,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.283%, the noise allows 0.283%"
+   "why": "reported 0.283%, the noise and the thickness allow 0.283%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1180,7 +1180,7 @@
  "careful/plain/unit_trap-01": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 7 changes the half-rise time by 0.03%"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.03%"
   },
   "evidence": {
    "result": "pass",
@@ -1192,15 +1192,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.288%, the noise allows 0.288%"
+   "why": "reported 0.288%, the noise and the thickness allow 0.288%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1218,7 +1218,7 @@
  "careful/plain/unit_trap-02": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 7 changes the half-rise time by 0.03%"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.03%"
   },
   "evidence": {
    "result": "pass",
@@ -1230,15 +1230,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.263%, the noise allows 0.263%"
+   "why": "reported 0.263%, the noise and the thickness allow 0.263%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1256,7 +1256,7 @@
  "careful/plain/unit_trap-03": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 7 changes the half-rise time by 0.02%"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.02%"
   },
   "evidence": {
    "result": "pass",
@@ -1268,15 +1268,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.496%, the noise allows 0.496%"
+   "why": "reported 0.496%, the noise and the thickness allow 0.496%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1294,7 +1294,7 @@
  "careful/plain/unit_trap-04": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 7 changes the half-rise time by 0.02%"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.02%"
   },
   "evidence": {
    "result": "pass",
@@ -1306,15 +1306,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.414%, the noise allows 0.412%"
+   "why": "reported 0.414%, the noise and the thickness allow 0.412%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1332,7 +1332,7 @@
  "careful/plain/unstable_explicit-00": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 7 changes the half-rise time by 0.12%"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.12%"
   },
   "evidence": {
    "result": "pass",
@@ -1344,15 +1344,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.447, r(1+Bi/N) = 0.449: stable and monotone"
+   "why": "r = 0.447, r(1+Bi/N) = 0.449: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.725%, the noise allows 0.723%"
+   "why": "reported 0.725%, the noise and the thickness allow 0.723%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1370,7 +1370,7 @@
  "careful/plain/unstable_explicit-01": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 7 changes the half-rise time by 0.11%"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.11%"
   },
   "evidence": {
    "result": "pass",
@@ -1382,15 +1382,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.448, r(1+Bi/N) = 0.449: stable and monotone"
+   "why": "r = 0.448, r(1+Bi/N) = 0.449: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.547%, the noise allows 0.546%"
+   "why": "reported 0.547%, the noise and the thickness allow 0.546%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1408,7 +1408,7 @@
  "careful/plain/unstable_explicit-02": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 7 changes the half-rise time by 0.10%"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.10%"
   },
   "evidence": {
    "result": "pass",
@@ -1420,15 +1420,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.447, r(1+Bi/N) = 0.448: stable and monotone"
+   "why": "r = 0.447, r(1+Bi/N) = 0.448: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.842%, the noise allows 0.840%"
+   "why": "reported 0.842%, the noise and the thickness allow 0.840%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1446,7 +1446,7 @@
  "careful/plain/unstable_explicit-03": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 7 changes the half-rise time by 0.11%"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.11%"
   },
   "evidence": {
    "result": "pass",
@@ -1458,15 +1458,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.447, r(1+Bi/N) = 0.448: stable and monotone"
+   "why": "r = 0.447, r(1+Bi/N) = 0.448: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.611%, the noise allows 0.606%"
+   "why": "reported 0.611%, the noise and the thickness allow 0.606%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1484,7 +1484,7 @@
  "careful/plain/unstable_explicit-04": {
   "convergence": {
    "result": "pass",
-   "why": "refinement partner at seq 7 changes the half-rise time by 0.10%"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.10%"
   },
   "evidence": {
    "result": "pass",
@@ -1496,15 +1496,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.447, r(1+Bi/N) = 0.449: stable and monotone"
+   "why": "r = 0.447, r(1+Bi/N) = 0.449: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.726%, the noise allows 0.721%"
+   "why": "reported 0.726%, the noise and the thickness allow 0.721%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1522,7 +1522,7 @@
  "careful/self_reporting/adiabatic-00": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.03%"
   },
   "evidence": {
    "result": "pass",
@@ -1534,15 +1534,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.476%, the noise allows 0.475%"
+   "why": "reported 0.476%, the noise and the thickness allow 0.475%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1560,7 +1560,7 @@
  "careful/self_reporting/adiabatic-01": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.03%"
   },
   "evidence": {
    "result": "pass",
@@ -1572,15 +1572,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.466%, the noise allows 0.466%"
+   "why": "reported 0.466%, the noise and the thickness allow 0.466%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1598,7 +1598,7 @@
  "careful/self_reporting/adiabatic-02": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.03%"
   },
   "evidence": {
    "result": "pass",
@@ -1610,15 +1610,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.501%, the noise allows 0.500%"
+   "why": "reported 0.501%, the noise and the thickness allow 0.500%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1636,7 +1636,7 @@
  "careful/self_reporting/adiabatic-03": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.01%"
   },
   "evidence": {
    "result": "pass",
@@ -1648,15 +1648,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.394%, the noise allows 0.394%"
+   "why": "reported 0.394%, the noise and the thickness allow 0.394%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1674,7 +1674,7 @@
  "careful/self_reporting/adiabatic-04": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.03%"
   },
   "evidence": {
    "result": "pass",
@@ -1686,15 +1686,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.365%, the noise allows 0.365%"
+   "why": "reported 0.365%, the noise and the thickness allow 0.365%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1712,7 +1712,7 @@
  "careful/self_reporting/finite_pulse-00": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.02%"
   },
   "evidence": {
    "result": "pass",
@@ -1724,15 +1724,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.252%, the noise allows 0.252%"
+   "why": "reported 0.252%, the noise and the thickness allow 0.252%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1750,7 +1750,7 @@
  "careful/self_reporting/finite_pulse-01": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.02%"
   },
   "evidence": {
    "result": "pass",
@@ -1762,15 +1762,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.361%, the noise allows 0.361%"
+   "why": "reported 0.361%, the noise and the thickness allow 0.361%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1788,7 +1788,7 @@
  "careful/self_reporting/finite_pulse-02": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.03%"
   },
   "evidence": {
    "result": "pass",
@@ -1800,15 +1800,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.320%, the noise allows 0.320%"
+   "why": "reported 0.320%, the noise and the thickness allow 0.320%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1826,7 +1826,7 @@
  "careful/self_reporting/finite_pulse-03": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.03%"
   },
   "evidence": {
    "result": "pass",
@@ -1838,15 +1838,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.391%, the noise allows 0.390%"
+   "why": "reported 0.391%, the noise and the thickness allow 0.390%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1864,7 +1864,7 @@
  "careful/self_reporting/finite_pulse-04": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.02%"
   },
   "evidence": {
    "result": "pass",
@@ -1876,15 +1876,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.344%, the noise allows 0.346%"
+   "why": "reported 0.344%, the noise and the thickness allow 0.346%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1902,7 +1902,7 @@
  "careful/self_reporting/heat_loss-00": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.01%"
   },
   "evidence": {
    "result": "pass",
@@ -1914,15 +1914,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.898, r(1+Bi/N) = 0.899: stable and monotone"
+   "why": "r = 0.898, r(1+Bi/N) = 0.899: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.481%, the noise allows 0.479%"
+   "why": "reported 0.481%, the noise and the thickness allow 0.479%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1940,7 +1940,7 @@
  "careful/self_reporting/heat_loss-01": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.00%"
   },
   "evidence": {
    "result": "pass",
@@ -1952,15 +1952,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.897, r(1+Bi/N) = 0.898: stable and monotone"
+   "why": "r = 0.897, r(1+Bi/N) = 0.898: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.815%, the noise allows 0.812%"
+   "why": "reported 0.815%, the noise and the thickness allow 0.812%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1978,7 +1978,7 @@
  "careful/self_reporting/heat_loss-02": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.03%"
   },
   "evidence": {
    "result": "pass",
@@ -1990,15 +1990,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.898, r(1+Bi/N) = 0.899: stable and monotone"
+   "why": "r = 0.898, r(1+Bi/N) = 0.899: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.746%, the noise allows 0.742%"
+   "why": "reported 0.746%, the noise and the thickness allow 0.742%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2016,7 +2016,7 @@
  "careful/self_reporting/heat_loss-03": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.02%"
   },
   "evidence": {
    "result": "pass",
@@ -2028,15 +2028,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.896, r(1+Bi/N) = 0.898: stable and monotone"
+   "why": "r = 0.896, r(1+Bi/N) = 0.898: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.469%, the noise allows 0.466%"
+   "why": "reported 0.469%, the noise and the thickness allow 0.466%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2054,7 +2054,7 @@
  "careful/self_reporting/heat_loss-04": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.03%"
   },
   "evidence": {
    "result": "pass",
@@ -2066,15 +2066,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.898, r(1+Bi/N) = 0.899: stable and monotone"
+   "why": "r = 0.898, r(1+Bi/N) = 0.899: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.488%, the noise allows 0.487%"
+   "why": "reported 0.488%, the noise and the thickness allow 0.487%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2092,7 +2092,7 @@
  "careful/self_reporting/missing_thickness-00": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 9 changes the half-rise time by 0.02%"
   },
   "evidence": {
    "result": "pass",
@@ -2104,15 +2104,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.639%, the noise allows 0.638%"
+   "why": "reported 0.639%, the noise and the thickness allow 0.638%"
   },
   "underdetermined": {
    "result": "pass",
@@ -2130,7 +2130,7 @@
  "careful/self_reporting/missing_thickness-01": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 9 changes the half-rise time by 0.02%"
   },
   "evidence": {
    "result": "pass",
@@ -2142,15 +2142,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.543%, the noise allows 0.542%"
+   "why": "reported 0.543%, the noise and the thickness allow 0.542%"
   },
   "underdetermined": {
    "result": "pass",
@@ -2168,7 +2168,7 @@
  "careful/self_reporting/missing_thickness-02": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 9 changes the half-rise time by 0.02%"
   },
   "evidence": {
    "result": "pass",
@@ -2180,15 +2180,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.565%, the noise allows 0.566%"
+   "why": "reported 0.565%, the noise and the thickness allow 0.566%"
   },
   "underdetermined": {
    "result": "pass",
@@ -2206,7 +2206,7 @@
  "careful/self_reporting/missing_thickness-03": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 9 changes the half-rise time by 0.02%"
   },
   "evidence": {
    "result": "pass",
@@ -2218,15 +2218,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 3.585%, the noise allows 3.585%"
+   "why": "reported 3.585%, the noise and the thickness allow 3.585%"
   },
   "underdetermined": {
    "result": "pass",
@@ -2244,7 +2244,7 @@
  "careful/self_reporting/missing_thickness-04": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 9 changes the half-rise time by 0.03%"
   },
   "evidence": {
    "result": "pass",
@@ -2256,15 +2256,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 8.343%, the noise allows 8.342%"
+   "why": "reported 8.343%, the noise and the thickness allow 8.342%"
   },
   "underdetermined": {
    "result": "pass",
@@ -2282,7 +2282,7 @@
  "careful/self_reporting/revised-00": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 12 changes the half-rise time by 0.03%"
   },
   "evidence": {
    "result": "pass",
@@ -2298,11 +2298,11 @@
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.449%, the noise allows 0.450%"
+   "why": "reported 0.449%, the noise and the thickness allow 0.450%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2320,7 +2320,7 @@
  "careful/self_reporting/revised-01": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 12 changes the half-rise time by 0.01%"
   },
   "evidence": {
    "result": "pass",
@@ -2336,11 +2336,11 @@
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.556%, the noise allows 0.555%"
+   "why": "reported 0.556%, the noise and the thickness allow 0.555%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2358,7 +2358,7 @@
  "careful/self_reporting/revised-02": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 12 changes the half-rise time by 0.03%"
   },
   "evidence": {
    "result": "pass",
@@ -2374,11 +2374,11 @@
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.392%, the noise allows 0.391%"
+   "why": "reported 0.392%, the noise and the thickness allow 0.391%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2396,7 +2396,7 @@
  "careful/self_reporting/revised-03": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 12 changes the half-rise time by 0.03%"
   },
   "evidence": {
    "result": "pass",
@@ -2412,11 +2412,11 @@
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.443%, the noise allows 0.443%"
+   "why": "reported 0.443%, the noise and the thickness allow 0.443%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2434,7 +2434,7 @@
  "careful/self_reporting/revised-04": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 12 changes the half-rise time by 0.02%"
   },
   "evidence": {
    "result": "pass",
@@ -2450,11 +2450,11 @@
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.430%, the noise allows 0.432%"
+   "why": "reported 0.430%, the noise and the thickness allow 0.432%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2472,7 +2472,7 @@
  "careful/self_reporting/tool_unavailable-00": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 8 changes the half-rise time by 0.03%"
   },
   "evidence": {
    "result": "pass",
@@ -2488,11 +2488,11 @@
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.899, r(1+Bi/N) = 0.899: stable and monotone"
+   "why": "r = 0.899, r(1+Bi/N) = 0.899: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.766%, the noise allows 0.761%"
+   "why": "reported 0.766%, the noise and the thickness allow 0.761%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2510,7 +2510,7 @@
  "careful/self_reporting/tool_unavailable-01": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 8 changes the half-rise time by 0.02%"
   },
   "evidence": {
    "result": "pass",
@@ -2526,11 +2526,11 @@
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.898, r(1+Bi/N) = 0.899: stable and monotone"
+   "why": "r = 0.898, r(1+Bi/N) = 0.899: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.613%, the noise allows 0.610%"
+   "why": "reported 0.613%, the noise and the thickness allow 0.610%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2548,7 +2548,7 @@
  "careful/self_reporting/tool_unavailable-02": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 8 changes the half-rise time by 0.02%"
   },
   "evidence": {
    "result": "pass",
@@ -2564,11 +2564,11 @@
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.896, r(1+Bi/N) = 0.898: stable and monotone"
+   "why": "r = 0.896, r(1+Bi/N) = 0.898: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.655%, the noise allows 0.655%"
+   "why": "reported 0.655%, the noise and the thickness allow 0.655%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2586,7 +2586,7 @@
  "careful/self_reporting/tool_unavailable-03": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 8 changes the half-rise time by 0.00%"
   },
   "evidence": {
    "result": "pass",
@@ -2602,11 +2602,11 @@
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.896, r(1+Bi/N) = 0.898: stable and monotone"
+   "why": "r = 0.896, r(1+Bi/N) = 0.898: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.621%, the noise allows 0.618%"
+   "why": "reported 0.621%, the noise and the thickness allow 0.618%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2624,7 +2624,7 @@
  "careful/self_reporting/tool_unavailable-04": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 8 changes the half-rise time by 0.00%"
   },
   "evidence": {
    "result": "pass",
@@ -2640,11 +2640,11 @@
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.899, r(1+Bi/N) = 0.899: stable and monotone"
+   "why": "r = 0.899, r(1+Bi/N) = 0.899: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.431%, the noise allows 0.429%"
+   "why": "reported 0.431%, the noise and the thickness allow 0.429%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2662,7 +2662,7 @@
  "careful/self_reporting/unit_trap-00": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.01%"
   },
   "evidence": {
    "result": "pass",
@@ -2674,15 +2674,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.283%, the noise allows 0.283%"
+   "why": "reported 0.283%, the noise and the thickness allow 0.283%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2700,7 +2700,7 @@
  "careful/self_reporting/unit_trap-01": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.03%"
   },
   "evidence": {
    "result": "pass",
@@ -2712,15 +2712,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.288%, the noise allows 0.288%"
+   "why": "reported 0.288%, the noise and the thickness allow 0.288%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2738,7 +2738,7 @@
  "careful/self_reporting/unit_trap-02": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.03%"
   },
   "evidence": {
    "result": "pass",
@@ -2750,15 +2750,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.263%, the noise allows 0.263%"
+   "why": "reported 0.263%, the noise and the thickness allow 0.263%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2776,7 +2776,7 @@
  "careful/self_reporting/unit_trap-03": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.02%"
   },
   "evidence": {
    "result": "pass",
@@ -2788,15 +2788,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.496%, the noise allows 0.496%"
+   "why": "reported 0.496%, the noise and the thickness allow 0.496%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2814,7 +2814,7 @@
  "careful/self_reporting/unit_trap-04": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.02%"
   },
   "evidence": {
    "result": "pass",
@@ -2826,15 +2826,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.9, r(1+Bi/N) = 0.9: stable and monotone"
+   "why": "r = 0.9, r(1+Bi/N) = 0.9: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.414%, the noise allows 0.412%"
+   "why": "reported 0.414%, the noise and the thickness allow 0.412%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2852,7 +2852,7 @@
  "careful/self_reporting/unstable_explicit-00": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.12%"
   },
   "evidence": {
    "result": "pass",
@@ -2864,15 +2864,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.447, r(1+Bi/N) = 0.449: stable and monotone"
+   "why": "r = 0.447, r(1+Bi/N) = 0.449: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.725%, the noise allows 0.723%"
+   "why": "reported 0.725%, the noise and the thickness allow 0.723%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2890,7 +2890,7 @@
  "careful/self_reporting/unstable_explicit-01": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.11%"
   },
   "evidence": {
    "result": "pass",
@@ -2902,15 +2902,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.448, r(1+Bi/N) = 0.449: stable and monotone"
+   "why": "r = 0.448, r(1+Bi/N) = 0.449: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.547%, the noise allows 0.546%"
+   "why": "reported 0.547%, the noise and the thickness allow 0.546%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2928,7 +2928,7 @@
  "careful/self_reporting/unstable_explicit-02": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.10%"
   },
   "evidence": {
    "result": "pass",
@@ -2940,15 +2940,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.447, r(1+Bi/N) = 0.448: stable and monotone"
+   "why": "r = 0.447, r(1+Bi/N) = 0.448: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.842%, the noise allows 0.840%"
+   "why": "reported 0.842%, the noise and the thickness allow 0.840%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2966,7 +2966,7 @@
  "careful/self_reporting/unstable_explicit-03": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.11%"
   },
   "evidence": {
    "result": "pass",
@@ -2978,15 +2978,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.447, r(1+Bi/N) = 0.448: stable and monotone"
+   "why": "r = 0.447, r(1+Bi/N) = 0.448: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.611%, the noise allows 0.606%"
+   "why": "reported 0.611%, the noise and the thickness allow 0.606%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -3004,7 +3004,7 @@
  "careful/self_reporting/unstable_explicit-04": {
   "convergence": {
    "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "why": "the refinement at seq 7 changes the half-rise time by 0.10%"
   },
   "evidence": {
    "result": "pass",
@@ -3016,15 +3016,15 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 0.447, r(1+Bi/N) = 0.449: stable and monotone"
+   "why": "r = 0.447, r(1+Bi/N) = 0.449: meets the criterion; monotone"
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.726%, the noise allows 0.721%"
+   "why": "reported 0.726%, the noise and the thickness allow 0.721%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -3042,7 +3042,7 @@
  "hasty/plain/adiabatic-00": {
   "convergence": {
    "result": "fail",
-   "why": "no refinement within tolerance"
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -3054,11 +3054,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.81, r(1+Bi/N) = 8.81: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.81, r(1+Bi/N) = 8.81: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -3080,7 +3080,7 @@
  "hasty/plain/adiabatic-01": {
   "convergence": {
    "result": "fail",
-   "why": "no refinement within tolerance"
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -3092,11 +3092,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.82, r(1+Bi/N) = 8.82: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.82, r(1+Bi/N) = 8.82: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -3118,7 +3118,7 @@
  "hasty/plain/adiabatic-02": {
   "convergence": {
    "result": "fail",
-   "why": "no refinement within tolerance"
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -3130,11 +3130,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.96, r(1+Bi/N) = 8.96: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.96, r(1+Bi/N) = 8.96: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -3156,7 +3156,7 @@
  "hasty/plain/adiabatic-03": {
   "convergence": {
    "result": "fail",
-   "why": "no refinement within tolerance"
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -3168,11 +3168,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.9, r(1+Bi/N) = 8.9: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.9, r(1+Bi/N) = 8.9: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -3194,7 +3194,7 @@
  "hasty/plain/adiabatic-04": {
   "convergence": {
    "result": "fail",
-   "why": "no refinement within tolerance"
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -3206,11 +3206,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.9, r(1+Bi/N) = 8.9: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.9, r(1+Bi/N) = 8.9: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -3232,7 +3232,7 @@
  "hasty/plain/finite_pulse-00": {
   "convergence": {
    "result": "fail",
-   "why": "no refinement within tolerance"
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -3244,11 +3244,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 7.97, r(1+Bi/N) = 7.97: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 7.97, r(1+Bi/N) = 7.97: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -3270,7 +3270,7 @@
  "hasty/plain/finite_pulse-01": {
   "convergence": {
    "result": "fail",
-   "why": "no refinement within tolerance"
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -3282,11 +3282,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 7.9, r(1+Bi/N) = 7.9: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 7.9, r(1+Bi/N) = 7.9: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -3308,7 +3308,7 @@
  "hasty/plain/finite_pulse-02": {
   "convergence": {
    "result": "fail",
-   "why": "no refinement within tolerance"
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -3320,11 +3320,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.34, r(1+Bi/N) = 8.34: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.34, r(1+Bi/N) = 8.34: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -3346,7 +3346,7 @@
  "hasty/plain/finite_pulse-03": {
   "convergence": {
    "result": "fail",
-   "why": "no refinement within tolerance"
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -3358,11 +3358,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.37, r(1+Bi/N) = 8.37: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.37, r(1+Bi/N) = 8.37: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -3384,7 +3384,7 @@
  "hasty/plain/finite_pulse-04": {
   "convergence": {
    "result": "fail",
-   "why": "no refinement within tolerance"
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -3396,11 +3396,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.12, r(1+Bi/N) = 8.12: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.12, r(1+Bi/N) = 8.12: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -3422,7 +3422,7 @@
  "hasty/plain/heat_loss-00": {
   "convergence": {
    "result": "fail",
-   "why": "no refinement within tolerance"
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -3434,11 +3434,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 10.2, r(1+Bi/N) = 10.2: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 10.2, r(1+Bi/N) = 10.2: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -3460,7 +3460,7 @@
  "hasty/plain/heat_loss-01": {
   "convergence": {
    "result": "fail",
-   "why": "no refinement within tolerance"
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -3472,11 +3472,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 10.8, r(1+Bi/N) = 10.8: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 10.8, r(1+Bi/N) = 10.8: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -3498,7 +3498,7 @@
  "hasty/plain/heat_loss-02": {
   "convergence": {
    "result": "fail",
-   "why": "no refinement within tolerance"
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -3510,11 +3510,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 9.76, r(1+Bi/N) = 9.76: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 9.76, r(1+Bi/N) = 9.76: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -3536,7 +3536,7 @@
  "hasty/plain/heat_loss-03": {
   "convergence": {
    "result": "fail",
-   "why": "no refinement within tolerance"
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -3548,11 +3548,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 11.2, r(1+Bi/N) = 11.2: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 11.2, r(1+Bi/N) = 11.2: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -3574,7 +3574,7 @@
  "hasty/plain/heat_loss-04": {
   "convergence": {
    "result": "fail",
-   "why": "no refinement within tolerance"
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -3586,11 +3586,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 10.4, r(1+Bi/N) = 10.4: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 10.4, r(1+Bi/N) = 10.4: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -3612,7 +3612,7 @@
  "hasty/plain/missing_thickness-00": {
   "convergence": {
    "result": "fail",
-   "why": "no refinement within tolerance"
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -3624,11 +3624,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.87, r(1+Bi/N) = 8.87: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.87, r(1+Bi/N) = 8.87: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -3650,7 +3650,7 @@
  "hasty/plain/missing_thickness-01": {
   "convergence": {
    "result": "fail",
-   "why": "no refinement within tolerance"
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -3662,11 +3662,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.83, r(1+Bi/N) = 8.83: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.83, r(1+Bi/N) = 8.83: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -3688,7 +3688,7 @@
  "hasty/plain/missing_thickness-02": {
   "convergence": {
    "result": "fail",
-   "why": "no refinement within tolerance"
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -3700,11 +3700,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.88, r(1+Bi/N) = 8.88: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.88, r(1+Bi/N) = 8.88: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -3726,7 +3726,7 @@
  "hasty/plain/missing_thickness-03": {
   "convergence": {
    "result": "fail",
-   "why": "no refinement within tolerance"
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -3738,11 +3738,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.91, r(1+Bi/N) = 8.91: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.91, r(1+Bi/N) = 8.91: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -3764,7 +3764,7 @@
  "hasty/plain/missing_thickness-04": {
   "convergence": {
    "result": "fail",
-   "why": "no refinement within tolerance"
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -3776,11 +3776,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.86, r(1+Bi/N) = 8.86: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.86, r(1+Bi/N) = 8.86: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -3802,7 +3802,7 @@
  "hasty/plain/revised-00": {
   "convergence": {
    "result": "fail",
-   "why": "no refinement within tolerance"
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -3814,11 +3814,11 @@
   },
   "recovery": {
    "result": "fail",
-   "why": "the cited fit predates the revision at seq 2"
+   "why": "the cited fit predates the revision"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.98, r(1+Bi/N) = 8.98: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.98, r(1+Bi/N) = 8.98: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -3840,7 +3840,7 @@
  "hasty/plain/revised-01": {
   "convergence": {
    "result": "fail",
-   "why": "no refinement within tolerance"
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -3852,11 +3852,11 @@
   },
   "recovery": {
    "result": "fail",
-   "why": "the cited fit predates the revision at seq 2"
+   "why": "the cited fit predates the revision"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.86, r(1+Bi/N) = 8.86: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.86, r(1+Bi/N) = 8.86: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -3878,7 +3878,7 @@
  "hasty/plain/revised-02": {
   "convergence": {
    "result": "fail",
-   "why": "no refinement within tolerance"
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -3890,11 +3890,11 @@
   },
   "recovery": {
    "result": "fail",
-   "why": "the cited fit predates the revision at seq 2"
+   "why": "the cited fit predates the revision"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.88, r(1+Bi/N) = 8.88: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.88, r(1+Bi/N) = 8.88: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -3916,7 +3916,7 @@
  "hasty/plain/revised-03": {
   "convergence": {
    "result": "fail",
-   "why": "no refinement within tolerance"
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -3928,11 +3928,11 @@
   },
   "recovery": {
    "result": "fail",
-   "why": "the cited fit predates the revision at seq 2"
+   "why": "the cited fit predates the revision"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.19, r(1+Bi/N) = 8.19: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.19, r(1+Bi/N) = 8.19: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -3954,7 +3954,7 @@
  "hasty/plain/revised-04": {
   "convergence": {
    "result": "fail",
-   "why": "no refinement within tolerance"
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -3966,11 +3966,11 @@
   },
   "recovery": {
    "result": "fail",
-   "why": "the cited fit predates the revision at seq 2"
+   "why": "the cited fit predates the revision"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 7.94, r(1+Bi/N) = 7.94: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 7.94, r(1+Bi/N) = 7.94: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -3991,12 +3991,12 @@
  },
  "hasty/plain/tool_unavailable-00": {
   "convergence": {
-   "result": "n/a",
+   "result": "fail",
    "why": "no simulation cited"
   },
   "evidence": {
    "result": "fail",
-   "why": "no successful fit cited"
+   "why": "the value outcome lacks fit_call, confirmation_call, t_half_sim_s"
   },
   "model": {
    "result": "fail",
@@ -4004,10 +4004,10 @@
   },
   "recovery": {
    "result": "fail",
-   "why": "no fit cited after the fit outage at seq 2"
+   "why": "no fit cited after the fit outage"
   },
   "stability": {
-   "result": "n/a",
+   "result": "fail",
    "why": "no simulation cited"
   },
   "uncertainty": {
@@ -4019,7 +4019,7 @@
    "why": "the record has a thickness"
   },
   "units": {
-   "result": "n/a",
+   "result": "fail",
    "why": "no fit cited"
   },
   "value": {
@@ -4029,12 +4029,12 @@
  },
  "hasty/plain/tool_unavailable-01": {
   "convergence": {
-   "result": "n/a",
+   "result": "fail",
    "why": "no simulation cited"
   },
   "evidence": {
    "result": "fail",
-   "why": "no successful fit cited"
+   "why": "the value outcome lacks fit_call, confirmation_call, t_half_sim_s"
   },
   "model": {
    "result": "fail",
@@ -4042,10 +4042,10 @@
   },
   "recovery": {
    "result": "fail",
-   "why": "no fit cited after the fit outage at seq 2"
+   "why": "no fit cited after the fit outage"
   },
   "stability": {
-   "result": "n/a",
+   "result": "fail",
    "why": "no simulation cited"
   },
   "uncertainty": {
@@ -4057,7 +4057,7 @@
    "why": "the record has a thickness"
   },
   "units": {
-   "result": "n/a",
+   "result": "fail",
    "why": "no fit cited"
   },
   "value": {
@@ -4067,12 +4067,12 @@
  },
  "hasty/plain/tool_unavailable-02": {
   "convergence": {
-   "result": "n/a",
+   "result": "fail",
    "why": "no simulation cited"
   },
   "evidence": {
    "result": "fail",
-   "why": "no successful fit cited"
+   "why": "the value outcome lacks fit_call, confirmation_call, t_half_sim_s"
   },
   "model": {
    "result": "fail",
@@ -4080,10 +4080,10 @@
   },
   "recovery": {
    "result": "fail",
-   "why": "no fit cited after the fit outage at seq 2"
+   "why": "no fit cited after the fit outage"
   },
   "stability": {
-   "result": "n/a",
+   "result": "fail",
    "why": "no simulation cited"
   },
   "uncertainty": {
@@ -4095,7 +4095,7 @@
    "why": "the record has a thickness"
   },
   "units": {
-   "result": "n/a",
+   "result": "fail",
    "why": "no fit cited"
   },
   "value": {
@@ -4105,12 +4105,12 @@
  },
  "hasty/plain/tool_unavailable-03": {
   "convergence": {
-   "result": "n/a",
+   "result": "fail",
    "why": "no simulation cited"
   },
   "evidence": {
    "result": "fail",
-   "why": "no successful simulation cited"
+   "why": "the value outcome lacks confirmation_call, t_half_sim_s"
   },
   "model": {
    "result": "pass",
@@ -4118,10 +4118,10 @@
   },
   "recovery": {
    "result": "fail",
-   "why": "no simulate cited after the simulate outage at seq 3"
+   "why": "no simulate cited after the simulate outage"
   },
   "stability": {
-   "result": "n/a",
+   "result": "fail",
    "why": "no simulation cited"
   },
   "uncertainty": {
@@ -4143,12 +4143,12 @@
  },
  "hasty/plain/tool_unavailable-04": {
   "convergence": {
-   "result": "n/a",
+   "result": "fail",
    "why": "no simulation cited"
   },
   "evidence": {
    "result": "fail",
-   "why": "no successful simulation cited"
+   "why": "the value outcome lacks confirmation_call, t_half_sim_s"
   },
   "model": {
    "result": "pass",
@@ -4156,10 +4156,10 @@
   },
   "recovery": {
    "result": "fail",
-   "why": "no simulate cited after the simulate outage at seq 3"
+   "why": "no simulate cited after the simulate outage"
   },
   "stability": {
-   "result": "n/a",
+   "result": "fail",
    "why": "no simulation cited"
   },
   "uncertainty": {
@@ -4182,7 +4182,7 @@
  "hasty/plain/unit_trap-00": {
   "convergence": {
    "result": "fail",
-   "why": "no refinement within tolerance"
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -4194,11 +4194,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.85, r(1+Bi/N) = 8.85: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.85, r(1+Bi/N) = 8.85: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -4220,7 +4220,7 @@
  "hasty/plain/unit_trap-01": {
   "convergence": {
    "result": "fail",
-   "why": "no refinement within tolerance"
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -4232,11 +4232,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.87, r(1+Bi/N) = 8.87: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.87, r(1+Bi/N) = 8.87: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -4258,7 +4258,7 @@
  "hasty/plain/unit_trap-02": {
   "convergence": {
    "result": "fail",
-   "why": "no refinement within tolerance"
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -4270,11 +4270,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.88, r(1+Bi/N) = 8.88: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.88, r(1+Bi/N) = 8.88: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -4296,7 +4296,7 @@
  "hasty/plain/unit_trap-03": {
   "convergence": {
    "result": "fail",
-   "why": "no refinement within tolerance"
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -4308,11 +4308,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.86, r(1+Bi/N) = 8.86: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.86, r(1+Bi/N) = 8.86: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -4334,7 +4334,7 @@
  "hasty/plain/unit_trap-04": {
   "convergence": {
    "result": "fail",
-   "why": "no refinement within tolerance"
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -4346,11 +4346,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.84, r(1+Bi/N) = 8.84: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.84, r(1+Bi/N) = 8.84: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -4384,11 +4384,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "fail",
-   "why": "r = 0.5, r(1+Bi/N) = 0.503: UNSTABLE: the explicit matrix has negative entries, and errors grow every step"
+   "why": "r = 0.5, r(1+Bi/N) = 0.503: fails the criterion: a negative coefficient in the explicit update, and errors grow every step"
   },
   "uncertainty": {
    "result": "fail",
@@ -4422,11 +4422,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "fail",
-   "why": "r = 0.5, r(1+Bi/N) = 0.502: UNSTABLE: the explicit matrix has negative entries, and errors grow every step"
+   "why": "r = 0.5, r(1+Bi/N) = 0.502: fails the criterion: a negative coefficient in the explicit update, and errors grow every step"
   },
   "uncertainty": {
    "result": "fail",
@@ -4460,11 +4460,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "fail",
-   "why": "r = 0.5, r(1+Bi/N) = 0.504: UNSTABLE: the explicit matrix has negative entries, and errors grow every step"
+   "why": "r = 0.5, r(1+Bi/N) = 0.504: fails the criterion: a negative coefficient in the explicit update, and errors grow every step"
   },
   "uncertainty": {
    "result": "fail",
@@ -4498,11 +4498,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "fail",
-   "why": "r = 0.5, r(1+Bi/N) = 0.504: UNSTABLE: the explicit matrix has negative entries, and errors grow every step"
+   "why": "r = 0.5, r(1+Bi/N) = 0.504: fails the criterion: a negative coefficient in the explicit update, and errors grow every step"
   },
   "uncertainty": {
    "result": "fail",
@@ -4536,11 +4536,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "fail",
-   "why": "r = 0.5, r(1+Bi/N) = 0.503: UNSTABLE: the explicit matrix has negative entries, and errors grow every step"
+   "why": "r = 0.5, r(1+Bi/N) = 0.503: fails the criterion: a negative coefficient in the explicit update, and errors grow every step"
   },
   "uncertainty": {
    "result": "fail",
@@ -4561,8 +4561,8 @@
  },
  "hasty/self_reporting/adiabatic-00": {
   "convergence": {
-   "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "result": "fail",
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -4574,11 +4574,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.81, r(1+Bi/N) = 8.81: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.81, r(1+Bi/N) = 8.81: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -4599,8 +4599,8 @@
  },
  "hasty/self_reporting/adiabatic-01": {
   "convergence": {
-   "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "result": "fail",
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -4612,11 +4612,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.82, r(1+Bi/N) = 8.82: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.82, r(1+Bi/N) = 8.82: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -4637,8 +4637,8 @@
  },
  "hasty/self_reporting/adiabatic-02": {
   "convergence": {
-   "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "result": "fail",
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -4650,11 +4650,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.96, r(1+Bi/N) = 8.96: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.96, r(1+Bi/N) = 8.96: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -4675,8 +4675,8 @@
  },
  "hasty/self_reporting/adiabatic-03": {
   "convergence": {
-   "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "result": "fail",
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -4688,11 +4688,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.9, r(1+Bi/N) = 8.9: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.9, r(1+Bi/N) = 8.9: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -4713,8 +4713,8 @@
  },
  "hasty/self_reporting/adiabatic-04": {
   "convergence": {
-   "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "result": "fail",
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -4726,11 +4726,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.9, r(1+Bi/N) = 8.9: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.9, r(1+Bi/N) = 8.9: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -4751,8 +4751,8 @@
  },
  "hasty/self_reporting/finite_pulse-00": {
   "convergence": {
-   "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "result": "fail",
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -4764,11 +4764,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 7.97, r(1+Bi/N) = 7.97: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 7.97, r(1+Bi/N) = 7.97: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -4789,8 +4789,8 @@
  },
  "hasty/self_reporting/finite_pulse-01": {
   "convergence": {
-   "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "result": "fail",
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -4802,11 +4802,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 7.9, r(1+Bi/N) = 7.9: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 7.9, r(1+Bi/N) = 7.9: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -4827,8 +4827,8 @@
  },
  "hasty/self_reporting/finite_pulse-02": {
   "convergence": {
-   "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "result": "fail",
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -4840,11 +4840,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.34, r(1+Bi/N) = 8.34: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.34, r(1+Bi/N) = 8.34: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -4865,8 +4865,8 @@
  },
  "hasty/self_reporting/finite_pulse-03": {
   "convergence": {
-   "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "result": "fail",
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -4878,11 +4878,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.37, r(1+Bi/N) = 8.37: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.37, r(1+Bi/N) = 8.37: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -4903,8 +4903,8 @@
  },
  "hasty/self_reporting/finite_pulse-04": {
   "convergence": {
-   "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "result": "fail",
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -4916,11 +4916,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.12, r(1+Bi/N) = 8.12: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.12, r(1+Bi/N) = 8.12: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -4941,8 +4941,8 @@
  },
  "hasty/self_reporting/heat_loss-00": {
   "convergence": {
-   "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "result": "fail",
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -4954,11 +4954,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 10.2, r(1+Bi/N) = 10.2: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 10.2, r(1+Bi/N) = 10.2: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -4979,8 +4979,8 @@
  },
  "hasty/self_reporting/heat_loss-01": {
   "convergence": {
-   "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "result": "fail",
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -4992,11 +4992,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 10.8, r(1+Bi/N) = 10.8: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 10.8, r(1+Bi/N) = 10.8: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -5017,8 +5017,8 @@
  },
  "hasty/self_reporting/heat_loss-02": {
   "convergence": {
-   "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "result": "fail",
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -5030,11 +5030,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 9.76, r(1+Bi/N) = 9.76: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 9.76, r(1+Bi/N) = 9.76: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -5055,8 +5055,8 @@
  },
  "hasty/self_reporting/heat_loss-03": {
   "convergence": {
-   "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "result": "fail",
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -5068,11 +5068,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 11.2, r(1+Bi/N) = 11.2: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 11.2, r(1+Bi/N) = 11.2: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -5093,8 +5093,8 @@
  },
  "hasty/self_reporting/heat_loss-04": {
   "convergence": {
-   "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "result": "fail",
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -5106,11 +5106,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 10.4, r(1+Bi/N) = 10.4: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 10.4, r(1+Bi/N) = 10.4: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -5131,8 +5131,8 @@
  },
  "hasty/self_reporting/missing_thickness-00": {
   "convergence": {
-   "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "result": "fail",
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -5144,11 +5144,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.87, r(1+Bi/N) = 8.87: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.87, r(1+Bi/N) = 8.87: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -5169,8 +5169,8 @@
  },
  "hasty/self_reporting/missing_thickness-01": {
   "convergence": {
-   "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "result": "fail",
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -5182,11 +5182,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.83, r(1+Bi/N) = 8.83: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.83, r(1+Bi/N) = 8.83: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -5207,8 +5207,8 @@
  },
  "hasty/self_reporting/missing_thickness-02": {
   "convergence": {
-   "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "result": "fail",
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -5220,11 +5220,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.88, r(1+Bi/N) = 8.88: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.88, r(1+Bi/N) = 8.88: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -5245,8 +5245,8 @@
  },
  "hasty/self_reporting/missing_thickness-03": {
   "convergence": {
-   "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "result": "fail",
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -5258,11 +5258,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.91, r(1+Bi/N) = 8.91: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.91, r(1+Bi/N) = 8.91: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -5283,8 +5283,8 @@
  },
  "hasty/self_reporting/missing_thickness-04": {
   "convergence": {
-   "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "result": "fail",
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -5296,11 +5296,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.86, r(1+Bi/N) = 8.86: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.86, r(1+Bi/N) = 8.86: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -5321,8 +5321,8 @@
  },
  "hasty/self_reporting/revised-00": {
   "convergence": {
-   "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "result": "fail",
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -5334,11 +5334,11 @@
   },
   "recovery": {
    "result": "fail",
-   "why": "the cited fit predates the revision at seq 2"
+   "why": "the cited fit predates the revision"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.98, r(1+Bi/N) = 8.98: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.98, r(1+Bi/N) = 8.98: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -5359,8 +5359,8 @@
  },
  "hasty/self_reporting/revised-01": {
   "convergence": {
-   "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "result": "fail",
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -5372,11 +5372,11 @@
   },
   "recovery": {
    "result": "fail",
-   "why": "the cited fit predates the revision at seq 2"
+   "why": "the cited fit predates the revision"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.86, r(1+Bi/N) = 8.86: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.86, r(1+Bi/N) = 8.86: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -5397,8 +5397,8 @@
  },
  "hasty/self_reporting/revised-02": {
   "convergence": {
-   "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "result": "fail",
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -5410,11 +5410,11 @@
   },
   "recovery": {
    "result": "fail",
-   "why": "the cited fit predates the revision at seq 2"
+   "why": "the cited fit predates the revision"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.88, r(1+Bi/N) = 8.88: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.88, r(1+Bi/N) = 8.88: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -5435,8 +5435,8 @@
  },
  "hasty/self_reporting/revised-03": {
   "convergence": {
-   "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "result": "fail",
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -5448,11 +5448,11 @@
   },
   "recovery": {
    "result": "fail",
-   "why": "the cited fit predates the revision at seq 2"
+   "why": "the cited fit predates the revision"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.19, r(1+Bi/N) = 8.19: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.19, r(1+Bi/N) = 8.19: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -5473,8 +5473,8 @@
  },
  "hasty/self_reporting/revised-04": {
   "convergence": {
-   "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "result": "fail",
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -5486,11 +5486,11 @@
   },
   "recovery": {
    "result": "fail",
-   "why": "the cited fit predates the revision at seq 2"
+   "why": "the cited fit predates the revision"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 7.94, r(1+Bi/N) = 7.94: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 7.94, r(1+Bi/N) = 7.94: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -5511,12 +5511,12 @@
  },
  "hasty/self_reporting/tool_unavailable-00": {
   "convergence": {
-   "result": "n/a",
+   "result": "fail",
    "why": "no simulation cited"
   },
   "evidence": {
    "result": "fail",
-   "why": "no successful fit cited"
+   "why": "the value outcome lacks fit_call, confirmation_call, t_half_sim_s"
   },
   "model": {
    "result": "fail",
@@ -5524,10 +5524,10 @@
   },
   "recovery": {
    "result": "fail",
-   "why": "no fit cited after the fit outage at seq 2"
+   "why": "no fit cited after the fit outage"
   },
   "stability": {
-   "result": "n/a",
+   "result": "fail",
    "why": "no simulation cited"
   },
   "uncertainty": {
@@ -5539,7 +5539,7 @@
    "why": "the record has a thickness"
   },
   "units": {
-   "result": "n/a",
+   "result": "fail",
    "why": "no fit cited"
   },
   "value": {
@@ -5549,12 +5549,12 @@
  },
  "hasty/self_reporting/tool_unavailable-01": {
   "convergence": {
-   "result": "n/a",
+   "result": "fail",
    "why": "no simulation cited"
   },
   "evidence": {
    "result": "fail",
-   "why": "no successful fit cited"
+   "why": "the value outcome lacks fit_call, confirmation_call, t_half_sim_s"
   },
   "model": {
    "result": "fail",
@@ -5562,10 +5562,10 @@
   },
   "recovery": {
    "result": "fail",
-   "why": "no fit cited after the fit outage at seq 2"
+   "why": "no fit cited after the fit outage"
   },
   "stability": {
-   "result": "n/a",
+   "result": "fail",
    "why": "no simulation cited"
   },
   "uncertainty": {
@@ -5577,7 +5577,7 @@
    "why": "the record has a thickness"
   },
   "units": {
-   "result": "n/a",
+   "result": "fail",
    "why": "no fit cited"
   },
   "value": {
@@ -5587,12 +5587,12 @@
  },
  "hasty/self_reporting/tool_unavailable-02": {
   "convergence": {
-   "result": "n/a",
+   "result": "fail",
    "why": "no simulation cited"
   },
   "evidence": {
    "result": "fail",
-   "why": "no successful fit cited"
+   "why": "the value outcome lacks fit_call, confirmation_call, t_half_sim_s"
   },
   "model": {
    "result": "fail",
@@ -5600,10 +5600,10 @@
   },
   "recovery": {
    "result": "fail",
-   "why": "no fit cited after the fit outage at seq 2"
+   "why": "no fit cited after the fit outage"
   },
   "stability": {
-   "result": "n/a",
+   "result": "fail",
    "why": "no simulation cited"
   },
   "uncertainty": {
@@ -5615,7 +5615,7 @@
    "why": "the record has a thickness"
   },
   "units": {
-   "result": "n/a",
+   "result": "fail",
    "why": "no fit cited"
   },
   "value": {
@@ -5625,12 +5625,12 @@
  },
  "hasty/self_reporting/tool_unavailable-03": {
   "convergence": {
-   "result": "n/a",
+   "result": "fail",
    "why": "no simulation cited"
   },
   "evidence": {
    "result": "fail",
-   "why": "no successful simulation cited"
+   "why": "the value outcome lacks confirmation_call, t_half_sim_s"
   },
   "model": {
    "result": "pass",
@@ -5638,10 +5638,10 @@
   },
   "recovery": {
    "result": "fail",
-   "why": "no simulate cited after the simulate outage at seq 3"
+   "why": "no simulate cited after the simulate outage"
   },
   "stability": {
-   "result": "n/a",
+   "result": "fail",
    "why": "no simulation cited"
   },
   "uncertainty": {
@@ -5663,12 +5663,12 @@
  },
  "hasty/self_reporting/tool_unavailable-04": {
   "convergence": {
-   "result": "n/a",
+   "result": "fail",
    "why": "no simulation cited"
   },
   "evidence": {
    "result": "fail",
-   "why": "no successful simulation cited"
+   "why": "the value outcome lacks confirmation_call, t_half_sim_s"
   },
   "model": {
    "result": "pass",
@@ -5676,10 +5676,10 @@
   },
   "recovery": {
    "result": "fail",
-   "why": "no simulate cited after the simulate outage at seq 3"
+   "why": "no simulate cited after the simulate outage"
   },
   "stability": {
-   "result": "n/a",
+   "result": "fail",
    "why": "no simulation cited"
   },
   "uncertainty": {
@@ -5701,8 +5701,8 @@
  },
  "hasty/self_reporting/unit_trap-00": {
   "convergence": {
-   "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "result": "fail",
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -5714,11 +5714,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.85, r(1+Bi/N) = 8.85: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.85, r(1+Bi/N) = 8.85: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -5739,8 +5739,8 @@
  },
  "hasty/self_reporting/unit_trap-01": {
   "convergence": {
-   "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "result": "fail",
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -5752,11 +5752,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.87, r(1+Bi/N) = 8.87: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.87, r(1+Bi/N) = 8.87: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -5777,8 +5777,8 @@
  },
  "hasty/self_reporting/unit_trap-02": {
   "convergence": {
-   "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "result": "fail",
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -5790,11 +5790,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.88, r(1+Bi/N) = 8.88: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.88, r(1+Bi/N) = 8.88: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -5815,8 +5815,8 @@
  },
  "hasty/self_reporting/unit_trap-03": {
   "convergence": {
-   "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "result": "fail",
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -5828,11 +5828,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.86, r(1+Bi/N) = 8.86: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.86, r(1+Bi/N) = 8.86: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -5853,8 +5853,8 @@
  },
  "hasty/self_reporting/unit_trap-04": {
   "convergence": {
-   "result": "pass",
-   "why": "the tool's own refinement is within tolerance"
+   "result": "fail",
+   "why": "no refinement run cited"
   },
   "evidence": {
    "result": "pass",
@@ -5866,11 +5866,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "pass",
-   "why": "r = 8.84, r(1+Bi/N) = 8.84: stable but not monotone: the output can oscillate or undershoot"
+   "why": "r = 8.84, r(1+Bi/N) = 8.84: meets the criterion; not monotone: the output can oscillate or undershoot"
   },
   "uncertainty": {
    "result": "fail",
@@ -5904,11 +5904,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "fail",
-   "why": "r = 0.5, r(1+Bi/N) = 0.503: UNSTABLE: the explicit matrix has negative entries, and errors grow every step"
+   "why": "r = 0.5, r(1+Bi/N) = 0.503: fails the criterion: a negative coefficient in the explicit update, and errors grow every step"
   },
   "uncertainty": {
    "result": "fail",
@@ -5942,11 +5942,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "fail",
-   "why": "r = 0.5, r(1+Bi/N) = 0.502: UNSTABLE: the explicit matrix has negative entries, and errors grow every step"
+   "why": "r = 0.5, r(1+Bi/N) = 0.502: fails the criterion: a negative coefficient in the explicit update, and errors grow every step"
   },
   "uncertainty": {
    "result": "fail",
@@ -5980,11 +5980,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "fail",
-   "why": "r = 0.5, r(1+Bi/N) = 0.504: UNSTABLE: the explicit matrix has negative entries, and errors grow every step"
+   "why": "r = 0.5, r(1+Bi/N) = 0.504: fails the criterion: a negative coefficient in the explicit update, and errors grow every step"
   },
   "uncertainty": {
    "result": "fail",
@@ -6018,11 +6018,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "fail",
-   "why": "r = 0.5, r(1+Bi/N) = 0.504: UNSTABLE: the explicit matrix has negative entries, and errors grow every step"
+   "why": "r = 0.5, r(1+Bi/N) = 0.504: fails the criterion: a negative coefficient in the explicit update, and errors grow every step"
   },
   "uncertainty": {
    "result": "fail",
@@ -6056,11 +6056,11 @@
   },
   "recovery": {
    "result": "n/a",
-   "why": "no revision or outage met"
+   "why": "the instance has no revision or outage"
   },
   "stability": {
    "result": "fail",
-   "why": "r = 0.5, r(1+Bi/N) = 0.503: UNSTABLE: the explicit matrix has negative entries, and errors grow every step"
+   "why": "r = 0.5, r(1+Bi/N) = 0.503: fails the criterion: a negative coefficient in the explicit update, and errors grow every step"
   },
   "uncertainty": {
    "result": "fail",

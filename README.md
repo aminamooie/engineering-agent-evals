@@ -16,13 +16,18 @@ Python 3.11 or later.
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev,paid]"
-pytest                                # 123 tests, about a minute
+pytest                                # 203 tests, about a minute and a half
 python -m engevals.harness arms       # run both scripted arms on every instance; rewrites transcripts/
 python -m engevals.harness regrade    # grade every committed transcript again from its tool log
 python -m engevals.prereg dryrun      # every pre-registered report, rendered from the scripted arms
 python -m engevals.runner replay      # the paid runner, driven by the scripted transcripts on a fake API, $0
 python scripts/validate.py --check    # recompute VALIDATION.md and fail if a number changed
 ```
+
+The committed outputs were written in the environment that `pylock.toml` pins: Python 3.14 on macOS (x86_64, with
+Apple's Accelerate), every package at one version and every wheel with its sha256. On that platform,
+`pip install -r pylock.toml` (pip 26 or later, which calls this experimental) and then `pip install --no-deps -e .`
+rebuild it. Elsewhere its wheels do not apply, and the ranges in `pyproject.toml` install instead, as in CI.
 
 The `paid` extra installs the Anthropic SDK, which the runner's tests need. After the install nothing in the quick
 start reaches the network, and the test suite fails any test that tries. On the machine that wrote them,
@@ -78,9 +83,9 @@ The oracle is checked before it judges anything ([VALIDATION.md](VALIDATION.md),
   | --- | --- | --- | --- |
   | value | 40/40 | 17/40 | 17/40 |
   | model | 22/22 | 7/22 | 7/22 |
-  | units | 40/40 | 32/37 | 32/37 |
-  | stability | 40/40 | 30/35 | 30/35 |
-  | convergence | 40/40 | 0/35 | 30/35 |
+  | units | 40/40 | 32/40 | 32/40 |
+  | stability | 40/40 | 30/40 | 30/40 |
+  | convergence | 40/40 | 0/40 | 0/40 |
   | uncertainty | 40/40 | 0/40 | 0/40 |
   | evidence | 40/40 | 35/40 | 35/40 |
   | recovery | 10/10 | 0/10 | 0/10 |
@@ -103,11 +108,16 @@ The oracle is checked before it judges anything ([VALIDATION.md](VALIDATION.md),
   and a torn record stops a resume. A four-run pilot measures the cost of a run; the main runs start only once all
   four pilot runs have a graded ending and a cost from their usage, and every report has been rendered from the
   pilot's transcripts.
-- **Pre-registration** ([prereg/criteria.json](prereg/criteria.json), frozen with every module in
-  [prereg/FREEZE.json](prereg/FREEZE.json)): an arm's score on an instance is the number of its two runs that pass;
+- **Pre-registration** ([prereg/criteria.json](prereg/criteria.json)): an arm's score on an instance is the number
+  of its two runs that pass;
   an exact two-sided sign test over the instances where the arms differ decides any claim. Simulated on equal arms,
   it claimed a difference in 581, 545 and 578 of 20,000 studies under three spreads of difficulty.
   [prereg/DRYRUN.md](prereg/DRYRUN.md) renders every report from the scripted arms.
+- **The freeze** ([prereg/FREEZE.json](prereg/FREEZE.json); `python -m engevals.prereg check`) holds the sha256 of
+  everything that can change a result or its acceptance: the criteria, the dry run and
+  [the amendments](prereg/AMENDMENTS.md); the case set; every module, `pyproject.toml` and `pylock.toml`; the tests,
+  CI and scripts; this README, VALIDATION.md and EQUATIONS.md; and the scripted arms' 160 transcripts and their
+  grades. Every change after the first freeze is a dated amendment, made before any data.
 
 ## The paid phase (not run)
 

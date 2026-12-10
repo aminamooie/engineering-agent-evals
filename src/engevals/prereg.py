@@ -33,7 +33,9 @@ ALPHA = 0.05
 REPEATS = 2  # runs per instance and arm; the runner reads it from here
 PREREG = harness.ROOT / "prereg"
 CRITERIA, FREEZE, DRYRUN = PREREG / "criteria.json", PREREG / "FREEZE.json", PREREG / "DRYRUN.md"
+AMENDMENTS = PREREG / "AMENDMENTS.md"
 FINDINGS = harness.ROOT / "FINDINGS.md"
+LOCK = harness.ROOT / "pylock.toml"  # the exact environment that wrote the committed outputs, every wheel hashed
 FROZEN_DATE = "2026-12-10"
 GRADED_ENDINGS = ("reported", "stopped", "max_tokens", "refusal", "turn_limit")
 # How a run can end, what produces each ending, who sets the limit behind it, and how it counts.
@@ -418,12 +420,38 @@ def stage_report(root: Path, stage: str) -> list[str]:
 
 
 def frozen_files() -> list[Path]:
-    return [CRITERIA, DRYRUN, harness.CASES, harness.CASES_DIGEST, *sorted((harness.ROOT / "src" / "engevals").glob("*.py"))]
+    """Everything that can change a result or its acceptance: the rules, the dry run and their amendments; the case
+    set; the code and the environment it ran in; the tests, CI and scripts that accept it; the documents that state
+    it; and the scripted arms' transcripts and grades."""
+    root = harness.ROOT
+    return [
+        CRITERIA,
+        DRYRUN,
+        AMENDMENTS,
+        harness.CASES,
+        harness.CASES_DIGEST,
+        root / "pyproject.toml",
+        LOCK,
+        *sorted((root / "src" / "engevals").glob("*.py")),
+        *sorted((root / "tests").glob("*.py")),
+        *sorted((root / "scripts").glob("*.py")),
+        root / ".github" / "workflows" / "ci.yml",
+        root / "README.md",
+        root / "VALIDATION.md",
+        root / "EQUATIONS.md",
+        harness.TRANSCRIPTS / "grades.json",
+        *sorted(harness.TRANSCRIPTS.glob("*/*/*.jsonl")),
+    ]
 
 
 def check() -> list[str]:
     frozen = json.loads(FREEZE.read_text())["sha256"]
-    problems = [f"{name} changed since the freeze" for name, digest in frozen.items() if harness.sha256(harness.ROOT / name) != digest]
+    problems = [f"{name} is missing" for name in frozen if not (harness.ROOT / name).is_file()]
+    problems += [
+        f"{name} changed since the freeze"
+        for name, digest in frozen.items()
+        if (harness.ROOT / name).is_file() and harness.sha256(harness.ROOT / name) != digest
+    ]
     problems += [f"{p.relative_to(harness.ROOT)} is not frozen" for p in frozen_files() if str(p.relative_to(harness.ROOT)) not in frozen]
     if DRYRUN.read_text() != dryrun() + "\n":
         problems.append("the dry run renders differently from prereg/DRYRUN.md")

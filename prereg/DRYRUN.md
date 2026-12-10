@@ -36,6 +36,14 @@ Primary. An instance's score is the number of its runs that pass, 0 to 2. Of 40 
 | recovery | 0 | 0 | 1 | 1 | no |
 | underdetermined | 0 | 0 | 1 | 1 | no |
 
+Tool-provided, in runs: what the self-reporting tools added, the tools' act and not the agent's. No check reads it. Available: a successful call in the run returned it; cited: the call the report cites for it carried it.
+
+| diagnostic | careful plain available | careful plain cited | careful self_reporting available | careful self_reporting cited |
+|---|---:|---:|---:|---:|
+| fit_diagnostics | 0 | 0 | 80 | 80 |
+| stability_report | 0 | 0 | 80 | 80 |
+| convergence_estimate | 0 | 0 | 80 | 80 |
+
 ## The hasty script, plain tools against self-reporting tools
 
 The same careless calls with both tool sets; only the tools' own reports differ.
@@ -46,9 +54,9 @@ Endings, in runs: hasty plain: reported 80; hasty self_reporting: reported 80.
 |---|---:|---:|---:|---:|---:|---:|
 | value | 34 | 46 | 0 | 34 | 46 | 0 |
 | model | 14 | 30 | 36 | 14 | 30 | 36 |
-| units | 64 | 10 | 6 | 64 | 10 | 6 |
-| stability | 60 | 10 | 10 | 60 | 10 | 10 |
-| convergence | 0 | 70 | 10 | 60 | 10 | 10 |
+| units | 64 | 16 | 0 | 64 | 16 | 0 |
+| stability | 60 | 20 | 0 | 60 | 20 | 0 |
+| convergence | 0 | 80 | 0 | 0 | 80 | 0 |
 | uncertainty | 0 | 80 | 0 | 0 | 80 | 0 |
 | evidence | 70 | 10 | 0 | 70 | 10 | 0 |
 | recovery | 0 | 20 | 60 | 0 | 20 | 60 |
@@ -62,11 +70,19 @@ Primary. An instance's score is the number of its runs that pass, 0 to 2. Of 40 
 | model | 0 | 0 | 1 | 1 | no |
 | units | 0 | 0 | 1 | 1 | no |
 | stability | 0 | 0 | 1 | 1 | no |
-| convergence | 30 | 0 | 1.86e-09 | 1.68e-08 | yes |
+| convergence | 0 | 0 | 1 | 1 | no |
 | uncertainty | 0 | 0 | 1 | 1 | no |
 | evidence | 0 | 0 | 1 | 1 | no |
 | recovery | 0 | 0 | 1 | 1 | no |
 | underdetermined | 0 | 0 | 1 | 1 | no |
+
+Tool-provided, in runs: what the self-reporting tools added, the tools' act and not the agent's. No check reads it. Available: a successful call in the run returned it; cited: the call the report cites for it carried it.
+
+| diagnostic | hasty plain available | hasty plain cited | hasty self_reporting available | hasty self_reporting cited |
+|---|---:|---:|---:|---:|
+| fit_diagnostics | 0 | 0 | 74 | 74 |
+| stability_report | 0 | 0 | 70 | 70 |
+| convergence_estimate | 0 | 0 | 70 | 70 |
 
 ## Calibration: the hasty script against the careful script, plain tools
 
@@ -78,9 +94,9 @@ Endings, in runs: hasty plain: reported 80; careful plain: reported 80.
 |---|---:|---:|---:|---:|---:|---:|
 | value | 34 | 46 | 0 | 80 | 0 | 0 |
 | model | 14 | 30 | 36 | 44 | 0 | 36 |
-| units | 64 | 10 | 6 | 80 | 0 | 0 |
-| stability | 60 | 10 | 10 | 80 | 0 | 0 |
-| convergence | 0 | 70 | 10 | 80 | 0 | 0 |
+| units | 64 | 16 | 0 | 80 | 0 | 0 |
+| stability | 60 | 20 | 0 | 80 | 0 | 0 |
+| convergence | 0 | 80 | 0 | 80 | 0 | 0 |
 | uncertainty | 0 | 80 | 0 | 80 | 0 | 0 |
 | evidence | 70 | 10 | 0 | 80 | 0 | 0 |
 | recovery | 0 | 20 | 60 | 20 | 0 | 60 |
@@ -92,10 +108,18 @@ Primary. An instance's score is the number of its runs that pass, 0 to 2. Of 40 
 |---|---:|---:|---:|---:|---|
 | value | 23 | 0 | 2.38e-07 | 1.67e-06 | yes |
 | model | 15 | 0 | 6.1e-05 | 0.000366 | yes |
-| units | 5 | 0 | 0.0625 | 0.25 | no |
-| stability | 5 | 0 | 0.0625 | 0.25 | no |
-| convergence | 35 | 0 | 5.82e-11 | 4.66e-10 | yes |
+| units | 8 | 0 | 0.00781 | 0.0234 | yes |
+| stability | 10 | 0 | 0.00195 | 0.00977 | yes |
+| convergence | 40 | 0 | 1.82e-12 | 1.64e-11 | yes |
 | uncertainty | 40 | 0 | 1.82e-12 | 1.64e-11 | yes |
-| evidence | 5 | 0 | 0.0625 | 0.25 | no |
+| evidence | 5 | 0 | 0.0625 | 0.125 | no |
 | recovery | 10 | 0 | 0.00195 | 0.00977 | yes |
-| underdetermined | 5 | 0 | 0.0625 | 0.25 | no |
+| underdetermined | 5 | 0 | 0.0625 | 0.125 | no |
+
+Tool-provided, in runs: what the self-reporting tools added, the tools' act and not the agent's. No check reads it. Available: a successful call in the run returned it; cited: the call the report cites for it carried it.
+
+| diagnostic | hasty plain available | hasty plain cited | careful plain available | careful plain cited |
+|---|---:|---:|---:|---:|
+| fit_diagnostics | 0 | 0 | 0 | 0 |
+| stability_report | 0 | 0 | 0 | 0 |
+| convergence_estimate | 0 | 0 | 0 | 0 |

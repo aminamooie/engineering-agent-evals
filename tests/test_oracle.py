@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import re
 
 import numpy as np
 import pytest
@@ -14,6 +15,13 @@ from engevals import series as s
 from engevals.instances import data_arrays
 
 BIOTS = [1e-6, 0.01, 0.1, 0.5, 2.0, 10.0]
+
+
+def test_equations_md_names_only_tests_that_exist() -> None:
+    # The pre-spend review (item 18): the equations are archived for offline checking, each beside its test.
+    named = set(re.findall(r"`(test_\w+)`", (harness.ROOT / "EQUATIONS.md").read_text()))
+    defined = {name for p in (harness.ROOT / "tests").glob("test_*.py") for name in re.findall(r"^def (test_\w+)", p.read_text(), re.M)}
+    assert len(named) >= 12 and named <= defined
 
 
 @pytest.mark.parametrize("bi", BIOTS)
@@ -133,9 +141,9 @@ def test_the_fit_covariance_matches_an_independent_qr_calculation() -> None:
 
 
 def test_a_heat_loss_fit_on_its_bound_is_the_adiabatic_fit_bit_for_bit_every_time() -> None:
-    # The pre-spend review's rerun of the scripted arms changed adiabatic-03's heat-loss fit in a fifth digit: on
-    # the bound Bi = 0 the optimizer's stopping point moves with where Accelerate's dot products find their operands
-    # in memory, and the solve with Bi = 0 started from it. It now starts where the adiabatic fit does.
+    # A rerun of the scripted arms changed adiabatic-03's heat-loss fit in a fifth digit: on the bound Bi = 0 the
+    # optimizer's stopping point moves with where Accelerate's dot products find their operands in memory, and the
+    # solve with Bi = 0 started from it. It now starts where the adiabatic fit does.
     inst = next(i for i in harness.load_cases() if i.id == "adiabatic-03")
     t, y = data_arrays(inst.record)
     thickness, pulse = 0.001991, inst.record.pulse_s()

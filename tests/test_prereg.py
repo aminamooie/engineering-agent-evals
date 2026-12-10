@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import tomllib
 from collections import Counter
 from pathlib import Path
 
@@ -92,6 +93,33 @@ def test_the_modelled_power_states_its_effect_as_simulated_clipped_at_one() -> N
     assert float(np.mean(np.minimum(1.0, p + 0.2) - p)) == pytest.approx(0.18, abs=1e-9)
     effect = prereg.criteria()["power_modelled"]["effect"]
     assert "clipped at 1" in effect and "0.18" in effect and "on every instance" not in effect
+
+
+def test_the_freeze_covers_the_environment_the_acceptance_checks_and_the_scripted_outputs() -> None:
+    # The pre-spend review (item 14): the dependencies, the tests, CI, the scripts, the documents and the scripted
+    # transcripts and grades could all change without the freeze noticing.
+    names = {str(p.relative_to(harness.ROOT)) for p in prereg.frozen_files()}
+    for name in ("pyproject.toml", "pylock.toml", ".github/workflows/ci.yml", "scripts/validate.py", "tests/conftest.py",
+                 "README.md", "VALIDATION.md", "EQUATIONS.md", "prereg/AMENDMENTS.md", "transcripts/grades.json"):  # fmt: skip
+        assert name in names
+    assert {f"tests/{p.name}" for p in (harness.ROOT / "tests").glob("test_*.py")} <= names
+    assert sum(name.startswith("transcripts/") and name.endswith(".jsonl") for name in names) == 2 * 2 * 40
+
+
+def test_the_lock_pins_every_package_to_one_version_and_hashes_every_wheel() -> None:
+    lock = tomllib.loads(prereg.LOCK.read_text())
+    packages = {p["name"]: p for p in lock["packages"]}
+    assert {"numpy", "scipy", "anthropic", "pytest", "ruff", "pyright", "matplotlib"} <= set(packages)
+    for p in packages.values():
+        assert p["version"] and p["wheels"]
+        assert all(len(w["hashes"]["sha256"]) == 64 for w in p["wheels"])
+
+
+def test_a_frozen_file_that_is_missing_is_named(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    freeze = tmp_path / "FREEZE.json"
+    freeze.write_text(json.dumps({"sha256": {"transcripts/careful/plain/nowhere-00.jsonl": "0" * 64}}))
+    monkeypatch.setattr(prereg, "FREEZE", freeze)
+    assert "transcripts/careful/plain/nowhere-00.jsonl is missing" in prereg.check()
 
 
 def test_ci_checks_out_and_sets_up_python_with_the_v6_actions() -> None:

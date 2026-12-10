@@ -5,7 +5,8 @@ and what prompted it. Every one was made before any data: no pilot or main run h
 been called.
 
 The pre-spend review is a review by a second model of commit `2015973`, made before any spend. Its items are cited
-by number; each change below comes with a test that fails on `2015973`.
+by number. Each fix made since comes with a test that fails on `2015973`. A change of wording alone, such as the
+norm's description in entry 16 or the README's, has no test that could fail.
 
 ## 1. 2026-12-10, before data: re-frozen at `9e81984`
 
@@ -67,8 +68,9 @@ by number; each change below comes with a test that fails on `2015973`.
   computed by SVD from the Jacobian in the fitted parameters (log alpha, Bi, the amplitude) with its columns scaled
   to unit length, leaving out only directions below 1e-10 of the largest scaled singular value, then converted to
   SI. A test checks it against an independent QR calculation on `unit_trap-03`'s heat-loss fit.
-- **Effect.** The fits' standard errors, and so the case set's, change; the case set is rebuilt (see "Outputs
-  regenerated", below).
+- **Effect.** The standard errors the fit tools return change. The case set's uncertainties come from
+  profile-likelihood intervals, not from this covariance, but the profile's search starts from a bracket the
+  standard error sets; the case set is rebuilt (see "Outputs regenerated", below).
 
 ## 6. 2026-12-10, before data: reports must agree with their cited calls (items 5 and 6)
 
@@ -117,8 +119,8 @@ by number; each change below comes with a test that fails on `2015973`.
 - **What changed.** A run took whole steps until it reached or passed the requested time. It now takes whole
   steps, then one shorter step for what is left, with the pulse's energy integrated over that step too, so it ends
   exactly at the requested time.
-- **Effect.** The discretization terms in the case set change, from about the fourth significant digit; the case
-  set is rebuilt (see "Outputs regenerated", below).
+- **Effect.** The case set's discretization terms change: in 25 of 40 instances, by a median of 5e-7 of the term
+  and at most 1.0e-3 (`missing_thickness-00`). The case set is rebuilt (see "Outputs regenerated", below).
 
 ## 11. 2026-12-10, before data: limits and endings (item 16)
 
@@ -216,3 +218,41 @@ by number; each change below comes with a test that fails on `2015973`.
   within about 1e-10 of a rounding edge of its 5 significant digits. On another platform or library version, the
   last bits of any computed number; a replay accepts 2e-4 of a number's scale, and the grades must match exactly.
   The README says this, in place of "one transcript of 160".
+
+## 18. 2026-12-10, before data: the freeze holds what can change a result or its acceptance (item 14)
+
+- **What changed.** The freeze held the criteria, the dry run, the case set and the modules. It now also holds:
+  `pyproject.toml`, and `pylock.toml`, a lock of the exact environment that wrote the committed outputs (35
+  packages, one version each, every wheel's sha256, written by `pip lock` from the installed versions); the tests,
+  CI and `scripts/validate.py`; the README, VALIDATION.md and EQUATIONS.md; these amendments; and the scripted
+  arms' 160 transcripts and `grades.json`. `prereg check` now names a frozen file that is missing. CI checks out
+  and sets up Python with the v6 actions, as the other Python repositories do. The re-freeze from `e5d36a7` to
+  `9e81984` is entry 1.
+- **Why.** A new numpy or scipy, an edited test or acceptance script, or regenerated transcripts could change a
+  result, or what is accepted, without the freeze noticing.
+- **Not covered.** CI installs the ranges in `pyproject.toml`, not the lock: the lock's wheels are this platform's
+  (macOS x86_64, Python 3.14), and its numpy and scipy need Python 3.12 or later, while CI runs 3.11 to 3.13. CI's
+  checks allow for other libraries (a replay accepts 2e-4 of a number's scale) but its grades must match exactly.
+
+## Outputs regenerated, 2026-12-10, before data
+
+After entries 2 to 18, in this order, by the repository's own commands:
+
+1. **The case set** (`python -m engevals.harness build`): its sha256 went from `2b275665…` to `8b14faca…`. The
+   records, the truths and everything but the oracle are unchanged. In the oracle, the discretization term changed
+   in 25 of 40 instances (entry 10). The heat-loss model's intervals changed in 23. Their estimate changed in 15:
+   in the 14 whose fit lies on the bound Bi = 0, by at most 1.0e-7 of the value (entry 17), and in `heat_loss-01`
+   by 4e-14 (the last-bit noise entry 17 describes). Their ends changed by at most 2.3e-4 of the value
+   (`unit_trap-03`), and the uncertainty they imply by at most 1.9% (`unit_trap-01`): the search for an end steps
+   out by a multiple of the fit's standard error (entry 5), and each point of the profile is itself a fit. The
+   adiabatic intervals and uncertainties did not change. A profile interval's ends move about this much between
+   two builds of the same code too: the review rebuilt the case set at `2015973` and found up to 0.0255% in an
+   interval and 1.20% in an uncertainty (item 18). So the heat-loss changes are not all entry 5's.
+2. **VALIDATION.md and its plots** (`python scripts/validate.py`): unchanged, byte for byte.
+3. **The scripted transcripts and grades** (`python -m engevals.harness arms`): all 160 transcripts and
+   `grades.json` rewritten; each header carries the new case digest, and the tools return what entries 2 to 9
+   describe. In both variants the careful script passes all 40 instances and the hasty one none, and on every check
+   some instance has the careful script passing and the hasty one failing. In all 80 pairs of an arm and an
+   instance, the two variants make the same calls and get the same grades. Four further reruns of both arms, in
+   fresh processes (one with a single BLAS thread, one after churning the heap), matched every file.
+4. **`criteria.json`, `DRYRUN.md` and `FREEZE.json`** (`python -m engevals.prereg freeze`).
