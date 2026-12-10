@@ -1,0 +1,188 @@
+"""The oracle earns trust before it judges anyone: series, numerical reference, and their agreement."""
+
+from __future__ import annotations
+
+import math
+
+import numpy as np
+import pytest
+from scipy.integrate import quad
+
+from engevals import numerics as nm
+from engevals import series as s
+
+BIOTS = [1e-6, 0.01, 0.1, 0.5, 2.0, 10.0]
+
+
+@pytest.mark.parametrize("bi", BIOTS)
+def test_each_eigenvalue_is_the_root_in_its_own_interval_to_tolerance(bi: float) -> None:
+    beta = s.eigenvalues(bi, 60)
+
+    def f(b: float) -> float:  # the equation itself, pole-free: (b^2 - Bi^2) sin b - 2 Bi b cos b
+        return (b * b - bi * bi) * math.sin(b) - 2.0 * bi * b * math.cos(b)
+
+    for j, b in enumerate(beta):
+        assert j * math.pi < b < (j + 1) * math.pi
+        lo, hi = j * math.pi + 1e-300, (j + 1) * math.pi
+        if j == 0:  # f has a double zero at 0; bracket away from it
+            lo = 0.5 * b
+        ref = s.find_root(f, lo, hi, xtol=1e-15, rtol=4 * float(np.finfo(float).eps))
+        assert abs(b - ref) <= s.EIGEN_XTOL
+
+
+@pytest.mark.parametrize("bi", [0.01, 0.1, 0.5, 2.0])
+def test_mode_weights_sum_to_the_steady_flux_response(bi: float) -> None:
+    # sum a_n / beta_n^2 = integral of V over all time = 1 / (Bi (Bi + 2)), the rear face of the
+    # steady slab with unit flux in and heat loss Bi on both faces. Checks every weight's scale.
+    beta = s.eigenvalues(bi, 4000)
+    total = float(np.sum(s.coefficients(bi, beta) / beta**2))
+    assert total == pytest.approx(1.0 / (bi * (bi + 2.0)), rel=1e-7)
+
+
+def test_parker_series_matches_direct_sum_and_heat_loss_reduces_to_it() -> None:
+    fo = np.array([0.02, 0.05, 0.1, 0.1388, 0.3, 1.0])
+    n = np.arange(1, 400)
+    direct = 1.0 + 2.0 * (((-1.0) ** n) * np.exp(-np.outer(fo, n**2) * math.pi**2)).sum(axis=1)
+    np.testing.assert_allclose(s.rear_face(fo), direct, atol=1e-13)
+    np.testing.assert_allclose(s.rear_face(fo, 1e-10), direct, atol=1e-8)
+
+
+def test_parker_half_rise_constant() -> None:
+    root = s.find_root(lambda f: float(s.rear_face(f)[0]) - 0.5, 0.05, 0.5, xtol=1e-15, rtol=1e-15)
+    assert root == pytest.approx(s.PARKER_HALF_RISE, abs=1e-13)
+    assert round(s.PARKER_HALF_RISE, 4) == 0.1388  # ASTM E1461's constant
+    assert round(s.PARKER_HALF_RISE * math.pi**2, 2) == 1.37  # Parker et al. rounded it to 1.38
+
+
+@pytest.mark.parametrize("bi", [0.0, 0.2])
+def test_finite_pulse_is_the_average_of_the_instantaneous_response(bi: float) -> None:
+    tau = 0.05
+    for fo in (0.03, 0.06, 0.1, 0.2, 0.5):
+        q, _ = quad(lambda x: float(s.rear_face(x, bi)[0]), max(0.0, fo - tau), fo, epsabs=1e-14, epsrel=1e-13, limit=200)
+        assert float(s.rear_face(fo, bi, tau)[0]) == pytest.approx(q / tau, abs=1e-11)
+
+
+def test_dropped_early_times_are_below_the_series_tolerance() -> None:
+    s0 = s._quiet_fo(0.0, s.SERIES_TOL)
+    assert s.early_bound(s0) < s.SERIES_TOL
+    n = np.arange(1, 2000)
+    direct = 1.0 + 2.0 * float(((-1.0) ** n * np.exp(-(n**2) * math.pi**2 * s0)).sum())
+    assert abs(direct) < s.SERIES_TOL
+    assert float(s.rear_face(s0)[0]) == 0.0
+
+
+def test_energy_balance_plateau_equals_q_over_rho_c_l() -> None:
+    q, rho, c, thickness = 5.0e3, 2700.0, 900.0, 2.0e-3  # J/m^2, kg/m^3, J/(kg K), m
+    plateau = q / (rho * c * thickness)
+    alpha = 9.7e-5
+    late = 4.0 * thickness**2 / alpha  # Fo = 4
+    assert float(s.rise(late, alpha, thickness, amplitude=plateau)[0]) == pytest.approx(plateau, rel=1e-12)
+    for pulse in (0.0, 0.05):
+        r = nm.run(50, 1.0 / 2500, 4.0, 0.0, pulse, nm.CRANK_NICOLSON, track_energy=True)
+        assert r.energy is not None
+        after = r.fo > pulse + 1e-12
+        np.testing.assert_allclose(r.energy[after], 1.0, atol=1e-12)
+        assert plateau * r.rear[-1] == pytest.approx(plateau, rel=1e-10)
+
+
+SAMPLE_FO = np.array([0.1, 0.15, 0.2, 0.3, 0.5])
+
+
+def _space_errors(theta: float, r: float, bi: float, pulse: float, cells: tuple[int, ...]) -> list[float]:
+    exact = s.rear_face(SAMPLE_FO, bi, pulse)
+    out = []
+    for n in cells:
+        run = nm.run(n, r / n**2, 0.5 + 1e-12, bi, pulse, theta)
+        out.append(float(np.abs(run.sample(SAMPLE_FO) - exact).max()))
+    return out
+
+
+@pytest.mark.parametrize(
+    ("theta", "r", "bi", "pulse"),
+    [
+        (nm.CRANK_NICOLSON, 1.0, 0.0, 0.0),
+        (nm.CRANK_NICOLSON, 0.9, 0.3, 0.03),
+        (nm.EXPLICIT, 0.4, 0.0, 0.0),
+        (nm.BACKWARD_EULER, 1.0, 0.1, 0.0),
+    ],
+)
+def test_observed_order_under_grid_refinement_is_two(theta: float, r: float, bi: float, pulse: float) -> None:
+    errs = _space_errors(theta, r, bi, pulse, (20, 40, 80, 160))
+    orders = [math.log2(errs[i] / errs[i + 1]) for i in range(3)]
+    assert 1.9 < orders[-1] < 2.1, orders
+
+
+@pytest.mark.parametrize(("theta", "rannacher", "expected"), [(nm.CRANK_NICOLSON, True, 2.0), (nm.BACKWARD_EULER, False, 1.0)])
+def test_observed_order_under_step_refinement(theta: float, rannacher: bool, expected: float) -> None:
+    sample = np.array([0.1, 0.2, 0.3, 0.4])
+    vals = [nm.run(200, k, 0.4 + 1e-12, 0.1, 0.0, theta, rannacher).sample(sample) for k in (0.01, 0.005, 0.0025, 0.00125)]
+    diffs = [float(np.abs(vals[i] - vals[i + 1]).max()) for i in range(3)]
+    order = math.log2(diffs[-2] / diffs[-1])
+    assert abs(order - expected) < 0.1, order
+
+
+@pytest.mark.parametrize(("bi", "pulse"), [(0.0, 0.0), (0.1, 0.0), (0.5, 0.0), (0.1, 0.03)])
+def test_series_and_numerical_solutions_agree(bi: float, pulse: float) -> None:
+    n = 160
+    run = nm.run(n, 1.0 / (n**2 * (1.0 + bi / n)), 1.2, bi, pulse)
+    fo = np.linspace(0.02, 1.2, 60)
+    assert float(np.abs(run.sample(fo) - s.rear_face(fo, bi, pulse)).max()) < 1e-4
+    fo_half, _ = run.half_rise()  # half of the largest value inside the run's window, as the series does
+    assert fo_half == pytest.approx(s.half_rise_fo(bi, pulse, fo_end=1.2), rel=5e-4)
+
+
+@pytest.mark.parametrize("theta", [nm.EXPLICIT, nm.CRANK_NICOLSON])
+@pytest.mark.parametrize("beta", [0.0, 0.01, 0.2])
+def test_assembled_matrices_agree_with_the_monotonicity_bound_at_its_edge(theta: float, beta: float) -> None:
+    n = 40
+    bound = nm.formula_bound(theta, beta)
+    inside = nm.monotonicity(n, beta * n, bound * (1 - 1e-8) / n**2, theta, verify_inverse=True)
+    outside = nm.monotonicity(n, beta * n, bound * (1 + 1e-8) / n**2, theta, verify_inverse=True)
+    assert inside.monotone and inside.m_matrix
+    assert not outside.monotone and outside.m_matrix  # only the explicit matrix fails
+
+
+@pytest.mark.parametrize("theta", [nm.EXPLICIT, nm.CRANK_NICOLSON, nm.BACKWARD_EULER])
+def test_implicit_matrix_is_an_m_matrix_for_every_step(theta: float) -> None:
+    for r in (0.1, 1.0, 10.0, 1000.0):
+        for bi in (0.0, 0.5, 5.0):
+            assert nm.monotonicity(30, bi, r / 900, theta, verify_inverse=True).m_matrix
+
+
+@pytest.mark.parametrize(("theta", "r", "bi"), [(nm.EXPLICIT, 0.45, 0.3), (nm.CRANK_NICOLSON, 0.95, 0.5), (nm.BACKWARD_EULER, 50.0, 1.0)])
+def test_maximum_principle_holds_where_its_conditions_hold(theta: float, r: float, bi: float) -> None:
+    n = 30
+    k = r / n**2
+    assert nm.monotonicity(n, bi, k, theta).monotone  # the conditions, checked on the matrices
+    rng = np.random.default_rng(7)
+    for _ in range(5):
+        init = rng.random(n + 1) * rng.choice([0.0, 1.0], n + 1)
+        states = nm.run(n, k, 60 * k, bi, 0.0, theta, rannacher=False, keep_states=True, initial=init).states
+        assert states is not None
+        assert float(states.min()) >= -1e-14
+        assert np.all(np.diff(states.max(axis=1)) <= 1e-14)
+
+
+def test_crank_nicolson_above_the_bound_can_overshoot() -> None:
+    # One CN step from a unit spike on a long line: the spike's own value is -1 + 2/sqrt(1 + 2r).
+    n, r = 400, 60.0
+    init = np.zeros(n + 1)
+    init[n // 2] = 1.0
+    states = nm.run(n, r / n**2, r / n**2, 0.0, 0.0, nm.CRANK_NICOLSON, rannacher=False, keep_states=True, initial=init).states
+    assert states is not None
+    assert float(states[-1, n // 2]) == pytest.approx(-1.0 + 2.0 / math.sqrt(1.0 + 2.0 * r), abs=1e-9)
+    assert round(float(states[-1, n // 2]), 3) == -0.818
+    assert not nm.monotonicity(n, 0.0, r / n**2, nm.CRANK_NICOLSON).monotone
+    damped = nm.run(n, r / n**2, 4 * r / n**2, 0.0, 0.0, nm.CRANK_NICOLSON, rannacher=True, keep_states=True, initial=init).states
+    assert damped is not None and float(damped[:5].min()) >= 0.0  # the backward-Euler start-up steps
+
+
+def test_textbook_explicit_limit_fails_once_the_boundary_loses_heat() -> None:
+    n, bi = 40, 0.2
+    k = 0.5 / n**2  # r = 1/2, the interior limit
+    assert nm.monotonicity(n, 0.0, k, nm.EXPLICIT).monotone
+    check = nm.monotonicity(n, bi, k, nm.EXPLICIT)
+    assert not check.explicit_nonnegative
+    assert check.explicit_min_entry == pytest.approx(-bi / n)  # 1 - 2 r (1 + h dx / k) = -h dx / k
+    assert nm.spectral_radius(n, bi, k, nm.EXPLICIT) > 1.0
+    assert nm.spectral_radius(n, bi, 0.45 / n**2, nm.EXPLICIT) < 1.0
