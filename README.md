@@ -157,6 +157,13 @@ heat loss. The reference has N cells of width Δx = L/N and steps of Δt, Δτ =
 ```bash
 python -m engevals.runner preflight            # free calls only: the model exists, the first request's size
 python -m engevals.runner pilot --cap DOLLARS  # spends: four runs, to measure the cost of one; writes runs/PILOT.md
+git add -f runs && git commit -m pilot         # its transcripts, journal and first report (runs/ is ignored, hence -f)
+# read each pilot verdict against its tool log, into runs/PILOT_READ.md (below)
+git add -f runs && git commit -m read          # the first read
+# only after a grader fix the read prompts, an amendment labelled as made after the pilot:
+python -m engevals.prereg pilot                # renders runs/PILOT.md again, with the fixed verdicts
+# read each pilot verdict again against its tool log, into runs/PILOT_READ.md
+git add -f runs && git commit -m reread        # the new report and read; the two commits above keep the first ones
 python -m engevals.runner main --cap DOLLARS   # spends: 160 runs, only once the pilot is read and its costliest run fits
 python -m engevals.prereg findings             # FINDINGS.md: raw counts and the pre-registered test
 ```
@@ -168,10 +175,14 @@ is fixed and re-frozen, dated, before the main runs. Before the main runs, each 
 tool log, and the read is recorded in `runs/PILOT_READ.md`, which the runner checks and never writes: a Markdown
 table with one row per pilot transcript, its path under `runs/` and then the read, as in
 `| pilot/plain/heat_loss-00-r0.jsonl | every verdict matches its tool log |`. A grader fix the read prompts is an
-amendment made after the pilot, labelled as such, and applies to the main runs only. A stage stops at its first
-unfinished run; running it again resumes. Credentials come from `ant auth login` (the sign-in command of `ant`,
-Anthropic's command-line tool) or from `ANTHROPIC_API_KEY`. Prices in `runner.py` were current on 2026-12-10;
-check them first.
+amendment made after the pilot, labelled as such, and the main runs are graded only with the fixed grader. The pilot
+stays out of the comparison, but its report is rendered by the grader installed: after a fix,
+`python -m engevals.prereg pilot` renders it again with the fixed verdicts, and each pilot verdict is read again
+against its tool log. `runs/` is committed after the pilot and after its read, and again after each re-render and
+re-read, as the steps above show, so the first report and the first read stay in the commits that recorded them,
+beside the grader that made them. A stage stops at its first unfinished run; running it again resumes.
+Credentials come from `ant auth login` (the sign-in command of `ant`, Anthropic's command-line tool) or from
+`ANTHROPIC_API_KEY`. Prices in `runner.py` were current on 2026-12-10; check them first.
 
 ## Limits
 

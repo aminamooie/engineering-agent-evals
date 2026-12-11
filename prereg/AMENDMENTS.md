@@ -569,3 +569,21 @@ In this order, by the repository's own commands:
   structure", "parameter correlation", "thickness", "time unit", "pulse duration", "dimension", "factor",
   "definition", "match the record", "pulse over", "plausible for a solid"), and the registered text and attribution
   whole; rendered against another `criteria.json`, it states that file's bundle. It fails on `8897568`.
+
+## 35. 2026-12-11, before data: what a grader fix after the pilot touches (round 3, item 1)
+
+- **What changed.** Wording only, in `criteria.json` (`pilot`) and the README's paid phase. Entry 26 says that a
+  grader fix the read prompts "applies to the main runs only", which is inexact; this entry corrects it, and entry
+  26 stays as written. A grader fix the read prompts is an amendment made after the pilot, labelled as such, and the
+  main runs are graded only with the fixed grader. The pilot stays out of the comparison, but its report is rendered
+  by the grader installed: after a fix, `python -m engevals.prereg pilot` renders it again with the fixed verdicts,
+  and each pilot verdict is read again against its tool log. `runs/` is committed after the pilot and after its
+  read, and again after each re-render and re-read, so the first report and the first read stay in the commits that
+  recorded them, beside the grader that made them. The README's paid-phase steps list these commits; `runs/` is
+  ignored, so they add it with `-f`.
+- **Why.** The pilot's verdicts are rendered by whichever grader is installed, so a fix made after the pilot
+  changes them too, as round 3's counterexample shows. "The main runs only" held for the comparison, not for the
+  pilot's report.
+- **Tests.** No code changed. A test pins what the text now says: after a grader change, the report rendered before
+  it no longer admits the main runs, `prereg pilot` renders it again with the changed verdicts, and the read is left
+  as it was. It passes on `8897568` too, since the behaviour is unchanged.

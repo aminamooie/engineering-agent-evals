@@ -21,7 +21,7 @@ import anthropic
 import httpx2
 from anthropic.lib.credentials import CredentialsFile
 
-from engevals import harness, prereg, runner
+from engevals import grading, harness, prereg, runner
 from engevals.instances import Instance
 from engevals.tools import MAX_FO, MAX_STEPS, VARIANTS, tool_specs
 
@@ -719,6 +719,25 @@ def test_the_main_runs_need_the_pilots_reports_rendered_fresh_and_read(tmp_path:
         read.write_text(_read_table(runs))
         admitted = "160 runs at the pilot's costliest $0.0500 need $8.00; $9.86 of the cap is left"
         assert runner.fits(ledger, 160, tmp_path) == (True, admitted)
+
+
+def test_a_grader_fix_after_the_pilot_reaches_its_report_once_it_is_rendered_again(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    # Round 3, item 1: the pilot's report is rendered by the grader installed, so a fix made after the pilot changes
+    # its verdicts too. The report made before the fix no longer admits the main runs; `prereg pilot` renders it again
+    # with the fixed verdicts, and leaves the read, which only its author redoes.
+    def rows() -> list[str]:
+        return [line for line in (tmp_path / "PILOT.md").read_text().splitlines() if line.startswith("| pilot/")]
+
+    with runner.Ledger(tmp_path / "journal.jsonl", cap=10.0) as ledger:
+        _pilot(tmp_path, ledger)
+    read = (tmp_path / "PILOT_READ.md").read_text()
+    assert runner.pilot_reports(tmp_path) is None and [row.endswith(" | yes |") for row in rows()] == [True, False, True, False]
+    monkeypatch.setitem(grading._CHECKS, "value", lambda run: (grading.FAIL, "a grader fix made after the pilot"))
+    assert "PILOT.md differs from a fresh render of the pilot's transcripts" in str(runner.pilot_reports(tmp_path))
+    monkeypatch.setattr(runner, "RUNS", tmp_path)
+    assert prereg.main(["pilot"]) == 0
+    assert len(rows()) == 4 and all(row.endswith(" | no |") for row in rows())
+    assert (tmp_path / "PILOT_READ.md").read_text() == read
 
 
 def test_a_pilot_stage_renders_its_report_and_never_writes_the_read(tmp_path: Path) -> None:

@@ -174,8 +174,13 @@ def criteria() -> dict[str, Any]:
         "times the runs left, fits in what is left of the cap. Otherwise the runner stops and says what is missing. The "
         "read: each pilot verdict is read against its tool log, and recorded as a Markdown table with one row per "
         "transcript, its path under runs/ and then the read; the runner checks the file and never writes it. A grader "
-        "fix the read prompts is an amendment made after the pilot, labelled as such, and applies to the main runs only. "
-        "Any other defect the pilot shows is fixed and re-frozen, dated, before the main runs.",
+        "fix the read prompts is an amendment made after the pilot, labelled as such, and the main runs are graded only "
+        "with the fixed grader. The pilot stays out of the comparison, but its report is rendered by the grader "
+        "installed: after a fix, python -m engevals.prereg pilot renders it again with the fixed verdicts, and each "
+        "pilot verdict is read again against its tool log. runs/ is committed after the pilot and after its read, and "
+        "again after each re-render and re-read, so the first report and the first read stay in the commits that "
+        "recorded them, beside the grader that made them. Any other defect the pilot shows is fixed and re-frozen, "
+        "dated, before the main runs.",
         "spend": "Each model call holds an estimate of its worst case under the cap before it is sent: the input "
         f"count_tokens reports plus {runner.COUNT_MARGIN:.0%}, at the cache-write rate, plus max_tokens at the output rate, "
         f"plus {runner.GEO_FACTOR - 1:.0%} for US-only inference. count_tokens is itself an estimate, so the hold is not a "
