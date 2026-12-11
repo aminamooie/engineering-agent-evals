@@ -95,7 +95,9 @@ The oracle is checked before it judges anything ([VALIDATION.md](VALIDATION.md),
   line, then each tool call as the tool returned it), regrades them offline, and replays every logged call.
 - **The paid runner** (`runner.py`, never run) compares one model with itself: `claude-opus-5-5`, adaptive
   thinking, effort fixed at medium, the same instructions, tools, budget and turn limit in both arms; only the tool
-  variant differs. A boundary transport lets out only the four API routes the run needs, over HTTPS on port 443,
+  variant differs. The instructions state every condition a check passes on, and the limits on responses and
+  tokens; the simulators' descriptions state theirs (at most 60,000 time steps, and a simulated time of at most
+  20 L²/α). A boundary transport lets out only the four API routes the run needs, over HTTPS on port 443,
   and a login's token renewal passes the same boundary. Each call holds an estimate of its worst case under a total
   cap before it is sent: the input that `count_tokens` reports plus a 10% margin, and every output token
   `max_tokens` allows. `count_tokens` is itself an estimate, so the hold is not a proven bound and the cap is not a

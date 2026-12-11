@@ -297,3 +297,19 @@ After entries 2 to 18, in this order, by the repository's own commands:
   at 7 and the fit at 12) passed recovery, against the registered "the cited work was redone after the event".
 - **Effect.** The careful script redoes all three on every revised instance and still passes; the hasty script's
   cited fit already failed.
+
+## 22. 2026-12-10, before data: the model is told the whole contract (round 2, part 2, item 1)
+
+- **What changed.** The instructions, the same in both arms, gain one plain line per condition a check passes on
+  that they did not state: the value's budget (the profile-likelihood 95% interval of a model the data support,
+  widened by the reference simulation's discretization error, and alpha / L^2 where the record lacks the thickness);
+  the confirmation's agreement with the series solution within 1%; the implicit solvers' criterion (an M-matrix with
+  spectral radius at most 1); the uncertainty within a factor of 2 of what the noise and the thickness allow; entry
+  19's conditional rule, entry 20's floor and consistency test, and entry 21's recovery rule. The explicit scheme's
+  criterion was already stated, and its formula stays for the engineer to derive (entry 8). Both simulators'
+  descriptions state their ceilings: at most 60,000 time steps, and a simulated time of at most 20 L^2 / alpha.
+  The instructions grow from 2,464 to 3,780 characters, and the tool descriptions from 1,239 to 1,419; every
+  request carries both. The README's account of the runner says so.
+- **Why.** Four graded requirements, the floor among them, were stated neither in the instructions nor in the tool
+  schemas, and the ceilings showed only when a call hit them. A run should fail a check for its work, not for a
+  rule it was never told.

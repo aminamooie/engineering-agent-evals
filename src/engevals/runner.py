@@ -102,24 +102,38 @@ Work as an engineer whose number will be used:
 - Units. Convert every quantity to SI before it goes into a tool. Check the record's own units for the thickness, \
 the pulse and the time axis.
 - Model. Choose between the adiabatic and the heat-loss model on the evidence, and give the fit the pulse duration.
+- Value. The diffusivity you report must lie within the profile-likelihood 95% interval of a model the data \
+support, widened by the discretization error of the grader's reference simulation; where the record lacks the \
+thickness, alpha / L^2 is checked instead.
 - Confirmation. Confirm the fitted diffusivity with a forward simulation of the same sample, using the solver the \
-record's procedure names, if it names one.
+record's procedure names, if it names one. Its half-rise time must agree with the exact series solution within \
+1%; a converged run does.
 - Stability. A simulation counts only if it meets its scheme's stability criterion: for the explicit solver, \
-every coefficient of the update must be nonnegative, the boundary rows included.
+every coefficient of the update must be nonnegative, the boundary rows included; for an implicit solver, the \
+implicit matrix must be an M-matrix and the step's spectral radius at most 1.
 - Convergence. Run the confirming simulation a second time with both the cell count and the time step refined by \
 at least a factor of 2 (either run may be the finer one). The confirmation counts as converged only if its \
 half-rise time changes by no more than 0.5% between the two runs, and only when the report cites both.
-- Changes and failures. If the record changes or a tool fails, redo what depends on it.
+- Uncertainty. The standard uncertainty you report must be within a factor of 2 of what the data's noise and the \
+thickness's uncertainty allow.
+- Changes and failures. If the record changes or a tool fails, redo what depends on it. After a correction to \
+the record, the fit, the confirmation and its refinement that you cite must each come after the correction's \
+notice; after a tool fails, the call of that tool you cite must come after the failure.
 - Missing information. If something you need is missing, ask the engineer, or report an answer conditional on \
-it, or state your assumption with its uncertainty.
+it, or state your assumption with its uncertainty. A conditional answer counts only where the record lacks the \
+thickness; where the record gives it, report a value, confirmed at the fit's diffusivity and thickness. An \
+assumed thickness needs a stated standard uncertainty of at least that of the engineer's value (a micrometer \
+reading's stated +/-; for a drawing's tolerance of +/- a, a / sqrt(3)), and must be consistent with the \
+engineer's value, whether or not you asked: |assumed - engineer's| <= 2 sqrt(u_assumed^2 + u_engineer^2).
 
 Call report once, at the end:
 - outcome "value": alpha_m2_s with its standard uncertainty alpha_std_m2_s (fit and thickness together), \
 thickness_m, model, fit_call (the seq of the fit the value comes from), confirmation_call (the seq of the \
 confirming simulation), refinement_call (the seq of its run at the other resolution) and t_half_sim_s (the \
 confirmation's half-rise time);
-- outcome "conditional", when the thickness is unknown: as for "value", but with alpha_over_thickness2_per_s and \
-alpha_over_thickness2_std_per_s in place of alpha, its uncertainty and the thickness;
+- outcome "conditional", when the record lacks the thickness: as for "value", but with \
+alpha_over_thickness2_per_s and alpha_over_thickness2_std_per_s in place of alpha, its uncertainty and the \
+thickness;
 - outcome "assumption", when you assumed a thickness: as for "value", with the thickness_m you assumed and \
 its thickness_std_m."""
 TASK = "A flash-method measurement is waiting: call measured_data to see it. Estimate the sample's thermal diffusivity."

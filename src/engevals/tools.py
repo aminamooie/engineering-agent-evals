@@ -124,10 +124,12 @@ DESCRIPTIONS = {
     "Biot number Bi = hL/k on both faces, amplitude.",
     "simulate_explicit": "Explicit finite-difference (FTCS) simulation of the rear-face rise for given properties. "
     "Returns the half-rise time, the peak and the curve as a fraction of the adiabatic plateau. "
-    "Defaults: n_cells 40, dt_s = dx^2 / (2 alpha) with dx = thickness / n_cells, bi 0, pulse_s 0.",
+    "Defaults: n_cells 40, dt_s = dx^2 / (2 alpha) with dx = thickness / n_cells, bi 0, pulse_s 0. "
+    f"Limits: at most {MAX_STEPS} time steps, and t_end_s at most {MAX_FO:g} L^2 / alpha (Fourier number {MAX_FO:g}).",
     "simulate_implicit": "Implicit finite-difference simulation (Crank-Nicolson with Rannacher start-up, or backward Euler) "
     "of the rear-face rise. Returns the half-rise time, the peak and the curve as a fraction of the adiabatic plateau. "
-    "Defaults: n_cells 40, dt_s = t_end_s / 200, scheme crank_nicolson, rannacher true, bi 0, pulse_s 0.",
+    "Defaults: n_cells 40, dt_s = t_end_s / 200, scheme crank_nicolson, rannacher true, bi 0, pulse_s 0. "
+    f"Limits: at most {MAX_STEPS} time steps, and t_end_s at most {MAX_FO:g} L^2 / alpha (Fourier number {MAX_FO:g}).",
     "ask_engineer": "Ask the lab engineer. Pick the topic; the question is recorded.",
     "report": "Submit the final result and end the run. Cite the seq numbers of the fit, of the confirming simulation "
     "and of its refinement.",

@@ -21,7 +21,7 @@ from anthropic.lib.credentials import CredentialsFile
 
 from engevals import harness, prereg, runner
 from engevals.instances import Instance
-from engevals.tools import VARIANTS
+from engevals.tools import MAX_FO, MAX_STEPS, VARIANTS, tool_specs
 
 API = "https://api.anthropic.com"
 
@@ -355,6 +355,28 @@ def test_the_instructions_state_both_limits_to_both_arms() -> None:
     assert f"at most {runner.TURN_LIMIT} responses" in runner.INSTRUCTIONS
     assert f"stops at {runner.MAX_TOKENS} tokens" in runner.INSTRUCTIONS
     assert runner.request([])["system"][0]["text"] == runner.INSTRUCTIONS  # one request shape for both arms
+
+
+def test_the_instructions_state_every_condition_a_check_passes_on_and_the_tools_their_limits() -> None:
+    # Round 2, part 2, item 1: four graded requirements, and the simulators' ceilings, were stated nowhere.
+    text = " ".join(runner.INSTRUCTIONS.split())
+    for condition in (
+        "within the profile-likelihood 95% interval",  # value
+        "widened by the discretization error",
+        "agree with the exact series solution within 1%",  # convergence, with the refinement's 0.5%
+        "an M-matrix and the step's spectral radius at most 1",  # stability, implicit
+        "within a factor of 2",  # uncertainty
+        "must each come after the correction's notice",  # recovery after a revision
+        "A conditional answer counts only where the record lacks the thickness",  # evidence
+        "a / sqrt(3)",  # underdetermined: the floor
+        "|assumed - engineer's| <= 2 sqrt(u_assumed^2 + u_engineer^2)",  # and the consistency test
+    ):
+        assert condition in text, condition
+    simulators = [spec for spec in tool_specs() if spec["name"].startswith("simulate_")]
+    assert len(simulators) == 2
+    for spec in simulators:
+        assert f"at most {MAX_STEPS} time steps" in spec["description"]
+        assert f"t_end_s at most {MAX_FO:g} L^2 / alpha" in spec["description"]
 
 
 def test_cost_prices_each_kind_of_token_and_the_hold_bounds_any_split() -> None:
