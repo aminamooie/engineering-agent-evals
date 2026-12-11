@@ -76,26 +76,21 @@ def test_regrade_catches_a_changed_verdict_and_a_missing_transcript(cases: list[
     assert harness.regrade(cases, tmp_path) == ["hasty/plain/unit_trap-00: verdicts differ", "hasty/plain/unit_trap-01: no transcript"]
 
 
-def _committed_subset(cases: list[Instance], root: Path, ids: tuple[str, ...] = ("adiabatic-00", "unit_trap-00")) -> list[Instance]:
-    """Both arms' committed transcripts and grades for a few instances, copied under root as grades.json says them."""
-    committed, kept = json.loads(harness.GRADES.read_text()), {}
-    for arm in ("careful", "hasty"):
-        for variant in VARIANTS:
-            for iid in ids:
-                target = harness.transcript_path(arm, variant, iid, root)
-                target.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy(harness.transcript_path(arm, variant, iid), target)
-                kept[f"{arm}/{variant}/{iid}"] = committed[f"{arm}/{variant}/{iid}"]
-    (root / "grades.json").write_text(json.dumps(kept, indent=1, sort_keys=True) + "\n")
-    return [c for c in cases if c.id in ids]
+def _drawn_here(cases: list[Instance], root: Path, ids: tuple[str, ...]) -> list[Instance]:
+    """Both arms' transcripts and grades for a few instances, drawn under root in this process. The committed set was
+    drawn where pylock.toml pins, and elsewhere a rerun can differ from it in last digits; a test that counts identical
+    bytes compares with a set drawn on its own platform."""
+    chosen = [c for c in cases if c.id in ids]
+    harness.run_scripted(chosen, root)
+    return chosen
 
 
 def test_arms_compares_with_the_committed_set_and_leaves_it_untouched(
     cases: list[Instance], tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     # The cold read, finding 1: `harness arms` overwrote the frozen transcripts, and every later check then passed on
-    # the files it had just written.
-    chosen = _committed_subset(cases, tmp_path)
+    # the files it had just written. The set it compares with here stands for the committed one.
+    chosen = _drawn_here(cases, tmp_path, ("adiabatic-00", "unit_trap-00"))
     monkeypatch.setattr(harness, "TRANSCRIPTS", tmp_path)
     monkeypatch.setattr(harness, "load_cases", lambda: chosen)
 
@@ -126,7 +121,7 @@ def test_arms_compares_with_the_committed_set_and_leaves_it_untouched(
 
 
 def test_the_repeated_fits_script_repeats_each_fit_in_the_state_its_transcript_reached(
-    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+    cases: list[Instance], monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     # The cold read, finding 5: the 122 fits repeated 12 times had no script. A repeat must start where the transcript
     # made the call: after the outage that hit the first fit, and before or after the notice a first fit brings.
@@ -136,7 +131,9 @@ def test_the_repeated_fits_script_repeats_each_fit_in_the_state_its_transcript_r
     monkeypatch.setitem(sys.modules, "repeat_fits", module)  # where its dataclass looks up its annotations
     spec.loader.exec_module(module)
     assert len(module.fit_calls()) == 122
-    paths = [harness.transcript_path("careful", v, i) for i in ("tool_unavailable-00", "revised-03") for v in VARIANTS]
+    ids = ("tool_unavailable-00", "revised-03")
+    _drawn_here(cases, tmp_path, ids)  # so that every output repeats on any platform, not only where the set was drawn
+    paths = [harness.transcript_path("careful", v, i, tmp_path) for i in ids for v in VARIANTS]
     m = module.measure(paths, repeats=2)
     assert (m.calls, m.tool_calls, m.changed, m.differs) == (5, 10, [], [])
     header, log = harness.read_transcript(paths[0])

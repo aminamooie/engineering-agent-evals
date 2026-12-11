@@ -34,7 +34,7 @@ rebuild it. Elsewhere its wheels do not apply, and the ranges in `pyproject.toml
 The four figures in `validation/` are frozen as files, and `prereg check` compares their digests anywhere. A
 figure's bytes also depend on the versions that drew it (matplotlib writes its own into each file), so
 `validate.py --check` redraws the figures and compares them byte for byte only where every wheel `pylock.toml`
-names is installed; elsewhere it says it did not redraw them. There, they redraw identically. On the same Mac,
+names is installed, and there they redraw identically; elsewhere it says it did not redraw them. On the same Mac,
 Python 3.11, with matplotlib 3.11.2 but numpy, scipy and contourpy at other versions, also drew all four
 identically, under Accelerate and under OpenBLAS (`python scripts/validate.py`, then `git status`).
 

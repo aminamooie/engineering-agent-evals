@@ -540,3 +540,15 @@ In this order, by the repository's own commands:
 6. **`criteria.json`, `DRYRUN.md` and `FREEZE.json`** (`python -m engevals.prereg freeze`): `criteria.json` states
    entries 19 to 29; `DRYRUN.md` came back byte for byte; the freeze now holds 200 files, the four figures (entry
    32) and `scripts/repeat_fits.py` (entry 30) among them.
+
+## 33. 2026-12-10, before data: two tests hold on any platform (prompted by the quick start on Python 3.11)
+
+- **What changed.** Entry 28's test of `harness arms` and entry 30's test of the repeated-fits script compared
+  reruns with the committed transcripts byte for byte, which holds only where those were drawn, in the environment
+  `pylock.toml` pins. In a fresh clone under Python 3.11 both failed, while every command passed, `harness arms`
+  among them. Each test now draws the transcripts it compares with in its own process, as entry 32's test draws its
+  figures; the committed set's bytes stay checked by `harness arms` itself. Two wordings changed with them: the
+  README's sentence on where the figures are redrawn, so that its "there" can only mean the lock's environment,
+  and `validate.py --check`'s note when a single package differs from the lock.
+- **Tests.** Both pass under Python 3.11, where they failed, and on this platform.
+- **Re-frozen** after this entry.

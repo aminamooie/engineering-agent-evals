@@ -427,10 +427,8 @@ def main() -> int:
     if args.check:
         problems, differences = check(), off_lock()
         if differences:
-            print(
-                f"the figures were not redrawn: this is not the environment pylock.toml pins ({len(differences)} "
-                f"differences; the first: {differences[0]}); prereg check covers them by digest"
-            )
+            how = differences[0] if len(differences) == 1 else f"{len(differences)} differences; the first: {differences[0]}"
+            print(f"the figures were not redrawn: this is not the environment pylock.toml pins ({how}); prereg check covers them by digest")
         matched = "VALIDATION.md matches" if differences else "VALIDATION.md and the figures match"
         print("\n".join(problems) if problems else f"{matched} the oracle", file=sys.stderr if problems else sys.stdout)
         return 1 if problems else 0
