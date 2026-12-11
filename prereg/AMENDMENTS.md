@@ -644,3 +644,11 @@ Wording only, in the README, with one test; the code, the grading and the runner
 - **Tests.** The README says that CI first passed at `e5e1cfc`, no longer says that nothing outside the repository
   records the freeze, and its paid-phase steps start with `git push`; the test fails on `aa5a653`. The read's limit
   is wording alone, so no test pins it.
+
+## Outputs regenerated after entry 37, 2026-12-11, before data
+
+By the repository's own commands. Entry 37 changed wording and one test, so none of the files that make the case set
+was rebuilt: `python -m engevals.harness arms` finds all 161 files byte for byte, and
+`python scripts/validate.py --check` redraws the figures and passes. `python -m engevals.prereg freeze` wrote
+`FREEZE.json`, whose digests changed for `README.md`, this file and `test_prereg.py`; `criteria.json` and `DRYRUN.md`
+came back byte for byte, and the freeze still holds 200 files.
