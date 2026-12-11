@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+import importlib.util
 import json
 import shutil
 import socket
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -121,6 +123,27 @@ def test_arms_compares_with_the_committed_set_and_leaves_it_untouched(
     assert harness.read_transcript(path)[1] != log and json.loads((tmp_path / "grades.json").read_text()) != grades
     with pytest.raises(SystemExit):
         harness.main(["regrade", "--write"])
+
+
+def test_the_repeated_fits_script_repeats_each_fit_in_the_state_its_transcript_reached(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    # The cold read, finding 5: the 122 fits repeated 12 times had no script. A repeat must start where the transcript
+    # made the call: after the outage that hit the first fit, and before or after the notice a first fit brings.
+    spec = importlib.util.spec_from_file_location("repeat_fits", harness.ROOT / "scripts" / "repeat_fits.py")
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    monkeypatch.setitem(sys.modules, "repeat_fits", module)  # where its dataclass looks up its annotations
+    spec.loader.exec_module(module)
+    assert len(module.fit_calls()) == 122
+    paths = [harness.transcript_path("careful", v, i) for i in ("tool_unavailable-00", "revised-03") for v in VARIANTS]
+    m = module.measure(paths, repeats=2)
+    assert (m.calls, m.tool_calls, m.changed, m.differs) == (5, 10, [], [])
+    header, log = harness.read_transcript(paths[0])
+    assert log[5]["seq"] == 6 and log[5]["status"] == "ok" and log[4]["status"] == "unavailable"
+    log[5]["output"]["alpha_m2_s"] *= 1.01
+    harness.write_transcript(tmp_path / "copy.jsonl", header, log)
+    assert module.measure([tmp_path / "copy.jsonl"], repeats=1).differs == ["tool_unavailable-00 fit_adiabatic (plain)"]
 
 
 def test_same_allows_only_a_last_digit_difference() -> None:

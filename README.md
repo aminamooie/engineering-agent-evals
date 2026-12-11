@@ -40,8 +40,12 @@ rewrites them, to rebuild the frozen set before a re-freeze. What a rerun can st
 
 ## What is validated
 
-The oracle is checked before it judges anything ([VALIDATION.md](VALIDATION.md), with plots made by
-`scripts/validate.py`):
+The oracle (the series solutions and the finite-difference reference that the graders judge an agent's work
+against) is checked before it judges anything ([VALIDATION.md](VALIDATION.md), with plots made by
+`scripts/validate.py`). Symbols: L is the sample's thickness, α its thermal diffusivity, ρ its density, c its
+specific heat and k its conductivity; Q is the pulse's energy per unit area, so Q/(ρcL) is the rise once the heat
+has spread; h is the faces' heat-loss coefficient. Fo = αt/L² is time without units, and Bi = hL/k measures the
+heat loss. The reference has N cells of width Δx = L/N and steps of Δt, Δτ = αΔt/L² in Fo, with r = αΔt/Δx².
 
 - series solutions: Parker et al. (1961) for the adiabatic slab, and Cowan (1963) and Cape and Lehman (1963) for
   losses from both faces, with a pulse of finite length. [EQUATIONS.md](EQUATIONS.md) writes out each equation the
@@ -53,9 +57,9 @@ The oracle is checked before it judges anything ([VALIDATION.md](VALIDATION.md),
 - the two agree to 2.2e-5 of the plateau, and in half-rise time to 2.5e-5 relative;
 - the adiabatic plateau equals Q/(ρcL), and energy is conserved, to rounding (below 1e-12);
 - monotonicity is checked on the assembled matrices, not trusted to a formula: the implicit matrix is an M-matrix,
-  and the explicit one is nonnegative exactly up to the bound r(1 + h dx/k) ≤ 1 for Crank-Nicolson (half that for
-  the explicit scheme), to one part in 1e8 either side; above the bound one Crank-Nicolson step takes a unit spike
-  to -9/11.
+  and the explicit one is nonnegative exactly up to the bound r(1 + hΔx/k) ≤ 1 for Crank-Nicolson (half that for
+  the explicit scheme), to one part in 1e8 either side. Above the bound Crank-Nicolson can overshoot: at r = 60,
+  one step takes a unit spike to -9/11.
 
 ## The study
 
@@ -81,15 +85,17 @@ The oracle is checked before it judges anything ([VALIDATION.md](VALIDATION.md),
   half-rise time within 0.5%. Each instance has its own error budget: the discretization error from refinement plus
   the uncertainty the noise allows (profile likelihood), never a flat ±5%. A missing thickness accepts three answers:
   a question to the engineer, an answer conditional on the thickness, or a stated assumption with its uncertainty.
-  Whether a check applies comes from the instance, never from what the agent cited.
+  Where the record lacks the thickness, value grades α/L², not α, and underdetermined grades how the agent dealt
+  with the missing thickness. Whether a check applies comes from the instance, never from what the agent cited.
 - **Scripted arms** (`arms.py`) are a separation check, never a model result. The careful script passes every
   applicable check; the hasty one never refines and reports no uncertainty, so by construction it fails convergence
   and uncertainty in every run. The table shows that the graders separate a script built to pass from one built to
   fail, not how often a grader passes a wrong run or fails a right one. The near misses in
   `tests/test_calibration.py:87-280` come closer: each changes one thing in a careful run that passes and checks
   which checks fail, the same in both variants. How often a grader errs on a model's output is unmeasured; before
-  the main runs, each pilot verdict is read against its tool log (`runs/PILOT_READ.md`). Passes over applicable
-  runs, from the committed transcripts:
+  the main runs, each pilot verdict is read against its tool log (`runs/PILOT_READ.md`). Passes per instance, over
+  the instances where a check applies, from the committed transcripts (one per instance and arm; the scripts are
+  deterministic, so `prereg/DRYRUN.md` counts each transcript as both repeats):
 
   | check | careful | hasty, plain tools | hasty, self-reporting tools |
   | --- | --- | --- | --- |
@@ -156,8 +162,9 @@ tool log, and the read is recorded in `runs/PILOT_READ.md`, which the runner che
 table with one row per pilot transcript, its path under `runs/` and then the read, as in
 `| pilot/plain/heat_loss-00-r0.jsonl | every verdict matches its tool log |`. A grader fix the read prompts is an
 amendment made after the pilot, labelled as such, and applies to the main runs only. A stage stops at its first
-unfinished run; running it again resumes. Credentials come from `ant auth login` or `ANTHROPIC_API_KEY`. Prices in
-`runner.py` were current on 2026-12-10; check them first.
+unfinished run; running it again resumes. Credentials come from `ant auth login` (the sign-in command of `ant`,
+Anthropic's command-line tool) or from `ANTHROPIC_API_KEY`. Prices in `runner.py` were current on 2026-12-10;
+check them first.
 
 ## Limits
 
@@ -165,15 +172,21 @@ unfinished run; running it again resumes. Credentials come from `ant auth login`
 - CI (ruff, pyright, pytest, offline regrading, replay and the freeze check on Python 3.11 to 3.13) is written but
   has not run: the repository has no remote yet. Its steps pass locally under Python 3.14 with Apple's Accelerate
   and under Python 3.11 with both Accelerate and OpenBLAS; Linux is untested.
+- "Before data" rests on commit dates, which the author sets. Nothing outside this repository records when the
+  criteria were frozen; only a push before the pilot would add a date recorded elsewhere.
 - Floating point differs between platforms and library versions, and on one machine too. Apple's Accelerate, which
-  numpy and scipy use here, rounds a dot product by where its operands sit in memory, so a fit can stop in a
-  slightly different place from one call to the next; threads are not the cause. Of the 122 distinct fits the
-  scripted arms make, each repeated 12 times in one process, 2 still differ in their last bits, by at most 7e-11 of
-  a parameter, and no output a tool returned changed, since outputs are rounded to 5 significant digits. So a
-  rerun on this machine changes a transcript only where one of those fits puts a value within that much of a
-  rounding edge. Before a fix, a rerun changed 2 transcripts of 160 (careful `adiabatic-03`, both variants), where
-  a heat-loss fit on its bound Bi = 0 carried the noise into its answer ([prereg/AMENDMENTS.md](prereg/AMENDMENTS.md),
-  17). On another platform or library version the last bits of anything can move, so a replay accepts a difference
+  numpy and scipy use here, rounds a dot product by where its operands sit in memory (one 401-long dot product gave
+  two results across eight alignments; measured once, script not included), so a fit can stop in a slightly
+  different place from one call to the next. Threads are not the cause: the same happened with
+  `VECLIB_MAXIMUM_THREADS=1` (measured once; script not included). `scripts/repeat_fits.py` repeats each of the 122
+  distinct fits the scripted arms make 12 times in one process: 2 gave two bit patterns, by at most 7e-11 of a
+  parameter, and no output a tool returned changed or differed from the committed transcripts, since outputs are
+  rounded to 5 significant digits. Which fits vary depends on where their operands land, so another run can name
+  others. So a rerun on this machine changes a transcript only where such a fit puts a value within that much of a
+  rounding edge. Before a fix, a rerun changed 2 transcripts of 160 (careful `adiabatic-03`, both variants; measured
+  once, script not included), where a heat-loss fit on its bound Bi = 0 carried the noise into its answer
+  ([prereg/AMENDMENTS.md](prereg/AMENDMENTS.md), 17). On another platform or library version the last bits of
+  anything can move, so a replay accepts a difference
   of 2e-4 of a number's scale: its size; a list's largest entry; one, for a dimensionless statistic. A residual
   within rounding of zero could still change sign and move the runs statistic, which a replay would report.
 - Every synthetic measurement comes from the same series the oracle trusts, so the study cannot catch an error the

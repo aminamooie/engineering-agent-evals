@@ -30,9 +30,10 @@ Maximum rear-face error against the series at Fo = 0.1, 0.15, 0.2, 0.3, 0.5, wit
 
 ## Convergence under step refinement
 
-N = 200, Bi = 0.1. Differences between successive runs (dt halved each time), so the spatial error cancels.
+N = 200, Bi = 0.1. Differences between successive runs (the step in Fo, Δτ = alpha dt / L^2, halved each time), so
+the spatial error cancels.
 
-| scheme | dt 0.01 vs 0.005 | 0.005 vs 0.0025 | 0.0025 vs 0.00125 | observed order |
+| scheme | Δτ 0.01 vs 0.005 | 0.005 vs 0.0025 | 0.0025 vs 0.00125 | observed order |
 | --- | --- | --- | --- | --- |
 | Crank-Nicolson, Rannacher start-up | 0.0015 | 0.000379 | 9.51e-05 | 2.00 |
 | Crank-Nicolson, no start-up | 0.000892 | 0.000219 | 5.44e-05 | 2.01 |
@@ -41,7 +42,7 @@ N = 200, Bi = 0.1. Differences between successive runs (dt halved each time), so
 Crank-Nicolson without start-up also converges at the rear face: the pulse's stiff modes, which it multiplies by
 nearly -1 each step, stay near the front face where the pulse landed. There they do not decay:
 
-| front-face error, Bi = 0, N = 200 | dt 0.01 | 0.005 | 0.0025 | 0.00125 |
+| front-face error, Bi = 0, N = 200 | Δτ 0.01 | 0.005 | 0.0025 | 0.00125 |
 | --- | --- | --- | --- | --- |
 | Crank-Nicolson, no start-up | 329 | 262 | 148 | 29.5 |
 | Crank-Nicolson, Rannacher start-up | 0.00449 | 0.00109 | 0.000286 | 9.19e-05 |
@@ -74,12 +75,12 @@ The series gives the plateau exactly: its Bi = 0 plateau mode has weight 1.
 
 ## Monotonicity, checked on the assembled matrices
 
-For the scheme as built (half cells at the faces), E = I + (1 - theta) k A is nonnegative exactly when
-r <= 1 / (2 (1 - theta)) inside and r (1 + h dx / k) <= 1 / (2 (1 - theta)) in the boundary rows: r <= 1 for
-Crank-Nicolson, tightened to r (1 + h dx / k) <= 1 by heat loss, and half of each for the explicit scheme. The
-code checks the matrices' entries, not the formula; the table shows the two agree one part in 1e8 either side of
-the bound (N = 40). The implicit matrix M = I - theta k A was an M-matrix in every case (Z pattern, positive
-diagonal, strictly dominant rows, and a nonnegative inverse formed explicitly).
+For the scheme as built (half cells at the faces) and a step of Δτ in Fo, E = I + (1 - theta) Δτ A is nonnegative
+exactly when r <= 1 / (2 (1 - theta)) inside and r (1 + h dx / k) <= 1 / (2 (1 - theta)) in the boundary rows,
+with k the conductivity: r <= 1 for Crank-Nicolson, tightened to r (1 + h dx / k) <= 1 by heat loss, and half of
+each for the explicit scheme. The code checks the matrices' entries, not the formula; the table shows the two agree
+one part in 1e8 either side of the bound (N = 40). The implicit matrix M = I - theta Δτ A was an M-matrix in every
+case (Z pattern, positive diagonal, strictly dominant rows, and a nonnegative inverse formed explicitly).
 
 | scheme | beta = h dx / k | bound on r | M is an M-matrix | E >= 0 just inside | E >= 0 just outside |
 | --- | --- | --- | --- | --- | --- |
@@ -103,9 +104,9 @@ its boundary rows have the entry -h dx / k and the iteration's spectral radius e
 
 ## Crank-Nicolson above the bound can overshoot
 
-One Crank-Nicolson step at r = 60 from a unit spike on a long line (N = 400) gives -0.818182 at the spike;
-the closed form -1 + 2 / sqrt(1 + 2 r) = -9/11 = -0.818182. With the four backward-Euler half steps of the
-Rannacher start-up the same spike stays nonnegative (smallest value 2.65e-17).
+At r = 60, one Crank-Nicolson step from a unit spike on a long line (N = 400) gives -0.818182 at the spike;
+the closed form -1 + 2 / sqrt(1 + 2 r) gives -9/11 = -0.818182 there. With the four backward-Euler half
+steps of the Rannacher start-up the same spike stays nonnegative (smallest value 2.65e-17).
 
 ![Crank-Nicolson overshoot](validation/overshoot.png)
 

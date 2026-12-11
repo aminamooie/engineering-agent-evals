@@ -208,16 +208,18 @@ fix from entry 19 on comes with a test that fails on `e5e1cfc`.
   solve started where the first optimizer stopped; it now starts where the adiabatic fit starts, so on the bound it
   returns the adiabatic fit's alpha and amplitude, bit for bit.
 - **Why.** A rerun of `harness arms` changed careful `adiabatic-03` in both variants, in the fifth significant digit
-  of its heat-loss fit's residuals. The cause is not threads: the same happens with `VECLIB_MAXIMUM_THREADS=1`.
-  Apple's Accelerate, which numpy and scipy use here, rounds a dot product by where its operands sit in memory (one
-  401-long dot product gave two results across eight alignments), and those addresses change from call to call.
-  Inside scipy's `least_squares` that moved the stopping point on the bound by about 1e-8 of alpha, and the last
-  solve carried it into the answer.
+  of its heat-loss fit's residuals (measured once; script not included). The cause is not threads: the same happens
+  with `VECLIB_MAXIMUM_THREADS=1` (measured once; script not included). Apple's Accelerate, which numpy and scipy
+  use here, rounds a dot product by where its operands sit in memory (one 401-long dot product gave two results
+  across eight alignments; measured once, script not included), and those addresses change from call to call.
+  Inside scipy's `least_squares` that moved the stopping point on the bound by about 1e-8 of alpha (measured once;
+  script not included), and the last solve carried it into the answer.
 - **Measured after the change.** The `adiabatic-03` heat-loss fit, repeated 40 times in one process, gave one
-  result (it had given two). Of the 122 distinct fit calls the scripted arms make, each repeated 12 times with the
-  heap disturbed between repeats, 2 still gave two bit patterns, by at most 7e-11 of a parameter, and no rounded
-  output changed. Four reruns of both arms in fresh processes (other hash seeds, one with
-  `VECLIB_MAXIMUM_THREADS=1`, one from another heap layout) wrote byte-identical transcripts and grades.
+  result (it had given two; measured once, script not included). Of the 122 distinct fit calls the scripted arms
+  make, each repeated 12 times with the heap disturbed between repeats, 2 still gave two bit patterns, by at most
+  7e-11 of a parameter, and no rounded output changed (`scripts/repeat_fits.py` repeats this measurement; entry
+  30). Four reruns of both arms in fresh processes (other hash seeds, one with `VECLIB_MAXIMUM_THREADS=1`, one from
+  another heap layout) wrote byte-identical transcripts and grades (measured once; script not included).
 - **What a rerun can still change.** On this machine, a transcript only where one of those two fits puts a value
   within about 1e-10 of a rounding edge of its 5 significant digits. On another platform or library version, the
   last bits of any computed number; a replay accepts 2e-4 of a number's scale, and the grades must match exactly.
@@ -258,7 +260,8 @@ After entries 2 to 18, in this order, by the repository's own commands:
    describe. In both variants the careful script passes all 40 instances and the hasty one none, and on every check
    some instance has the careful script passing and the hasty one failing. In all 80 pairs of an arm and an
    instance, the two variants make the same calls and get the same grades. Four further reruns of both arms, in
-   fresh processes (one with a single BLAS thread, one after churning the heap), matched every file.
+   fresh processes (one with a single BLAS thread, one after churning the heap), matched every file (measured once;
+   script not included).
 4. **`criteria.json`, `DRYRUN.md` and `FREEZE.json`** (`python -m engevals.prereg freeze`).
 
 ## 19. 2026-12-10, before data: a conditional answer only where the record lacks the thickness (round 2, part 1, item 5)
@@ -440,3 +443,32 @@ After entries 2 to 18, in this order, by the repository's own commands:
   alone. The docstring still called the hold "the most a call can cost".
 - **Tests.** The fields the self-reporting tools add to an output, read from the committed transcripts, are exactly
   the ones the registration names, and the rendered findings carry the attribution.
+
+## 30. 2026-12-10, before data: a script for the repeated fits, and clearer text (the cold read, findings 4 to 8 and 11)
+
+- **What changed.**
+  - Finding 5: `scripts/repeat_fits.py` repeats the measurement of entry 17 that repeated each of the 122 distinct
+    fit calls 12 times. Each other figure there with no script (the 401-long dot product, the single-thread run,
+    the stopping point inside `least_squares`, the 40 repeats, the rerun that changed `adiabatic-03`, and the four
+    reruns of both arms, here and in "Outputs regenerated", item 3) is labelled in place "measured once; script not
+    included", in entry 17 and in the README. The script differs from the measurement it repeats in one way: it
+    repeats each tool call in the state its transcript had reached. The earlier measurement called each tool on a
+    fresh environment, so on `tool_unavailable-00` to `-02`, whose outage hits the first fit, every repeat met the
+    outage and no fit ran there; it did repeat those fits' raw parameters. The script's run: of the 122 calls, 2 gave
+    two bit patterns (`heat_loss-01` by 3.7e-14 of a parameter, `unstable_explicit-01` by 6.9e-11), and none of the
+    244 tool calls, one per call and variant, changed its output or differed from the committed transcript.
+  - Finding 4: the README says that where the record lacks the thickness, value grades α/L², not α, and
+    underdetermined grades how the agent dealt with the missing thickness. No grading changed.
+  - Finding 6: the step in Fo is Δτ in EQUATIONS.md and in `scripts/validate.py`'s text and convergence plot, so k
+    is only the conductivity. The README has a key to its symbols and says what the oracle and `ant auth login` are.
+  - Finding 7: the README and VALIDATION.md say that the -9/11 holds at r = 60.
+  - Finding 8: the README's table says it counts per instance, and that DRYRUN.md counts each transcript as both
+    repeats.
+  - Finding 11: the README's limits say that "before data" rests on commit dates the author sets.
+  - VALIDATION.md and `validation/convergence.png` were rendered again by `python scripts/validate.py`: only their
+    labels changed.
+- **Why.** These figures had nothing in the repository that reproduces them, one symbol had two meanings, and the
+  text claimed more than it showed in four places.
+- **Tests.** The script finds the 122 calls, reproduces the committed outputs of careful `tool_unavailable-00` and
+  `revised-03` from the state each call was made in, and names a committed output that was changed. The rest is
+  wording, with no test that could fail.

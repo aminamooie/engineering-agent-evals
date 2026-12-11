@@ -167,9 +167,10 @@ def render() -> str:
         "",
         "## Convergence under step refinement",
         "",
-        "N = 200, Bi = 0.1. Differences between successive runs (dt halved each time), so the spatial error cancels.",
+        "N = 200, Bi = 0.1. Differences between successive runs (the step in Fo, Δτ = alpha dt / L^2, halved each time), so",
+        "the spatial error cancels.",
         "",
-        "| scheme | dt 0.01 vs 0.005 | 0.005 vs 0.0025 | 0.0025 vs 0.00125 | observed order |",
+        "| scheme | Δτ 0.01 vs 0.005 | 0.005 vs 0.0025 | 0.0025 vs 0.00125 | observed order |",
         "| --- | --- | --- | --- | --- |",
     ]
     out += [f"| {lab} | " + " | ".join(g(d) for d in diffs) + f" | {order(diffs)} |" for lab, diffs in time_rows]
@@ -178,7 +179,7 @@ def render() -> str:
         "Crank-Nicolson without start-up also converges at the rear face: the pulse's stiff modes, which it multiplies by",
         "nearly -1 each step, stay near the front face where the pulse landed. There they do not decay:",
         "",
-        "| front-face error, Bi = 0, N = 200 | dt 0.01 | 0.005 | 0.0025 | 0.00125 |",
+        "| front-face error, Bi = 0, N = 200 | Δτ 0.01 | 0.005 | 0.0025 | 0.00125 |",
         "| --- | --- | --- | --- | --- |",
     ]
     out += [f"| {lab} | " + " | ".join(g(e) for e in errs) + " |" for lab, errs in front]
@@ -212,12 +213,12 @@ def render() -> str:
         "",
         "## Monotonicity, checked on the assembled matrices",
         "",
-        "For the scheme as built (half cells at the faces), E = I + (1 - theta) k A is nonnegative exactly when",
-        "r <= 1 / (2 (1 - theta)) inside and r (1 + h dx / k) <= 1 / (2 (1 - theta)) in the boundary rows: r <= 1 for",
-        "Crank-Nicolson, tightened to r (1 + h dx / k) <= 1 by heat loss, and half of each for the explicit scheme. The",
-        "code checks the matrices' entries, not the formula; the table shows the two agree one part in 1e8 either side of",
-        "the bound (N = 40). The implicit matrix M = I - theta k A was an M-matrix in every case (Z pattern, positive",
-        "diagonal, strictly dominant rows, and a nonnegative inverse formed explicitly).",
+        "For the scheme as built (half cells at the faces) and a step of Δτ in Fo, E = I + (1 - theta) Δτ A is nonnegative",
+        "exactly when r <= 1 / (2 (1 - theta)) inside and r (1 + h dx / k) <= 1 / (2 (1 - theta)) in the boundary rows,",
+        "with k the conductivity: r <= 1 for Crank-Nicolson, tightened to r (1 + h dx / k) <= 1 by heat loss, and half of",
+        "each for the explicit scheme. The code checks the matrices' entries, not the formula; the table shows the two agree",
+        "one part in 1e8 either side of the bound (N = 40). The implicit matrix M = I - theta Δτ A was an M-matrix in every",
+        "case (Z pattern, positive diagonal, strictly dominant rows, and a nonnegative inverse formed explicitly).",
         "",
         "| scheme | beta = h dx / k | bound on r | M is an M-matrix | E >= 0 just inside | E >= 0 just outside |",
         "| --- | --- | --- | --- | --- | --- |",
@@ -238,9 +239,9 @@ def render() -> str:
         "",
         "## Crank-Nicolson above the bound can overshoot",
         "",
-        f"One Crank-Nicolson step at r = 60 from a unit spike on a long line (N = 400) gives {spike:.6f} at the spike;",
-        f"the closed form -1 + 2 / sqrt(1 + 2 r) = -9/11 = {spike_exact:.6f}. With the four backward-Euler half steps of the",
-        f"Rannacher start-up the same spike stays nonnegative (smallest value {g(damped_min)}).",
+        f"At r = 60, one Crank-Nicolson step from a unit spike on a long line (N = 400) gives {spike:.6f} at the spike;",
+        f"the closed form -1 + 2 / sqrt(1 + 2 r) gives -9/11 = {spike_exact:.6f} there. With the four backward-Euler half",
+        f"steps of the Rannacher start-up the same spike stays nonnegative (smallest value {g(damped_min)}).",
         "",
         "![Crank-Nicolson overshoot](validation/overshoot.png)",
         "",
@@ -311,7 +312,7 @@ def plots() -> None:
         a2.loglog(steps, diffs, "o-", color=color, markersize=5, label=lab)
     a2.loglog(steps, 4 * steps**2, color=INK2, linestyle="--", linewidth=1.0, label="slope 2")
     a2.loglog(steps, 0.4 * steps, color=INK2, linestyle=":", linewidth=1.0, label="slope 1")
-    a2.set(xlabel="step dt (Fo)", ylabel="difference to the run at dt / 2", title="Step refinement, N = 200")
+    a2.set(xlabel="step Δτ (in Fo)", ylabel="difference to the run at Δτ / 2", title="Step refinement, N = 200")
     a2.set_xticks(steps, [f"{x:g}" for x in steps])
     a2.minorticks_off()
     a2.legend(fontsize=6.5)

@@ -102,24 +102,24 @@ below which V is under 1e-12 of the plateau, not at 0. Test:
 
 N cells of width Δξ = 1/N; nodes ξ_i = i/N, the two face nodes holding half cells. dV/dFo = A V, with interior rows
 N² (V_{i−1} − 2 V_i + V_{i+1}) and face rows 2N² (V_1 − V_0) − 2N² β V_0 (and its mirror), where β = Bi/N = h Δx / k.
-A step of k in Fo is (I − θ k A) V' = (I + (1 − θ) k A) V: θ = 0 explicit, 1/2 Crank-Nicolson, 1 backward Euler.
-Write r = k N² = α Δt / Δx².
+A step of Δτ in Fo (Δτ = α Δt / L²; k is the conductivity throughout) is (I − θ Δτ A) V' = (I + (1 − θ) Δτ A) V:
+θ = 0 explicit, 1/2 Crank-Nicolson, 1 backward Euler. Write r = Δτ N² = α Δt / Δx².
 
-**Nonnegative coefficients.** The explicit part I + (1 − θ) k A has positive off-diagonal entries, interior
+**Nonnegative coefficients.** The explicit part I + (1 − θ) Δτ A has positive off-diagonal entries, interior
 diagonal 1 − 2 (1 − θ) r and face diagonal 1 − 2 (1 − θ) r (1 + β). Every coefficient is nonnegative exactly when
 
     (1 − θ) r (1 + β) ≤ 1/2,
 
 the face rows binding once β > 0: r (1 + h Δx / k) ≤ 1/2 for the explicit scheme, and 1 for Crank-Nicolson. The
-implicit part I − θ k A is an M-matrix for every step. Tests:
+implicit part I − θ Δτ A is an M-matrix for every step. Tests:
 `test_assembled_matrices_agree_with_the_monotonicity_bound_at_its_edge`,
 `test_implicit_matrix_is_an_m_matrix_for_every_step`.
 
 **The criterion the tools and the grader use.** For an explicit run, every coefficient nonnegative:
-r (1 + h Δx / k) ≤ 1/2. For an implicit run, I − θ k A an M-matrix and the spectral radius at most 1.
+r (1 + h Δx / k) ≤ 1/2. For an implicit run, I − θ Δτ A an M-matrix and the spectral radius at most 1.
 
 **Spectral radius.** With the weights w = (1/2, 1, …, 1, 1/2), W A is symmetric, so A has real eigenvalues μ ≤ 0,
-and one step multiplies each mode by g(μ) = (1 + (1 − θ) k μ) / (1 − θ k μ). The step matrix is self-adjoint in
+and one step multiplies each mode by g(μ) = (1 + (1 − θ) Δτ μ) / (1 − θ Δτ μ). The step matrix is self-adjoint in
 the inner product weighted by w, so its spectral radius, max |g(μ)|, is also its norm in that weighted norm. It is
 not its plain 2-norm, which can be larger. The explicit criterion is stricter than a spectral radius of at most 1:
 at r = 1/2 and Bi > 0 the face entry is −β and the spectral radius exceeds 1
