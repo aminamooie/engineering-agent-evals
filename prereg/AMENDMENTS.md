@@ -611,3 +611,12 @@ In this order, by the repository's own commands:
 - **Tests.** The README says that CI first passed on 2026-12-11 and no longer says that CI has not run or that a
   round is planned. Every review is marked verbatim, holds no scratch or home path, and every file it cites is in the
   repository; round 3 keeps its 62 files and leaves out the six entries its header names. It fails on `8897568`.
+
+## Outputs regenerated after entries 34 to 36, 2026-12-11, before data
+
+By the repository's own commands. Of the files that make the case set, the scripted transcripts, `grades.json` and
+`VALIDATION.md` with its plots, none changed, so none was rebuilt: `python -m engevals.harness arms` finds all 161
+files byte for byte, and `python scripts/validate.py --check` redraws the figures and passes.
+`python -m engevals.prereg freeze` wrote `criteria.json`, whose `pilot` now reads as entry 35 says, and
+`FREEZE.json`, whose digests changed for `README.md`, this file, `prereg.py`, `test_prereg.py`, `test_runner.py` and
+`criteria.json`; `DRYRUN.md` came back byte for byte, and the freeze still holds 200 files.
