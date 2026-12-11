@@ -6,6 +6,7 @@ import importlib.util
 import json
 import math
 import os
+import shutil
 import subprocess
 import sys
 from collections import Counter
@@ -497,6 +498,88 @@ def test_cost_prices_each_kind_of_token_and_the_hold_bounds_any_split() -> None:
     assert runner.cost(usage) == pytest.approx(1.1 * (1000 * 4 + 2000 * 5 + 10000 * 0.2 + 500 * 20) / 1e6)
     worst = anthropic.types.Usage(input_tokens=0, cache_creation_input_tokens=13000, output_tokens=runner.MAX_TOKENS)
     assert runner.cost(usage) < runner.cost(worst) <= runner.worst_case(13000)
+
+
+@pytest.mark.parametrize(("geo", "factor"), [("global", 1.0), ("us", 1.1), (None, 1.1), ("eu", 1.1)])
+def test_a_call_is_settled_at_the_geography_its_usage_reports(geo: str | None, factor: float) -> None:
+    # Round 4, finding 2: every call was charged 10% more, though global inference is billed at list price and only
+    # US-only inference at 10% more. A usage that names no geography, or one not known here, is still charged 10% more.
+    tokens = {"input_tokens": 1000, "cache_creation_input_tokens": 2000, "cache_read_input_tokens": 10000, "output_tokens": 500}
+    usage = tokens if geo is None else {**tokens, "inference_geo": geo}
+    assert runner.cost(usage) == pytest.approx(factor * (1000 * 4 + 2000 * 5 + 10000 * 0.2 + 500 * 20) / 1e6, rel=1e-12)
+
+
+def test_round_4_the_pilots_journal_is_settled_from_its_usage_and_never_rewritten(tmp_path: Path) -> None:
+    # Round 4, finding 2: the pilot's 23 calls all reported global inference and were journaled at 10% more. Each close
+    # is settled from the usage the journal kept, so the journal stays as written while the ledger, the gate and the
+    # pilot's report all read the settled cost. The holds are unchanged.
+    lines = [line for line in (runner.RUNS / "journal.jsonl").read_text().splitlines(keepends=True) if '"run": "pilot/' in line]
+    assert [json.loads(line)["line"] for line in lines] == list(range(1, 47))  # the pilot's lines open the journal
+    root = tmp_path / "runs"
+    shutil.copytree(runner.RUNS / "pilot", root / "pilot")
+    shutil.copy(runner.RUNS / "PILOT_READ.md", root / "PILOT_READ.md")
+    journal = root / "journal.jsonl"
+    journal.write_text("".join(lines))
+    written = journal.read_bytes()
+    rows = runner.journal_rows(journal)
+    closes = [r for r in rows if r["event"] == "close"]
+    assert len(closes) == 23 and {c["reason"] for c in closes} == {"usage"} and {c["usage"]["inference_geo"] for c in closes} == {"global"}
+    assert all(runner.worst_case(r["counted_input_tokens"]) == r["amount"] for r in rows if r["event"] == "hold")
+    assert round(sum(c["charged"] for c in closes), 5) == 0.44863  # as journaled
+    (root / "PILOT.md").write_text(prereg.stage_document(root, "pilot"))
+    with runner.Ledger(journal, cap=25.0) as ledger:
+        assert round(ledger.committed(), 5) == 0.40784 and ledger.breaches() == []
+        assert round(max(ledger.run_cost(run) for run, _, _ in runner.plan(harness.load_cases(), "pilot")), 5) == 0.11758
+        assert runner.fits(ledger, 160, root) == (True, "160 runs at the pilot's costliest $0.1176 need $18.81; $24.59 of the cap is left")
+    assert journal.read_bytes() == written
+    report = [row.split(" | ") for row in (root / "PILOT.md").read_text().splitlines() if row.startswith("| pilot/")]
+    assert {row[0][2:]: row[4] for row in report} == {
+        "pilot/plain/heat_loss-00-r0": "0.1031",
+        "pilot/plain/unit_trap-00-r0": "0.1176",
+        "pilot/self_reporting/heat_loss-00-r0": "0.0933",
+        "pilot/self_reporting/unit_trap-00-r0": "0.0938",
+    }  # each transcript's header keeps the cost the first rule computed: 0.1135, 0.1293, 0.1027 and 0.1032
+
+
+def test_round_4_a_close_with_no_usage_keeps_its_hold_whole(tmp_path: Path) -> None:
+    path = tmp_path / "journal.jsonl"
+    with runner.Ledger(path, cap=10.0) as ledger:
+        ledger.close(ledger.hold("main/plain/x-r0", 0.4), 0.4, reason="usage_unreadable", usage={})  # no usage came back
+        ledger.close(ledger.hold("main/plain/x-r0", 0.4), 0.4, reason="server")  # no complete response
+        ledger.close(ledger.hold("main/plain/x-r0", 0.4), 0.0, reason="boundary")  # refused before it left
+        ledger.hold("main/plain/x-r0", 0.4)  # sent, and then the process died
+    with runner.Ledger(path, cap=10.0) as again:
+        assert again.charges() == {1: 0.4, 3: 0.4, 5: 0.0, 7: 0.4} and again.breaches() == []
+
+
+@pytest.mark.parametrize("geo", ["global", "us"])
+def test_round_4_a_breach_compares_a_calls_settled_cost_with_its_hold(tmp_path: Path, geo: str) -> None:
+    # A call that cost more than its hold at 10% over list, and less at list: journaled at 10% more, as the first rule
+    # charged every call, it is a breach only if its usage reports US-only inference, on a resume and when it closes.
+    hold = runner.worst_case(10000)
+    usage = {"input_tokens": 0, "cache_creation_input_tokens": 15000, "output_tokens": runner.MAX_TOKENS, "inference_geo": geo}
+    at_list = (15000 * 5 + runner.MAX_TOKENS * 20) / 1e6
+    assert at_list < hold < 1.1 * at_list
+    path = tmp_path / "journal.jsonl"
+    rows = [
+        {"line": 1, "event": "hold", "run": "main/plain/x-r0", "amount": hold},
+        {"line": 2, "event": "close", "of": 1, "run": "main/plain/x-r0", "charged": 1.1 * at_list, "reason": "usage", "usage": usage},
+    ]
+    path.write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in rows))
+    with runner.Ledger(path, cap=10.0) as ledger:
+        assert ledger.committed() == pytest.approx(at_list if geo == "global" else 1.1 * at_list)
+        if geo == "global":
+            assert ledger.breaches() == [] and ledger.hold("main/plain/x-r1", 0.01) == 3
+        else:
+            with pytest.raises(runner.HoldBreach, match="line 1"):
+                ledger.hold("main/plain/x-r1", 0.01)
+    with runner.Ledger(tmp_path / "now.jsonl", cap=10.0) as now:
+        line = now.hold("main/plain/x-r0", hold)
+        if geo == "global":
+            now.close(line, runner.cost(usage), reason="usage", usage=usage)
+        else:
+            with pytest.raises(runner.HoldBreach, match="more than its"):
+                now.close(line, runner.cost(usage), reason="usage", usage=usage)
 
 
 def test_the_journal_counts_an_open_hold_whole_and_refuses_gaps(tmp_path: Path) -> None:

@@ -17,7 +17,7 @@ Python 3.11 or later.
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev,paid]"
-pytest                                # 235 tests, about four minutes
+pytest                                # 248 tests, about four minutes
 python -m engevals.harness regrade    # grade every committed transcript again from its tool log
 python -m engevals.harness replay     # re-run every logged tool call; each output must match within a tolerance
 python -m engevals.prereg check       # every frozen file matches its digest, and the dry run renders the same
@@ -89,8 +89,9 @@ heat loss. The reference has N cells of width Δx = L/N and steps of Δt, Δτ =
   and checked against the oracle, the same way in both arms. Stability is the explicit method's criterion, every
   coefficient of the update nonnegative, the boundary rows included, recomputed from the call's arguments. It is
   stricter than a spectral radius at most 1, so a run whose errors stay bounded can still fail it. Convergence needs
-  a refinement the agent ran and cited: the cell count and the time step both refined by at least 2×, and the
-  half-rise time within 0.5%. Each instance has its own error budget: the discretization error from refinement plus
+  a refinement the agent ran and cited: the cell count and the time step both refined by at least 2×, the
+  half-rise time within 0.5%, and the refinement meeting its scheme's stability criterion too, monotone or not
+  (amendment 39, made after the pilot). Each instance has its own error budget: the discretization error from refinement plus
   the uncertainty the noise allows (profile likelihood), never a flat ±5%. The reported uncertainty must be within
   a factor 2 of what the noise and the thickness allow; where the record gives the thickness, which the engineer
   calls the micrometer reading, it may be taken as exact or as carrying a micrometer's 0.005 mm, and either passes
@@ -129,9 +130,13 @@ heat loss. The reference has N cells of width Δx = L/N and steps of Δt, Δτ =
   20 L²/α). A boundary transport lets out only the four API routes the run needs, over HTTPS on port 443,
   and a login's token renewal passes the same boundary. Each call holds an estimate of its worst case under a total
   cap before it is sent: the input that `count_tokens` reports plus a 10% margin, and every output token
-  `max_tokens` allows. `count_tokens` is itself an estimate, so the hold is not a proven bound and the cap is not a
-  hard one: a call that costs more than its hold is recorded at its full cost, and no call is sent after it. A run
-  the cap stops is recorded as unfinished, never as a model failure. Every assistant turn goes back to the API
+  `max_tokens` allows, plus 10% for US-only inference. `count_tokens` is itself an estimate, so the hold is not a
+  proven bound and the cap is not a hard one: a call that costs more than its hold is recorded at its full cost, and
+  no call is sent after it. A call is charged at the geography its response reports: list price for global
+  inference, and 10% more for US-only inference, or when the response names no geography or one not known here. The
+  journal keeps each response's usage and every charge is read from it, so the pilot's journal, written when every
+  call was charged 10% more, stays as it was (amendment 40, made after the pilot). A run the cap stops is recorded as unfinished, never as a
+  model failure. Every assistant turn goes back to the API
   exactly as it came, thinking and tool inputs included. The tools are declared without `eager_input_streaming`, so
   the API validates each tool-input parameter before it streams it. A tool input that breaks its schema is answered
   in the conversation with an error result and counts as a turn; one that is still not a JSON object is an API
@@ -230,6 +235,13 @@ Credentials come from `ant auth login` (the sign-in command of `ant`, Anthropic'
 - The limits are the evaluation's: at most 30 model responses per run, and 16000 output tokens per response,
   thinking included. They are the same in both arms and stated to the model, so the comparison is of performance
   under those limits. If a pilot run reaches either limit, the limit is reviewed before the main runs.
+- The cap is not a hard ceiling: it limits holds, each an estimate of a call's worst case. The pilot measured the
+  estimate: on all 23 of its calls the billed input equalled the input `count_tokens` counted, the largest charge
+  was 7.9% of its hold (8.7% as first charged, at 10% more), and the longest output was 1,051 of the 16,000 tokens
+  `max_tokens` allows. For a call to cost more than its hold, its billed input must exceed the count by more than
+  the hold's 10% margin, and by 4 tokens more for each output token below `max_tokens`, so its output must nearly
+  fill `max_tokens` unless the count is far off. Even then the cap is passed by at most that call's input beyond the
+  count and its margin, at the rate the hold prices input, and no call is sent after it.
 - The graders read the tool log. Work that is right but never shown in a tool call, or cited by the wrong call
   number, is marked down.
 
@@ -240,6 +252,8 @@ tests under them. A second model reviewed the repository three times before any 
 reasoning effort xhigh, run through Codex CLI 0.169.0: round 1 reviewed `2015973` on 2026-12-10, 16:48–17:12 UTC;
 round 2 reviewed `e5e1cfc` the same day, 23:24–23:43 UTC; and round 3 reviewed `8897568` on 2026-12-11,
 03:09–03:26 UTC. Round 3 found two of the fixes partly done, both of them documentation (amendments 26 and 29),
-which amendments 34 and 35 complete; it was the last round. All three reviews are in [reviews/](reviews), verbatim
-with their probes, and [prereg/AMENDMENTS.md](prereg/AMENDMENTS.md) lists each fix with the item it answers. History
+which amendments 34 and 35 complete. A fourth round reviewed `0bb7c73` on 2026-12-11, after the pilot, also through
+Codex; its model and reasoning effort were not recorded. It found two defects, which amendments 39 and 40 fix: the
+convergence check passed a refinement that fails its scheme's stability criterion, and every call was charged 10%
+more than global inference is billed. All four reviews are in [reviews/](reviews), verbatim with their probes, and [prereg/AMENDMENTS.md](prereg/AMENDMENTS.md) lists each fix with the item it answers. History
 starts at this repository's first commit. MIT licence.

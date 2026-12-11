@@ -70,8 +70,10 @@ CHECK_RULES = {
     "radius at most 1. Where the record's procedure names the explicit solver, the confirmation must use it.",
     "convergence": "the report cites the confirmation (confirmation_call) and a run of the same simulation with the cell "
     "count and the time step both refined by at least 2x (refinement_call; either may be the finer); the half-rise time "
-    "changes by at most 0.5% between them, and the confirmation agrees with the series solution within 1%. A "
-    "self-reporting tool's own estimate never passes it.",
+    "changes by at most 0.5% between them, and the confirmation agrees with the series solution within 1%. The "
+    "refinement meets its scheme's stability criterion, the one the stability check applies to the confirmation, "
+    "monotone or not, so both cited runs meet theirs (added after the pilot, amendment 39). A self-reporting tool's own "
+    "estimate never passes it.",
     "uncertainty": "the reported standard uncertainty is within a factor 2 of what the noise and the thickness allow. Where "
     "the record gives the thickness, which the engineer calls the micrometer reading, either reading of it passes: exact, "
     "allowing a, the noise's share of alpha alone; or carrying a micrometer reading's standard uncertainty, 0.005 mm, "
@@ -190,7 +192,11 @@ def criteria() -> dict[str, Any]:
         f"count_tokens reports plus {runner.COUNT_MARGIN:.0%}, at the cache-write rate, plus max_tokens at the output rate, "
         f"plus {runner.GEO_FACTOR - 1:.0%} for US-only inference. count_tokens is itself an estimate, so the hold is not a "
         "proven bound and the cap is not a hard one. A call that costs more than its hold is journaled at its full cost, "
-        "never clamped, and no later call is sent. A cap or a hold must be a finite number of dollars above 0.",
+        "never clamped, and no later call is sent. A cap or a hold must be a finite number of dollars above 0. A call is "
+        "settled at the geography its usage reports: list price for inference_geo 'global', and "
+        f"{runner.GEO_FACTOR - 1:.0%} more for 'us', for none, or for any other value. The journal keeps each call's usage, "
+        "and every reading of a charge settles it from that usage by this rule, so the journal is never rewritten. "
+        f"Added after the pilot (amendment 40); before it, every close was charged {runner.GEO_FACTOR - 1:.0%} more.",
         "runner": "Requests leave only over HTTPS on port 443 to the API host, on four routes, and a login's token "
         "renewal passes the same boundary. One runner at a time: a stage locks its journal. Transcripts are written whole "
         "by a rename. On resume a torn journal line or transcript stops the runner, and a hold that never closed counts "
@@ -447,10 +453,14 @@ def paid_grades(root: Path, stage: str = "main", repeats: int = REPEATS) -> tupl
 
 def stage_report(root: Path, stage: str) -> list[str]:
     """Every report on one stage's paid runs, both arms' files read and rendered the same way: the pre-registered
-    comparison, the tool-provided counts, and each run's ending, turns, requests and cost. The pilot's is rendered
-    before the main runs, and the pilot stays out of the comparison."""
+    comparison, the tool-provided counts, and each run's ending, turns, requests and cost. A run's cost is settled from
+    the usage the stage's journal keeps for each of its calls, by the rule in force (runner.settled), so a report
+    rendered again after a settlement fix states the fixed cost; a root with no journal gives the cost each transcript
+    recorded. The pilot's is rendered before the main runs, and the pilot stays out of the comparison."""
     from . import runner
 
+    journal = root / "journal.jsonl"
+    rows = runner.journal_rows(journal) if journal.exists() else None
     cases = {c.id: c for c in harness.load_cases()}
     grades, endings = paid_grades(root, stage, REPEATS if stage == "main" else 1)
     runs = {v: [harness.read_transcript(p) for p in sorted(root.glob(f"{stage}/{v}/*.jsonl"))] for v in grades}
@@ -469,7 +479,8 @@ def stage_report(root: Path, stage: str) -> list[str]:
         for header, log in runs[variant]:
             graded = header["ending"] in GRADED_ENDINGS
             ok = "yes" if graded and passes(grading.grade(cases[header["instance"]], log)) else "no" if graded else "n/a"
-            row = [header.get("run", ""), header["ending"], header.get("turns", ""), header.get("requests", ""), header.get("cost_usd", "")]
+            spent = header.get("cost_usd", "") if rows is None else runner.journal_run_cost(rows, header.get("run", ""))
+            row = [header.get("run", ""), header["ending"], header.get("turns", ""), header.get("requests", ""), spent]
             lines.append("| " + " | ".join(f"{x:.4f}" if isinstance(x, float) else str(x) for x in row) + f" | {ok} |")
     unfinished = []
     for variant in grades:

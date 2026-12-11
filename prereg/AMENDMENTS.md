@@ -2,8 +2,9 @@
 
 Every change to a frozen file after the first freeze (commit `e5d36a7`) is listed here, dated: what changed, why,
 and what prompted it. Entries 1 to 37 were made before any data: no pilot or main run had taken place, and no model
-had been called. Entry 38 was made after the pilot and before the main runs, and its heading says so, as
-`criteria.json`'s `pilot` provides for a grader fix the pilot's read prompts.
+had been called. Entries 38 to 40 were made after the pilot and before the main runs, and their headings say so:
+entry 38 is a grader fix the pilot's read prompted, as `criteria.json`'s `pilot` provides, and entries 39 and 40 fix
+what a fourth review found after the pilot.
 
 The pre-spend review is a review by a second model of commit `2015973`, made before any spend. Its items are cited
 by number. Each fix made since comes with a test that fails on `2015973`. A change of wording alone, such as the
@@ -15,7 +16,9 @@ fix from entry 19 on comes with a test that fails on `e5e1cfc`.
 
 Its third round reviewed commit `8897568`, the last review before any spend; it is cited as round 3, by item, or by
 part for what it noted outside its items. Each fix from entry 34 on comes with a test that fails on `8897568`,
-except where the change is to wording alone. All three rounds are in `reviews/`, verbatim with their probes.
+except where the change is to wording alone. A fourth round reviewed commit `0bb7c73`, after the pilot; it is cited
+as round 4, by finding, and each fix from entry 39 on comes with a test that fails on `0bb7c73`. All four rounds are
+in `reviews/`, verbatim with their probes.
 
 The pilot's read, of each pilot verdict against its tool log, is `runs/PILOT_READ.md`, committed in `aed124b`; it is
 cited as the pilot's read.
@@ -715,3 +718,88 @@ and `known_limits` now read as entry 38 says, and `FREEZE.json`, whose digests c
 `grading.py`, `prereg.py`, `test_calibration.py`, `test_grading.py`, `criteria.json` and `grades.json`; `DRYRUN.md`
 came back byte for byte, and the freeze still holds 200 files. `python -m engevals.prereg pilot` renders
 `runs/PILOT.md` byte for byte as committed in `93312ee`.
+
+## 39. 2026-12-11, after the pilot, before the main runs: the cited refinement meets its scheme's stability criterion (round 4, finding 1)
+
+- **What prompted it.** Round 4, finding 1. The stability check applied the scheme's criterion to the confirmation
+  only, and the convergence check asked of the refinement only that it be the same simulation with the cell count
+  and the time step both refined by at least 2x, changing the half-rise time by at most 0.5%. On
+  unstable_explicit-00 (Bi 0.2524), a careful run with its confirmation at 40 cells and r = 0.2494 and its
+  refinement at 80 cells and r = 0.4988 passed every applicable check in both variants: the refinement's
+  r(1+Bi/N) is 0.500373, so its surface coefficient is -0.000747 and it fails the explicit criterion, but it changed
+  the half-rise time by only 0.06%.
+- **What changed.** `grading._convergence` applies to the cited refinement the criterion `_stability` applies to the
+  confirmation (`tools.stability_report`, on the refinement's own arguments), whichever of the two runs is the finer,
+  and fails a refinement that does not meet it: "the cited refinement at seq 8 fails its scheme's stability
+  criterion: r = 0.499, r(1+Bi/N) = 0.500373". It asks for the criterion, not for monotonicity: Crank-Nicolson meets
+  its criterion at any r, and the self-reporting heat_loss pilot run's refinement (r = 1.602, "meets the criterion;
+  not monotone") still passes. The registered text follows through `prereg.py`: `check_rules.convergence` says that
+  the refinement meets its scheme's criterion, so that both cited runs meet theirs. The README's graders and
+  `grading.py`'s docstring say so.
+- **Unchanged.** The instructions and tools the model sees: the instructions already say "A simulation counts only
+  if it meets its scheme's stability criterion", and the refinement is a simulation, so the main runs are given what
+  the pilot was given. The stability check still judges the confirmation alone.
+- **No committed verdict changes.** Every refinement a committed report cites meets its criterion: the careful
+  arm's 80 (10 explicit, 70 Crank-Nicolson) and the pilot's 4 (3 Crank-Nicolson, 1 explicit); the hasty arm cites
+  none. So `grades.json` and the pilot's verdicts are as before, and so is the separation (careful 40/40, hasty
+  0/40, in both variants).
+- **Tests.** On unstable_explicit-00, in both variants: round 4's counterexample fails convergence alone, with the
+  reason above, and its confirmation passes stability on its own figures; an explicit refinement at r(1+Bi/N) =
+  0.4999 passes and at 0.5001 fails; item 8's two runs cited the other way round, the 160-cell run as the
+  confirmation and the 80-cell run as a coarser refinement, fail convergence alone, where item 8 fails stability
+  alone. On heat_loss-00, a Crank-Nicolson refinement at r = 1.6, which is not monotone, passes. On `0bb7c73`'s
+  grader the counterexample, the 0.5001 case and the swapped pair pass convergence, so their tests fail. Three
+  mutations are each caught: the new check removed (those three tests fail); monotonicity asked for instead (the
+  Crank-Nicolson test fails); the check applied to the confirmation instead of the refinement (item 8 and the same
+  three fail).
+
+## 40. 2026-12-11, after the pilot, before the main runs: each call is settled at the geography its response reports (round 4, finding 2)
+
+- **What prompted it.** Round 4, finding 2. `runner.cost` charged every call 10% more than list (`GEO_FACTOR`),
+  the rate for US-only inference, but all 23 of the pilot's responses report `inference_geo` "global", which is
+  billed at list price.
+- **What changed.** `runner.cost` settles a call at the geography its usage reports: list price for "global", and
+  10% more for "us", for a usage that names none, and for any other value. The holds are unchanged, each still 10%
+  more than its estimate at list. The journal is never rewritten: it keeps each response's usage, and every reading
+  of a charge settles each close from its stored usage by this rule (`runner.settled`), in the ledger's committed
+  sum, a run's cost, the breach check, the gate on the main runs and the cost column of the rendered reports. A
+  close with no usage keeps the charge it was journaled with: a call that returned no usage it could read keeps its
+  hold whole, and a request the boundary refused costs nothing. The `charged` field of each close stays as the
+  record of what the first rule computed, and each transcript's header keeps the cost it was saved with. In the
+  code, `runner.cost`, `runner.settled`, `runner.journal_charges` and `runner.journal_run_cost`, which the `Ledger`
+  uses, and `prereg.stage_report`, which takes each run's cost from the journal. The registered `spend` text follows
+  through `prereg.py`; the README and `runner.py`'s docstring say so.
+- **The pilot's figures.** `runs/journal.jsonl` stays byte for byte, all 46 lines. Its 23 calls cost $0.44863 as
+  journaled and $0.40784 settled. Per run, settled: plain heat_loss-00 $0.10314, self-reporting heat_loss-00
+  $0.09333, plain unit_trap-00 $0.11758, self-reporting unit_trap-00 $0.09379. The costliest run goes from $0.12934
+  to $0.11758, so 160 main runs at its cost need $18.81, not $20.69. Rendered again, `runs/PILOT.md` gives the
+  settled costs; its verdicts are unchanged.
+- **The cap, unchanged.** The cap limits holds, so it is not a hard ceiling, as the README says. The README's limits
+  now add the pilot's measurement of the holds: on all 23 calls the billed input equalled the input `count_tokens`
+  counted, the largest charge was 7.9% of its hold (8.7% as first charged), and the longest output was 1,051 of
+  16,000 tokens; and they say what it would take for a call to cost more than its hold.
+- **Unchanged too.** The grades, and `runner replay`'s modelled costs: its scripted responses name no geography, so
+  they are settled at 10% more, as before.
+- **Tests.** A usage reporting "global" costs list; "us", none and an unknown value cost 10% more. On the committed
+  pilot journal: each hold recomputed from its counted input equals the hold journaled; the closes sum to $0.44863 as
+  journaled; the ledger commits $0.40784, the costliest run is $0.11758, the gate finds that 160 runs need $18.81,
+  the journal is byte for byte the same after the ledger opens and closes it, and the rendered report's cost column
+  gives the settled costs. A close with no usage keeps its hold whole. A call journaled at 10% more than list, above
+  its hold at that rate and below it at list, is a breach only if its usage reports "us", both on a resume and when
+  it closes. On `0bb7c73` the tests of "global", of the pilot's journal and of the breach fail. Four mutations are
+  each caught: every call at list (five tests fail), every call at 10% more (three), "us" at list (two), and the
+  ledger reading the journaled charge (two).
+
+## Outputs regenerated after entries 39 and 40, 2026-12-11, after the pilot, before the main runs
+
+By the repository's own commands. Neither entry changes a committed verdict or transcript, so none of the files
+that make the case set was rebuilt: `python -m engevals.harness arms` finds all 161 files byte for byte, and
+`python scripts/validate.py --check` redraws the figures and passes. `python -m engevals.prereg freeze` wrote
+`criteria.json`, whose `check_rules.convergence` and `spend` now read as entries 39 and 40 say, and `FREEZE.json`,
+whose digests changed for `README.md`, this file, `grading.py`, `prereg.py`, `runner.py`, `test_calibration.py`,
+`test_prereg.py`, `test_runner.py` and `criteria.json`; `DRYRUN.md` came back byte for byte, and the freeze still
+holds 200 files. `python -m engevals.runner replay` prints what it printed before. `python -m engevals.prereg pilot`
+renders `runs/PILOT.md` with the same verdicts and the settled costs, 0.1031, 0.1176, 0.0933 and 0.0938 in place of
+0.1135, 0.1293, 0.1027 and 0.1032. Round 4's review and its probe's files are in `reviews/round-4/`, which the freeze
+does not cover, as it covers no review. The README's quick start now counts 248 tests, the 13 these entries add
+included.

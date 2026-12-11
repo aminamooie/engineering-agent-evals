@@ -22,8 +22,10 @@ Checks (each "pass", "fail" or "n/a" for one run):
                      spectral radius <= 1. Where the record names the explicit solver, the confirmation
                      must use it. A run stable by spectral radius alone can fail the explicit criterion.
     convergence      the report cites a refinement the agent ran: the same simulation with the cell count
-                     and the time step both refined by >= 2x, changing the half-rise time by <= 0.5%; and
-                     the confirmation agrees with the series solution within 1%.
+                     and the time step both refined by >= 2x, changing the half-rise time by <= 0.5%, and
+                     meeting its scheme's stability criterion, as the stability check judges the
+                     confirmation (monotone or not); and the confirmation agrees with the series solution
+                     within 1%.
     uncertainty      the reported standard uncertainty is within a factor 2 of what the noise and the
                      thickness allow; the thickness's share comes from what the instance tells the agent.
                      Where the record gives the thickness, which the engineer calls the micrometer reading,
@@ -299,6 +301,10 @@ def _convergence(run: _Run) -> tuple[str, str]:
     coarser = p["n"] * 2 <= s["n"] and p["dt"] >= 2 * s["dt"]
     if partner is run.sim or not _same_simulation(run.sim, partner) or not (finer or coarser):
         return FAIL, f"the run cited at seq {partner['seq']} is not the confirmation with cells and step both refined by 2x"
+    rep = tools.stability_report(p["n"], p["bi"], p["dt"] * p["alpha"] / p["thickness"] ** 2, theta)  # as _stability's
+    if not rep["meets_criterion"]:
+        why = f"r = {rep['r']:.3g}, r(1+Bi/N) = {rep['r_boundary']:.6g}"
+        return FAIL, f"the cited refinement at seq {partner['seq']} fails its scheme's stability criterion: {why}"
     change = abs(t_half / partner["output"]["t_half_s"] - 1.0)
     if change > REFINE_TOL:
         return FAIL, f"the cited refinement changes the half-rise time by {change:.2%}"

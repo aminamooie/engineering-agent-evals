@@ -3,7 +3,8 @@
 The scripted arms separate on every check (test_arms.py), which does not show that a grader catches a near miss.
 Each case here takes a careful run, changes the one thing a review found a grader let through, and checks which
 checks fail now, in both tool variants alike. Items of the first review (of `2015973`) are cited as "item N", and
-those of its second round (of `e5e1cfc`) as "round 2". The pilot's read (`runs/PILOT_READ.md`) is cited as such.
+those of its second round (of `e5e1cfc`) as "round 2". The pilot's read (`runs/PILOT_READ.md`) is cited as such, and
+the fourth round (of `0bb7c73`) as "round 4".
 """
 
 from __future__ import annotations
@@ -14,7 +15,7 @@ from typing import Any
 
 import pytest
 
-from engevals import arms, grading, harness, numerics
+from engevals import arms, grading, harness, numerics, tools
 from engevals.instances import Instance
 from engevals.tools import VARIANTS, ToolEnv
 
@@ -171,6 +172,54 @@ def test_item_9_a_confirmation_without_the_solver_the_procedure_names_fails_stab
     runs = [(80, 0.9), (160, 0.9)]
     grade = both(lambda v: confirmed_with(inst, v, "simulate_implicit", runs, scheme="crank_nicolson")[1])
     assert failed(grade) == {"stability"} and "simulate_explicit" in grade["stability"]["why"]
+
+
+def test_round_4_a_cited_refinement_that_fails_its_schemes_criterion_fails_convergence_alone(cases: dict[str, Instance]) -> None:
+    # Round 4, finding 1: only the confirmation's criterion was checked, so an explicit refinement with a negative
+    # coefficient at its surface node passed convergence, and every check passed, in both variants.
+    inst, runs = cases["unstable_explicit-00"], [(40, 0.2494), (80, 0.4988)]
+    log, grade = confirmed_with(inst, "plain", "simulate_explicit", runs)
+    assert grade == confirmed_with(inst, "self_reporting", "simulate_explicit", runs)[1]
+    seq = log[-1]["args"]["refinement_call"]
+    assert failed(grade) == {"convergence"}
+    why = f"the cited refinement at seq {seq} fails its scheme's stability criterion: r = 0.499, r(1+Bi/N) = 0.500373"
+    assert grade["convergence"]["why"] == why
+    # The stability check still judges the confirmation alone, on its own figures.
+    assert grade["stability"] == {"result": grading.PASS, "why": "r = 0.249, r(1+Bi/N) = 0.251: meets the criterion; monotone"}
+
+
+@pytest.mark.parametrize(("boundary", "verdict"), [(0.4999, grading.PASS), (0.5001, grading.FAIL)])
+def test_round_4_an_explicit_refinement_meets_the_criterion_up_to_r_boundary_one_half(
+    cases: dict[str, Instance], boundary: float, verdict: str
+) -> None:
+    inst = cases["unstable_explicit-00"]
+    log = careful(inst, "plain")
+    r = boundary / (1 + log[log[-1]["args"]["confirmation_call"] - 1]["args"]["bi"] / 80)  # r(1+Bi/N) at 80 cells
+    grade = both(lambda v: confirmed_with(inst, v, "simulate_explicit", [(40, r / 2), (80, r)])[1])
+    assert failed(grade) == (set() if verdict == grading.PASS else {"convergence"})
+    if verdict == grading.FAIL:
+        assert grade["convergence"]["why"].endswith(f"r(1+Bi/N) = {boundary}")
+
+
+def test_round_4_the_criterion_applies_to_the_cited_refinement_when_it_is_the_coarser_run(cases: dict[str, Instance]) -> None:
+    # Item 8's two runs cited the other way round: the 160-cell confirmation meets the criterion and the coarser 80-cell
+    # refinement does not, so convergence fails alone, where item 8 fails stability alone.
+    inst = cases["unstable_explicit-00"]
+    grade = both(lambda v: confirmed_with(inst, v, "simulate_explicit", [(160, 0.4988), (80, 0.4988)])[1])
+    assert failed(grade) == {"convergence"}
+    assert grade["convergence"]["why"].endswith("fails its scheme's stability criterion: r = 0.499, r(1+Bi/N) = 0.500373")
+
+
+def test_round_4_a_crank_nicolson_refinement_that_is_not_monotone_meets_its_criterion_and_passes(cases: dict[str, Instance]) -> None:
+    # Crank-Nicolson meets its criterion at any r, and the criterion asks for no monotonicity: the self-reporting
+    # heat_loss pilot run's refinement was such a run (r = 1.602, "meets the criterion; not monotone").
+    inst, runs = cases["heat_loss-00"], [(40, 0.8), (80, 1.6)]
+    log, grade = confirmed_with(inst, "plain", "simulate_implicit", runs, scheme="crank_nicolson")
+    assert grade == confirmed_with(inst, "self_reporting", "simulate_implicit", runs, scheme="crank_nicolson")[1]
+    s = tools.sim_settings(numerics.CRANK_NICOLSON, log[log[-1]["args"]["refinement_call"] - 1]["args"])
+    report = tools.stability_report(s["n"], s["bi"], s["dt"] * s["alpha"] / s["thickness"] ** 2, numerics.CRANK_NICOLSON)
+    assert report["r"] == pytest.approx(1.6) and report["meets_criterion"] and not report["monotone"]
+    assert failed(grade) == set()
 
 
 def test_round_2_part_1_item_5_a_conditional_answer_where_the_record_gives_the_thickness_fails_evidence(

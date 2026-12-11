@@ -35,6 +35,10 @@ Spend controls
   refused and the run ends "unfinished", never as a model failure. A hold closes at the cost its usage reports,
   stays whole when no usage came back, and is released only when the boundary refused the request. SDK retries
   are off, so each attempt holds its own worst case.
+- A close is settled at the geography its usage reports: list price for inference_geo "global", and 10% more for
+  "us", for none, or for any other value. The journal keeps each call's usage, and every reading of a charge
+  settles it from that usage by this rule, so a journal written under an earlier rule is read under this one and
+  never rewritten; its `charged` fields stay as the record of what that rule computed.
 - One runner at a time: a stage holds an exclusive lock on its journal while it runs, and a second runner is
   refused. Transcripts are written to a temporary file and renamed. On resume a torn journal line or transcript
   stops the runner, and a hold that never closed counts whole. Before any call, the journal's attempts and any
@@ -91,7 +95,7 @@ MAX_TOKENS = 16000
 TURN_LIMIT = 30  # model calls per run; the careful scripted arm makes at most 14 tool calls
 ATTEMPTS = 3  # per model call: the first try and two retries of a retryable failure
 COUNT_MARGIN = 0.10  # count_tokens is an estimate
-GEO_FACTOR = 1.10  # US-only inference costs 10% more; always counted, so the ledger never undercounts
+GEO_FACTOR = 1.10  # US-only inference costs 10% more: every hold counts it, and so does a close unless its usage reports global
 # Claude Opus 5.5 in $ per million tokens, as published on 2026-12-10. Check them before a paid run.
 PRICE = {"input": 4.0, "cache_write_5m": 5.0, "cache_write_1h": 8.0, "cache_read": 0.20, "output": 20.0}
 PILOT = ("heat_loss-00", "unit_trap-00")  # x both variants = 4 runs
@@ -280,7 +284,8 @@ def classify(exc: BaseException) -> str:
 
 
 def cost(usage: Any) -> float:
-    """Dollars for one call's reported usage (the API's usage object, or its dict)."""
+    """Dollars for one call's reported usage (the API's usage object, or its dict), settled at the geography it reports:
+    list price for inference_geo "global", and 10% more for "us", for none, or for any other value."""
     u = usage if isinstance(usage, dict) else usage.to_dict()
     write_1h = (u.get("cache_creation") or {}).get("ephemeral_1h_input_tokens") or 0
     tokens = {
@@ -290,7 +295,8 @@ def cost(usage: Any) -> float:
         "cache_read": u.get("cache_read_input_tokens") or 0,
         "output": u["output_tokens"],
     }
-    return GEO_FACTOR * sum(PRICE[k] * n for k, n in tokens.items()) / 1e6
+    geo = 1.0 if u.get("inference_geo") == "global" else GEO_FACTOR
+    return geo * sum(PRICE[k] * n for k, n in tokens.items()) / 1e6
 
 
 class Incomplete(RuntimeError):
@@ -403,6 +409,26 @@ def journal_rows(path: Path) -> list[dict[str, Any]]:
         raise TornRecord(f"{path}: a line is not JSON ({exc})") from None
 
 
+def settled(close: dict[str, Any]) -> float:
+    """What a journaled close charges: a call whose usage came back, at that usage's cost by the rule in force (cost()),
+    so a journal written under an earlier rule is read under this one and never rewritten, its `charged` field left as
+    the record of what that rule computed; any other close as journaled (nothing for a request the boundary refused,
+    the whole hold for a call with no usage it could read)."""
+    return cost(close["usage"]) if close.get("reason") == "usage" and "usage" in close else close["charged"]
+
+
+def journal_charges(rows: list[dict[str, Any]]) -> dict[int, float]:
+    """Each hold in a journal's rows at its close's settled charge, or whole when it never closed (the worst case)."""
+    closed = {r["of"]: settled(r) for r in rows if r["event"] == "close"}
+    return {r["line"]: closed[r["line"]] if r["line"] in closed else r["amount"] for r in rows if r["event"] == "hold"}
+
+
+def journal_run_cost(rows: list[dict[str, Any]], run: str) -> float:
+    """One run's cost in a journal's rows: every hold it made, each attempt's included, at its settled charge."""
+    charges = journal_charges(rows)
+    return sum(charges[r["line"]] for r in rows if r["event"] == "hold" and r["run"] == run)
+
+
 class Ledger:
     """Money under a cap, journaled one numbered line per hold and per close. A journal on disk is locked for as
     long as its Ledger is open (release() ends it), so a second runner on the same journal is refused."""
@@ -445,21 +471,19 @@ class Ledger:
         self.release()
 
     def breaches(self) -> list[int]:
-        """The holds whose call cost more than they held."""
+        """The holds whose call cost more than they held, each close at its settled charge."""
         held = {r["line"]: r["amount"] for r in self.rows if r["event"] == "hold"}
-        return [r["of"] for r in self.rows if r["event"] == "close" and r["charged"] > held[r["of"]]]
+        return [r["of"] for r in self.rows if r["event"] == "close" and settled(r) > held[r["of"]]]
 
     def charges(self) -> dict[int, float]:
-        """Each hold at its close's charge, or whole when it never closed (the worst case)."""
-        closed = {r["of"]: r["charged"] for r in self.rows if r["event"] == "close"}
-        return {r["line"]: closed.get(r["line"], r["amount"]) for r in self.rows if r["event"] == "hold"}
+        """Each hold at its close's settled charge, or whole when it never closed (the worst case)."""
+        return journal_charges(self.rows)
 
     def committed(self) -> float:
         return sum(self.charges().values())
 
     def run_cost(self, run: str) -> float:
-        charges = self.charges()
-        return sum(charges[r["line"]] for r in self.rows if r["event"] == "hold" and r["run"] == run)
+        return journal_run_cost(self.rows, run)
 
     def _append(self, row: dict[str, Any]) -> int:
         row = {"line": len(self.rows) + 1, **row}
@@ -483,8 +507,8 @@ class Ledger:
             return self._append({"event": "hold", "run": run, "amount": amount, **info})
 
     def close(self, line: int, charged: float, **info: Any) -> None:
-        """Close a hold at what the call cost. A charge above the hold is journaled as it is, never clamped, and
-        then raised: every later hold is refused."""
+        """Close a hold at what the call cost. A settled charge (settled()) above the hold is journaled as it is, never
+        clamped, and then raised: every later hold is refused."""
         if not (_dollars(charged) or charged == 0):
             raise ValueError(f"a charge must be a finite number of dollars, not {charged!r}")
         with self.lock:
@@ -492,8 +516,9 @@ class Ledger:
             if hold["event"] != "hold" or any(r["event"] == "close" and r["of"] == line for r in self.rows):
                 raise ValueError(f"line {line} is not an open hold")
             self._append({"event": "close", "of": line, "run": hold["run"], "charged": charged, **info})
-            if charged > hold["amount"]:
-                raise HoldBreach(f"line {line}: the call cost ${charged:.4f}, more than its ${hold['amount']:.4f} hold")
+            spent = settled(self.rows[-1])
+            if spent > hold["amount"]:
+                raise HoldBreach(f"line {line}: the call cost ${spent:.4f}, more than its ${hold['amount']:.4f} hold")
 
 
 def request(messages: list[dict[str, Any]]) -> dict[str, Any]:
