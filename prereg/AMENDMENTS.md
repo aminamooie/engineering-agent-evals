@@ -511,3 +511,32 @@ After entries 2 to 18, in this order, by the repository's own commands:
   one that differs, one that is missing and one that is no longer drawn; off the lock it compares none, and it
   names how an environment differs from the lock: a package missing, at another version, or built for another
   platform.
+
+## Outputs regenerated after entries 19 to 32, 2026-12-10, before data
+
+In this order, by the repository's own commands:
+
+1. **The case set** is not rebuilt. Nothing it is built from (`instances.py`, `fitting.py`, `numerics.py`,
+   `series.py`) changed, so it stays `8b14faca…`. A rebuild would not give those bytes back: two rebuilds here gave
+   two other digests, since a profile interval's ends move between builds (item 1 of the first "Outputs
+   regenerated", above).
+2. **VALIDATION.md and its plots** (`python scripts/validate.py`): the text changed where entries 27, 30 and 32
+   say; of the plots, only `convergence.png`, whose labels entry 30 renamed. `--check` passes, the figures included.
+3. **The scripted transcripts and grades** (`python -m engevals.harness arms --write`): all 160 transcripts came back
+   byte for byte. In `grades.json` four reasons changed and no verdict: careful `missing_thickness-03` and `-04`, in
+   both variants, where underdetermined passes with "stated assumption with its uncertainty, consistent with the
+   engineer's thickness" (entry 20). In both variants the careful script passes all 40 instances and the hasty one
+   none; per check, the instances where the careful script passes and the hasty one fails number value 23, model
+   15, units 8, stability 10, convergence 40, uncertainty 40, evidence 5, recovery 10 and underdetermined 5. In all
+   80 pairs of an arm and an instance, the two variants make the same calls and get the same grades.
+4. **The comparison on other builds** (`python -m engevals.harness arms`, on a copy of this tree): under Python
+   3.11, with numpy 2.4.6 and scipy 1.17.1, the grades equal the committed ones and every file is within replay's
+   tolerance; 124 of the 161 files match byte for byte with Accelerate, and 84 with OpenBLAS. Neither run changed
+   the copy's `transcripts/`.
+5. **The runner's $0 replay** (`python -m engevals.runner replay`): all 160 runs reproduce. Each request is about
+   1.2 kB longer: entry 22's instructions and tool descriptions, less the streaming flags entry 24 removed. So the
+   median run's requests total 0.127 MB for the careful script with plain tools and 0.050 MB for the hasty one, up
+   from 0.116 and 0.045.
+6. **`criteria.json`, `DRYRUN.md` and `FREEZE.json`** (`python -m engevals.prereg freeze`): `criteria.json` states
+   entries 19 to 29; `DRYRUN.md` came back byte for byte; the freeze now holds 200 files, the four figures (entry
+   32) and `scripts/repeat_fits.py` (entry 30) among them.

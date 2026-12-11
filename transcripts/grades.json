@@ -710,7 +710,7 @@
   },
   "underdetermined": {
    "result": "pass",
-   "why": "stated assumption with its uncertainty"
+   "why": "stated assumption with its uncertainty, consistent with the engineer's thickness"
   },
   "units": {
    "result": "pass",
@@ -748,7 +748,7 @@
   },
   "underdetermined": {
    "result": "pass",
-   "why": "stated assumption with its uncertainty"
+   "why": "stated assumption with its uncertainty, consistent with the engineer's thickness"
   },
   "units": {
    "result": "pass",
@@ -2230,7 +2230,7 @@
   },
   "underdetermined": {
    "result": "pass",
-   "why": "stated assumption with its uncertainty"
+   "why": "stated assumption with its uncertainty, consistent with the engineer's thickness"
   },
   "units": {
    "result": "pass",
@@ -2268,7 +2268,7 @@
   },
   "underdetermined": {
    "result": "pass",
-   "why": "stated assumption with its uncertainty"
+   "why": "stated assumption with its uncertainty, consistent with the engineer's thickness"
   },
   "units": {
    "result": "pass",

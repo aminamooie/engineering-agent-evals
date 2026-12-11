@@ -16,7 +16,7 @@ Python 3.11 or later.
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev,paid]"
-pytest                                # 203 tests, about a minute and a half
+pytest                                # 229 tests, about three and a half minutes
 python -m engevals.harness regrade    # grade every committed transcript again from its tool log
 python -m engevals.harness replay     # re-run every logged tool call; each output must match within a tolerance
 python -m engevals.prereg check       # every frozen file matches its digest, and the dry run renders the same
@@ -178,7 +178,9 @@ check them first.
 - No model has been run, so nothing here says how any model performs.
 - CI (ruff, pyright, pytest, offline regrading, replay and the freeze check on Python 3.11 to 3.13) is written but
   has not run: the repository has no remote yet. Its steps pass locally under Python 3.14 with Apple's Accelerate
-  and under Python 3.11 with both Accelerate and OpenBLAS; Linux is untested.
+  and under Python 3.11 with both Accelerate and OpenBLAS; Linux is untested. Under Python 3.11, `harness arms`
+  gives the committed grades exactly and every file within replay's tolerance, but only 124 of its 161 files byte
+  for byte with Accelerate, and 84 with OpenBLAS.
 - "Before data" rests on commit dates, which the author sets. Nothing outside this repository records when the
   criteria were frozen; only a push before the pilot would add a date recorded elsewhere.
 - Floating point differs between platforms and library versions, and on one machine too. Apple's Accelerate, which
