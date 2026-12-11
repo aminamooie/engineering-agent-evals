@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import math
 import os
@@ -24,6 +25,13 @@ from engevals.instances import Instance
 from engevals.tools import MAX_FO, MAX_STEPS, VARIANTS, tool_specs
 
 API = "https://api.anthropic.com"
+REAL_ORACLE = getattr(runner, "oracle_problems", None)
+
+
+@pytest.fixture(autouse=True)
+def _oracle_reproduces(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The stages' tests here do not depend on the plotting environment; the real check is tested on its own below."""
+    monkeypatch.setattr(runner, "oracle_problems", lambda: (), raising=False)
 
 
 @pytest.fixture(scope="module")
@@ -637,13 +645,22 @@ def test_a_stop_between_the_two_moves_of_a_set_aside_is_finished_by_the_next_one
     assert prereg.paid_grades(tmp_path, "pilot", 1)[1]["plain"] == Counter(reported=2, unfinished=1)
 
 
-def _pilot(tmp_path: Path, ledger: runner.Ledger, ending: str = "reported", reason: str = "usage") -> None:
-    """Four pilot runs in the journal and on disk, costing $0.02 to $0.05."""
+def _read_table(transcripts: list[str]) -> str:
+    rows = "".join(f"| {t} | every verdict matches its tool log |\n" for t in transcripts)
+    return "# Pilot read\n\n| transcript | read |\n|---|---|\n" + rows
+
+
+def _pilot(tmp_path: Path, ledger: runner.Ledger, ending: str = "reported", reason: str = "usage", reports: bool = True) -> None:
+    """Four pilot runs in the journal and on disk, costing $0.02 to $0.05, with their reports rendered and read."""
     _, log = harness.read_transcript(harness.transcript_path("careful", "plain", "heat_loss-00"))
-    for i, (run, inst, variant) in enumerate(runner.plan(list(harness.load_cases()), "pilot")):
+    runs = runner.plan(list(harness.load_cases()), "pilot")
+    for i, (run, inst, variant) in enumerate(runs):
         ledger.close(ledger.hold(run, 1.0), 0.02 + 0.01 * i, reason=reason if i == 3 else "usage")
         last = ending if i == 3 else "reported"
         runner.save(tmp_path, run, inst, variant, runner.Outcome(last, None, len(log), log, []), ledger)
+    if reports:
+        (tmp_path / "PILOT.md").write_text(prereg.stage_document(tmp_path, "pilot"))
+        (tmp_path / "PILOT_READ.md").write_text(_read_table([f"{run}.jsonl" for run, _, _ in runs]))
 
 
 def test_main_runs_start_only_when_the_pilots_costliest_run_fits(tmp_path: Path) -> None:
@@ -680,6 +697,64 @@ def test_the_pilot_gate_needs_four_finished_runs_costed_from_usage(tmp_path: Pat
             _pilot(tmp_path, ledger, ending, reason)
         cost, missing = runner.pilot_cost(ledger, tmp_path)
         assert cost is None and why in missing and not runner.fits(ledger, 160, tmp_path)[0]
+
+
+def test_the_main_runs_need_the_pilots_reports_rendered_fresh_and_read(tmp_path: Path) -> None:
+    # Round 2, part 2, item 4, and the cold read, finding 9: four finished pilot runs with no report admitted the main runs.
+    report, read = tmp_path / "PILOT.md", tmp_path / "PILOT_READ.md"
+    with runner.Ledger(tmp_path / "journal.jsonl", cap=10.0) as ledger:
+        _pilot(tmp_path, ledger, reports=False)
+        assert runner.fits(ledger, 160, tmp_path) == (
+            False,
+            f"the pilot's reports are not ready ({report} is missing: python -m engevals.prereg pilot renders it)",
+        )
+        report.write_text(prereg.stage_document(tmp_path, "pilot") + "edited\n")
+        assert "differs from a fresh render of the pilot's transcripts" in runner.fits(ledger, 160, tmp_path)[1]
+        report.write_text(prereg.stage_document(tmp_path, "pilot"))
+        assert f"({read} is missing: read each pilot verdict against its tool log" in runner.fits(ledger, 160, tmp_path)[1]
+        runs = [f"{run}.jsonl" for run, _, _ in runner.plan(list(harness.load_cases()), "pilot")]
+        read.write_text(_read_table(runs[:2]) + f"| {runs[2]} |  |\n")
+        assert runner.fits(ledger, 160, tmp_path)[1].endswith(f"gives no read for {runs[2]}, {runs[3]})")
+        read.write_text(_read_table(runs))
+        admitted = "160 runs at the pilot's costliest $0.0500 need $8.00; $9.86 of the cap is left"
+        assert runner.fits(ledger, 160, tmp_path) == (True, admitted)
+
+
+def test_a_pilot_stage_renders_its_report_and_never_writes_the_read(tmp_path: Path) -> None:
+    model = runner.ScriptedModel([("report", {"outcome": "value", "notes": ""})] * 4)
+    runner.run_stage("pilot", 10.0, client_for(model), tmp_path, no_sleep)
+    assert not (tmp_path / "PILOT_READ.md").exists()
+    assert runner.run_stage("main", 10.0, client_for(model), tmp_path, no_sleep) == [
+        f"main runs not started: the pilot's reports are not ready ({tmp_path / 'PILOT_READ.md'} is missing: read each pilot "
+        "verdict against its tool log, and record each transcript's read there)"
+    ]
+    assert len(model.bodies) == 4
+    assert (tmp_path / "PILOT.md").read_text() == prereg.stage_document(tmp_path, "pilot")
+
+
+def test_both_paid_stages_refuse_to_start_unless_the_oracle_validation_reproduces(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    # The cold read, finding 9: VALIDATION.md said nothing grades an agent until the oracle's checks pass; no code checked.
+    def unreachable(request: httpx2.Request) -> httpx2.Response:
+        raise AssertionError(f"no request may be sent: {request.url}")
+
+    monkeypatch.setattr(runner, "oracle_problems", lambda: ("VALIDATION.md differs from a fresh render",))
+    for stage in ("pilot", "main"):
+        assert runner.run_stage(stage, 10.0, client_for(unreachable), tmp_path) == [
+            f"{stage} runs not started: the oracle's validation does not reproduce (VALIDATION.md differs from a fresh render)"
+        ]
+    assert list(tmp_path.iterdir()) == []
+    assert REAL_ORACLE is not None and REAL_ORACLE() == ()  # the committed VALIDATION.md reproduces, in this process
+
+
+def test_the_oracle_check_names_a_validation_that_does_not_reproduce(tmp_path: Path) -> None:
+    spec = importlib.util.spec_from_file_location("validate_under_test", harness.ROOT / "scripts" / "validate.py")
+    assert spec is not None and spec.loader is not None
+    validate = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(validate)
+    doc = tmp_path / "VALIDATION.md"
+    doc.write_text((harness.ROOT / "VALIDATION.md").read_text().replace("0.", "0.0", 1))
+    assert validate.check(doc) == ["VALIDATION.md differs from a fresh render: run python scripts/validate.py"]
+    assert validate.check(tmp_path / "missing.md") == ["missing.md is missing: run python scripts/validate.py"]
 
 
 def test_a_complete_pilot_renders_every_report_from_its_transcripts(tmp_path: Path) -> None:

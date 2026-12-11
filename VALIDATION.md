@@ -1,7 +1,8 @@
 # Validation of the oracle
 
 Written by `python scripts/validate.py`; CI reruns it with `--check`, which fails if any number here changes.
-The same checks run as tests in `tests/test_oracle.py`. Nothing in this repository grades an agent until they pass.
+The same checks run as tests in `tests/test_oracle.py`. Both paid stages of the runner refuse to start unless
+`--check` passes, run in the runner's own process; the offline grading of the scripted arms does not wait on it.
 
 The oracle has two independent parts:
 

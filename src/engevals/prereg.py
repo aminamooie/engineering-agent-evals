@@ -152,11 +152,16 @@ def criteria() -> dict[str, Any]:
         "turn_limit": runner.TURN_LIMIT,
         "repeats": REPEATS,
         "cases": {"path": "cases/flash-v1/cases.json", "sha256": harness.sha256(harness.CASES), "instances": 40},
-        "pilot": "4 runs (" + ", ".join(runner.PILOT) + ", both arms), excluded from the comparison. The main runs start "
-        "only when all four have finished, each with a graded ending and every call charged from its response's usage, "
-        "and the costliest of them, times the runs left, fits in what is left of the cap; otherwise the runner stops and "
-        "asks. Before the main runs every report is rendered from the pilot's transcripts (runs/PILOT.md), both arms "
-        "the same way, and a defect the pilot shows is fixed and re-frozen, dated, before the main runs.",
+        "pilot": "4 runs (" + ", ".join(runner.PILOT) + ", both arms), excluded from the comparison. Neither paid stage "
+        "starts unless the oracle's validation reproduces (scripts/validate.py's check, run in the runner's process). The "
+        "main runs start only when all four have finished, each with a graded ending and every call charged from its "
+        "response's usage; runs/PILOT.md, every report rendered from the pilot's transcripts, both arms the same way, "
+        "equals a fresh render; runs/PILOT_READ.md gives each pilot transcript its read; and the costliest of them, "
+        "times the runs left, fits in what is left of the cap. Otherwise the runner stops and says what is missing. The "
+        "read: each pilot verdict is read against its tool log, and recorded as a Markdown table with one row per "
+        "transcript, its path under runs/ and then the read; the runner checks the file and never writes it. A grader "
+        "fix the read prompts is an amendment made after the pilot, labelled as such, and applies to the main runs only. "
+        "Any other defect the pilot shows is fixed and re-frozen, dated, before the main runs.",
         "spend": "Each model call holds an estimate of its worst case under the cap before it is sent: the input "
         f"count_tokens reports plus {runner.COUNT_MARGIN:.0%}, at the cache-write rate, plus max_tokens at the output rate, "
         f"plus {runner.GEO_FACTOR - 1:.0%} for US-only inference. count_tokens is itself an estimate, so the hold is not a "

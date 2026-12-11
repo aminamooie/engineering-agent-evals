@@ -374,3 +374,38 @@ After entries 2 to 18, in this order, by the repository's own commands:
 - **Why.** Whitespace was skipped, so a `measured_data` call whose streamed input was one space ran as a successful
   call with the start's `{}`.
 - **Tests.** One space ends the run unfinished; no delta, and one empty delta, keep the start's input.
+
+## 26. 2026-12-10, before data: the pilot is read, and the scripted arms are a separation check (the cold read, finding 3)
+
+- **What changed.**
+  - Before the main runs, each pilot verdict is read against its tool log, and the read is recorded in
+    `runs/PILOT_READ.md`, which the main stage requires (entry 27). A grader fix that the read prompts is an
+    amendment made after the pilot, labelled as such, and it applies to the main runs only. Such a fix changes the
+    fresh render of the pilot's reports, so `runs/PILOT.md` is rendered again before the main runs.
+  - The README calls the scripted arms' table a separation check. It says the hasty script fails convergence and
+    uncertainty in every run by construction, cites the near misses in `tests/test_calibration.py`, and says that
+    how often a grader errs on a model's output is unmeasured.
+- **Why.** The README said the scripted arms "calibrate the graders". A script that never refines and reports no
+  uncertainty fails in every run, whatever the graders make of a near miss, so the table cannot show how often a
+  grader passes a wrong run or fails a right one.
+
+## 27. 2026-12-10, before data: the main stage's gate (round 2, part 2, item 4; the cold read, finding 9)
+
+- **What changed.**
+  - The main runs start only once `runs/PILOT.md` equals a fresh render from the pilot's transcripts, and
+    `runs/PILOT_READ.md` gives each of the four pilot transcripts its read: a Markdown table with one row per
+    transcript, its path under `runs/` and then the read. The runner checks the file and never writes it. Both
+    checks sit inside the main stage's admission, before any main call: after the pilot's endings and costs, and
+    before the cost of the runs left.
+  - Neither paid stage starts unless the oracle's validation reproduces: `scripts/validate.py`'s check, run in the
+    runner's own process, renders VALIDATION.md afresh and compares it byte for byte. `validate.py` gains `check()`,
+    which `--check` uses too.
+  - VALIDATION.md's opening says what is enforced. It said "Nothing in this repository grades an agent until they
+    pass", which no code checked; the offline grading of the scripted arms does not wait on it, and it now says so.
+  - `criteria.json` (`pilot`) says all of this.
+- **Why.** Four finished pilot runs with no report admitted the main runs (the review's probe), and a crash while the
+  report was rendered would have done the same. VALIDATION.md stated a gate that no code enforced.
+- **Tests.** The review's probe now refuses, naming the missing report. A stale `PILOT.md`, a missing read, and a
+  read that leaves out a transcript or leaves its read empty each refuse, naming what is missing; four reads admit.
+  A pilot stage writes `PILOT.md` and never the read. Both stages refuse before any call when the validation does
+  not reproduce, and the check names a changed or a missing VALIDATION.md.

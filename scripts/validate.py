@@ -139,7 +139,8 @@ def render() -> str:
         "# Validation of the oracle",
         "",
         "Written by `python scripts/validate.py`; CI reruns it with `--check`, which fails if any number here changes.",
-        "The same checks run as tests in `tests/test_oracle.py`. Nothing in this repository grades an agent until they pass.",
+        "The same checks run as tests in `tests/test_oracle.py`. Both paid stages of the runner refuse to start unless",
+        "`--check` passes, run in the runner's own process; the offline grading of the scripted arms does not wait on it.",
         "",
         "The oracle has two independent parts:",
         "",
@@ -356,18 +357,23 @@ def plots() -> None:
     plt.close(fig)
 
 
+def check(doc: Path = DOC) -> list[str]:
+    """What differs from a fresh render of the oracle's checks; empty when everything reproduces. The paid runner
+    calls this in its own process before either paid stage."""
+    if not doc.exists():
+        return [f"{doc.name} is missing: run python scripts/validate.py"]
+    return [] if doc.read_text() == render() else [f"{doc.name} differs from a fresh render: run python scripts/validate.py"]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="fail if VALIDATION.md is out of date")
     args = parser.parse_args()
-    text = render()
     if args.check:
-        if DOC.read_text() != text:
-            print("VALIDATION.md is out of date: run python scripts/validate.py", file=sys.stderr)
-            return 1
-        print("VALIDATION.md matches the oracle")
-        return 0
-    DOC.write_text(text)
+        problems = check()
+        print("\n".join(problems) if problems else "VALIDATION.md matches the oracle", file=sys.stderr if problems else sys.stdout)
+        return 1 if problems else 0
+    DOC.write_text(render())
     plots()
     print(f"wrote {DOC.name} and {len(list(PLOTS.glob('*.png')))} plots")
     return 0

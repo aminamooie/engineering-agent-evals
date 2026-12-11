@@ -4,8 +4,12 @@
                                                      fake Messages API; count turns and request sizes
     python -m engevals.runner preflight              free calls only: models.retrieve and count_tokens
     python -m engevals.runner pilot --cap DOLLARS    four paid runs, to measure the cost of a run
-    python -m engevals.runner main --cap DOLLARS     the 160 paid runs, started only if the pilot's costliest run
-                                                     times the runs left fits in what is left of the cap
+    python -m engevals.runner main --cap DOLLARS     the 160 paid runs, started only once runs/PILOT.md equals a fresh
+                                                     render, runs/PILOT_READ.md gives each pilot transcript its read,
+                                                     and the pilot's costliest run times the runs left fits in what is
+                                                     left of the cap
+
+Neither paid stage starts unless the oracle's validation reproduces (scripts/validate.py's check, in this process).
 
 Both arms get the same model, instructions, tools (identical inputs), first message, budget and turn limit;
 only the tool variant differs. The model never sees an instance id. Paid commands need the `paid` extra and
@@ -55,6 +59,8 @@ from __future__ import annotations
 import argparse
 import copy
 import fcntl
+import functools
+import importlib.util
 import json
 import math
 import os
@@ -90,6 +96,7 @@ GEO_FACTOR = 1.10  # US-only inference costs 10% more; always counted, so the le
 PRICE = {"input": 4.0, "cache_write_5m": 5.0, "cache_write_1h": 8.0, "cache_read": 0.20, "output": 20.0}
 PILOT = ("heat_loss-00", "unit_trap-00")  # x both variants = 4 runs
 RUNS = harness.ROOT / "runs"
+VALIDATE = harness.ROOT / "scripts" / "validate.py"
 REPLAY_CAP = 1000.0  # dollars the $0 replay's in-memory ledger may model; nothing is spent
 TOKEN_TIMEOUT = 30.0  # seconds, for a login's token renewal
 HOST = "api.anthropic.com"
@@ -695,13 +702,58 @@ def pilot_cost(ledger: Ledger, root: Path) -> tuple[float | None, str]:
     return (None, "; ".join(missing)) if missing else (max(costs), "")
 
 
+def read_rows(text: str) -> dict[str, list[str]]:
+    """A Markdown table's rows, as each row's second cell listed under its first."""
+    rows: dict[str, list[str]] = {}
+    for line in text.splitlines():
+        if line.strip().startswith("|"):
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            rows.setdefault(cells[0], []).append(cells[1] if len(cells) > 1 else "")
+    return rows
+
+
+def pilot_reports(root: Path) -> str | None:
+    """What keeps the pilot's reports from admitting the main runs, or None. PILOT.md must equal a fresh render from
+    the pilot's transcripts. PILOT_READ.md, which this runner never writes, must give each of the four pilot
+    transcripts its read, each pilot verdict read against its tool log: a Markdown table with one row per
+    transcript, its path under runs/ (pilot/plain/heat_loss-00-r0.jsonl) and then the read."""
+    report, read = root / "PILOT.md", root / "PILOT_READ.md"
+    if not report.exists():
+        return f"{report} is missing: python -m engevals.prereg pilot renders it"
+    if report.read_text() != prereg.stage_document(root, "pilot"):
+        return f"{report} differs from a fresh render of the pilot's transcripts: python -m engevals.prereg pilot renders it again"
+    if not read.exists():
+        return f"{read} is missing: read each pilot verdict against its tool log, and record each transcript's read there"
+    rows = read_rows(read.read_text())
+    unread = [f"{run}.jsonl" for run, _, _ in plan(harness.load_cases(), "pilot") if not any(rows.get(f"{run}.jsonl", []))]
+    return f"{read} gives no read for {', '.join(unread)}" if unread else None
+
+
 def fits(ledger: Ledger, runs_left: int, root: Path) -> tuple[bool, str]:
     per_run, why = pilot_cost(ledger, root)
     if per_run is None:
         return False, f"the pilot is not complete ({why}): finish it, or decide by a dated amendment"
+    unready = pilot_reports(root)
+    if unready is not None:
+        return False, f"the pilot's reports are not ready ({unready})"
     left = ledger.cap - ledger.committed()
     need = per_run * runs_left
     return need <= left, f"{runs_left} runs at the pilot's costliest ${per_run:.4f} need ${need:.2f}; ${left:.2f} of the cap is left"
+
+
+@functools.cache
+def oracle_problems() -> tuple[str, ...]:
+    """What keeps the oracle's validation from reproducing, or nothing: scripts/validate.py's check, run in this
+    process, once."""
+    try:
+        spec = importlib.util.spec_from_file_location("engevals_validate", VALIDATE)
+        if spec is None or spec.loader is None:
+            return (f"{VALIDATE} cannot be loaded",)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return tuple(module.check())
+    except Exception as exc:  # a check that cannot run does not reproduce
+        return (f"the check could not run: {type(exc).__name__}: {exc}",)
 
 
 def finished(root: Path, run: str) -> bool:
@@ -713,11 +765,14 @@ def finished(root: Path, run: str) -> bool:
 def run_stage(
     stage: str, cap: float, client: anthropic.Anthropic, root: Path = RUNS, sleep: Callable[[float], None] = time.sleep
 ) -> list[str]:
-    """Run the stage's runs that have not finished, in order, holding the journal's lock throughout. Before any call,
-    an interrupted attempt is recorded and set aside (reconcile). The stage stops at the first run that ends
-    unfinished: what stopped it (the cap, an overrun, the boundary, the network, the API, the tool code) needs a look
-    before anything more is spent. A pilot stage renders every report into PILOT.md when it ends, the causes of
-    unfinished runs included."""
+    """Run the stage's runs that have not finished, in order, holding the journal's lock throughout. Neither stage
+    starts unless the oracle's validation reproduces. Before any call, an interrupted attempt is recorded and set aside
+    (reconcile). The stage stops at the first run that ends unfinished: what stopped it (the cap, an overrun, the
+    boundary, the network, the API, the tool code) needs a look before anything more is spent. A pilot stage renders
+    every report into PILOT.md when it ends, the causes of unfinished runs included."""
+    problems = oracle_problems()
+    if problems:
+        return [f"{stage} runs not started: the oracle's validation does not reproduce ({'; '.join(problems)})"]
     cases = harness.load_cases()
     with Ledger(root / "journal.jsonl", cap) as ledger:
         lines = reconcile(root, plan(cases, stage), ledger)
@@ -860,7 +915,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{args.command} not run: {exc}")
         return 2
     print("\n".join(lines))
-    return 1 if any(line.startswith(("main runs not started", f"{args.command} stopped")) for line in lines) else 0
+    return 1 if any(line.startswith((f"{args.command} runs not started", f"{args.command} stopped")) for line in lines) else 0
 
 
 if __name__ == "__main__":

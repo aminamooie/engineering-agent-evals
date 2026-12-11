@@ -75,9 +75,14 @@ The oracle is checked before it judges anything ([VALIDATION.md](VALIDATION.md),
   the uncertainty the noise allows (profile likelihood), never a flat ±5%. A missing thickness accepts three answers:
   a question to the engineer, an answer conditional on the thickness, or a stated assumption with its uncertainty.
   Whether a check applies comes from the instance, never from what the agent cited.
-- **Scripted arms** (`arms.py`) calibrate the graders and are never a model result. The careful script passes every
-  applicable check; the hasty one fails at least one in every run. Passes over applicable runs, from the committed
-  transcripts:
+- **Scripted arms** (`arms.py`) are a separation check, never a model result. The careful script passes every
+  applicable check; the hasty one never refines and reports no uncertainty, so by construction it fails convergence
+  and uncertainty in every run. The table shows that the graders separate a script built to pass from one built to
+  fail, not how often a grader passes a wrong run or fails a right one. The near misses in
+  `tests/test_calibration.py:87-280` come closer: each changes one thing in a careful run that passes and checks
+  which checks fail, the same in both variants. How often a grader errs on a model's output is unmeasured; before
+  the main runs, each pilot verdict is read against its tool log (`runs/PILOT_READ.md`). Passes over applicable
+  runs, from the committed transcripts:
 
   | check | careful | hasty, plain tools | hasty, self-reporting tools |
   | --- | --- | --- | --- |
@@ -112,9 +117,10 @@ The oracle is checked before it judges anything ([VALIDATION.md](VALIDATION.md),
   a failed model call, and every unfinished run's cause is in the rendered reports. One runner at a time: a stage
   locks its journal, transcripts are written whole by a rename, a torn record stops a resume, and an attempt
   interrupted before its transcript was saved is recorded as unfinished, with its charges, before its run is tried
-  again. A four-run pilot measures the cost of a run; the main runs start only once all
-  four pilot runs have a graded ending and a cost from their usage, and every report has been rendered from the
-  pilot's transcripts.
+  again. A four-run pilot measures the cost of a run; the main runs start only once all four pilot runs have a
+  graded ending and a cost from their usage, `runs/PILOT.md` equals a fresh render of every report from the pilot's
+  transcripts, and each pilot transcript has its read in `runs/PILOT_READ.md`. Neither paid stage starts unless the
+  oracle's validation reproduces, run in the runner's own process.
 - **Pre-registration** ([prereg/criteria.json](prereg/criteria.json)): an arm's score on an instance is the number
   of its two runs that pass;
   an exact two-sided sign test over the instances where the arms differ decides any claim. Simulated on equal arms,
@@ -131,16 +137,20 @@ The oracle is checked before it judges anything ([VALIDATION.md](VALIDATION.md),
 ```bash
 python -m engevals.runner preflight            # free calls only: the model exists, the first request's size
 python -m engevals.runner pilot --cap DOLLARS  # spends: four runs, to measure the cost of one; writes runs/PILOT.md
-python -m engevals.runner main --cap DOLLARS   # spends: 160 runs, only if the pilot's costliest run fits
+python -m engevals.runner main --cap DOLLARS   # spends: 160 runs, only once the pilot is read and its costliest run fits
 python -m engevals.prereg findings             # FINDINGS.md: raw counts and the pre-registered test
 ```
 
 The cap is the total that the journal in `runs/` may commit, the pilot included; it limits estimated holds, so
 it is not a hard cap. `runs/PILOT.md` renders every report from the pilot's transcripts, both arms the same way
 (`python -m engevals.prereg pilot` renders it again). The pilot is not part of the comparison, and a defect it shows
-is fixed and re-frozen, dated, before the main runs. A stage stops at its first unfinished run; running it again
-resumes. Credentials come from `ant auth login` or `ANTHROPIC_API_KEY`. Prices in `runner.py` were current on
-2026-12-10; check them first.
+is fixed and re-frozen, dated, before the main runs. Before the main runs, each pilot verdict is read against its
+tool log, and the read is recorded in `runs/PILOT_READ.md`, which the runner checks and never writes: a Markdown
+table with one row per pilot transcript, its path under `runs/` and then the read, as in
+`| pilot/plain/heat_loss-00-r0.jsonl | every verdict matches its tool log |`. A grader fix the read prompts is an
+amendment made after the pilot, labelled as such, and applies to the main runs only. A stage stops at its first
+unfinished run; running it again resumes. Credentials come from `ant auth login` or `ANTHROPIC_API_KEY`. Prices in
+`runner.py` were current on 2026-12-10; check them first.
 
 ## Limits
 
