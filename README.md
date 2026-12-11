@@ -39,8 +39,8 @@ Three questions, kept apart; the study tested the first two.
 
 [REPORT.md](REPORT.md) maps the six demonstrations the case set was built for to their evidence, walks through three
 runs, shows how the agent worked, and states the cost ($17.09 in all, the pilot included), the time and the
-limits. Its figures and tables are in [report/](report); `python scripts/report.py` draws them from the committed
-files, and `python scripts/report.py --check` checks that they reproduce.
+limits. `python scripts/report.py` draws its figures and tables in [report/](report) from the committed files, and
+`python scripts/report.py --check` checks that they reproduce.
 
 ## Quick start
 
@@ -48,13 +48,13 @@ Python 3.11 or later.
 
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
-pip install -e ".[dev,paid]"
+pip install -e ".[dev,paid]"          # or, on the platform pylock.toml pins, install from it (below)
 pytest                                # 256 tests, three to five minutes
-python -m engevals.harness regrade    # grade every committed transcript again from its tool log
-python -m engevals.harness replay     # re-run every logged tool call; each output must match within a tolerance
+python -m engevals.harness regrade    # grade the scripted arms' 160 transcripts again from their tool logs
+python -m engevals.harness replay     # re-run every tool call they logged; each output must match within a tolerance
 python -m engevals.prereg check       # every frozen file matches its digest, and the dry run renders the same
 python -m engevals.prereg dryrun      # every pre-registered report, rendered from the scripted arms
-python -m engevals.runner replay      # the paid runner, driven by the committed transcripts on a fake API, $0
+python -m engevals.runner replay      # the paid runner on a fake API, driven by those 160 transcripts, $0
 python scripts/validate.py --check    # recompute VALIDATION.md and fail if a number changed (figures: below)
 python -m engevals.harness arms       # reproduce: rerun both scripted arms in a scratch folder, and compare
 ```
@@ -62,7 +62,9 @@ python -m engevals.harness arms       # reproduce: rerun both scripted arms in a
 The committed outputs were written in the environment that `pylock.toml` pins: Python 3.14 on macOS (x86_64, with
 Apple's Accelerate), every package at one version and every wheel with its sha256. On that platform,
 `pip install -r pylock.toml` (pip 26 or later, which calls this experimental) and then `pip install --no-deps -e .`
-rebuild it. Elsewhere its wheels do not apply, and the ranges in `pyproject.toml` install instead, as in CI.
+rebuild it, in place of the quick start's `pip install` line. Elsewhere its wheels do not apply. The quick start,
+like CI, installs the ranges in `pyproject.toml`, which can bring a newer release of a package on any platform,
+this one included; the figures are then not compared (below).
 
 The four figures in `validation/` are frozen as files, and `prereg check` compares their digests anywhere. A
 figure's bytes also depend on the versions that drew it (matplotlib writes its own into each file), so
@@ -96,10 +98,10 @@ heat loss. The reference has N cells of width Δx = L/N and steps of Δt, Δτ =
   0.98 (backward Euler);
 - the two agree to 2.2e-5 of the plateau, and in half-rise time to 2.5e-5 relative;
 - the adiabatic plateau equals Q/(ρcL), and energy is conserved, to rounding (below 1e-12);
-- monotonicity is checked on the assembled matrices, not trusted to a formula: the implicit matrix is an M-matrix,
-  and the explicit one is nonnegative exactly up to the bound r(1 + hΔx/k) ≤ 1 for Crank-Nicolson (half that for
-  the explicit scheme), to one part in 1e8 either side. Above the bound Crank-Nicolson can overshoot: at r = 60,
-  one step takes a unit spike to -9/11.
+- monotonicity is checked on the assembled matrices, not trusted to a formula. Each step solves M u' = E u: M, the
+  implicit part, is an M-matrix, and E, the explicit part, is nonnegative exactly up to the bound
+  r(1 + hΔx/k) ≤ 1 for Crank-Nicolson and half that for the explicit scheme, to one part in 1e8 either side. Above
+  the bound Crank-Nicolson can overshoot: at r = 60, one step takes a unit spike to -9/11.
 
 ## The study
 
@@ -128,14 +130,15 @@ heat loss. The reference has N cells of width Δx = L/N and steps of Δt, Δτ =
   a factor 2 of what the noise and the thickness allow; where the record gives the thickness, which the engineer
   calls the micrometer reading, it may be taken as exact or as carrying a micrometer's 0.005 mm, and either passes
   (amendment 38, made after the pilot). A missing thickness accepts three answers:
-  a question to the engineer, an answer conditional on the thickness, or a stated assumption with its uncertainty.
+  a question that the engineer answers with a measurement, an answer conditional on the thickness, or a stated
+  assumption with its uncertainty.
   Where the record lacks the thickness, value grades α/L², not α, and underdetermined grades how the agent dealt
   with the missing thickness. Whether a check applies comes from the instance, never from what the agent cited.
 - **Scripted arms** (`arms.py`) are a separation check, never a model result. The careful script passes every
   applicable check; the hasty one never refines and reports no uncertainty, so by construction it fails convergence
   and uncertainty in every run. The table shows that the graders separate a script built to pass from one built to
   fail, not how often a grader passes a wrong run or fails a right one. The near misses in
-  `tests/test_calibration.py:87-280` come closer: each changes one thing in a careful run that passes and checks
+  `tests/test_calibration.py` come closer: each changes one thing in a careful run that passes and checks
   which checks fail, the same in both variants. How often a grader errs on a model's output is unmeasured; before
   the main runs, each pilot verdict is read against its tool log (`runs/PILOT_READ.md`). Passes per instance, over
   the instances where a check applies, from the committed transcripts (one per instance and arm; the scripts are
@@ -192,11 +195,12 @@ heat loss. The reference has N cells of width Δx = L/N and steps of Δt, Δτ =
   everything that can change a result or its acceptance: the criteria, the dry run and
   [the amendments](prereg/AMENDMENTS.md); the case set; every module, `pyproject.toml` and `pylock.toml`; the tests,
   CI and scripts; this README, VALIDATION.md, its four figures and EQUATIONS.md; and the scripted arms' 160
-  transcripts and their grades. Every change after the first freeze is a dated amendment, made before any data,
-  except a grader fix the pilot's read prompts, which is made after the pilot, before the main runs, and labelled
-  as such, and amendment 41, made after the main runs, which adds the report's script, its tests and a replay of
-  the paid runs, and changes no rule, criterion, grade or finding. `REPORT.md` and `report/`, like `FINDINGS.md`,
-  are outputs outside the freeze; CI checks that the findings and the report's tables reproduce.
+  transcripts and their grades. Every change after the first freeze is a dated amendment, labelled with when it
+  was made: 1 to 37 before any data; 38 to 40 after the pilot and before the main runs (38, the grader fix the
+  pilot's read prompted; 39 and 40, the two defects the fourth review found, below); and 41 after the main runs,
+  which adds the report's script, its tests and a replay of the paid runs, and changes no rule, criterion, grade or
+  finding. `REPORT.md` and `report/`, like `FINDINGS.md`, are outputs outside the freeze; CI checks that the
+  findings and the report's tables reproduce.
 
 ## The paid phase (the pilot and the 160 main runs have run)
 
@@ -251,7 +255,7 @@ python scripts/report.py --check              # the report's tables must regener
 ```
 
 The replay matches every call with Apple's Accelerate; with OpenBLAS three simulations' `t_peak_s`, which no check
-reads, can differ (Limits). Like `validate.py --check`, `report.py --check` redraws the report's figures and compares
+reads, can differ, and the command then exits 1 (Limits). Like `validate.py --check`, `report.py --check` redraws the report's figures and compares
 them byte for byte only where every wheel `pylock.toml` names is installed, and elsewhere says that it did not; the
 tables are compared everywhere. Each run's time in the report is estimated from the completion times of the
 committed files, which `report/data/completion_times.csv` records, since a checkout does not keep them.
@@ -271,7 +275,8 @@ committed files, which `report/data/completion_times.csv` records, since a check
   it first passed on 2026-12-11, at `e5e1cfc`. Its steps also pass locally under Python 3.14 with Apple's Accelerate
   and under Python 3.11 with both Accelerate and OpenBLAS, the two that amendment 41 adds (the findings and the
   report's tables) included. Under Python 3.11, `harness arms` gives the committed grades exactly and every file
-  within replay's tolerance, but only 124 of its 161 files byte for byte with Accelerate, and 84 with OpenBLAS.
+  within replay's tolerance, but only 124 of its 161 files byte for byte with Accelerate, and 84 with OpenBLAS;
+  under Python 3.14, on the Mac that wrote them, all 161.
 - Replaying the paid runs depends on the floating-point library. `harness replay runs/main` matches all 1,467
   tool calls under Accelerate (Python 3.14 and 3.11); under OpenBLAS (Python 3.11) three calls differ, each in
   `t_peak_s`, the time at which a simulated rear face peaks. Those three simulations ran long enough to reach the

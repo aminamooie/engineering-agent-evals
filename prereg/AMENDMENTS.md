@@ -851,6 +851,17 @@ included.
   not read a simulated curve's shape, that the fitting tools fit the same series the records come from, and the
   replay's dependence on the floating-point library; the runner's "only its pilot has run" is corrected; the freeze
   names this entry; and the quick start's 248 tests are now 256.
+- **After a fresh reading, the same day.** A reader new to the repository followed the README from a fresh clone of
+  `ff3e7e8`, the commit that first held this entry: every command exited 0, and every number it recounted from the
+  committed files matched. The README now says that the quick start's `harness regrade`, `harness replay` and
+  `runner replay` use the scripted arms' 160 transcripts; that installing from `pylock.toml`, not the quick start's
+  ranges, is what lets the figures be compared, since the ranges can bring a newer release of a package even on the
+  platform the lock pins; that a missing thickness accepts a question only when the engineer answers it with a
+  measurement, as `prereg/criteria.json` says; which matrices the monotonicity bounds are about; that a replay that
+  differs exits 1; and how many files `harness arms` matches byte for byte under Python 3.14. It drops a line range
+  for the near misses that later tests had made stale. And it corrects its account of the amendments: it said that
+  each was made before any data but a grader fix the pilot's read prompted, and this entry; 39 and 40, which the
+  fourth review prompted, were made after the pilot too, as their titles say.
 - **Unchanged.** Every rule, criterion, check, grade, finding and run, and the instructions and tools the model
   sees. `prereg/criteria.json` and `prereg/DRYRUN.md` come back byte for byte from the freeze, `FINDINGS.md` from
   `prereg findings`, and nothing under `runs/`, `cases/`, `transcripts/` or `validation/` was written.

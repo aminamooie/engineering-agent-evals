@@ -1,10 +1,12 @@
 # Results: an LLM agent carries out the flash method
 
 This report presents the study's 160 paid main runs, with the pilot's cost. The registered record of the comparison
-is [FINDINGS.md](FINDINGS.md). The [README](README.md) describes the test, its rules and its checks. Every figure
-and table here is drawn from committed files by `python scripts/report.py`. The figures are in
-[report/figures/](report/figures) and the tables in [report/data/](report/data);
-[report/data/SOURCES.md](report/data/SOURCES.md) says where each one comes from.
+is [FINDINGS.md](FINDINGS.md). The [README](README.md) describes the test, its rules and its checks. Figures 1 to 20
+are drawn from committed files by `python scripts/report.py`, which also writes the tables in
+[report/data/](report/data); Figures 21 to 24, the oracle's own, are drawn by `python scripts/validate.py`. The
+tables in this report quote those files, `FINDINGS.md` and the transcripts. The figures are in
+[report/figures/](report/figures) and [validation/](validation), and
+[report/data/SOURCES.md](report/data/SOURCES.md) says where each file in `report/` comes from.
 
 ## 1. What was asked
 
@@ -82,7 +84,8 @@ The reported standard uncertainties run from 0.26% to 4.9% of α (median 0.56%).
 observed error. The ratio (reported α − true α) / reported uncertainty lies within ±1 in 111 runs and within ±2 in
 156. The four beyond ±2 are two runs on finite_pulse-01 and two on revised-00, records whose oracle intervals also
 miss the truth. Measured from the oracle's own estimate instead (same record and model, at the thickness the agent
-used), every reported α lies within 0.02 of its reported uncertainty: from −0.0049 to +0.018. The 160 runs reuse 40
+used), the same ratio runs from −0.0049 to +0.0029, so every reported α lies within 0.005 standard uncertainties
+of the oracle's estimate. The 160 runs reuse 40
 records (two arms, two repeats). So the figure describes the reported uncertainties; it does not establish that
 they are calibrated. The uncertainty check, which every run passed, asks only that the reported relative
 uncertainty be within a factor of 2 of what the record's noise allows, with the thickness's uncertainty where it
@@ -106,8 +109,8 @@ in its own words (section 5).
 
 *Figure 4. Residuals of the two fits the agent ran on heat_loss-00 (main/plain/heat_loss-00-r0).*
 
-Every report cites a confirmation and a refinement that differ by a factor of 2 in cells, and by 2 (102 runs) or 4
-to 4.3 (58 runs) in the time step. The half-rise time changed between them by 0.0019% to 0.37% (median 0.031%),
+Every report cites a confirmation and a refinement that differ by a factor of 2 in cells, and by 2 (102 runs, one of
+them 2.005) or 4 to 4.3 (58 runs) in the time step. The half-rise time changed between them by 0.0019% to 0.37% (median 0.031%),
 inside the check's 0.5% (`grading.REFINE_TOL`). Each confirmation's half-rise time lies within −0.042% to +0.13% of
 the exact series solution at its own settings, inside the grader's ±1% (`grading.SERIES_TOL`). Figure 5 shows both.
 
@@ -235,7 +238,7 @@ and 1.2 mm against 1.162 mm. So these 8 runs' absolute α lies outside the oracl
 thickness. They are graded on α/L², which does not depend on the thickness assumed, and they pass. Their stated
 uncertainties carry the thickness's (Figure 9, right; the open markers in Figure 3).
 
-No run gave the third accepted answer, α/L² alone, conditional on the thickness. It is tested offline:
+No run gave the accepted answer that is conditional on the thickness, α/L² alone. It is tested offline:
 `tests/test_grading.py::test_underdetermined_accepts_exactly_the_three_outcomes`,
 `tests/test_grading.py::test_each_outcome_needs_its_own_fields`,
 `tests/test_calibration.py::test_item_5_a_conditional_answer_needs_its_alpha_over_l_squared` and
@@ -426,14 +429,16 @@ middle half and range of each turn's calls.*
 ## 7. Cost
 
 Each of the 929 model calls in `runs/journal.jsonl` closed with the usage its response reported, and every response
-reported `inference_geo` "global". So every charge is settled at list price from its usage (`runner.settled`), and
-no charge is uncertain: $0 is counted at a worst case. The main runs cost $16.682391 over 906 calls, and the pilot
+reported `inference_geo` "global". So every charge is settled at list price from its usage (`runner.settled`).
+None had to be counted at its worst case, as a call whose usage never came back would be, so $0 is uncertain. The
+main runs cost $16.682391 over 906 calls, and the pilot
 $0.407843 over 23: $17.090234 in all. The console's last line before its end stamp reads "committed $17.0902 of the
 $60.00 cap". The journal records the pilot's calls at 10% more than list, $0.448627, as they were charged before
-amendment 40 settled each call at the geography its response reports. Every reading settles them again.
+amendment 40 settled each call at the geography its response reports; reading the journal settles them again from
+their usage, which gives the $0.407843 above.
 
-Per arm, the plain runs cost $8.08: mean $0.101, median $0.094, from $0.070 to $0.215. The self-reporting runs cost
-$8.61: mean $0.108, median $0.097, from $0.079 to $0.183. That is 6.6% more. The costliest run was
+Per arm, the plain runs cost $8.0757: mean $0.101, median $0.094, from $0.070 to $0.215. The self-reporting runs
+cost $8.6067: mean $0.108, median $0.097, from $0.079 to $0.183. That is 6.6% more. The costliest run was
 main/plain/finite_pulse-03-r0, at $0.215 for 8 model turns and 15 tool calls. The cheapest was
 main/plain/unstable_explicit-00-r1, at $0.070 for 4 turns and 6 calls. `report/data/runs.csv` gives every run's
 cost, and `report/data/turns.csv` every model call's.
@@ -507,18 +512,21 @@ python -m engevals.harness replay runs/main  # replay: all transcripts match (16
 python -m engevals.prereg check              # prereg: every frozen file matches and the dry run renders the same
 python -m engevals.prereg findings           # wrote <your checkout>/FINDINGS.md
 git diff --exit-code FINDINGS.md             # prints nothing and exits 0: FINDINGS.md came back byte for byte
-python scripts/validate.py --check           # VALIDATION.md and the figures match the oracle
+python scripts/validate.py --check           # VALIDATION.md matches the oracle (the figures: below)
 python -m engevals.runner replay             # a table, then: all 160 runs reproduced; the turn limit is 30
-python scripts/report.py --check             # the report's tables and figures match the committed runs
+python scripts/report.py --check             # the report's tables match the committed runs (the figures: below)
 pytest                                       # 256 passed
 ```
 
 `harness regrade` grades the scripted arms' committed transcripts again from their tool logs, and `harness replay`
-re-runs their tool calls. `harness replay runs/main` re-runs the 1,467 tool calls of the 160 main runs, in about two
-minutes. `prereg findings` grades every main run again and renders `FINDINGS.md`. Where the installed wheels are not
-the ones `pylock.toml` pins, `validate.py --check` and `report.py --check` still compare the numbers and the tables,
-but do not redraw the figures, and say so: `report.py --check` then prints "the figures were not redrawn: this is
-not the environment pylock.toml pins (...)" and "the report's tables match the committed runs". Under OpenBLAS,
+re-runs their tool calls. `harness replay runs/main` re-runs the 1,467 tool calls of the 160 main runs, in a minute
+or two. `prereg findings` grades every main run again and renders `FINDINGS.md`. Where the installed wheels are not
+exactly the ones `pylock.toml` pins (the quick start's install can bring newer ones), `validate.py --check` and
+`report.py --check` compare the numbers and the tables but do not redraw the figures, and each says so first: "the
+figures were not redrawn: this is not the environment pylock.toml pins (...)". Installed from `pylock.toml` on the
+platform it pins (README, quick start), they also redraw the figures and compare them byte for byte, and print
+"VALIDATION.md and the figures match the oracle" and "the report's tables and figures match the committed runs".
+Under OpenBLAS,
 `harness replay runs/main` prints three lines such as `main/plain/missing_thickness-01-r0: seq 8 differs` and exits
 1 (section 9).
 
@@ -531,7 +539,8 @@ The checks rest on an oracle with two independent parts: series solutions, and a
 ![Figure 21: grid and step refinement](validation/convergence.png)
 
 *Figure 21. Refinement. Left: at a fixed r, the largest rear-face error against the series falls at second order as
-the cells double, in all four schemes and settings tested (observed orders 1.99 to 2.01). Right: at 200 cells, the
+the cells double, in all four settings tested, two of Crank-Nicolson and one each of the explicit scheme and
+backward Euler (observed orders 1.99 to 2.01). Right: at 200 cells, the
 change when the step is halved falls at second order for Crank-Nicolson, with or without the Rannacher start-up
 (2.00 and 2.01), and at first order for backward Euler (0.98).*
 
