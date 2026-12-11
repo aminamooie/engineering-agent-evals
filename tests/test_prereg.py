@@ -147,6 +147,16 @@ def test_every_review_is_committed_with_every_probe_it_cites() -> None:
     assert len(kept) == 62 and all(f"`{name}`" in header and name.rstrip("/") not in kept for name in left_out)
 
 
+def test_the_readme_names_where_ci_first_passed_and_pushes_the_frozen_commit_first() -> None:
+    # Prompted by a check of aa5a653: CI first passed at e5e1cfc, not 8897568, and the README still said that nothing
+    # outside the repository dates the freeze, though GitHub dates the CI run of every pushed commit.
+    readme = (harness.ROOT / "README.md").read_text()
+    assert "it first passed on 2026-12-11, at `e5e1cfc`" in readme and "Nothing outside this repository" not in readme
+    steps = readme.split("## The paid phase", 1)[1].split("```bash\n", 1)[1].split("\n```", 1)[0].splitlines()
+    first = next(line for line in steps if line.strip() and not line.startswith("#"))
+    assert first.split("#", 1)[0].split() == ["git", "push"], first
+
+
 def test_the_modelled_power_states_its_effect_as_simulated_clipped_at_one() -> None:
     # The pre-spend review (item 17): min(1, p + 0.2) does not raise every instance by 0.2.
     pytest.importorskip("anthropic")

@@ -155,6 +155,7 @@ heat loss. The reference has N cells of width Δx = L/N and steps of Δt, Δτ =
 ## The paid phase (not run)
 
 ```bash
+git push                                       # first: GitHub's CI run dates the frozen commit before any spend
 python -m engevals.runner preflight            # free calls only: the model exists, the first request's size
 python -m engevals.runner pilot --cap DOLLARS  # spends: four runs, to measure the cost of one; writes runs/PILOT.md
 git add -f runs && git commit -m pilot         # its transcripts, journal and first report (runs/ is ignored, hence -f)
@@ -189,12 +190,13 @@ Credentials come from `ant auth login` (the sign-in command of `ant`, Anthropic'
 - No model has been run, so nothing here says how any model performs.
 - CI (lint, types, the tests, offline regrading and replay, the freeze check, the oracle's validation and the
   runner's replay) runs on GitHub's Ubuntu runners for every push and pull request, under Python 3.11, 3.12 and
-  3.13, installing the ranges in `pyproject.toml`; it first passed on 2026-12-11, at `8897568`. Its steps also pass
+  3.13, installing the ranges in `pyproject.toml`; it first passed on 2026-12-11, at `e5e1cfc`. Its steps also pass
   locally under Python 3.14 with Apple's Accelerate and under Python 3.11 with both Accelerate and OpenBLAS. Under
   Python 3.11, `harness arms` gives the committed grades exactly and every file within replay's tolerance, but only
   124 of its 161 files byte for byte with Accelerate, and 84 with OpenBLAS.
-- "Before data" rests on commit dates, which the author sets. Nothing outside this repository records when the
-  criteria were frozen; only a push before the pilot would add a date recorded elsewhere.
+- "Before data" rests on commit dates, which the author sets, and on GitHub's record of the CI run on each pushed
+  commit, which the author cannot set. So the paid phase starts by pushing the commit frozen for the paid runs: its
+  CI run dates that commit before any spend.
 - Floating point differs between platforms and library versions, and on one machine too. Apple's Accelerate, which
   numpy and scipy use here, rounds a dot product by where its operands sit in memory (one 401-long dot product gave
   two results across eight alignments; measured once, script not included), so a fit can stop in a slightly
