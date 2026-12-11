@@ -786,9 +786,10 @@ came back byte for byte, and the freeze still holds 200 files. `python -m engeva
   the journal is byte for byte the same after the ledger opens and closes it, and the rendered report's cost column
   gives the settled costs. A close with no usage keeps its hold whole. A call journaled at 10% more than list, above
   its hold at that rate and below it at list, is a breach only if its usage reports "us", both on a resume and when
-  it closes. On `0bb7c73` the tests of "global", of the pilot's journal and of the breach fail. Four mutations are
-  each caught: every call at list (five tests fail), every call at 10% more (three), "us" at list (two), and the
-  ledger reading the journaled charge (two).
+  it closes. On `0bb7c73` three of these fail: the "global" cases of the geography and breach tests, and the pilot
+  journal's test; the others pass under the first rule too. Four mutations are each caught: every call at list
+  (five tests fail), every call at 10% more (three), "us" at list (two), and the ledger reading the journaled charge
+  (two).
 
 ## Outputs regenerated after entries 39 and 40, 2026-12-11, after the pilot, before the main runs
 
