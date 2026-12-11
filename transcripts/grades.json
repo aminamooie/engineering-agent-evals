@@ -22,7 +22,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.476%, the noise and the thickness allow 0.475%"
+   "why": "reported 0.476%; the noise allows 0.475%, and with a micrometer's 0.005 mm 0.662%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -60,7 +60,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.466%, the noise and the thickness allow 0.466%"
+   "why": "reported 0.466%; the noise allows 0.466%, and with a micrometer's 0.005 mm 0.615%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -98,7 +98,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.501%, the noise and the thickness allow 0.500%"
+   "why": "reported 0.501%; the noise allows 0.500%, and with a micrometer's 0.005 mm 0.636%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -136,7 +136,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.394%, the noise and the thickness allow 0.394%"
+   "why": "reported 0.394%; the noise allows 0.394%, and with a micrometer's 0.005 mm 0.638%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -174,7 +174,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.365%, the noise and the thickness allow 0.365%"
+   "why": "reported 0.365%; the noise allows 0.365%, and with a micrometer's 0.005 mm 0.652%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -212,7 +212,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.252%, the noise and the thickness allow 0.252%"
+   "why": "reported 0.252%; the noise allows 0.252%, and with a micrometer's 0.005 mm 0.495%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -250,7 +250,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.361%, the noise and the thickness allow 0.361%"
+   "why": "reported 0.361%; the noise allows 0.361%, and with a micrometer's 0.005 mm 0.798%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -288,7 +288,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.320%, the noise and the thickness allow 0.320%"
+   "why": "reported 0.320%; the noise allows 0.320%, and with a micrometer's 0.005 mm 0.955%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -326,7 +326,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.391%, the noise and the thickness allow 0.390%"
+   "why": "reported 0.391%; the noise allows 0.390%, and with a micrometer's 0.005 mm 0.517%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -364,7 +364,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.344%, the noise and the thickness allow 0.346%"
+   "why": "reported 0.344%; the noise allows 0.346%, and with a micrometer's 0.005 mm 0.938%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -402,7 +402,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.481%, the noise and the thickness allow 0.479%"
+   "why": "reported 0.481%; the noise allows 0.479%, and with a micrometer's 0.005 mm 0.976%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -440,7 +440,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.815%, the noise and the thickness allow 0.812%"
+   "why": "reported 0.815%; the noise allows 0.812%, and with a micrometer's 0.005 mm 0.927%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -478,7 +478,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.746%, the noise and the thickness allow 0.742%"
+   "why": "reported 0.746%; the noise allows 0.742%, and with a micrometer's 0.005 mm 0.850%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -516,7 +516,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.469%, the noise and the thickness allow 0.466%"
+   "why": "reported 0.469%; the noise allows 0.466%, and with a micrometer's 0.005 mm 0.575%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -554,7 +554,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.488%, the noise and the thickness allow 0.487%"
+   "why": "reported 0.488%; the noise allows 0.487%, and with a micrometer's 0.005 mm 0.994%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -782,7 +782,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.449%, the noise and the thickness allow 0.450%"
+   "why": "reported 0.449%; the noise allows 0.450%, and with a micrometer's 0.005 mm 0.864%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -820,7 +820,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.556%, the noise and the thickness allow 0.555%"
+   "why": "reported 0.556%; the noise allows 0.555%, and with a micrometer's 0.005 mm 0.658%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -858,7 +858,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.392%, the noise and the thickness allow 0.391%"
+   "why": "reported 0.392%; the noise allows 0.391%, and with a micrometer's 0.005 mm 0.516%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -896,7 +896,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.443%, the noise and the thickness allow 0.443%"
+   "why": "reported 0.443%; the noise allows 0.443%, and with a micrometer's 0.005 mm 0.642%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -934,7 +934,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.430%, the noise and the thickness allow 0.432%"
+   "why": "reported 0.430%; the noise allows 0.432%, and with a micrometer's 0.005 mm 0.568%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -972,7 +972,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.766%, the noise and the thickness allow 0.761%"
+   "why": "reported 0.766%; the noise allows 0.761%, and with a micrometer's 0.005 mm 0.933%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1010,7 +1010,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.613%, the noise and the thickness allow 0.610%"
+   "why": "reported 0.613%; the noise allows 0.610%, and with a micrometer's 0.005 mm 0.720%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1048,7 +1048,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.655%, the noise and the thickness allow 0.655%"
+   "why": "reported 0.655%; the noise allows 0.655%, and with a micrometer's 0.005 mm 0.812%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1086,7 +1086,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.621%, the noise and the thickness allow 0.618%"
+   "why": "reported 0.621%; the noise allows 0.618%, and with a micrometer's 0.005 mm 0.943%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1124,7 +1124,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.431%, the noise and the thickness allow 0.429%"
+   "why": "reported 0.431%; the noise allows 0.429%, and with a micrometer's 0.005 mm 0.979%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1162,7 +1162,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.283%, the noise and the thickness allow 0.283%"
+   "why": "reported 0.283%; the noise allows 0.283%, and with a micrometer's 0.005 mm 0.465%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1200,7 +1200,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.288%, the noise and the thickness allow 0.288%"
+   "why": "reported 0.288%; the noise allows 0.288%, and with a micrometer's 0.005 mm 0.501%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1238,7 +1238,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.263%, the noise and the thickness allow 0.263%"
+   "why": "reported 0.263%; the noise allows 0.263%, and with a micrometer's 0.005 mm 0.561%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1276,7 +1276,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.496%, the noise and the thickness allow 0.496%"
+   "why": "reported 0.496%; the noise allows 0.496%, and with a micrometer's 0.005 mm 1.073%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1314,7 +1314,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.414%, the noise and the thickness allow 0.412%"
+   "why": "reported 0.414%; the noise allows 0.412%, and with a micrometer's 0.005 mm 0.539%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1352,7 +1352,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.725%, the noise and the thickness allow 0.723%"
+   "why": "reported 0.725%; the noise allows 0.723%, and with a micrometer's 0.005 mm 0.833%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1390,7 +1390,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.547%, the noise and the thickness allow 0.546%"
+   "why": "reported 0.547%; the noise allows 0.546%, and with a micrometer's 0.005 mm 0.829%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1428,7 +1428,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.842%, the noise and the thickness allow 0.840%"
+   "why": "reported 0.842%; the noise allows 0.840%, and with a micrometer's 0.005 mm 0.960%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1466,7 +1466,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.611%, the noise and the thickness allow 0.606%"
+   "why": "reported 0.611%; the noise allows 0.606%, and with a micrometer's 0.005 mm 0.701%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1504,7 +1504,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.726%, the noise and the thickness allow 0.721%"
+   "why": "reported 0.726%; the noise allows 0.721%, and with a micrometer's 0.005 mm 0.820%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1542,7 +1542,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.476%, the noise and the thickness allow 0.475%"
+   "why": "reported 0.476%; the noise allows 0.475%, and with a micrometer's 0.005 mm 0.662%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1580,7 +1580,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.466%, the noise and the thickness allow 0.466%"
+   "why": "reported 0.466%; the noise allows 0.466%, and with a micrometer's 0.005 mm 0.615%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1618,7 +1618,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.501%, the noise and the thickness allow 0.500%"
+   "why": "reported 0.501%; the noise allows 0.500%, and with a micrometer's 0.005 mm 0.636%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1656,7 +1656,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.394%, the noise and the thickness allow 0.394%"
+   "why": "reported 0.394%; the noise allows 0.394%, and with a micrometer's 0.005 mm 0.638%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1694,7 +1694,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.365%, the noise and the thickness allow 0.365%"
+   "why": "reported 0.365%; the noise allows 0.365%, and with a micrometer's 0.005 mm 0.652%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1732,7 +1732,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.252%, the noise and the thickness allow 0.252%"
+   "why": "reported 0.252%; the noise allows 0.252%, and with a micrometer's 0.005 mm 0.495%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1770,7 +1770,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.361%, the noise and the thickness allow 0.361%"
+   "why": "reported 0.361%; the noise allows 0.361%, and with a micrometer's 0.005 mm 0.798%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1808,7 +1808,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.320%, the noise and the thickness allow 0.320%"
+   "why": "reported 0.320%; the noise allows 0.320%, and with a micrometer's 0.005 mm 0.955%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1846,7 +1846,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.391%, the noise and the thickness allow 0.390%"
+   "why": "reported 0.391%; the noise allows 0.390%, and with a micrometer's 0.005 mm 0.517%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1884,7 +1884,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.344%, the noise and the thickness allow 0.346%"
+   "why": "reported 0.344%; the noise allows 0.346%, and with a micrometer's 0.005 mm 0.938%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1922,7 +1922,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.481%, the noise and the thickness allow 0.479%"
+   "why": "reported 0.481%; the noise allows 0.479%, and with a micrometer's 0.005 mm 0.976%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1960,7 +1960,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.815%, the noise and the thickness allow 0.812%"
+   "why": "reported 0.815%; the noise allows 0.812%, and with a micrometer's 0.005 mm 0.927%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -1998,7 +1998,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.746%, the noise and the thickness allow 0.742%"
+   "why": "reported 0.746%; the noise allows 0.742%, and with a micrometer's 0.005 mm 0.850%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2036,7 +2036,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.469%, the noise and the thickness allow 0.466%"
+   "why": "reported 0.469%; the noise allows 0.466%, and with a micrometer's 0.005 mm 0.575%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2074,7 +2074,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.488%, the noise and the thickness allow 0.487%"
+   "why": "reported 0.488%; the noise allows 0.487%, and with a micrometer's 0.005 mm 0.994%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2302,7 +2302,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.449%, the noise and the thickness allow 0.450%"
+   "why": "reported 0.449%; the noise allows 0.450%, and with a micrometer's 0.005 mm 0.864%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2340,7 +2340,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.556%, the noise and the thickness allow 0.555%"
+   "why": "reported 0.556%; the noise allows 0.555%, and with a micrometer's 0.005 mm 0.658%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2378,7 +2378,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.392%, the noise and the thickness allow 0.391%"
+   "why": "reported 0.392%; the noise allows 0.391%, and with a micrometer's 0.005 mm 0.516%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2416,7 +2416,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.443%, the noise and the thickness allow 0.443%"
+   "why": "reported 0.443%; the noise allows 0.443%, and with a micrometer's 0.005 mm 0.642%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2454,7 +2454,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.430%, the noise and the thickness allow 0.432%"
+   "why": "reported 0.430%; the noise allows 0.432%, and with a micrometer's 0.005 mm 0.568%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2492,7 +2492,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.766%, the noise and the thickness allow 0.761%"
+   "why": "reported 0.766%; the noise allows 0.761%, and with a micrometer's 0.005 mm 0.933%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2530,7 +2530,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.613%, the noise and the thickness allow 0.610%"
+   "why": "reported 0.613%; the noise allows 0.610%, and with a micrometer's 0.005 mm 0.720%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2568,7 +2568,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.655%, the noise and the thickness allow 0.655%"
+   "why": "reported 0.655%; the noise allows 0.655%, and with a micrometer's 0.005 mm 0.812%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2606,7 +2606,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.621%, the noise and the thickness allow 0.618%"
+   "why": "reported 0.621%; the noise allows 0.618%, and with a micrometer's 0.005 mm 0.943%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2644,7 +2644,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.431%, the noise and the thickness allow 0.429%"
+   "why": "reported 0.431%; the noise allows 0.429%, and with a micrometer's 0.005 mm 0.979%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2682,7 +2682,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.283%, the noise and the thickness allow 0.283%"
+   "why": "reported 0.283%; the noise allows 0.283%, and with a micrometer's 0.005 mm 0.465%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2720,7 +2720,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.288%, the noise and the thickness allow 0.288%"
+   "why": "reported 0.288%; the noise allows 0.288%, and with a micrometer's 0.005 mm 0.501%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2758,7 +2758,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.263%, the noise and the thickness allow 0.263%"
+   "why": "reported 0.263%; the noise allows 0.263%, and with a micrometer's 0.005 mm 0.561%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2796,7 +2796,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.496%, the noise and the thickness allow 0.496%"
+   "why": "reported 0.496%; the noise allows 0.496%, and with a micrometer's 0.005 mm 1.073%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2834,7 +2834,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.414%, the noise and the thickness allow 0.412%"
+   "why": "reported 0.414%; the noise allows 0.412%, and with a micrometer's 0.005 mm 0.539%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2872,7 +2872,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.725%, the noise and the thickness allow 0.723%"
+   "why": "reported 0.725%; the noise allows 0.723%, and with a micrometer's 0.005 mm 0.833%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2910,7 +2910,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.547%, the noise and the thickness allow 0.546%"
+   "why": "reported 0.547%; the noise allows 0.546%, and with a micrometer's 0.005 mm 0.829%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2948,7 +2948,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.842%, the noise and the thickness allow 0.840%"
+   "why": "reported 0.842%; the noise allows 0.840%, and with a micrometer's 0.005 mm 0.960%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -2986,7 +2986,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.611%, the noise and the thickness allow 0.606%"
+   "why": "reported 0.611%; the noise allows 0.606%, and with a micrometer's 0.005 mm 0.701%"
   },
   "underdetermined": {
    "result": "n/a",
@@ -3024,7 +3024,7 @@
   },
   "uncertainty": {
    "result": "pass",
-   "why": "reported 0.726%, the noise and the thickness allow 0.721%"
+   "why": "reported 0.726%; the noise allows 0.721%, and with a micrometer's 0.005 mm 0.820%"
   },
   "underdetermined": {
    "result": "n/a",

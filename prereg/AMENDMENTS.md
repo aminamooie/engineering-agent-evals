@@ -703,3 +703,15 @@ came back byte for byte, and the freeze still holds 200 files.
   and the revised-00 test at 1.98 b. Three mutations are each caught: the upper end back at 2 a (the noise alone)
   fails b; the window [b / 2, 2 b] (the micrometer alone) fails a, at 0.49 of b; L from the first record fails
   revised-00.
+
+## Outputs regenerated after entry 38, 2026-12-11, after the pilot, before the main runs
+
+By the repository's own commands. `python -m engevals.harness arms --write` ran both scripted arms again: all 160
+transcripts came back byte for byte, and `grades.json` changed only in the careful arm's reason for the uncertainty
+check, on the 35 instances whose record gives the thickness, in both variants (70 entries). No verdict changed, so
+the separation is as before. `python scripts/validate.py --check` redraws the figures and passes.
+`python -m engevals.prereg freeze` wrote `criteria.json`, whose `check_rules.uncertainty`, `thickness_uncertainty`
+and `known_limits` now read as entry 38 says, and `FREEZE.json`, whose digests changed for `README.md`, this file,
+`grading.py`, `prereg.py`, `test_calibration.py`, `test_grading.py`, `criteria.json` and `grades.json`; `DRYRUN.md`
+came back byte for byte, and the freeze still holds 200 files. `python -m engevals.prereg pilot` renders
+`runs/PILOT.md` byte for byte as committed in `93312ee`.
