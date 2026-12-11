@@ -366,8 +366,9 @@ def parse_inputs(message: dict[str, Any], raw: dict[int, str]) -> str | None:
 
 
 def worst_case(counted_input: int) -> float:
-    """The most a call can cost: the counted input plus the margin, all written to the 5-minute cache, and every
-    output token max_tokens allows."""
+    """A call's hold: an estimate of the most it can cost, from the counted input plus the margin, all written to the
+    5-minute cache, and every output token max_tokens allows. count_tokens is itself an estimate, so this is not a
+    proven bound, and a call's charge can exceed it; such a call is journaled at its full cost and stops the spend."""
     tokens_in = math.ceil(counted_input * (1 + COUNT_MARGIN))
     return GEO_FACTOR * (tokens_in * PRICE["cache_write_5m"] + MAX_TOKENS * PRICE["output"]) / 1e6
 

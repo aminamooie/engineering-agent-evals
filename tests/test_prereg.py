@@ -86,6 +86,28 @@ def test_the_criteria_register_the_rules_the_limits_and_who_sets_them() -> None:
     assert not any("counts as evidence of convergence" in limit for limit in criteria["known_limits"])
 
 
+def test_the_registration_names_every_field_the_self_reporting_tools_add() -> None:
+    # Round 2, part 2, item 7: the treatment holds unit help and plausibility checks besides the validity reports, and
+    # only the validity reports were named.
+    pytest.importorskip("anthropic")
+    added: set[str] = set()
+    for path in sorted((harness.TRANSCRIPTS / "careful" / "self_reporting").glob("*.jsonl")):
+        plain = harness.read_transcript(harness.transcript_path("careful", "plain", path.stem))[1]
+        for sr, pl in zip(harness.read_transcript(path)[1], plain, strict=True):
+            added |= set(sr["output"]) - set(pl["output"])
+            added |= {f"diagnostics: {key}" for key in sr["output"].get("diagnostics", {})}
+    assert added == {
+        "units_check", "dimension", "factor", "definition", "stability", "convergence", "diagnostics",
+        "diagnostics: residual_structure", "diagnostics: parameter_correlation", "diagnostics: units_check",
+    }  # fmt: skip
+    arms = prereg.criteria()["arms"]
+    for name in ("(stability)", "(convergence)", "(diagnostics)", "(units_check)", "dimension", "factor", "definition"):
+        assert name in arms["self_reporting"], name
+    for words in ("residual structure", "parameter correlation", "match the record", "plausible for a solid"):
+        assert words in arms["self_reporting"], words
+    assert arms["attribution"] == prereg.BUNDLE and "cannot separate the validity reports from the unit help" in prereg.BUNDLE
+
+
 def test_the_modelled_power_states_its_effect_as_simulated_clipped_at_one() -> None:
     # The pre-spend review (item 17): min(1, p + 0.2) does not raise every instance by 0.2.
     pytest.importorskip("anthropic")

@@ -425,3 +425,18 @@ After entries 2 to 18, in this order, by the repository's own commands:
 - **Tests.** On a copy of two instances' committed files, `arms` leaves every file and its timestamp as it was and
   reports 9 of 9 files byte-identical. A last-digit change in a committed output passes, with 8 of 9; a 1% change
   fails, as does a changed verdict in `grades.json`; `--write` rewrites the copy.
+
+## 29. 2026-12-10, before data: the whole self-reporting bundle is named, and the hold is an estimate everywhere (round 2, part 2, items 7 and 8)
+
+- **What changed.** The README, `criteria.json` (`arms`) and the findings' template name the self-reporting arm's
+  whole bundle. Validity reports: the simulators' stability criterion and convergence estimate, and the fits'
+  residual structure and parameter correlation. Unit help: `measured_data`'s thickness, time unit and pulse duration
+  in SI, and `convert_units`' dimension, factor and definition. Plausibility checks: whether the thickness, pulse
+  and time unit a call used match the record, the record's pulse over its half-rise time, and whether alpha is
+  plausible for a solid. Each says that a result cannot separate the validity reports from the unit help or the
+  plausibility checks (`arms.attribution`). No tool changed; the treatment always held these. The docstring of
+  `runner.worst_case()` calls the hold an estimate that a charge can exceed, as the README and `spend` do.
+- **Why.** Only the validity reports were named, so a difference between the arms could have been read as theirs
+  alone. The docstring still called the hold "the most a call can cost".
+- **Tests.** The fields the self-reporting tools add to an output, read from the committed transcripts, are exactly
+  the ones the registration names, and the rendered findings carry the attribution.

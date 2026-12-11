@@ -762,7 +762,7 @@ def test_a_complete_pilot_renders_every_report_from_its_transcripts(tmp_path: Pa
         _pilot(tmp_path, ledger)
     lines = prereg.stage_report(tmp_path, "pilot")
     text = "\n".join(lines)
-    assert "Verdict: " in text and text.count("Tool-provided, in runs") == 1
+    assert "Verdict: " in text and text.count("Tool-provided, in runs") == 1 and prereg.BUNDLE in text
     rows = [line for line in lines if line.startswith("| pilot/")]
     assert len(rows) == 4 and all(" | reported | " in row for row in rows)
     assert lines[-1] == "Unfinished attempts, each with its cause: none."

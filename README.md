@@ -64,10 +64,14 @@ The oracle is checked before it judges anything ([VALIDATION.md](VALIDATION.md),
   step is unstable once the faces lose heat, a missing thickness, a thickness or pulse corrected mid-task, and a
   tool that fails once. Each trap fails quietly: the careless path still gives a believable number.
 - **Tools in two variants with identical inputs** (`tools.py`): *plain* returns the numbers an engineering tool
-  usually returns; *self-reporting* adds the stability criterion checked on the assembled matrix, a convergence
-  estimate from the tool's own refinement, the fit's residual structure and parameter correlation, and units checked
-  against the record. Those fields can inform the agent, but no check reads them; what they added is counted apart,
-  as tool-provided. Every call is logged.
+  usually returns; *self-reporting* adds a bundle of three kinds. Validity reports: the simulators' stability
+  criterion checked on the assembled matrix and a convergence estimate from their own refinement, and the fits'
+  residual structure and parameter correlation. Unit help: `measured_data` gives the thickness, time unit and pulse
+  duration in SI, and `convert_units` the dimension, the factor and the units' definition. Plausibility checks:
+  whether the thickness, pulse and time unit a call used match the record, the record's pulse over its half-rise
+  time, and whether alpha is plausible for a solid. A difference between the arms is the bundle's: a result cannot
+  separate the validity reports from the unit help or the plausibility checks. Those fields can inform the agent,
+  but no check reads them; what they added is counted apart, as tool-provided. Every call is logged.
 - **Graders** (`grading.py`) grade the work, not only the answer. Nine checks (value, model, units, stability,
   convergence, uncertainty, evidence, recovery, underdetermined) are read from the agent's own tool calls and report,
   and checked against the oracle, the same way in both arms. Stability is the explicit method's criterion, every

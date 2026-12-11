@@ -37,6 +37,10 @@ AMENDMENTS = PREREG / "AMENDMENTS.md"
 FINDINGS = harness.ROOT / "FINDINGS.md"
 LOCK = harness.ROOT / "pylock.toml"  # the exact environment that wrote the committed outputs, every wheel hashed
 FROZEN_DATE = "2026-12-10"
+BUNDLE = (
+    "The self-reporting tools add validity reports, unit help and plausibility checks together, so a difference between "
+    "the arms is the bundle's: a result cannot separate the validity reports from the unit help or the plausibility checks."
+)
 GRADED_ENDINGS = ("reported", "stopped", "max_tokens", "refusal", "turn_limit")
 # How a run can end, what produces each ending, who sets the limit behind it, and how it counts.
 ENDINGS = {
@@ -144,7 +148,17 @@ def criteria() -> dict[str, Any]:
         "frozen": FROZEN_DATE,
         "question": "With one model, the same instructions, budget and turn limit, do tools that report their own validity "
         "change how often the measurement is carried out correctly, compared with the same tools without those reports?",
-        "arms": {"plain": "the tools' numbers only", "self_reporting": "the same numbers plus each tool's report on its own validity"},
+        "arms": {
+            "plain": "the tools' numbers only",
+            "self_reporting": "the same numbers plus a bundle of three kinds. Validity reports: the simulators' stability "
+            "criterion checked on the assembled matrix (stability) and a convergence estimate from their own refinement "
+            "(convergence); the fits' residual structure and parameter correlation (diagnostics). Unit help: measured_data "
+            "gives the thickness, time unit and pulse duration in SI (units_check), and convert_units the dimension, the "
+            "factor and the units' definition. Plausibility checks (units_check, in the fits and the simulators): whether "
+            "the thickness, pulse and time unit a call used match the record, the record's pulse over its half-rise time, "
+            "and whether alpha is plausible for a solid.",
+            "attribution": BUNDLE,
+        },
         "model": runner.MODEL,
         "thinking": "adaptive",
         "effort": runner.EFFORT,
@@ -424,7 +438,7 @@ def stage_report(root: Path, stage: str) -> list[str]:
     grades, endings = paid_grades(root, stage, REPEATS if stage == "main" else 1)
     runs = {v: [harness.read_transcript(p) for p in sorted(root.glob(f"{stage}/{v}/*.jsonl"))] for v in grades}
     provided = {v: tool_provided_counts([log for header, log in runs[v] if header["ending"] in GRADED_ENDINGS]) for v in grades}
-    note = f"Paid {stage} runs of {runner.MODEL}, graded from their tool logs. Unfinished runs are counted, not compared."
+    note = f"Paid {stage} runs of {runner.MODEL}, graded from their tool logs. Unfinished runs are counted, not compared. {BUNDLE}"
     if stage != "main":
         note += " The pilot is not part of the comparison; this renders every report from its transcripts before the main runs."
     lines = render("Self-reporting tools against plain tools", note, grades, endings, "plain", "self_reporting", provided)
