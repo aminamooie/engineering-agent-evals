@@ -1,0 +1,123 @@
+6050619 Grade a conditional answer, an assumed thickness and recovery as registered
+
+prereg/AMENDMENTS.md
+src/engevals/grading.py
+src/engevals/prereg.py
+tests/test_calibration.py
+2de4daa Tell the model every condition a check passes on, and the simulators' limits
+
+README.md
+prereg/AMENDMENTS.md
+src/engevals/runner.py
+src/engevals/tools.py
+tests/test_runner.py
+e0f3a62 Send every turn back as it came, and count an interrupted attempt
+
+README.md
+prereg/AMENDMENTS.md
+src/engevals/prereg.py
+src/engevals/runner.py
+src/engevals/tools.py
+tests/test_runner.py
+07eae38 Gate the main runs on the pilot's reports and read, and both stages on the oracle
+
+README.md
+VALIDATION.md
+prereg/AMENDMENTS.md
+scripts/validate.py
+src/engevals/prereg.py
+src/engevals/runner.py
+tests/test_runner.py
+bd86968 Make harness arms compare with the committed set instead of overwriting it
+
+README.md
+prereg/AMENDMENTS.md
+src/engevals/harness.py
+tests/test_harness.py
+d016e34 Name the whole self-reporting bundle, and call the hold an estimate
+
+README.md
+prereg/AMENDMENTS.md
+src/engevals/prereg.py
+src/engevals/runner.py
+tests/test_prereg.py
+tests/test_runner.py
+1abbd7c Add a script for the repeated fits, and make the text say what it shows
+
+EQUATIONS.md
+README.md
+VALIDATION.md
+prereg/AMENDMENTS.md
+scripts/repeat_fits.py
+scripts/validate.py
+tests/test_harness.py
+validation/convergence.png
+96bd6b1 Commit both reviews verbatim, and say in the README what happened
+
+README.md
+prereg/AMENDMENTS.md
+pyproject.toml
+reviews/round-1/probes/engineering-evals-review-auth.py
+reviews/round-1/probes/engineering-evals-review-covariance.py
+reviews/round-1/probes/engineering-evals-review-endings.py
+reviews/round-1/probes/engineering-evals-review-finalcheck.py
+reviews/round-1/probes/engineering-evals-review-json.py
+reviews/round-1/probes/engineering-evals-review-math.py
+reviews/round-1/probes/engineering-evals-review-oracles.py
+reviews/round-1/probes/engineering-evals-review-privacy.py
+reviews/round-1/probes/engineering-evals-review-probes.py
+reviews/round-1/probes/engineering-evals-review-stability.py
+reviews/round-1/probes/engineering-evals-review-stable-refinement.py
+reviews/round-1/probes/engineering-evals-review-stats.py
+reviews/round-1/probes/engineering-evals-review-tools.py
+reviews/round-1/review.md
+reviews/round-2/.review2/arms.out
+reviews/round-2/.review2/check-edges.out
+reviews/round-2/.review2/check-edges.txt
+reviews/round-2/.review2/covariance.out
+reviews/round-2/.review2/dryrun.out
+reviews/round-2/.review2/final-verification.out
+reviews/round-2/.review2/final-verification.txt
+reviews/round-2/.review2/freeze-check.out
+reviews/round-2/.review2/graders.out
+reviews/round-2/.review2/graders.txt
+reviews/round-2/.review2/harness-replay.out
+reviews/round-2/.review2/legacy-retest.out
+reviews/round-2/.review2/legacy-retest.txt
+reviews/round-2/.review2/math.out
+reviews/round-2/.review2/privacy.out
+reviews/round-2/.review2/privacy.txt
+reviews/round-2/.review2/regrade.out
+reviews/round-2/.review2/replay.out
+reviews/round-2/.review2/resume-interruption.out
+reviews/round-2/.review2/resume-interruption.txt
+reviews/round-2/.review2/runner-probes.out
+reviews/round-2/.review2/runner-probes.txt
+reviews/round-2/.review2/stats.out
+reviews/round-2/.review2/status-after-arms.out
+reviews/round-2/.review2/validate.out
+reviews/round-2/review.md
+tests/test_prereg.py
+d05242d Freeze the four figures, and redraw them in --check where the lock is installed
+
+README.md
+VALIDATION.md
+prereg/AMENDMENTS.md
+scripts/validate.py
+src/engevals/prereg.py
+tests/test_prereg.py
+tests/test_runner.py
+5fe7724 Regenerate the outputs after amendments 19 to 32, and re-freeze
+
+README.md
+prereg/AMENDMENTS.md
+prereg/FREEZE.json
+prereg/criteria.json
+transcripts/grades.json
+8897568 Make two tests hold on any platform, and re-freeze
+
+README.md
+prereg/AMENDMENTS.md
+prereg/FREEZE.json
+scripts/validate.py
+tests/test_harness.py

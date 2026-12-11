@@ -124,20 +124,27 @@ def test_the_findings_state_the_whole_bundle_as_registered(tmp_path: Path, monke
     assert "the self-reporting tools give a bundle registered elsewhere. " in prereg.stage_document(tmp_path, "main")
 
 
-def test_both_reviews_are_committed_with_every_probe_they_cite() -> None:
+def test_every_review_is_committed_with_every_probe_it_cites() -> None:
     # The cold read, finding 2: the README said no review by a second model had happened, while the amendments cite two.
+    # Round 3, part 3: the README still said that CI had not run and that a third round was planned.
     readme = (harness.ROOT / "README.md").read_text()
     assert "has not happened yet" not in readme and "Codex CLI 0.169.0" in readme and "[reviews/](reviews)" in readme
-    probes = r"reviews/round-1/probes/engineering-evals-review-[a-z-]+\.py"
-    for round_ in ("round-1", "round-2"):
-        folder = harness.ROOT / "reviews" / round_
-        header, text = (folder / "review.md").read_text().split("\n---\n", 1)  # the header lists the paths changed
-        assert "Committed verbatim" in header and "/private/tmp" not in text
-        cited = set(re.findall(probes, text)) | set(re.findall(r"\.review2/[a-z-]+\.txt", text))
-        paths = [(folder if c.startswith(".review2/") else harness.ROOT) / c for c in cited]
+    assert "has not run" not in readme and "is planned" not in readme and "first passed on 2026-12-11" in readme
+    reviews = harness.ROOT / "reviews"
+    cites = r"reviews/round-1/probes/engineering-evals-review-[a-z-]+\.py|\.review[23]/[a-z0-9-]+\.(?:txt|out)"
+    home = {".review2": reviews / "round-2", ".review3": reviews / "round-3"}  # each sat at its checkout's root
+    for round_ in ("round-1", "round-2", "round-3"):
+        header, text = (reviews / round_ / "review.md").read_text().split("\n---\n", 1)  # the header lists the paths changed
+        assert "Committed verbatim" in header and "/private/tmp" not in text and "/Users/" not in text
+        cited = set(re.findall(cites, text))
+        paths = [home.get(c.split("/")[0], harness.ROOT) / c for c in cited]
         assert cited and all(p.is_file() for p in paths), round_
-    sources = sorted((harness.ROOT / "reviews" / "round-2" / ".review2").glob("*.txt"))
+    sources = sorted((reviews / "round-2" / ".review2").glob("*.txt"))
     assert len(sources) == 7 and all(p.with_suffix(".out").is_file() for p in sources)
+    header = (reviews / "round-3" / "review.md").read_text().split("\n---\n", 1)[0]
+    left_out = ("history-all.patch", "history.patch", "scan.out", "tmp/", "round1/", "arms-round1/")
+    kept = {p.name for p in (reviews / "round-3" / ".review3").iterdir()}
+    assert len(kept) == 62 and all(f"`{name}`" in header and name.rstrip("/") not in kept for name in left_out)
 
 
 def test_the_modelled_power_states_its_effect_as_simulated_clipped_at_one() -> None:

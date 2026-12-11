@@ -187,11 +187,12 @@ Credentials come from `ant auth login` (the sign-in command of `ant`, Anthropic'
 ## Limits
 
 - No model has been run, so nothing here says how any model performs.
-- CI (ruff, pyright, pytest, offline regrading, replay and the freeze check on Python 3.11 to 3.13) is written but
-  has not run: the repository has no remote yet. Its steps pass locally under Python 3.14 with Apple's Accelerate
-  and under Python 3.11 with both Accelerate and OpenBLAS; Linux is untested. Under Python 3.11, `harness arms`
-  gives the committed grades exactly and every file within replay's tolerance, but only 124 of its 161 files byte
-  for byte with Accelerate, and 84 with OpenBLAS.
+- CI (lint, types, the tests, offline regrading and replay, the freeze check, the oracle's validation and the
+  runner's replay) runs on GitHub's Ubuntu runners for every push and pull request, under Python 3.11, 3.12 and
+  3.13, installing the ranges in `pyproject.toml`; it first passed on 2026-12-11, at `8897568`. Its steps also pass
+  locally under Python 3.14 with Apple's Accelerate and under Python 3.11 with both Accelerate and OpenBLAS. Under
+  Python 3.11, `harness arms` gives the committed grades exactly and every file within replay's tolerance, but only
+  124 of its 161 files byte for byte with Accelerate, and 84 with OpenBLAS.
 - "Before data" rests on commit dates, which the author sets. Nothing outside this repository records when the
   criteria were frozen; only a push before the pilot would add a date recorded elsewhere.
 - Floating point differs between platforms and library versions, and on one machine too. Apple's Accelerate, which
@@ -222,8 +223,10 @@ Credentials come from `ant auth login` (the sign-in command of `ant`, Anthropic'
 ## How it was built
 
 The author set the question, the rules and the acceptance checks; an AI agent (Claude) wrote the code and the
-tests under them. A second model reviewed the repository twice before any spend, both times `gpt-6.1-sol` at
-reasoning effort xhigh, run through Codex CLI 0.169.0: round 1 reviewed `2015973` on 2026-12-10, 16:48–17:12 UTC,
-and round 2 reviewed `e5e1cfc` the same day, 23:24–23:43 UTC. Both reviews are in [reviews/](reviews), verbatim
-with their probes, and [prereg/AMENDMENTS.md](prereg/AMENDMENTS.md) lists each fix with the item it answers. A third
-round, of the fixes to round 2, is planned. History starts at this repository's first commit. MIT licence.
+tests under them. A second model reviewed the repository three times before any spend, each time `gpt-6.1-sol` at
+reasoning effort xhigh, run through Codex CLI 0.169.0: round 1 reviewed `2015973` on 2026-12-10, 16:48–17:12 UTC;
+round 2 reviewed `e5e1cfc` the same day, 23:24–23:43 UTC; and round 3 reviewed `8897568` on 2026-12-11,
+03:09–03:26 UTC. Round 3 found two of the fixes partly done, both of them documentation (amendments 26 and 29),
+which amendments 34 and 35 complete; it was the last round. All three reviews are in [reviews/](reviews), verbatim
+with their probes, and [prereg/AMENDMENTS.md](prereg/AMENDMENTS.md) lists each fix with the item it answers. History
+starts at this repository's first commit. MIT licence.

@@ -1,0 +1,9 @@
+import subprocess,time,json
+from pathlib import Path
+commands=[['.venv/bin/pytest'],['.venv/bin/python','-m','engevals.harness','regrade'],['.venv/bin/python','-m','engevals.harness','replay'],['.venv/bin/python','-m','engevals.prereg','check'],['.venv/bin/python','-m','engevals.prereg','dryrun'],['.venv/bin/python','-m','engevals.runner','replay'],['.venv/bin/python','scripts/validate.py','--check'],['.venv/bin/python','-m','engevals.harness','arms']]
+for i,command in enumerate(commands):
+ start=time.monotonic()
+ with Path(f'.review3/quick-{i}.out').open('w') as f:p=subprocess.run(command,stdout=f,stderr=subprocess.STDOUT)
+ print(json.dumps({'command':' '.join(command),'exit':p.returncode,'seconds':round(time.monotonic()-start,2),'output':f'.review3/quick-{i}.out'}),flush=True)
+ if p.returncode:break
+with Path('.review3/status-quick.out').open('w') as f:subprocess.run(['git','status','--short'],stdout=f)

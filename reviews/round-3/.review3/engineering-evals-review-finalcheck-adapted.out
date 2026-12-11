@@ -1,0 +1,5 @@
+arms_scratch_transcripts= 160 raw_changes= [] outside_replay_tolerance= []
+arms_scratch_regrade= []
+plain careful_all_applicable_pass 40 of 40 hasty_any_failure 40 of 40
+self_reporting careful_all_applicable_pass 40 of 40 hasty_any_failure 40 of 40
+nonfinite_cap_refused= a cap must be a finite number of dollars above 0, not nan

@@ -1,0 +1,10 @@
+import tempfile
+from pathlib import Path
+from engevals import runner,harness,prereg
+inst=harness.load_cases()[0];run=f'main/plain/{inst.id}-r0'
+with tempfile.TemporaryDirectory(dir='.review3') as td:
+ root=Path(td);ledger=runner.Ledger(None,1)
+ runner.save(root,run,inst,'plain',runner.Outcome('unfinished','cap',0,[],[]),ledger)
+ print('direct_save_before',prereg.paid_grades(root)[1])
+ runner.save(root,run,inst,'plain',runner.Outcome('reported',None,1,[],[]),ledger)
+ print('direct_save_after',prereg.paid_grades(root)[1])

@@ -1,0 +1,2 @@
+model_stop tool_use ending unfinished error tool input not a JSON object recorded_turns 1 paid_requests 1 log [] holds 1
+model_stop max_tokens ending max_tokens error None recorded_turns 1 paid_requests 1 log [] holds 1

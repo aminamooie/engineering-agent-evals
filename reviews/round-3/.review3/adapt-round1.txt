@@ -1,0 +1,26 @@
+from pathlib import Path
+r=Path('.review3/round1')
+for name in ('json','endings'):
+ p=r/f'engineering-evals-review-{name}.py';s=p.read_text().replace('math.inf','runner.REPLAY_CAP')
+ if name=='endings':s=s.replace("[('measured_data',{})],0)","[('measured_data',{})],.01)")
+ p.write_text(s)
+p=r/'engineering-evals-review-finalcheck.py';s=p.read_text().replace("Path('/tmp/engineering-evals-review-arms')","Path('.review3/arms-round1')")
+s=s.replace("ledger=runner.Ledger(None,float('nan'));ledger.hold('x',1000000)\nprint('nonfinite_cap_accepted=',ledger.cap,'committed=',ledger.committed())", "try:\n    ledger=runner.Ledger(None,float('nan'));ledger.hold('x',1000000)\n    print('nonfinite_cap_accepted=',ledger.cap,'committed=',ledger.committed())\nexcept ValueError as exc:print('nonfinite_cap_refused=',str(exc))")
+p.write_text(s)
+p=r/'engineering-evals-review-probes.py';s=p.read_text().replace("args['fit_call']=mapping[args['fit_call']];args['confirmation_call']=mapping[args['confirmation_call']]", "args['fit_call']=mapping[args['fit_call']];args['confirmation_call']=mapping[args['confirmation_call']];args.pop('refinement_call',None)")
+a=s.index('with tempfile.TemporaryDirectory() as td:\n    path=');b=s.index('with tempfile.TemporaryDirectory() as td:\n    ledger=',a)
+s=s[:a]+'''with tempfile.TemporaryDirectory() as td:
+    path=Path(td)/'journal.jsonl'
+    with runner.Ledger(path,1) as a:
+        a.hold('a',.6)
+        try:runner.Ledger(path,1)
+        except runner.Busy as exc:print('two_ledgers_refused=',type(exc).__name__)
+    with runner.Ledger(path,1) as a:print('two_ledgers_resume_committed=',a.committed())
+'''+s[b:]
+s=s.replace("runner.pilot_cost(ledger),'main_fits',runner.fits(ledger,160)","runner.pilot_cost(ledger,Path(td)),'main_fits',runner.fits(ledger,160,Path(td))")
+s=s.replace("    runner.save(root,run,i,'plain',runner.Outcome('reported'", "    runner.set_aside(root,run)\n    runner.save(root,run,i,'plain',runner.Outcome('reported'")
+p.write_text(s)
+p=r/'engineering-evals-review-stable-refinement.py';s=p.read_text().replace("a['confirmation_call']-=1", "a['refinement_call']=a['confirmation_call'];a['confirmation_call']-=1")
+p.write_text(s)
+p=r/'engineering-evals-review-privacy.py';s=p.read_text().replace("Path('/tmp/engineering-evals-history.patch')","Path('.review3/history-all.patch')");p.write_text(s)
+print('Adapted finite replay caps; small positive cap exhaustion; scratch arms path and NaN catch; refinement citation; locked-ledger refusal; pilot root arguments; set_aside before rerun; privacy history path.')

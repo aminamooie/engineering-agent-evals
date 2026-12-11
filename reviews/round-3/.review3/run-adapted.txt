@@ -1,0 +1,11 @@
+import subprocess,os
+from pathlib import Path
+root=Path.cwd();tmp=root/'.review3/tmp';tmp.mkdir(exist_ok=True)
+env=dict(os.environ,PYTHONPATH=str(root),TMPDIR=str(tmp))
+with Path('.review3/arms-build.out').open('w') as f:
+ p=subprocess.run(['.venv/bin/python','-c',"from engevals import harness; from pathlib import Path; harness.run_scripted(harness.load_cases(),Path('.review3/arms-round1')); print('160 scratch transcripts generated')"],stdout=f,stderr=subprocess.STDOUT,env=env)
+ print('scratch arms',p.returncode,flush=True)
+for name in ('endings','finalcheck','json','probes','stable-refinement','privacy'):
+ path=root/'.review3/round1'/f'engineering-evals-review-{name}.py'
+ with (root/'.review3'/f'engineering-evals-review-{name}-adapted.out').open('w') as f:p=subprocess.run(['.venv/bin/python',str(path)],env=env,stdout=f,stderr=subprocess.STDOUT)
+ print(name,p.returncode,flush=True)

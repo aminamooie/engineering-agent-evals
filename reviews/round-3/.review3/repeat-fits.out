@@ -1,0 +1,6 @@
+122 distinct fit calls in the scripted transcripts, each repeated 12 times in one process
+2 gave more than one bit pattern of alpha, Bi and the amplitude:
+  heat_loss-01 fit_heat_loss: 2 patterns, differing by at most 3.7e-14 of a parameter
+  unstable_explicit-01 fit_heat_loss: 2 patterns, differing by at most 6.9e-11 of a parameter
+largest relative change: 6.9e-11
+244 tool calls, one per call and variant, each repeated 12 times in the state its transcript reached: 0 changed output, 0 differ from the committed transcript

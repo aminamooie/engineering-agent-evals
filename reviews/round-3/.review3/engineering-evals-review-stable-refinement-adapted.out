@@ -1,0 +1,3 @@
+failures {'stability': {'result': 'fail', 'why': 'r = 0.499, r(1+Bi/N) = 0.5: fails the criterion: a negative coefficient in the explicit update'}}
+convergence {'result': 'pass', 'why': 'the refinement at seq 8 changes the half-rise time by 0.02%'}
+rho 0.9999622633200063 N 80

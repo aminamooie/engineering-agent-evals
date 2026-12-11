@@ -1,0 +1,14 @@
+from pathlib import Path
+import difflib,json
+root=Path('reviews/round-2/.review2');new=Path('.review3')
+pairs=[(n,new/f'{n}.out') for n in ['graders','resume-interruption','runner-probes','check-edges','final-verification','legacy-retest']]
+pairs +=[(n,new/f'engineering-evals-review-{n}.out') for n in ['stats','math','covariance']]
+for name,path in pairs:
+ a=(root/f'{name}.out').read_text().splitlines();b=path.read_text().splitlines()
+ print('PROBE',name)
+ for tag,i,j,k,l in difflib.SequenceMatcher(None,a,b).get_opcodes():
+  if tag=='equal':continue
+  print('before_lines',i+1,j,'after_lines',k+1,l)
+  for line in a[i:j]:print('-',line)
+  for line in b[k:l]:print('+',line)
+print('dryrun_matches',Path('.review3/quick-4.out').read_text().rstrip('\n')==Path('prereg/DRYRUN.md').read_text().rstrip('\n'))

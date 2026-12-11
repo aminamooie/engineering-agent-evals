@@ -1,0 +1,6 @@
+first_stage fixture: process interrupted before transcript rename
+after_interrupt paid_requests 1 journal_rows 2 message_files 1 transcripts 0 endings {'plain': Counter(), 'self_reporting': Counter()}
+after_resume new_paid_requests 4 endings {'plain': Counter({'reported': 2, 'unfinished': 1}), 'self_reporting': Counter({'reported': 2})} archived 1
+first_run_header {'turns': 1, 'requests': 2, 'cost_usd': 0.08991840000000001}
+rejection_stage ['pilot/plain/heat_loss-00-r0: unfinished (tool input not a JSON object), 1 turns', 'pilot stopped at its first unfinished run: look at the cause, then run the stage again to resume', 'pilot not complete: every report rendered from its transcripts in .review2/tmphz92gpax/PILOT.md', 'committed $0.0002 of the $10.00 cap']
+rejection_record header_error tool input not a JSON object cause_in_rendered_report False unfinished_in_rendered_report True

@@ -1,0 +1,7 @@
+import subprocess,os,json
+from pathlib import Path
+for name in ['graders','resume-interruption','runner-probes','check-edges','final-verification','legacy-retest']:
+ env=dict(os.environ)
+ if name in ['resume-interruption','runner-probes']:env['PYTHONPATH']='.'
+ with Path(f'.review3/{name}.out').open('w') as f:p=subprocess.run(['.venv/bin/python',f'.review2/{name}.txt'],stdout=f,stderr=subprocess.STDOUT,env=env)
+ print(name,p.returncode,flush=True)

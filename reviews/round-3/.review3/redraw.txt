@@ -1,0 +1,8 @@
+from pathlib import Path
+import importlib.util,tempfile,hashlib
+s=importlib.util.spec_from_file_location('validate_review','scripts/validate.py');m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
+print('off_lock',m.off_lock())
+with tempfile.TemporaryDirectory(dir='.review3') as td:
+ m.plots(Path(td))
+ for p in sorted(Path(td).glob('*.png')):
+  print(p.name,'byte_equal',p.read_bytes()==(Path('validation')/p.name).read_bytes())

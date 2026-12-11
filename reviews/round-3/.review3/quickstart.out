@@ -1,0 +1,8 @@
+{"command": ".venv/bin/pytest", "exit": 0, "seconds": 217.0, "output": ".review3/quick-0.out"}
+{"command": ".venv/bin/python -m engevals.harness regrade", "exit": 0, "seconds": 3.3, "output": ".review3/quick-1.out"}
+{"command": ".venv/bin/python -m engevals.harness replay", "exit": 0, "seconds": 60.18, "output": ".review3/quick-2.out"}
+{"command": ".venv/bin/python -m engevals.prereg check", "exit": 0, "seconds": 3.93, "output": ".review3/quick-3.out"}
+{"command": ".venv/bin/python -m engevals.prereg dryrun", "exit": 0, "seconds": 3.58, "output": ".review3/quick-4.out"}
+{"command": ".venv/bin/python -m engevals.runner replay", "exit": 0, "seconds": 88.74, "output": ".review3/quick-5.out"}
+{"command": ".venv/bin/python scripts/validate.py --check", "exit": 0, "seconds": 5.68, "output": ".review3/quick-6.out"}
+{"command": ".venv/bin/python -m engevals.harness arms", "exit": 0, "seconds": 64.56, "output": ".review3/quick-7.out"}

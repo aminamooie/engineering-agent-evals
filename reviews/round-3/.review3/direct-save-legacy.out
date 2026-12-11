@@ -1,0 +1,2 @@
+direct_save_before {'plain': Counter({'unfinished': 1}), 'self_reporting': Counter()}
+direct_save_after {'plain': Counter({'reported': 1}), 'self_reporting': Counter()}

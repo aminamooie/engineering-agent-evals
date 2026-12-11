@@ -1,0 +1,4 @@
+implicit_instead_of_required_explicit passes False {'value': 'pass', 'model': 'pass', 'units': 'pass', 'stability': 'fail', 'convergence': 'pass', 'uncertainty': 'pass', 'evidence': 'pass', 'recovery': 'n/a', 'underdetermined': 'n/a'}
+sim simulate_implicit N 80 Bi 0.25236 r 0.44717874927085033 rho 0.9999661692944789 stability_reason the record's procedure asks for simulate_explicit; the confirmation used simulate_implicit
+explicit_stable_nonmonotone passes False {'value': 'pass', 'model': 'pass', 'units': 'pass', 'stability': 'fail', 'convergence': 'fail', 'uncertainty': 'pass', 'evidence': 'pass', 'recovery': 'n/a', 'underdetermined': 'n/a'}
+sim simulate_explicit N 80 Bi 0.25236 r 0.49949999999999994 rho 0.999962210361554 stability_reason r = 0.499, r(1+Bi/N) = 0.501: fails the criterion: a negative coefficient in the explicit update

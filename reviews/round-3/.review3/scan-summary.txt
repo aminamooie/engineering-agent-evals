@@ -1,0 +1,10 @@
+import json
+from pathlib import Path
+for line in Path('.review3/scan.out').read_text().splitlines():
+ if not line.startswith(('fix_history ','tree ')):print(line);continue
+ scope,kind,data=line.split(' ',2);hits=json.loads(data)
+ if kind=='account_detail':
+  hits=[h for h in hits if 'sha256' not in h[-1] and not any(s in h[-1] for s in ['"header"','\\"header\\"','FREEZE']) and not (len(h[-2])>=12 and all(c in 'abcdefABCDEF0123456789' for c in h[-2]))]
+ if scope=='fix_history':interesting=[h for h in hits if not h[1].startswith('reviews/') and h[-2]!='w@numerics.operator']
+ else:interesting=[h for h in hits if not h[0].startswith('reviews/') and h[-2]!='w@numerics.operator']
+ print(scope,kind,'all_hits',len(hits),'outside_review_pattern_or_math_mentions',interesting)

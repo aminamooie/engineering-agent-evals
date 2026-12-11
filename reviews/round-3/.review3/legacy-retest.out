@@ -1,0 +1,11 @@
+ending end_turn stopped None 1 1
+ending max_tokens max_tokens None 1 1
+ending refusal refusal None 1 1
+ending pause_turn turn_limit None 30 30
+malformed_then_report unfinished turns 1 paid_requests 1 statuses []
+second_ledger Busy
+open_pilot_holds (None, 'pilot/plain/heat_loss-00-r0 has no transcript; pilot/self_reporting/heat_loss-00-r0 has no transcript; pilot/plain/unit_trap-00-r0 has no transcript; pilot/self_reporting/unit_trap-00-r0 has no transcript') fits False
+open_holds_reopen_committed 0.64
+torn_journal TornRecord  its last line was cut off mid-write. A cut hold was never sent, and a cut close leaves its hold counted whole; move the line aside to resume.
+torn_transcript TornRecord
+caps_refused 0 -1 inf nan

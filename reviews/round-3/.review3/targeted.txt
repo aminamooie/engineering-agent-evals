@@ -1,0 +1,55 @@
+import copy,json,tempfile,socket,importlib.util,sys
+from pathlib import Path
+from unittest.mock import patch
+import httpx2
+from engevals import runner,harness,prereg,grading,tools
+from tests.test_runner import _events,_stream,_tool_events
+
+def deny(*args,**kwargs):raise AssertionError('network forbidden')
+socket.getaddrinfo=deny;socket.socket.connect=deny
+cases=harness.load_cases()
+# Whole treatment enumeration in the generated findings, without any paid run.
+with tempfile.TemporaryDirectory(dir='.review3') as td:
+ root=Path(td)
+ text=prereg.stage_document(root,'main')
+ wanted=['residual structure','parameter correlation','thickness','time unit','pulse duration','dimension','factor','definition','match the record','pulse over','plausible for a solid']
+ print('findings_bundle_statement',prereg.BUNDLE in text)
+ print('findings_missing_bundle_details',[s for s in wanted if s not in text])
+ Path('.review3/findings-template.out').write_text(text)
+# A post-pilot grader change reaches pilot grades as well as main grades.
+with tempfile.TemporaryDirectory(dir='.review3') as td:
+ root=Path(td)
+ with runner.Ledger(root/'journal.jsonl',100) as ledger:
+  for run,inst,v in runner.plan(cases,'pilot'):
+   _,log=harness.read_transcript(harness.transcript_path('careful',v,inst.id))
+   ledger.close(ledger.hold(run,1),.01,reason='usage')
+   runner.save(root,run,inst,v,runner.Outcome('reported',None,len(log),log,[]),ledger)
+  before=prereg.paid_grades(root,'pilot',1)[0]
+  report=prereg.stage_document(root,'pilot');(root/'PILOT.md').write_text(report)
+  (root/'PILOT_READ.md').write_text(''.join(f'| {run}.jsonl | checked |\n' for run,_,_ in runner.plan(cases,'pilot')))
+  print('pilot_before_grader_change',before['plain']['heat_loss-00'][0]['value'])
+  print('pilot_gate_before_grader_change',runner.fits(ledger,160,root)[0])
+  with patch.dict(grading._CHECKS,{'value':lambda run:(grading.FAIL,'fixture post-pilot grading correction')}):
+   after=prereg.paid_grades(root,'pilot',1)[0]
+   print('pilot_after_grader_change',after['plain']['heat_loss-00'][0]['value'])
+   print('pilot_original_render_still_accepted',runner.pilot_reports(root) is None)
+   (root/'PILOT.md').write_text(prereg.stage_document(root,'pilot'))
+   print('pilot_read_bytes_unchanged',(root/'PILOT_READ.md').read_text().count('checked')==4)
+   print('pilot_gate_after_rerender',runner.fits(ledger,160,root)[0])
+# Fake 400 after valid JSON/schema-invalid parameter, to exercise the continuation R30 no longer takes for non-objects.
+with tempfile.TemporaryDirectory(dir='.review3') as td:
+ root=Path(td);sent=[]
+ broken={'outcome':'value','alpha_m2_s':'broken','notes':''}
+ def api(req):
+  if req.url.path.endswith('/count_tokens'):return httpx2.Response(200,json={'input_tokens':10})
+  sent.append(json.loads(req.content))
+  if len(sent)==1:return httpx2.Response(200,headers={'content-type':'text/event-stream'},content=_stream(_tool_events(json.dumps(broken))))
+  return httpx2.Response(400,json={'type':'error','error':{'type':'invalid_request_error','message':'thinking conversation changed'}})
+ client=runner.make_client(httpx2.MockTransport(api),api_key='fixture')
+ runner.run_stage('pilot',10,client,root,lambda _:None)
+ report=(root/'PILOT.md').read_text()
+ print('valid_json_fake_400_requests',len(sent),'echo_exact',sent[1]['messages'][1]['content'][0]['input']==broken)
+ print('valid_json_fake_400_report',[s for s in report.splitlines() if '| bad_request |' in s])
+# Sizes of the actual new instructions and definitions.
+print('instruction_characters',len(runner.INSTRUCTIONS),'description_characters',sum(len(t['description']) for t in runner.TOOLS),'tools_json_characters',len(json.dumps(runner.TOOLS,separators=(',',':'))))
+print('eager_flags',[t['name'] for t in runner.TOOLS if 'eager_input_streaming' in t])

@@ -1,0 +1,3 @@
+model= claude-opus-5-5
+api_boundary_sent= ['GET /v1/models/claude-opus-5-5']
+credential_posts_url_transport_is_boundary= [('https://api.anthropic.com/v1/oauth/token', 'Boundary', True)]

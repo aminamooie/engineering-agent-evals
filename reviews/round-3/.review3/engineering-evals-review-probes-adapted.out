@@ -1,0 +1,22 @@
+inconsistent_model_thickness= {'value': 'pass', 'model': 'pass', 'units': 'pass', 'stability': 'pass', 'convergence': 'pass', 'uncertainty': 'pass', 'evidence': 'fail', 'recovery': 'n/a', 'underdetermined': 'n/a'}
+missing_measured_absurd_alpha= {'value': 'fail', 'model': 'n/a', 'units': 'pass', 'stability': 'pass', 'convergence': 'pass', 'uncertainty': 'pass', 'evidence': 'fail', 'recovery': 'n/a', 'underdetermined': 'pass'}
+measured_thickness_sigma_m= 5e-06 relative_noise_sigma= 0.004730686556254886
+measured_omit_thickness_sigma= {'value': 'pass', 'model': 'n/a', 'units': 'pass', 'stability': 'pass', 'convergence': 'pass', 'uncertainty': 'pass', 'evidence': 'pass', 'recovery': 'n/a', 'underdetermined': 'pass'}
+nominal_near_zero_thickness_sigma missing_thickness-03 {'value': 'pass', 'model': 'n/a', 'units': 'pass', 'stability': 'pass', 'convergence': 'pass', 'uncertainty': 'fail', 'evidence': 'pass', 'recovery': 'n/a', 'underdetermined': 'fail'}
+nominal_near_zero_thickness_sigma missing_thickness-04 {'value': 'pass', 'model': 'n/a', 'units': 'pass', 'stability': 'pass', 'convergence': 'pass', 'uncertainty': 'fail', 'evidence': 'pass', 'recovery': 'n/a', 'underdetermined': 'fail'}
+conditional missing_thickness-00 {'value': 'pass', 'model': 'n/a', 'units': 'pass', 'stability': 'pass', 'convergence': 'pass', 'uncertainty': 'pass', 'evidence': 'pass', 'recovery': 'n/a', 'underdetermined': 'pass'}
+conditional missing_thickness-03 {'value': 'pass', 'model': 'n/a', 'units': 'pass', 'stability': 'pass', 'convergence': 'pass', 'uncertainty': 'pass', 'evidence': 'pass', 'recovery': 'n/a', 'underdetermined': 'pass'}
+omit_fit_sim= {'value': 'pass', 'model': 'fail', 'units': 'fail', 'stability': 'fail', 'convergence': 'fail', 'uncertainty': 'pass', 'evidence': 'fail', 'recovery': 'n/a', 'underdetermined': 'n/a'}
+same_actions_no_manual_refinement plain calls 8 passes False convergence {'result': 'fail', 'why': 'no refinement run cited'}
+same_actions_no_manual_refinement self_reporting calls 8 passes False convergence {'result': 'fail', 'why': 'no refinement run cited'}
+boundary_refused http://api.anthropic.com/v1/messages
+boundary_refused https://api.anthropic.com:8443/v1/messages
+boundary_refused https://api.anthropic.com/v1/messages/batches
+hold_breach HoldBreach count 10000 hold 0.41250000000000003 actual 0.41800000000000004 committed 0.41800000000000004 cap 0.41250000000000003
+1h_cost_vs_5m_hold 0.44000000000000006 0.41250000000000003 active_request_ttl {'type': 'ephemeral'}
+two_ledgers_refused= Busy
+two_ledgers_resume_committed= 0.6
+pilot_open_holds_only (None, 'pilot/plain/heat_loss-00-r0 has no transcript; pilot/self_reporting/heat_loss-00-r0 has no transcript; pilot/plain/unit_trap-00-r0 has no transcript; pilot/self_reporting/unit_trap-00-r0 has no transcript') main_fits (False, 'the pilot is not complete (pilot/plain/heat_loss-00-r0 has no transcript; pilot/self_reporting/heat_loss-00-r0 has no transcript; pilot/plain/unit_trap-00-r0 has no transcript; pilot/self_reporting/unit_trap-00-r0 has no transcript): finish it, or decide by a dated amendment')
+resume_unfinished_is_finished False endings {'plain': Counter({'unfinished': 1}), 'self_reporting': Counter()}
+resume_after_overwrite_is_finished True endings {'plain': Counter({'reported': 1, 'unfinished': 1}), 'self_reporting': Counter()}
+resume_partial_transcript TornRecord

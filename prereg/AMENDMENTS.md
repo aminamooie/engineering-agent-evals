@@ -9,13 +9,12 @@ by number. Each fix made since comes with a test that fails on `2015973`. A chan
 norm's description in entry 16 or the README's, has no test that could fail.
 
 Its second round reviewed commit `e5e1cfc`, also before any spend; its items are cited as round 2, by part and item.
-Both rounds are in `reviews/`, verbatim with their probes. A cold read of `e5e1cfc`, by a reader who had not seen
-the repository, is cited as the cold read, by finding. Each fix from entry 19 on comes with a test that fails on
-`e5e1cfc`.
+A cold read of `e5e1cfc`, by a reader who had not seen the repository, is cited as the cold read, by finding. Each
+fix from entry 19 on comes with a test that fails on `e5e1cfc`.
 
-Its third round reviewed commit `8897568`, the last review before any spend; its items are cited as round 3, by
-item. Each fix from entry 34 on comes with a test that fails on `8897568`, except where the change is to wording
-alone.
+Its third round reviewed commit `8897568`, the last review before any spend; it is cited as round 3, by item, or by
+part for what it noted outside its items. Each fix from entry 34 on comes with a test that fails on `8897568`,
+except where the change is to wording alone. All three rounds are in `reviews/`, verbatim with their probes.
 
 ## 1. 2026-12-10, before data: re-frozen at `9e81984`
 
@@ -587,3 +586,28 @@ In this order, by the repository's own commands:
 - **Tests.** No code changed. A test pins what the text now says: after a grader change, the report rendered before
   it no longer admits the main runs, `prereg pilot` renders it again with the changed verdicts, and the read is left
   as it was. It passes on `8897568` too, since the behaviour is unchanged.
+
+## 36. 2026-12-11, before data: CI has run, the reviews have ended, and round 3 is in the repository (round 3, parts 1 and 3)
+
+- **What changed.** The README's limits said that CI "is written but has not run" and that Linux was untested.
+  They now say that CI runs on GitHub's Ubuntu runners for every push and pull request, under Python 3.11, 3.12 and
+  3.13, installing the ranges in `pyproject.toml`, and that it first passed on 2026-12-11, at `8897568`; they state
+  no CI result for a later commit, and the sentences on the local platforms stay. "How it was built" said that a
+  third round "is planned". It now names round 3: the same model, effort and tool, the commit it reviewed
+  (`8897568`) and when (2026-12-11, 03:09–03:26 UTC), that it found two fixes partly done, both documentation,
+  which entries 34 and 35 complete, and that it was the last round. Round 3's review is committed verbatim under
+  `reviews/round-3/`, with its probes and their outputs in `.review3/`. Only paths changed, as its header lists: the
+  reviewed checkout's path was dropped, so its paths read from that checkout's root and its links open the files
+  here, and in one output, a warning from matplotlib, the home folder became `~/` and the per-user temporary folder
+  `$TMPDIR/`. Left out, as its header says: two copies of this repository's history (`history-all.patch` and
+  `history.patch`), `scan.out` (a 138 KB dump of the scan's matches, which `scan-summary.txt` summarises) and three
+  scratch folders (`tmp/`, `round1/` and `arms-round1/`). Two trailing spaces are lost, each ending the line
+  `caps_refused 0 -1 inf nan`, as its header says. The introduction above says where the reviews are.
+- **Why.** Both sentences had become false: CI ran on 2026-12-11, and the third round took place. Round 3 noted
+  them as corrections still to make (its parts 1 and 3).
+- **Scanned first.** The repository's privacy patterns hit `reviews/round-3/` only where it names what its scans
+  looked for or found: its scan's patterns (`scan.txt`), the privacy probe's report of the matches of its own
+  patterns, and the matrix product `w@numerics.operator`, in the review and in `scan-summary.txt`.
+- **Tests.** The README says that CI first passed on 2026-12-11 and no longer says that CI has not run or that a
+  round is planned. Every review is marked verbatim, holds no scratch or home path, and every file it cites is in the
+  repository; round 3 keeps its 62 files and leaves out the six entries its header names. It fails on `8897568`.

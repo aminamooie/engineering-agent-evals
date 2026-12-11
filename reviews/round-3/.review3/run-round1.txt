@@ -1,0 +1,9 @@
+import subprocess,os
+from pathlib import Path
+root=Path.cwd();tmp=root/'.review3/tmp';tmp.mkdir(exist_ok=True)
+env=dict(os.environ,PYTHONPATH=str(root),TMPDIR=str(tmp))
+for path in sorted((root/'.review3/round1').glob('*.py')):
+ if path.stem.endswith('privacy'):continue
+ with (root/'.review3'/f'{path.stem}.out').open('w') as f:
+  p=subprocess.run(['.venv/bin/python',str(path)],env=env,stdout=f,stderr=subprocess.STDOUT)
+ print(path.name,p.returncode,flush=True)

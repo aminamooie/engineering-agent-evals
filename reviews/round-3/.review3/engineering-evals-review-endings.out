@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File ".review3/round1/engineering-evals-review-endings.py", line 15, in <module>
+    o=runner.run_one(client,inst,'plain','x',runner.Ledger(None,math.inf),lambda _:None)
+                                             ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "src/engevals/runner.py", line 412, in __init__
+    raise ValueError(f"a cap must be a finite number of dollars above 0, not {cap!r}")
+ValueError: a cap must be a finite number of dollars above 0, not inf

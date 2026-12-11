@@ -1,0 +1,8 @@
+~/.matplotlib is not a writable directory
+Matplotlib created a temporary cache directory at $TMPDIR/matplotlib-1j8hc1fo because there was an issue with the default path (~/.matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+Matplotlib is building the font cache; this may take a moment.
+off_lock ['idna 3.22 (pinned 3.21)']
+convergence.png byte_equal True
+monotonicity.png byte_equal True
+overshoot.png byte_equal True
+rear_face.png byte_equal True

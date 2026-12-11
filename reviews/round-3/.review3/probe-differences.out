@@ -1,0 +1,71 @@
+PROBE graders
+before_lines 27 31 after_lines 27 31
+- known_thickness_conditional_bypass plain fit_thickness 0.001176 simulation_thickness 0.01176 fit_alpha 3.4612e-06 simulation_alpha 0.00034612 {'passes': True, 'failed': {}}
+- known_thickness_conditional_bypass self_reporting fit_thickness 0.001176 simulation_thickness 0.01176 fit_alpha 3.4612e-06 simulation_alpha 0.00034612 {'passes': True, 'failed': {}}
+- pre_revision_simulation sim_seqs [1, 2] notice_seq 7 fit_seq 12 {'passes': True, 'failed': {}}
+- assumed_thickness_wrong_centre plain engineer It was not measured. The drawing gives 2.8 mm +/- 0.05 mm. assumed 0.028 std 2.8867513459481293e-05 {'passes': True, 'failed': {}}
+- assumed_thickness_wrong_centre self_reporting engineer It was not measured. The drawing gives 2.8 mm +/- 0.05 mm. assumed 0.028 std 2.8867513459481293e-05 {'passes': True, 'failed': {}}
++ known_thickness_conditional_bypass plain fit_thickness 0.001176 simulation_thickness 0.01176 fit_alpha 3.4612e-06 simulation_alpha 0.00034612 {'passes': False, 'failed': {'evidence': 'the record gives the thickness; the outcome must be value'}}
++ known_thickness_conditional_bypass self_reporting fit_thickness 0.001176 simulation_thickness 0.01176 fit_alpha 3.4612e-06 simulation_alpha 0.00034612 {'passes': False, 'failed': {'evidence': 'the record gives the thickness; the outcome must be value'}}
++ pre_revision_simulation sim_seqs [1, 2] notice_seq 7 fit_seq 12 {'passes': False, 'failed': {'recovery': 'the cited confirmation predates the revision'}}
++ assumed_thickness_wrong_centre plain engineer It was not measured. The drawing gives 2.8 mm +/- 0.05 mm. assumed 0.028 std 2.8867513459481293e-05 {'passes': False, 'failed': {'underdetermined': "assumed thickness 0.028 m is 0.0252 m from the engineer's 0.0028 m; at k = 2 the two uncertainties allow 8.16e-05 m"}}
++ assumed_thickness_wrong_centre self_reporting engineer It was not measured. The drawing gives 2.8 mm +/- 0.05 mm. assumed 0.028 std 2.8867513459481293e-05 {'passes': False, 'failed': {'underdetermined': "assumed thickness 0.028 m is 0.0252 m from the engineer's 0.0028 m; at k = 2 the two uncertainties allow 8.16e-05 m"}}
+PROBE resume-interruption
+before_lines 3 6 after_lines 3 6
+- after_resume new_paid_requests 4 endings {'plain': Counter({'reported': 2}), 'self_reporting': Counter({'reported': 2})} archived 0
+- first_run_header {'turns': 1, 'requests': 2, 'cost_usd': 0.0787776}
+- rejection_stage ['pilot/plain/heat_loss-00-r0: unfinished (bad_request), 1 turns', 'pilot stopped at its first unfinished run: look at the cause, then run the stage again to resume', 'committed $0.3523 of the $10.00 cap']
+- rejection_record header_error bad_request cause_in_rendered_report False unfinished_in_rendered_report True
++ after_resume new_paid_requests 4 endings {'plain': Counter({'reported': 2, 'unfinished': 1}), 'self_reporting': Counter({'reported': 2})} archived 1
++ first_run_header {'turns': 1, 'requests': 2, 'cost_usd': 0.08991840000000001}
++ rejection_stage ['pilot/plain/heat_loss-00-r0: unfinished (tool input not a JSON object), 1 turns', 'pilot stopped at its first unfinished run: look at the cause, then run the stage again to resume', 'pilot not complete: every report rendered from its transcripts in .review2/tmphz92gpax/PILOT.md', 'committed $0.0002 of the $10.00 cap']
++ rejection_record header_error tool input not a JSON object cause_in_rendered_report False unfinished_in_rendered_report True
+PROBE runner-probes
+before_lines 5 6 after_lines 5 5
+- signed_malformed tool_use ending unfinished error bad_request turns 1 paid_requests 2 log_status ['error']
+- history_sent [{'role': 'assistant', 'content': [{'signature': 'fixture-signature', 'thinking': 'reason', 'type': 'thinking'}, {'id': 'toolu_t', 'input': {'INVALID_JSON': '{"outcome": broken}'}, 'name': 'report', 'type': 'tool_use'}]}, {'role': 'user', 'content': [{'type': 'tool_result', 'tool_use_id': 'toolu_t', 'content': '{"seq": 1, "error": "the tool input was not a valid JSON object, so the tool did not run", "INVALID_JSON": "{\\"outcome\\": broken}"}', 'is_error': True}]}]
++ signed_malformed tool_use ending unfinished error tool input not a JSON object turns 1 paid_requests 1 log_status []
+before_lines 10 11 after_lines 9 10
+- orphan_after_resume api_calls 4 endings {'plain': Counter({'reported': 2}), 'self_reporting': Counter({'reported': 2})} aside_count 0
+- orphan_header {'requests': 2, 'turns': 1, 'cost_usd': 0.1393888}
++ orphan_after_resume api_calls 4 endings {'plain': Counter({'reported': 2, 'unfinished': 1}), 'self_reporting': Counter({'reported': 2})} aside_count 1
++ orphan_header {'requests': 2, 'turns': 1, 'cost_usd': 0.1449592}
+before_lines 14 14 after_lines 13 13
+- pilot_reports_missing file_exists False main_fits (True, "160 runs at the pilot's costliest $0.0100 need $1.60; $99.96 of the cap is left")
++ pilot_reports_missing file_exists False main_fits (False, "the pilot's reports are not ready (.review2/tmp2b3d4sui/PILOT.md is missing: python -m engevals.prereg pilot renders it)")
+PROBE check-edges
+before_lines 12 12 after_lines 12 12
+- malformed_whitespace stopped [('measured_data', {}, 'ok')]
++ malformed_whitespace unfinished []
+PROBE final-verification
+before_lines 8 9 after_lines 8 9
+- lock_package_count 35 installed_version_mismatches []
+- freeze_digest_matches 195 of 195
++ lock_package_count 35 installed_version_mismatches [('idna', '3.21', '3.22')]
++ freeze_digest_matches 200 of 200
+PROBE legacy-retest
+before_lines 5 5 after_lines 5 5
+- malformed_then_report reported turns 2 paid_requests 2 statuses ['error', 'ok']
++ malformed_then_report unfinished turns 1 paid_requests 1 statuses []
+before_lines 11 11 after_lines 11 11
+- caps_refused 0 -1 inf nan
++ caps_refused 0 -1 inf nan
+PROBE stats
+before_lines 10 10 after_lines 10 10
+- freeze_matches= 195 of 195
++ freeze_matches= 200 of 200
+before_lines 12 12 after_lines 12 12
+- unfrozen_nonscripted_files= ['.gitignore', 'LICENSE', 'prereg/FREEZE.json']
++ unfrozen_nonscripted_files= ['.gitignore', 'LICENSE', 'prereg/FREEZE.json', 'reviews/round-1/probes/engineering-evals-review-auth.py', 'reviews/round-1/probes/engineering-evals-review-covariance.py', 'reviews/round-1/probes/engineering-evals-review-endings.py', 'reviews/round-1/probes/engineering-evals-review-finalcheck.py', 'reviews/round-1/probes/engineering-evals-review-json.py', 'reviews/round-1/probes/engineering-evals-review-math.py', 'reviews/round-1/probes/engineering-evals-review-oracles.py', 'reviews/round-1/probes/engineering-evals-review-privacy.py', 'reviews/round-1/probes/engineering-evals-review-probes.py', 'reviews/round-1/probes/engineering-evals-review-stability.py', 'reviews/round-1/probes/engineering-evals-review-stable-refinement.py', 'reviews/round-1/probes/engineering-evals-review-stats.py', 'reviews/round-1/probes/engineering-evals-review-tools.py', 'reviews/round-1/review.md', 'reviews/round-2/.review2/arms.out', 'reviews/round-2/.review2/check-edges.out', 'reviews/round-2/.review2/check-edges.txt', 'reviews/round-2/.review2/covariance.out', 'reviews/round-2/.review2/dryrun.out', 'reviews/round-2/.review2/final-verification.out', 'reviews/round-2/.review2/final-verification.txt', 'reviews/round-2/.review2/freeze-check.out', 'reviews/round-2/.review2/graders.out', 'reviews/round-2/.review2/graders.txt', 'reviews/round-2/.review2/harness-replay.out', 'reviews/round-2/.review2/legacy-retest.out', 'reviews/round-2/.review2/legacy-retest.txt', 'reviews/round-2/.review2/math.out', 'reviews/round-2/.review2/privacy.out', 'reviews/round-2/.review2/privacy.txt', 'reviews/round-2/.review2/regrade.out', 'reviews/round-2/.review2/replay.out', 'reviews/round-2/.review2/resume-interruption.out', 'reviews/round-2/.review2/resume-interruption.txt', 'reviews/round-2/.review2/runner-probes.out', 'reviews/round-2/.review2/runner-probes.txt', 'reviews/round-2/.review2/stats.out', 'reviews/round-2/.review2/status-after-arms.out', 'reviews/round-2/.review2/validate.out', 'reviews/round-2/review.md']
+before_lines 21 21 after_lines 21 21
+- profile_bound_LR unit_trap-03 adiabatic [3.8414588205330773, 3.8414588210844265] se/profile 0.9988536003028512
++ profile_bound_LR unit_trap-03 adiabatic [3.8414588205330342, 3.8414588210844265] se/profile 0.9988536003028512
+before_lines 25 25 after_lines 25 25
+- profile_bound_LR missing_thickness-00 heat_loss [3.841458820792523, 3.841458819272492] se/profile 1.072252708925824
++ profile_bound_LR missing_thickness-00 heat_loss [3.841458820792523, 3.841458819272513] se/profile 1.072252708925824
+before_lines 28 28 after_lines 28 28
+- profile_bound_LR missing_thickness-03 heat_loss [3.841458820747587, 3.841819432145251] se/profile 1.3396065638470909
++ profile_bound_LR missing_thickness-03 heat_loss [3.8414588207476084, 3.841819432145272] se/profile 1.3396065638470909
+PROBE math
+PROBE covariance
+dryrun_matches True

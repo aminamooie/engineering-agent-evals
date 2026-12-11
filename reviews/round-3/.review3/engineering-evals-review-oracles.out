@@ -1,0 +1,9 @@
+rebuilt 5 of 40 bad_so_far []
+rebuilt 10 of 40 bad_so_far []
+rebuilt 15 of 40 bad_so_far []
+rebuilt 20 of 40 bad_so_far []
+rebuilt 25 of 40 bad_so_far []
+rebuilt 30 of 40 bad_so_far []
+rebuilt 35 of 40 bad_so_far []
+rebuilt 40 of 40 bad_so_far []
+rebuilt_all_oracles_bad= [] max_relative_difference= {'interval': 2.888050143339464e-06, 'sigma': 0.00018728919228327978, 'disc': 0} truth_covered= 37 of 40

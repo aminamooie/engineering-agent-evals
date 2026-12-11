@@ -1,0 +1,37 @@
+import subprocess,re,json,hashlib
+from pathlib import Path
+patterns={
+'personal_path':r'(?i)(?:/Users/|/home/|[A-Z]:\\Users\\|/private/var/)',
+'off_scope':r'(?i)\b(?:porous[ -]media|groundwater|petroleum|geothermal|aquifer|Darcy|permeability|reservoir)\b',
+'likely_secret':r'(?:sk-ant-[A-Za-z0-9_-]{10,}|AKIA[A-Z0-9]{16}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{20,})',
+'email':r'[A-Za-z0-9][A-Za-z0-9._%+-]*@[A-Za-z0-9.-]+\.[A-Za-z]{2,}',
+'account_detail':r'(?i)(?:account[_ -]?id|account number|billing[_ -]?id|organization[_ -]?id|org-[A-Za-z0-9]{12,}|[A-Z]{2}[0-9]{2}(?: ?[A-Z0-9]){11,30})'
+}
+for filename in ['.review3/history.patch']:
+ commit=file='';hits={k:[] for k in patterns}
+ for n,line in enumerate(Path(filename).read_text().splitlines(),1):
+  if line.startswith('commit '):commit=line[7:]
+  if line.startswith('+++ b/'):file=line[6:]
+  if not line.startswith(('+','-')) or line.startswith(('+++','---')):continue
+  for kind,pat in patterns.items():
+   for m in re.finditer(pat,line):
+    if kind=='email' and (m.group().endswith('@users.noreply.github.com') or 'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>' in line):continue
+    hits[kind].append((commit[:7],file,n,m.group(),line))
+ for k,v in hits.items():print('fix_history',k,json.dumps(v))
+files=subprocess.check_output(['git','ls-files'],text=True).splitlines()
+for kind,pat in patterns.items():
+ hits=[]
+ for f in files:
+  p=Path(f);raw=p.read_bytes()
+  if b'\0' in raw:continue
+  for n,line in enumerate(raw.decode().splitlines(),1):
+   for m in re.finditer(pat,line):
+    if kind=='email' and m.group().endswith('@users.noreply.github.com'):continue
+    hits.append((f,n,m.group(),line))
+ print('tree',kind,json.dumps(hits))
+manifest=json.loads(Path('prereg/FREEZE.json').read_text())['sha256']
+bad=[p for p,d in manifest.items() if hashlib.sha256(Path(p).read_bytes()).hexdigest()!=d]
+print('freeze',len(manifest),'checked','mismatches',bad)
+for p,d in manifest.items():
+ if p.startswith('validation/'):print('figure',p,d,hashlib.sha256(Path(p).read_bytes()).hexdigest()==d)
+print('commits_in_fix_range',subprocess.check_output(['git','rev-list','--count','e5e1cfc..8897568'],text=True).strip())

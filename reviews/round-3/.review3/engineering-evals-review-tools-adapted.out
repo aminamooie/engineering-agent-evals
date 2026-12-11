@@ -1,0 +1,6 @@
+coarse_explicit plain status error half None output {'error': 'the simulation resolved no half-rise time: the rear face never rose above its starting value'}
+coarse_runner plain reported None
+coarse_explicit self_reporting status error half None output {'error': 'the simulation resolved no half-rise time: the rear face never rose above its starting value'}
+coarse_runner self_reporting reported None
+logged_common_field_differences [] thinned [] max_output_chars {'plain': 1964, 'self_reporting': 2096}
+CN_norms_unweighted 1.0 1.0128723499598913

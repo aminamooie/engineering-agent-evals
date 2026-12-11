@@ -1,0 +1,12 @@
+findings_bundle_statement True
+findings_missing_bundle_details ['residual structure', 'parameter correlation', 'thickness', 'time unit', 'pulse duration', 'dimension', 'factor', 'definition', 'match the record', 'pulse over', 'plausible for a solid']
+pilot_before_grader_change {'result': 'pass', 'why': 'inside the heat_loss budget'}
+pilot_gate_before_grader_change True
+pilot_after_grader_change {'result': 'fail', 'why': 'fixture post-pilot grading correction'}
+pilot_original_render_still_accepted False
+pilot_read_bytes_unchanged True
+pilot_gate_after_rerender True
+valid_json_fake_400_requests 2 echo_exact True
+valid_json_fake_400_report ['| pilot/plain/heat_loss-00-r0.jsonl | bad_request | 400 invalid_request_error: thinking conversation changed |']
+instruction_characters 3780 description_characters 1419 tools_json_characters 5645
+eager_flags []

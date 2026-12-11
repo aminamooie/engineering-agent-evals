@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File ".review3/round1/engineering-evals-review-json.py", line 18, in <module>
+    ledger=runner.Ledger(None,math.inf)
+  File "src/engevals/runner.py", line 412, in __init__
+    raise ValueError(f"a cap must be a finite number of dollars above 0, not {cap!r}")
+ValueError: a cap must be a finite number of dollars above 0, not inf

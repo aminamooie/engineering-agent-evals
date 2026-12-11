@@ -1,0 +1,6 @@
+from pathlib import Path
+r=Path('.review3/round1')
+p=r/'engineering-evals-review-tools.py';s=p.read_text().replace("'half',out['t_half_s']", "'half',out.get('t_half_s'),'output',out")
+p.write_text(s)
+for p in r.glob('*.py'):p.rename(p.with_suffix('.txt'))
+print('All round-1 scratch sources now have .txt extensions to keep review fixtures out of lint discovery.')

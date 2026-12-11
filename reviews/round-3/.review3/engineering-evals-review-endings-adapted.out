@@ -1,0 +1,7 @@
+fake_stop_reason end_turn ending stopped turns 1 log_length 0
+fake_stop_reason max_tokens ending max_tokens turns 1 log_length 0
+fake_stop_reason refusal ending refusal turns 1 log_length 0
+fake_setting reported ending reported error None turns 1 log_length 1
+fake_setting turn_limit ending turn_limit error None turns 30 log_length 30
+fake_setting cap ending unfinished error cap turns 0 log_length 0
+limit_strings_in_model_visible_prompt= {'16000': True, '16,000': False, '30 turns': False, '30 model': False, 'turn limit': False, 'output limit': False}
