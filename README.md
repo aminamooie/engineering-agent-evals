@@ -22,7 +22,7 @@ python -m engevals.harness replay     # re-run every logged tool call; each outp
 python -m engevals.prereg check       # every frozen file matches its digest, and the dry run renders the same
 python -m engevals.prereg dryrun      # every pre-registered report, rendered from the scripted arms
 python -m engevals.runner replay      # the paid runner, driven by the committed transcripts on a fake API, $0
-python scripts/validate.py --check    # recompute VALIDATION.md and fail if a number changed
+python scripts/validate.py --check    # recompute VALIDATION.md and fail if a number changed (figures: below)
 python -m engevals.harness arms       # reproduce: rerun both scripted arms in a scratch folder, and compare
 ```
 
@@ -30,6 +30,13 @@ The committed outputs were written in the environment that `pylock.toml` pins: P
 Apple's Accelerate), every package at one version and every wheel with its sha256. On that platform,
 `pip install -r pylock.toml` (pip 26 or later, which calls this experimental) and then `pip install --no-deps -e .`
 rebuild it. Elsewhere its wheels do not apply, and the ranges in `pyproject.toml` install instead, as in CI.
+
+The four figures in `validation/` are frozen as files, and `prereg check` compares their digests anywhere. A
+figure's bytes also depend on the versions that drew it (matplotlib writes its own into each file), so
+`validate.py --check` redraws the figures and compares them byte for byte only where every wheel `pylock.toml`
+names is installed; elsewhere it says it did not redraw them. There, they redraw identically. On the same Mac,
+Python 3.11, with matplotlib 3.11.2 but numpy, scipy and contourpy at other versions, also drew all four
+identically, under Accelerate and under OpenBLAS (`python scripts/validate.py`, then `git status`).
 
 The `paid` extra installs the Anthropic SDK, which the runner's tests need. After the install nothing in the quick
 start reaches the network, and the test suite fails any test that tries. The checks read the committed files;
@@ -142,8 +149,8 @@ heat loss. The reference has N cells of width Δx = L/N and steps of Δt, Δτ =
 - **The freeze** ([prereg/FREEZE.json](prereg/FREEZE.json); `python -m engevals.prereg check`) holds the sha256 of
   everything that can change a result or its acceptance: the criteria, the dry run and
   [the amendments](prereg/AMENDMENTS.md); the case set; every module, `pyproject.toml` and `pylock.toml`; the tests,
-  CI and scripts; this README, VALIDATION.md and EQUATIONS.md; and the scripted arms' 160 transcripts and their
-  grades. Every change after the first freeze is a dated amendment, made before any data.
+  CI and scripts; this README, VALIDATION.md, its four figures and EQUATIONS.md; and the scripted arms' 160
+  transcripts and their grades. Every change after the first freeze is a dated amendment, made before any data.
 
 ## The paid phase (not run)
 

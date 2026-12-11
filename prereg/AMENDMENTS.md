@@ -492,3 +492,22 @@ After entries 2 to 18, in this order, by the repository's own commands:
   matrix product in a round-1 probe (`w@numerics.operator`) that the e-mail pattern takes for an address.
 - **Tests.** The README names both rounds and links `reviews/`; each review is marked verbatim, its text holds no
   scratch path, and every probe it cites is in the repository, each round-2 probe with its output.
+
+## 32. 2026-12-10, before data: the four figures are frozen and checked (round 2, part 1, item 14)
+
+- **What changed.** The freeze holds the digests of the four figures in `validation/`, so `prereg check` covers
+  them anywhere. `scripts/validate.py --check`, and the same check that the paid runner runs in its own process
+  before either paid stage, also redraws them into a scratch folder and compares them byte for byte, but only where
+  every wheel `pylock.toml` names is installed: each package at its version, built for the lock's platform. A
+  figure's bytes depend on the versions that drew it (matplotlib writes its own version into each file), so
+  elsewhere, as in CI, `--check` says it did not redraw them and how the environment differs from the lock.
+  VALIDATION.md's header, which the script renders, and the README say so.
+- **What redrawing showed.** In the locked environment the four figures redraw byte for byte, so they are compared
+  there. On the same Mac, Python 3.11 with matplotlib 3.11.2, but numpy 2.4.6, scipy 1.17.1 and contourpy 1.3.3, drew
+  all four identically too, under Accelerate and under OpenBLAS; that is not the lock's environment, so the check
+  does not redraw them there.
+- **Why.** The figures are part of the published validation, and neither the freeze nor any check covered them.
+- **Tests.** The freeze lists the four figures. Against figures drawn in the test's own process, the check names
+  one that differs, one that is missing and one that is no longer drawn; off the lock it compares none, and it
+  names how an environment differs from the lock: a package missing, at another version, or built for another
+  platform.

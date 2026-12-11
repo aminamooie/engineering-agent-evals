@@ -1,8 +1,11 @@
 # Validation of the oracle
 
 Written by `python scripts/validate.py`; CI reruns it with `--check`, which fails if any number here changes.
-The same checks run as tests in `tests/test_oracle.py`. Both paid stages of the runner refuse to start unless
-`--check` passes, run in the runner's own process; the offline grading of the scripted arms does not wait on it.
+The same checks run as tests in `tests/test_oracle.py`. In the environment `pylock.toml` pins, `--check` also
+redraws the four figures and fails if one differs by a byte; elsewhere it says it did not, since a figure's
+bytes depend on the versions that drew it, and `python -m engevals.prereg check` covers the figures by digest.
+Both paid stages of the runner refuse to start unless `--check` passes, run in the runner's own process; the
+offline grading of the scripted arms does not wait on it.
 
 The oracle has two independent parts:
 

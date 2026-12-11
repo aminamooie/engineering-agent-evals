@@ -145,6 +145,12 @@ def test_the_freeze_covers_the_environment_the_acceptance_checks_and_the_scripte
     assert sum(name.startswith("transcripts/") and name.endswith(".jsonl") for name in names) == 2 * 2 * 40
 
 
+def test_the_freeze_covers_the_four_figures_validation_shows() -> None:
+    # Round 2, part 1, item 14: the figures in VALIDATION.md could change without the freeze noticing.
+    names = {str(p.relative_to(harness.ROOT)) for p in prereg.frozen_files()}
+    assert {f"validation/{n}.png" for n in ("convergence", "monotonicity", "overshoot", "rear_face")} <= names
+
+
 def test_the_lock_pins_every_package_to_one_version_and_hashes_every_wheel() -> None:
     lock = tomllib.loads(prereg.LOCK.read_text())
     packages = {p["name"]: p for p in lock["packages"]}

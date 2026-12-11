@@ -483,8 +483,8 @@ def stage_document(root: Path, stage: str) -> str:
 
 def frozen_files() -> list[Path]:
     """Everything that can change a result or its acceptance: the rules, the dry run and their amendments; the case
-    set; the code and the environment it ran in; the tests, CI and scripts that accept it; the documents that state
-    it; and the scripted arms' transcripts and grades."""
+    set; the code and the environment it ran in; the tests, CI and scripts that accept it; the documents and
+    figures that state it; and the scripted arms' transcripts and grades."""
     root = harness.ROOT
     return [
         CRITERIA,
@@ -500,6 +500,7 @@ def frozen_files() -> list[Path]:
         root / ".github" / "workflows" / "ci.yml",
         root / "README.md",
         root / "VALIDATION.md",
+        *sorted((root / "validation").glob("*.png")),
         root / "EQUATIONS.md",
         harness.TRANSCRIPTS / "grades.json",
         *sorted(harness.TRANSCRIPTS.glob("*/*/*.jsonl")),

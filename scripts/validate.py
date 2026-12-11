@@ -1,9 +1,12 @@
 """Write VALIDATION.md and its plots from the oracle's own checks.
 
     python scripts/validate.py           # rewrite VALIDATION.md and validation/*.png
-    python scripts/validate.py --check   # recompute the numbers; fail if VALIDATION.md differs
+    python scripts/validate.py --check   # recompute; fail if VALIDATION.md differs, or, where pylock.toml's
+                                         # wheels are installed, if a redrawn figure differs by a byte
 
-Numbers are printed to 3 significant figures so the text is the same on every platform.
+Numbers are printed to 3 significant figures so the text is the same on every platform. A figure's bytes depend
+on the versions that drew it (matplotlib writes its own into each file), so the figures are compared only in the
+environment pylock.toml pins; prereg check covers them everywhere by digest.
 """
 
 from __future__ import annotations
@@ -11,6 +14,9 @@ from __future__ import annotations
 import argparse
 import math
 import sys
+import tempfile
+import tomllib
+from importlib import metadata
 from pathlib import Path
 
 import numpy as np
@@ -21,6 +27,7 @@ from engevals import series as s
 ROOT = Path(__file__).resolve().parents[1]
 DOC = ROOT / "VALIDATION.md"
 PLOTS = ROOT / "validation"
+LOCK = ROOT / "pylock.toml"
 INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
 SERIES = ["#257de0", "#f47230", "#00b894", "#6a4ce2"]  # dataviz reference slots 1-3 and 7, validated light
 SAMPLE_FO = np.array([0.1, 0.15, 0.2, 0.3, 0.5])
@@ -139,8 +146,11 @@ def render() -> str:
         "# Validation of the oracle",
         "",
         "Written by `python scripts/validate.py`; CI reruns it with `--check`, which fails if any number here changes.",
-        "The same checks run as tests in `tests/test_oracle.py`. Both paid stages of the runner refuse to start unless",
-        "`--check` passes, run in the runner's own process; the offline grading of the scripted arms does not wait on it.",
+        "The same checks run as tests in `tests/test_oracle.py`. In the environment `pylock.toml` pins, `--check` also",
+        "redraws the four figures and fails if one differs by a byte; elsewhere it says it did not, since a figure's",
+        "bytes depend on the versions that drew it, and `python -m engevals.prereg check` covers the figures by digest.",
+        "Both paid stages of the runner refuse to start unless `--check` passes, run in the runner's own process; the",
+        "offline grading of the scripted arms does not wait on it.",
         "",
         "The oracle has two independent parts:",
         "",
@@ -258,7 +268,7 @@ def render() -> str:
     return "\n".join(out)
 
 
-def plots() -> None:
+def plots(out: Path = PLOTS) -> None:
     import matplotlib
 
     matplotlib.use("Agg")
@@ -281,7 +291,7 @@ def plots() -> None:
             "savefig.dpi": 110,
         }
     )
-    PLOTS.mkdir(exist_ok=True)
+    out.mkdir(exist_ok=True)
 
     fig, ax = plt.subplots(figsize=(7.2, 3.6))
     fo = np.linspace(0.0, 1.2, 400)
@@ -295,7 +305,7 @@ def plots() -> None:
     ax.set_title("Rear-face rise: series (lines), Crank-Nicolson N = 80 (markers)")
     ax.legend(fontsize=7, ncol=4, loc="upper center")
     fig.tight_layout()
-    fig.savefig(PLOTS / "rear_face.png")
+    fig.savefig(out / "rear_face.png")
     plt.close(fig)
 
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.6, 3.4))
@@ -317,7 +327,7 @@ def plots() -> None:
     a2.minorticks_off()
     a2.legend(fontsize=6.5)
     fig.tight_layout()
-    fig.savefig(PLOTS / "convergence.png")
+    fig.savefig(out / "convergence.png")
     plt.close(fig)
 
     fig, (b1, b2) = plt.subplots(1, 2, figsize=(7.6, 3.2), sharey=False)
@@ -332,7 +342,7 @@ def plots() -> None:
         ax_.set(xlabel="r = alpha dt / dx^2", ylabel="smallest entry of E", title=f"{SCHEMES[theta]}: dashed = formula bound")
         ax_.legend(fontsize=7)
     fig.tight_layout()
-    fig.savefig(PLOTS / "monotonicity.png")
+    fig.savefig(out / "monotonicity.png")
     plt.close(fig)
 
     n, r = 400, 60.0
@@ -354,25 +364,75 @@ def plots() -> None:
     ax.set_title("A unit spike after one step of length r = 60")
     ax.legend(fontsize=7, loc="lower left")
     fig.tight_layout()
-    fig.savefig(PLOTS / "overshoot.png")
+    fig.savefig(out / "overshoot.png")
     plt.close(fig)
 
 
-def check(doc: Path = DOC) -> list[str]:
-    """What differs from a fresh render of the oracle's checks; empty when everything reproduces. The paid runner
-    calls this in its own process before either paid stage."""
+def _tags(wheel: str) -> set[str]:
+    """The tags a wheel's file name declares, as python-abi-platform; each part may be a dotted set."""
+    py, abi, plat = wheel.removesuffix(".whl").split("-")[-3:]
+    return {f"{a}-{b}-{c}" for a in py.split(".") for b in abi.split(".") for c in plat.split(".")}
+
+
+def off_lock(lock: Path = LOCK) -> list[str]:
+    """How this environment differs from the one the lock pins, or nothing: every package the lock names must be
+    installed at its version, from a wheel built for the platform of the lock's wheel."""
+    out = []
+    for package in tomllib.loads(lock.read_text())["packages"]:
+        name, version = package["name"], package["version"]
+        try:
+            dist = metadata.distribution(name)
+        except metadata.PackageNotFoundError:
+            out.append(f"{name} is not installed (pinned {version})")
+            continue
+        if dist.version != version:
+            out.append(f"{name} {dist.version} (pinned {version})")
+            continue
+        wanted = {tag for wheel in package.get("wheels", []) for tag in _tags(wheel["name"])}
+        built = {line.split(":", 1)[1].strip() for line in (dist.read_text("WHEEL") or "").splitlines() if line.startswith("Tag:")}
+        if wanted and not built & wanted:
+            platform = ", ".join(sorted(built)) or "an unrecorded platform"
+            out.append(f"{name} {version} is built for {platform} (pinned {', '.join(sorted(wanted))})")
+    return out
+
+
+def check(doc: Path = DOC, figures: Path = PLOTS, lock: Path = LOCK) -> list[str]:
+    """What differs from a fresh render of the oracle's checks; empty when everything reproduces. Where off_lock()
+    finds nothing, the figures are redrawn into a scratch folder and compared byte for byte; elsewhere they are not
+    compared, and prereg check's digests cover them. The paid runner calls this in its own process before either
+    paid stage."""
     if not doc.exists():
-        return [f"{doc.name} is missing: run python scripts/validate.py"]
-    return [] if doc.read_text() == render() else [f"{doc.name} differs from a fresh render: run python scripts/validate.py"]
+        out = [f"{doc.name} is missing: run python scripts/validate.py"]
+    else:
+        out = [] if doc.read_text() == render() else [f"{doc.name} differs from a fresh render: run python scripts/validate.py"]
+    if off_lock(lock):
+        return out
+    with tempfile.TemporaryDirectory() as scratch:
+        fresh = Path(scratch)
+        plots(fresh)
+        for name in sorted({p.name for p in fresh.glob("*.png")} | {p.name for p in figures.glob("*.png")}):
+            if not (figures / name).exists():
+                out.append(f"{figures.name}/{name} is missing: run python scripts/validate.py")
+            elif not (fresh / name).exists():
+                out.append(f"{figures.name}/{name} is no longer drawn: delete it")
+            elif (figures / name).read_bytes() != (fresh / name).read_bytes():
+                out.append(f"{figures.name}/{name} differs from a fresh render: run python scripts/validate.py")
+    return out
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="fail if VALIDATION.md is out of date")
+    parser.add_argument("--check", action="store_true", help="fail if VALIDATION.md, or a figure, is out of date")
     args = parser.parse_args()
     if args.check:
-        problems = check()
-        print("\n".join(problems) if problems else "VALIDATION.md matches the oracle", file=sys.stderr if problems else sys.stdout)
+        problems, differences = check(), off_lock()
+        if differences:
+            print(
+                f"the figures were not redrawn: this is not the environment pylock.toml pins ({len(differences)} "
+                f"differences; the first: {differences[0]}); prereg check covers them by digest"
+            )
+        matched = "VALIDATION.md matches" if differences else "VALIDATION.md and the figures match"
+        print("\n".join(problems) if problems else f"{matched} the oracle", file=sys.stderr if problems else sys.stdout)
         return 1 if problems else 0
     DOC.write_text(render())
     plots()

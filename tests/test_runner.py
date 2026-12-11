@@ -9,6 +9,7 @@ import os
 import subprocess
 import sys
 from collections import Counter
+from importlib import metadata
 from pathlib import Path
 from typing import Any
 
@@ -746,15 +747,49 @@ def test_both_paid_stages_refuse_to_start_unless_the_oracle_validation_reproduce
     assert REAL_ORACLE is not None and REAL_ORACLE() == ()  # the committed VALIDATION.md reproduces, in this process
 
 
-def test_the_oracle_check_names_a_validation_that_does_not_reproduce(tmp_path: Path) -> None:
+def _validate() -> Any:
     spec = importlib.util.spec_from_file_location("validate_under_test", harness.ROOT / "scripts" / "validate.py")
     assert spec is not None and spec.loader is not None
     validate = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(validate)
+    return validate
+
+
+def test_the_oracle_check_names_a_validation_that_does_not_reproduce(tmp_path: Path) -> None:
+    validate = _validate()
     doc = tmp_path / "VALIDATION.md"
     doc.write_text((harness.ROOT / "VALIDATION.md").read_text().replace("0.", "0.0", 1))
     assert validate.check(doc) == ["VALIDATION.md differs from a fresh render: run python scripts/validate.py"]
     assert validate.check(tmp_path / "missing.md") == ["missing.md is missing: run python scripts/validate.py"]
+
+
+def test_the_oracle_check_redraws_the_figures_only_where_the_lock_is_installed(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    # Round 2, part 1, item 14: no check covered the four figures VALIDATION.md shows. Their bytes depend on the
+    # versions that drew them, so the check compares them only where every wheel pylock.toml names is installed.
+    validate, numpy, lock = _validate(), metadata.distribution("numpy"), tmp_path / "pylock.toml"
+    missing = ["missing.md is missing: run python scripts/validate.py"]
+    lock.write_text('[[packages]]\nname = "no-such-package"\nversion = "1.0"\n\n[[packages]]\nname = "numpy"\nversion = "0.1"\n')
+    assert validate.off_lock(lock) == ["no-such-package is not installed (pinned 1.0)", f"numpy {numpy.version} (pinned 0.1)"]
+    wheel = "numpy-1-cp27-cp27m-win32.whl"  # the same version, built for another platform
+    lock.write_text(f'[[packages]]\nname = "numpy"\nversion = "{numpy.version}"\n\n[[packages.wheels]]\nname = "{wheel}"\n')
+    [built] = validate.off_lock(lock)
+    assert built.startswith(f"numpy {numpy.version} is built for ") and built.endswith(" (pinned cp27-cp27m-win32)")
+    assert validate.check(tmp_path / "missing.md", tmp_path / "nowhere", lock) == missing  # not redrawn off the lock
+
+    reference = tmp_path / "validation"
+    validate.plots(reference)  # drawn in this process, so the comparison below holds on any platform
+    assert sorted(p.name for p in reference.iterdir()) == ["convergence.png", "monotonicity.png", "overshoot.png", "rear_face.png"]
+    figure = (reference / "convergence.png").read_bytes()
+    (reference / "convergence.png").write_bytes(figure[:100] + bytes([figure[100] ^ 1]) + figure[101:])
+    (reference / "overshoot.png").unlink()
+    (reference / "old.png").write_bytes(figure)
+    monkeypatch.setattr(validate, "off_lock", lambda lock: [])  # as if every wheel pylock.toml names were installed
+    assert validate.check(tmp_path / "missing.md", reference) == [
+        *missing,
+        "validation/convergence.png differs from a fresh render: run python scripts/validate.py",
+        "validation/old.png is no longer drawn: delete it",
+        "validation/overshoot.png is missing: run python scripts/validate.py",
+    ]
 
 
 def test_a_complete_pilot_renders_every_report_from_its_transcripts(tmp_path: Path) -> None:
