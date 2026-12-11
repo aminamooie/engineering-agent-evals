@@ -17,11 +17,13 @@ Python 3.11 or later.
 python3 -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev,paid]"
 pytest                                # 203 tests, about a minute and a half
-python -m engevals.harness arms       # run both scripted arms on every instance; rewrites transcripts/
 python -m engevals.harness regrade    # grade every committed transcript again from its tool log
+python -m engevals.harness replay     # re-run every logged tool call; each output must match within a tolerance
+python -m engevals.prereg check       # every frozen file matches its digest, and the dry run renders the same
 python -m engevals.prereg dryrun      # every pre-registered report, rendered from the scripted arms
-python -m engevals.runner replay      # the paid runner, driven by the scripted transcripts on a fake API, $0
+python -m engevals.runner replay      # the paid runner, driven by the committed transcripts on a fake API, $0
 python scripts/validate.py --check    # recompute VALIDATION.md and fail if a number changed
+python -m engevals.harness arms       # reproduce: rerun both scripted arms in a scratch folder, and compare
 ```
 
 The committed outputs were written in the environment that `pylock.toml` pins: Python 3.14 on macOS (x86_64, with
@@ -30,10 +32,11 @@ Apple's Accelerate), every package at one version and every wheel with its sha25
 rebuild it. Elsewhere its wheels do not apply, and the ranges in `pyproject.toml` install instead, as in CI.
 
 The `paid` extra installs the Anthropic SDK, which the runner's tests need. After the install nothing in the quick
-start reaches the network, and the test suite fails any test that tries. On the machine that wrote them,
-`harness arms` rewrites the committed transcripts byte for byte: four reruns in fresh processes matched every file.
-What a rerun can still change is under Limits; `harness replay` checks the committed transcripts within the
-tolerance described there.
+start reaches the network, and the test suite fails any test that tries. The checks read the committed files;
+`harness arms` comes last. It reruns both scripted arms in a scratch folder and compares the result with the
+committed set: the grades must be equal, and a transcript may differ only within the tolerance `harness replay`
+uses. It prints how many files match byte for byte and never touches `transcripts/`; `harness arms --write`
+rewrites them, to rebuild the frozen set before a re-freeze. What a rerun can still change is under Limits.
 
 ## What is validated
 

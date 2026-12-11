@@ -1,9 +1,12 @@
 """The harness: a case set frozen by digest, transcripts committed as replayable data, offline regrading.
 
-    python -m engevals.harness build     rebuild the case set (slow: about 5 minutes)
-    python -m engevals.harness arms      run the scripted arms, write transcripts and their grades
-    python -m engevals.harness regrade   regrade every committed transcript; fail on any difference
-    python -m engevals.harness replay    re-run every logged tool call; fail on any differing output
+    python -m engevals.harness build          rebuild the case set (slow: about 5 minutes)
+    python -m engevals.harness arms           run the scripted arms in a scratch folder and compare them with the
+                                              committed set: the grades exactly, each transcript within replay's
+                                              tolerance; transcripts/ is not touched
+    python -m engevals.harness arms --write   rewrite transcripts/ and their grades (to rebuild the frozen set)
+    python -m engevals.harness regrade        regrade every committed transcript; fail on any difference
+    python -m engevals.harness replay         re-run every logged tool call; fail on any differing output
 
 Checks are read from the tool log only. A transcript is one JSON line of header, then one line per tool
 call exactly as the tool returned it.
@@ -16,6 +19,7 @@ import hashlib
 import json
 import os
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -173,10 +177,34 @@ def replay(cases: list[Instance], paths: list[Path]) -> list[str]:
     return problems
 
 
+def compare(new: Path, old: Path) -> tuple[int, int, list[str]]:
+    """Compare a regenerated set of scripted transcripts (new) with the committed one (old). The grades must be equal
+    exactly; a transcript may differ in its bytes only within replay's tolerance (same()), its header not at all.
+    Returns how many files are byte-identical, how many were compared, and each difference."""
+    problems: list[str] = []
+    grades_new, grades_old = json.loads((new / "grades.json").read_text()), json.loads((old / "grades.json").read_text())
+    problems += [f"{k}: grades differ" for k in sorted(set(grades_new) | set(grades_old)) if grades_new.get(k) != grades_old.get(k)]
+    identical = int((new / "grades.json").read_bytes() == (old / "grades.json").read_bytes())
+    made, kept = ({p.relative_to(root) for p in root.glob("*/*/*.jsonl")} for root in (new, old))
+    problems += [f"{rel}: not in the committed set" for rel in sorted(made - kept)]
+    problems += [f"{rel}: not regenerated" for rel in sorted(kept - made)]
+    for rel in sorted(made & kept):
+        if (new / rel).read_bytes() == (old / rel).read_bytes():
+            identical += 1
+            continue
+        (header_new, log_new), (header_old, log_old) = read_transcript(new / rel), read_transcript(old / rel)
+        if header_new != header_old or len(log_new) != len(log_old) or not all(map(same, log_new, log_old)):
+            problems.append(f"{rel}: differs beyond replay's tolerance")
+    return identical, len(made) + 1, problems
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m engevals.harness")
     parser.add_argument("command", choices=["build", "arms", "regrade", "replay"])
+    parser.add_argument("--write", action="store_true", help="arms only: rewrite transcripts/ and their grades")
     args = parser.parse_args(argv)
+    if args.write and args.command != "arms":
+        parser.error("--write goes with arms only")
     if args.command == "build":
         instances.save(CASES, instances.build())
         CASES_DIGEST.write_text(f"{sha256(CASES)}  cases.json\n")
@@ -184,10 +212,17 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     cases = load_cases()
     if args.command == "arms":
-        grades = run_scripted(cases)
-        for key, value in grading.tally(list(grades.values())).items():
-            print(key, dict(value))
-        return 0
+        with tempfile.TemporaryDirectory() as scratch:
+            grades = run_scripted(cases, TRANSCRIPTS if args.write else Path(scratch))
+            for key, value in grading.tally(list(grades.values())).items():
+                print(key, dict(value))
+            if args.write:
+                print(f"wrote both scripted arms' transcripts and grades into {TRANSCRIPTS}")
+                return 0
+            identical, compared, problems = compare(Path(scratch), TRANSCRIPTS)
+        print(f"{identical} of {compared} files byte-identical to the committed set (its transcripts and grades.json)")
+        print("\n".join(problems) if problems else "arms: the grades are equal and every file is within replay's tolerance")
+        return 1 if problems else 0
     problems = regrade(cases) if args.command == "regrade" else replay(cases, sorted(TRANSCRIPTS.glob("*/*/*.jsonl")))
     print("\n".join(problems) if problems else f"{args.command}: all transcripts match")
     return 1 if problems else 0

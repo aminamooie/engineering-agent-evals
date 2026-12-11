@@ -74,6 +74,55 @@ def test_regrade_catches_a_changed_verdict_and_a_missing_transcript(cases: list[
     assert harness.regrade(cases, tmp_path) == ["hasty/plain/unit_trap-00: verdicts differ", "hasty/plain/unit_trap-01: no transcript"]
 
 
+def _committed_subset(cases: list[Instance], root: Path, ids: tuple[str, ...] = ("adiabatic-00", "unit_trap-00")) -> list[Instance]:
+    """Both arms' committed transcripts and grades for a few instances, copied under root as grades.json says them."""
+    committed, kept = json.loads(harness.GRADES.read_text()), {}
+    for arm in ("careful", "hasty"):
+        for variant in VARIANTS:
+            for iid in ids:
+                target = harness.transcript_path(arm, variant, iid, root)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy(harness.transcript_path(arm, variant, iid), target)
+                kept[f"{arm}/{variant}/{iid}"] = committed[f"{arm}/{variant}/{iid}"]
+    (root / "grades.json").write_text(json.dumps(kept, indent=1, sort_keys=True) + "\n")
+    return [c for c in cases if c.id in ids]
+
+
+def test_arms_compares_with_the_committed_set_and_leaves_it_untouched(
+    cases: list[Instance], tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    # The cold read, finding 1: `harness arms` overwrote the frozen transcripts, and every later check then passed on
+    # the files it had just written.
+    chosen = _committed_subset(cases, tmp_path)
+    monkeypatch.setattr(harness, "TRANSCRIPTS", tmp_path)
+    monkeypatch.setattr(harness, "load_cases", lambda: chosen)
+
+    def files() -> dict[Path, tuple[bytes, int]]:
+        return {p: (p.read_bytes(), p.stat().st_mtime_ns) for p in tmp_path.rglob("*") if p.is_file()}
+
+    before = files()
+    assert harness.main(["arms"]) == 0 and files() == before
+    assert "9 of 9 files byte-identical to the committed set" in capsys.readouterr().out
+    path = harness.transcript_path("careful", "plain", "adiabatic-00", tmp_path)
+    header, log = harness.read_transcript(path)
+    fit = next(r for r in log if r["tool"].startswith("fit_") and r["status"] == "ok")
+    fit["output"]["alpha_m2_s"] *= 1 + 1e-6  # a last-digit change: within the tolerance
+    harness.write_transcript(path, header, log)
+    assert harness.main(["arms"]) == 0 and "8 of 9 files byte-identical" in capsys.readouterr().out
+    fit["output"]["alpha_m2_s"] *= 1.01
+    harness.write_transcript(path, header, log)
+    assert harness.main(["arms"]) == 1
+    assert "careful/plain/adiabatic-00.jsonl: differs beyond replay's tolerance" in capsys.readouterr().out
+    grades = json.loads((tmp_path / "grades.json").read_text())
+    grades["hasty/plain/unit_trap-00"]["units"]["result"] = grading.PASS  # it failed
+    (tmp_path / "grades.json").write_text(json.dumps(grades, indent=1, sort_keys=True) + "\n")
+    assert harness.main(["arms"]) == 1 and "hasty/plain/unit_trap-00: grades differ" in capsys.readouterr().out
+    assert harness.main(["arms", "--write"]) == 0  # the explicit flag rewrites the set
+    assert harness.read_transcript(path)[1] != log and json.loads((tmp_path / "grades.json").read_text()) != grades
+    with pytest.raises(SystemExit):
+        harness.main(["regrade", "--write"])
+
+
 def test_same_allows_only_a_last_digit_difference() -> None:
     assert harness.same({"a": [1.2345e-5, "x"]}, {"a": [1.2346e-5, "x"]})
     assert not harness.same({"a": [1.2345e-5]}, {"a": [1.2350e-5]})

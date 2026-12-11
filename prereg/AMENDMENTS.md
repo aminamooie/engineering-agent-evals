@@ -409,3 +409,19 @@ After entries 2 to 18, in this order, by the repository's own commands:
   read that leaves out a transcript or leaves its read empty each refuse, naming what is missing; four reads admit.
   A pilot stage writes `PILOT.md` and never the read. Both stages refuse before any call when the validation does
   not reproduce, and the check names a changed or a missing VALIDATION.md.
+
+## 28. 2026-12-10, before data: `harness arms` compares, and writes only when told to (the cold read, finding 1)
+
+- **What changed.** `python -m engevals.harness arms` reruns both scripted arms in a scratch folder and compares the
+  result with the committed set: the grades must equal `grades.json` exactly, and a transcript may differ in its
+  bytes only within the tolerance `harness replay` uses, its header not at all. It prints how many files are
+  byte-identical and exits 1 on any other difference; `transcripts/` is not touched. `--write` rewrites the
+  transcripts and their grades, to rebuild the frozen set before a re-freeze. The quick start checks the committed
+  files first (regrade, replay, the freeze check, the dry run, the runner's replay and the validation), then runs
+  `arms` as the reproduction step.
+- **Why.** On Python 3.11, `harness arms` rewrote 37 committed transcripts with last-digit changes, `regrade` then
+  passed on the files it had just written, and only `prereg check` noticed. A reproduction step should never
+  overwrite what it reproduces.
+- **Tests.** On a copy of two instances' committed files, `arms` leaves every file and its timestamp as it was and
+  reports 9 of 9 files byte-identical. A last-digit change in a committed output passes, with 8 of 9; a 1% change
+  fails, as does a changed verdict in `grades.json`; `--write` rewrites the copy.
