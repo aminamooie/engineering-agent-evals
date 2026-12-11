@@ -109,6 +109,21 @@ def test_the_registration_names_every_field_the_self_reporting_tools_add() -> No
     assert arms["attribution"] == prereg.BUNDLE and "cannot separate the validity reports from the unit help" in prereg.BUNDLE
 
 
+def test_the_findings_state_the_whole_bundle_as_registered(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    # Round 3, item 2: the findings' template named the bundle's three kinds, not what each of them holds.
+    pytest.importorskip("anthropic")
+    text = prereg.stage_document(tmp_path, "main")
+    for words in ("residual structure", "parameter correlation", "thickness", "time unit", "pulse duration", "dimension",
+                  "factor", "definition", "match the record", "pulse over", "plausible for a solid"):  # fmt: skip
+        assert words in text, words
+    registered = json.loads(prereg.CRITERIA.read_text())
+    assert registered["arms"]["self_reporting"] in text and registered["arms"]["attribution"] in text
+    registered["arms"]["self_reporting"] = "a bundle registered elsewhere."  # taken from the file when rendered
+    monkeypatch.setattr(prereg, "CRITERIA", tmp_path / "criteria.json")
+    prereg.CRITERIA.write_text(json.dumps(registered))
+    assert "the self-reporting tools give a bundle registered elsewhere. " in prereg.stage_document(tmp_path, "main")
+
+
 def test_both_reviews_are_committed_with_every_probe_they_cite() -> None:
     # The cold read, finding 2: the README said no review by a second model had happened, while the amendments cite two.
     readme = (harness.ROOT / "README.md").read_text()

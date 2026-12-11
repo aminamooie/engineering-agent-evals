@@ -13,6 +13,10 @@ Both rounds are in `reviews/`, verbatim with their probes. A cold read of `e5e1c
 the repository, is cited as the cold read, by finding. Each fix from entry 19 on comes with a test that fails on
 `e5e1cfc`.
 
+Its third round reviewed commit `8897568`, the last review before any spend; its items are cited as round 3, by
+item. Each fix from entry 34 on comes with a test that fails on `8897568`, except where the change is to wording
+alone.
+
 ## 1. 2026-12-10, before data: re-frozen at `9e81984`
 
 - **What changed.** `harness.py`: a replay compares the dimensionless self-reported statistics (the Biot number,
@@ -552,3 +556,16 @@ In this order, by the repository's own commands:
   and `validate.py --check`'s note when a single package differs from the lock.
 - **Tests.** Both pass under Python 3.11, where they failed, and on this platform.
 - **Re-frozen** after this entry.
+
+## 34. 2026-12-11, before data: the findings state the whole bundle (round 3, item 2)
+
+- **What changed.** The note on every stage report (`prereg.stage_report`, which renders `runs/PILOT.md` and
+  `FINDINGS.md`) states the self-reporting arm's whole bundle as `criteria.json` registers it. It reads
+  `arms.plain`, `arms.self_reporting` and `arms.attribution` from that file when it renders, so the report and the
+  registration cannot drift apart. It named only the bundle's three kinds, with the attribution limit.
+- **Why.** Entry 29 says the findings' template names the whole bundle; it named the three kinds, not what each
+  holds. Entry 29 stays as written, and this entry corrects it.
+- **Tests.** The rendered main-stage document holds each of the eleven terms round 3 found missing ("residual
+  structure", "parameter correlation", "thickness", "time unit", "pulse duration", "dimension", "factor",
+  "definition", "match the record", "pulse over", "plausible for a solid"), and the registered text and attribution
+  whole; rendered against another `criteria.json`, it states that file's bundle. It fails on `8897568`.

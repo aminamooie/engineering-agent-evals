@@ -438,7 +438,12 @@ def stage_report(root: Path, stage: str) -> list[str]:
     grades, endings = paid_grades(root, stage, REPEATS if stage == "main" else 1)
     runs = {v: [harness.read_transcript(p) for p in sorted(root.glob(f"{stage}/{v}/*.jsonl"))] for v in grades}
     provided = {v: tool_provided_counts([log for header, log in runs[v] if header["ending"] in GRADED_ENDINGS]) for v in grades}
-    note = f"Paid {stage} runs of {runner.MODEL}, graded from their tool logs. Unfinished runs are counted, not compared. {BUNDLE}"
+    arms = json.loads(CRITERIA.read_text())["arms"]  # read when rendered, so the report states the bundle as registered
+    note = (
+        f"Paid {stage} runs of {runner.MODEL}, graded from their tool logs. Unfinished runs are counted, not compared. As "
+        f"prereg/criteria.json registers the arms, the plain tools give {arms['plain']}; the self-reporting tools give "
+        f"{arms['self_reporting']} {arms['attribution']}"
+    )
     if stage != "main":
         note += " The pilot is not part of the comparison; this renders every report from its transcripts before the main runs."
     lines = render("Self-reporting tools against plain tools", note, grades, endings, "plain", "self_reporting", provided)
