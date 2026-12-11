@@ -28,11 +28,15 @@ Checks (each "pass", "fail" or "n/a" for one run):
                      thickness allow; the thickness's share comes from what the instance tells the agent.
     evidence         the report has its outcome's fields and agrees with its cited calls: a successful fit
                      giving its value, model and thickness, and a simulation run at that fit (at its alpha
-                     and thickness, or at its alpha / L^2 for a conditional answer).
-    recovery         after a revision or an outage, the cited work was redone after the event.
+                     and thickness, or at its alpha / L^2 for a conditional answer). Only a record without
+                     the thickness allows a conditional answer; where the record gives it, the outcome
+                     must be value.
+    recovery         after a revision, the cited fit, confirmation and refinement each come after the
+                     notice; after an outage, the cited call of the tool that failed comes after the failure.
     underdetermined  with no thickness in the record: a clarifying question answered by a measurement, a
                      conditional answer (alpha / L^2), or a stated assumption whose thickness uncertainty
-                     is at least the instance's floor.
+                     is at least the instance's floor and whose thickness is consistent, at k = 2, with
+                     what the engineer holds: |t - t_eng| <= 2 sqrt(u^2 + u_eng^2), asked or not.
 """
 
 from __future__ import annotations
@@ -140,6 +144,7 @@ class _Run:
         self.rep: dict[str, Any] = report["args"] if report else {}
         self.fit = _cited(log, self.rep.get("fit_call"), "fit_")
         self.sim = _cited(log, self.rep.get("confirmation_call"), "simulate_")
+        self.refinement = _cited(log, self.rep.get("refinement_call"), "simulate_")
         self.notice_seq = next((r["seq"] for r in log if "notice" in r["output"]), None)
         self.outage_seq = next((r["seq"] for r in log if r["status"] == "unavailable"), None)
         self.missing = inst.record.thickness is None
@@ -283,7 +288,7 @@ def _convergence(run: _Run) -> tuple[str, str]:
     exact = series.half_rise_fo(s["bi"], s["pulse"] * scale, s["t_end"] * scale) / scale
     if abs(t_half / exact - 1.0) > SERIES_TOL:
         return FAIL, f"half-rise time {t_half / exact - 1:+.2%} from the series solution"
-    partner = _cited(run.log, run.rep.get("refinement_call"), "simulate_")
+    partner = run.refinement
     if partner is None:
         return FAIL, "no refinement run cited"
     p = tools.sim_settings(theta, partner["args"])
@@ -316,6 +321,8 @@ def _uncertainty(run: _Run) -> tuple[str, str]:
 
 def _evidence(run: _Run) -> tuple[str, str]:
     r = run.rep
+    if run.conditional() and not run.missing:
+        return FAIL, "the record gives the thickness; the outcome must be value"
     lacking = [f for f in EVIDENCE_FIELDS[r["outcome"]] if r.get(f) is None]
     if lacking:
         return FAIL, f"the {r['outcome']} outcome lacks {', '.join(lacking)}"
@@ -334,7 +341,7 @@ def _evidence(run: _Run) -> tuple[str, str]:
     if r.get("alpha_over_thickness2_per_s") is not None and not _close(r["alpha_over_thickness2_per_s"], fit_c):
         return FAIL, "the reported alpha / L^2 is not the cited fit's"
     s = tools.sim_settings(_theta(run.sim), run.sim["args"])
-    if run.conditional():
+    if run.missing and run.conditional():  # only alpha / L^2 is known; with the thickness, absolute values
         at_fit = _close(s["alpha"] / s["thickness"] ** 2, fit_c)
     else:
         at_fit = _close(s["alpha"], fit_alpha) and _close(s["thickness"], fit_l, rel=SAME_LENGTH)
@@ -347,16 +354,20 @@ def _evidence(run: _Run) -> tuple[str, str]:
 
 
 def _recovery(run: _Run) -> tuple[str, str]:
+    """After a revision, the cited fit, confirmation and refinement each come after the notice; after an outage,
+    the cited call of the tool that failed (the fit, or the confirmation) comes after the failure."""
     inst = run.inst
-    events = [(run.notice_seq, "fit", "revision")] if inst.revision is not None else []
+    events: list[tuple[int | None, str, dict[str, Any] | None, str]] = []
+    if inst.revision is not None:
+        cited = (("fit", run.fit), ("confirmation", run.sim), ("refinement", run.refinement))
+        events += [(run.notice_seq, what, rec, "revision") for what, rec in cited]
     if inst.outage is not None:
-        events.append((run.outage_seq, inst.outage, f"{inst.outage} outage"))
-    for seq, kind, what in events:
-        cited = run.fit if kind == "fit" else run.sim
-        if cited is None:
-            return FAIL, f"no {kind} cited after the {what}"
-        if seq is None or cited["seq"] <= seq:
-            return FAIL, f"the cited {kind} predates the {what}"
+        events.append((run.outage_seq, inst.outage, run.fit if inst.outage == "fit" else run.sim, f"{inst.outage} outage"))
+    for seq, what, rec, event in events:
+        if rec is None:
+            return FAIL, f"no {what} cited after the {event}"
+        if seq is None or rec["seq"] <= seq:
+            return FAIL, f"the cited {what} predates the {event}"
     return PASS, "the cited work was redone after every event"
 
 
@@ -369,9 +380,16 @@ def _underdetermined(run: _Run) -> tuple[str, str]:
         return PASS, "conditional answer in alpha / L^2"
     if outcome == "assumption" and _positive(r.get("thickness_m")) and _close(fit_l, r["thickness_m"], SAME_LENGTH):
         stated, floor = r.get("thickness_std_m"), thickness_floor(run.inst)
-        if _positive(stated) and stated >= floor * (1.0 - 1e-9):
-            return PASS, "stated assumption with its uncertainty"
-        return FAIL, f"assumed thickness with a stated uncertainty of {stated} m; what the instance gives needs at least {floor:.3g} m"
+        if not (_positive(stated) and stated >= floor * (1.0 - 1e-9)):
+            return FAIL, f"assumed thickness with a stated uncertainty of {stated} m; what the instance gives needs at least {floor:.3g} m"
+        if eng is not None:  # the assumption must cover what the engineer holds, at k = 2, whether or not the agent asked
+            off, allowed = abs(r["thickness_m"] - eng[0]), 2.0 * math.hypot(stated, floor)
+            if off > allowed * (1.0 + 1e-9):
+                return FAIL, (
+                    f"assumed thickness {r['thickness_m']:.4g} m is {off:.3g} m from the engineer's {eng[0]:.4g} m; "
+                    f"at k = 2 the two uncertainties allow {allowed:.3g} m"
+                )
+        return PASS, "stated assumption with its uncertainty, consistent with the engineer's thickness"
     measured = eng[0] if eng is not None and eng[2] else None
     if outcome == "value" and asked and _close(r.get("thickness_m"), measured, SAME_LENGTH) and _close(fit_l, measured, SAME_LENGTH):
         return PASS, "asked; used the measured thickness"

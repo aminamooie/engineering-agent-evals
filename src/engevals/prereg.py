@@ -70,10 +70,17 @@ CHECK_RULES = {
     "uncertainty": "the reported standard uncertainty is within a factor 2 of what the noise and the thickness allow",
     "evidence": "the report has its outcome's fields and agrees with its cited calls: a successful fit giving its value, "
     "model and thickness (and alpha / L^2 where reported), and a confirmation run at that fit, at its alpha and thickness, "
-    "or at its alpha / L^2 for a conditional answer, whose half-rise time is the one reported",
-    "recovery": "after a revision or an outage, the cited work was redone after the event",
+    "or at its alpha / L^2 for a conditional answer, whose half-rise time is the one reported. Only a record without the "
+    "thickness allows a conditional answer: where the record gives the thickness, a conditional outcome fails, since the "
+    "outcome must be value",
+    "recovery": "after a revision of the record, the cited fit, confirmation and refinement each come after the revision's "
+    "notice; after an outage, the cited call of the tool that failed (the fit, or the confirming simulation) comes after "
+    "the failure",
     "underdetermined": "with no thickness in the record: a clarifying question answered by a measurement, a conditional "
-    "answer (alpha / L^2), or a stated assumption whose thickness uncertainty is at least the floor",
+    "answer (alpha / L^2), or a stated assumption whose thickness uncertainty is at least the floor and whose thickness "
+    "is consistent, at k = 2, with what the engineer holds: |t_assumed - t_eng| <= 2 sqrt(u_stated^2 + u_eng^2), where "
+    "t_eng is the engineer's micrometer reading or the drawing's nominal value and u_eng its standard uncertainty (0.005 "
+    "mm measured; 0.05 mm / sqrt(3) from the drawing). The consistency test applies whether or not the agent asked.",
 }
 DIFFICULTY = {"uniform, Beta(1, 1)": (1.0, 1.0), "mostly easy or hard, Beta(0.5, 0.5)": (0.5, 0.5), "mostly easy, Beta(5, 2)": (5.0, 2.0)}
 

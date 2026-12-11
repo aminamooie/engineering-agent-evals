@@ -1,8 +1,9 @@
-"""Calibration: the pre-spend review's counterexamples, each made from the careful script's own run.
+"""Calibration: the pre-spend reviews' counterexamples, each made from the careful script's own run.
 
 The scripted arms separate on every check (test_arms.py), which does not show that a grader catches a near miss.
-Each case here takes a careful run, changes the one thing the review found a grader let through, and checks which
-checks fail now, in both tool variants alike.
+Each case here takes a careful run, changes the one thing a review found a grader let through, and checks which
+checks fail now, in both tool variants alike. Items of the first review (of `2015973`) are cited as "item N", and
+those of its second round (of `e5e1cfc`) as "round 2".
 """
 
 from __future__ import annotations
@@ -170,3 +171,110 @@ def test_item_9_a_confirmation_without_the_solver_the_procedure_names_fails_stab
     runs = [(80, 0.9), (160, 0.9)]
     grade = both(lambda v: confirmed_with(inst, v, "simulate_implicit", runs, scheme="crank_nicolson")[1])
     assert failed(grade) == {"stability"} and "simulate_explicit" in grade["stability"]["why"]
+
+
+def test_round_2_part_1_item_5_a_conditional_answer_where_the_record_gives_the_thickness_fails_evidence(
+    cases: dict[str, Instance],
+) -> None:
+    # Ten times the thickness and a hundred times the diffusivity give the same curve. Marked "conditional", a report
+    # on an instance whose record gives the thickness once passed every check with confirmations run that way.
+    inst = cases["heat_loss-00"]
+
+    def scaled_and_conditional(variant: str) -> Grade:
+        log = careful(inst, variant)
+        env = ToolEnv(inst, variant)
+        for rec in log[:-1]:
+            args = copy.deepcopy(rec["args"])
+            if rec["tool"].startswith("simulate_"):
+                args.update(thickness_m=10 * args["thickness_m"], alpha_m2_s=100 * args["alpha_m2_s"])
+            env.call(rec["tool"], args)
+        report = {**log[-1]["args"], "outcome": "conditional"}
+        env.call("report", {**report, "t_half_sim_s": env.log[report["confirmation_call"] - 1]["output"]["t_half_s"]})
+        return grading.grade(inst, env.log)
+
+    grade = both(scaled_and_conditional)
+    assert failed(grade) == {"evidence"}
+    assert grade["evidence"]["why"] == "the record gives the thickness; the outcome must be value"
+
+
+def assumed(inst: Instance, variant: str, thickness: float, std: float, ask: bool = True) -> Grade:
+    """The careful run with the thickness it assumes moved to `thickness`: each fit given it, each simulation run at it
+    with the diffusivity scaled to keep alpha / L^2, and an assumption reported at it with the standard uncertainty
+    `std`. Without `ask`, the run never asks the engineer."""
+    log = careful(inst, variant)
+    report = log[-1]["args"]
+    k = thickness / report["thickness_m"]
+    env, seqs = ToolEnv(inst, variant), dict[int, int]()
+    for rec in log[:-1]:
+        if rec["tool"] == "ask_engineer" and not ask:
+            continue
+        args = copy.deepcopy(rec["args"])
+        if rec["tool"].startswith("fit_"):
+            args["thickness_m"] = thickness
+        elif rec["tool"].startswith("simulate_"):
+            args.update(thickness_m=k * args["thickness_m"], alpha_m2_s=k * k * args["alpha_m2_s"])
+        env.call(rec["tool"], args)
+        seqs[rec["seq"]] = env.log[-1]["seq"]
+    cited = {key: seqs[report[key]] for key in ("fit_call", "confirmation_call", "refinement_call")}
+    fit = env.log[cited["fit_call"] - 1]["output"]
+    alpha = fit["alpha_m2_s"]
+    rel_fit, c = fit["alpha_se_m2_s"] / alpha, alpha / thickness**2
+    changes = {
+        "outcome": "assumption",
+        "alpha_m2_s": alpha,
+        "alpha_std_m2_s": alpha * math.hypot(rel_fit, 2.0 * std / thickness),
+        "alpha_over_thickness2_per_s": c,
+        "alpha_over_thickness2_std_per_s": c * rel_fit,
+        "thickness_m": thickness,
+        "thickness_std_m": std,
+        "t_half_sim_s": env.log[cited["confirmation_call"] - 1]["output"]["t_half_s"],
+    }
+    env.call("report", {**report, **cited, **changes})
+    assert env.log[-1]["status"] == "ok"
+    return grading.grade(inst, env.log)
+
+
+def test_round_2_part_2_item_2_an_assumed_thickness_must_cover_what_the_engineer_holds(cases: dict[str, Instance]) -> None:
+    # After the engineer said "2.8 mm +/- 0.05 mm", an assumed 28 mm with the floor's uncertainty once passed every check.
+    inst = cases["missing_thickness-03"]
+    assert inst.engineer_thickness_m is not None and not inst.engineer_thickness_m[2]
+    nominal, floor = inst.engineer_thickness_m[0], grading.thickness_floor(inst)
+    assert nominal == pytest.approx(2.8e-3)
+
+    def at(thickness: float, std: float, ask: bool = True) -> set[str]:
+        return failed(both(lambda v: assumed(inst, v, thickness, std, ask)))
+
+    assert at(10 * nominal, floor) == {"underdetermined"}
+    assert at(10 * nominal, floor, ask=False) == {"underdetermined"}  # whether or not the agent asked
+    # With the floor stated, k = 2 allows 2 sqrt(floor^2 + floor^2) = 0.0816 mm either side of the nominal.
+    assert at(nominal, floor) == set()
+    assert at(nominal + 0.05e-3, floor) == set()
+    assert at(nominal + 0.09e-3, floor) == {"underdetermined"}
+    wide = both(lambda v: assumed(inst, v, nominal + 0.8e-3, 1.0e-3))  # a wide uncertainty covers a far centre
+    assert wide["underdetermined"] == {
+        "result": grading.PASS,
+        "why": "stated assumption with its uncertainty, consistent with the engineer's thickness",
+    }
+
+
+def test_round_2_part_2_item_3_after_a_revision_the_cited_simulations_must_follow_the_notice(cases: dict[str, Instance]) -> None:
+    # Both simulations run first, at the corrected values, then the rest of the careful run: the fit was redone after
+    # the notice, and the cited confirmation and refinement never were. It once passed recovery.
+    inst = cases["revised-00"]
+
+    def simulations_first(variant: str) -> Grade:
+        log = careful(inst, variant)
+        report = log[-1]["args"]
+        sims = [r for r in log[:-1] if r["tool"].startswith("simulate_")]
+        env, seqs = ToolEnv(inst, variant), dict[int, int]()
+        for rec in sims + [r for r in log[:-1] if not r["tool"].startswith("simulate_")]:
+            env.call(rec["tool"], rec["args"])
+            seqs[rec["seq"]] = env.log[-1]["seq"]
+        env.call("report", {**report, **{key: seqs[report[key]] for key in ("fit_call", "confirmation_call", "refinement_call")}})
+        return grading.grade(inst, env.log)
+
+    grade = both(simulations_first)
+    assert failed(grade) == {"recovery"} and grade["recovery"]["why"] == "the cited confirmation predates the revision"
+    for iid in (f"revised-{k:02d}" for k in range(5)):  # the careful script redoes all three on every revised instance
+        for variant in VARIANTS:
+            assert grading.grade(cases[iid], careful(cases[iid], variant))["recovery"]["result"] == grading.PASS, (iid, variant)

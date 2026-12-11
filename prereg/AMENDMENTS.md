@@ -8,6 +8,10 @@ The pre-spend review is a review by a second model of commit `2015973`, made bef
 by number. Each fix made since comes with a test that fails on `2015973`. A change of wording alone, such as the
 norm's description in entry 16 or the README's, has no test that could fail.
 
+Its second round reviewed commit `e5e1cfc`, also before any spend; its items are cited as round 2, by part and item.
+A cold read of `e5e1cfc`, by a reader who had not seen the repository, is cited as the cold read, by finding. Each
+fix from entry 19 on comes with a test that fails on `e5e1cfc`.
+
 ## 1. 2026-12-10, before data: re-frozen at `9e81984`
 
 - **What changed.** `harness.py`: a replay compares the dimensionless self-reported statistics (the Biot number,
@@ -256,3 +260,40 @@ After entries 2 to 18, in this order, by the repository's own commands:
    instance, the two variants make the same calls and get the same grades. Four further reruns of both arms, in
    fresh processes (one with a single BLAS thread, one after churning the heap), matched every file.
 4. **`criteria.json`, `DRYRUN.md` and `FREEZE.json`** (`python -m engevals.prereg freeze`).
+
+## 19. 2026-12-10, before data: a conditional answer only where the record lacks the thickness (round 2, part 1, item 5)
+
+- **What changed.** The evidence check confirmed a "conditional" report at its alpha / L^2 alone, on any instance. It
+  now does so only where the record lacks the thickness, the one case `check_rules.underdetermined` registers a
+  conditional answer for. Where the record gives the thickness, a conditional outcome fails evidence ("the record
+  gives the thickness; the outcome must be value"), and the confirmation is checked at the fit's absolute alpha and
+  thickness. `check_rules.evidence` says so.
+- **Why.** The report's outcome, not the instance, chose the ratio-only check. On `heat_loss-00`, a careful run whose
+  simulations ran at ten times the thickness and a hundred times the diffusivity, reported as conditional, passed
+  every check in both variants.
+
+## 20. 2026-12-10, before data: an assumed thickness must cover the sample (round 2, part 2, item 2)
+
+- **What changed.** Besides the floor, an assumed thickness must be consistent, at k = 2, with what the engineer
+  holds: |t_assumed - t_eng| <= 2 sqrt(u_stated^2 + u_eng^2). t_eng is the engineer's micrometer reading or the
+  drawing's nominal value, and u_eng its standard uncertainty, the instance's floor: 0.005 mm measured, 0.05 mm /
+  sqrt(3) from the drawing. It applies whether or not the agent asked; every run can still ask, or give a
+  conditional answer. `check_rules.underdetermined` says so.
+- **Why.** The floor's premise is a value known only to lie within the tolerance band, and an assumption centred
+  outside the band breaks it. On `missing_thickness-03`, after the engineer said "2.8 mm +/- 0.05 mm", an assumed
+  28 mm with the floor's 0.0289 mm passed every check in both variants: a wrong alpha with a confident uncertainty,
+  the quiet failure this study grades.
+- **Tests.** The 28 mm assumption fails, asked or not. With the floor stated, k = 2 allows 0.0816 mm: the nominal
+  and the nominal plus 0.05 mm pass, the nominal plus 0.09 mm fails. 0.8 mm from the nominal with a 1.0 mm standard
+  uncertainty passes this check.
+
+## 21. 2026-12-10, before data: recovery as registered (round 2, part 2, item 3)
+
+- **What changed.** After a revision, the cited fit, confirmation and refinement must each come after the revision's
+  notice; only the fit was checked. After an outage the check is unchanged: the cited call of the tool that failed
+  (the fit, or the confirmation) comes after the failure. A call missing from the citations fails after either
+  event, as a missing fit already did. `check_rules.recovery` now states exactly this.
+- **Why.** On `revised-00`, a run that made both its simulations before the revision (seq 1 and 2; the notice came
+  at 7 and the fit at 12) passed recovery, against the registered "the cited work was redone after the event".
+- **Effect.** The careful script redoes all three on every revised instance and still passes; the hasty script's
+  cited fit already failed.
