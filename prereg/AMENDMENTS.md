@@ -620,3 +620,19 @@ files byte for byte, and `python scripts/validate.py --check` redraws the figure
 `python -m engevals.prereg freeze` wrote `criteria.json`, whose `pilot` now reads as entry 35 says, and
 `FREEZE.json`, whose digests changed for `README.md`, this file, `prereg.py`, `test_prereg.py`, `test_runner.py` and
 `criteria.json`; `DRYRUN.md` came back byte for byte, and the freeze still holds 200 files.
+
+## 37. 2026-12-11, before data: where CI first passed, and what dates the freeze outside the repository (prompted by a check of `aa5a653`)
+
+Wording only, in the README, made in `d8c8e43`; no code changed. Entries 26, 35 and 36 stay as written.
+
+- **Where CI first passed.** Entry 36 says the README names `8897568` as the commit where CI first passed. CI first
+  ran and passed on 2026-12-11 at `e5e1cfc` (GitHub run 48692118099, created at 01:40:56 UTC), and passed again at
+  `8897568` (run 48703098067, 03:05:04 UTC); `.github/workflows/ci.yml` is the same at both commits. The README's
+  limits now name `e5e1cfc`, and this entry corrects entry 36's sentence.
+- **What dates the freeze.** The limits said that nothing outside this repository records when the criteria were
+  frozen, and that only a push before the pilot would. The repository has been pushed since 2026-12-11, and GitHub
+  records when CI ran on each pushed commit, a date the author cannot set. The limits now say that "before data"
+  rests on commit dates and on that record, and the paid phase's first step pushes the commit frozen for the paid
+  runs, so that its CI run dates it before any spend.
+- **Tests.** The README says that CI first passed at `e5e1cfc`, no longer says that nothing outside the repository
+  records the freeze, and its paid-phase steps start with `git push`. The test fails on `aa5a653`.
