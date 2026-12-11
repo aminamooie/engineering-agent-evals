@@ -1,8 +1,9 @@
 # Amendments to the pre-registration
 
 Every change to a frozen file after the first freeze (commit `e5d36a7`) is listed here, dated: what changed, why,
-and what prompted it. Every one was made before any data: no pilot or main run had taken place, and no model had
-been called.
+and what prompted it. Entries 1 to 37 were made before any data: no pilot or main run had taken place, and no model
+had been called. Entry 38 was made after the pilot and before the main runs, and its heading says so, as
+`criteria.json`'s `pilot` provides for a grader fix the pilot's read prompts.
 
 The pre-spend review is a review by a second model of commit `2015973`, made before any spend. Its items are cited
 by number. Each fix made since comes with a test that fails on `2015973`. A change of wording alone, such as the
@@ -15,6 +16,9 @@ fix from entry 19 on comes with a test that fails on `e5e1cfc`.
 Its third round reviewed commit `8897568`, the last review before any spend; it is cited as round 3, by item, or by
 part for what it noted outside its items. Each fix from entry 34 on comes with a test that fails on `8897568`,
 except where the change is to wording alone. All three rounds are in `reviews/`, verbatim with their probes.
+
+The pilot's read, of each pilot verdict against its tool log, is `runs/PILOT_READ.md`, committed in `aed124b`; it is
+cited as the pilot's read.
 
 ## 1. 2026-12-10, before data: re-frozen at `9e81984`
 
@@ -652,3 +656,50 @@ was rebuilt: `python -m engevals.harness arms` finds all 161 files byte for byte
 `python scripts/validate.py --check` redraws the figures and passes. `python -m engevals.prereg freeze` wrote
 `FREEZE.json`, whose digests changed for `README.md`, this file and `test_prereg.py`; `criteria.json` and `DRYRUN.md`
 came back byte for byte, and the freeze still holds 200 files.
+
+## 38. 2026-12-11, after the pilot, before the main runs: the record's thickness may carry a micrometer's uncertainty (the pilot's read)
+
+- **What prompted it.** The pilot's read (`aed124b`), which found every pilot verdict right and one defect. All four
+  pilot runs asked the engineer for the thickness's +/-, were told "The record's thickness is the micrometer
+  reading.", and added an assumed micrometer term to the uncertainty they reported (2, 1, 2.54 and 2.54 µm). The
+  registration gives a micrometer reading's standard uncertainty as 0.005 mm (`thickness_uncertainty.measured`, and
+  u_eng in the underdetermined rule), but where the record gave the thickness, `grading._uncertainty` took it as
+  exact: the thickness's share was zero unless the thickness was missing.
+- **The defect, in numbers.** With a the noise's share of alpha (the oracle's sigma over alpha), a report that adds
+  an assumed +/-u failed once u exceeded (sqrt(3)/2) a L. That is below 5 µm, the registered micrometer's, on 8 of
+  the 35 instances whose record gives the thickness (3.08 µm on finite_pulse-02), and below 10 µm on 19. On
+  heat_loss-00 a report with the registered micrometer term states 0.976%, 2.04 times the noise's 0.479%, and failed.
+- **What changed.** Where the record gives the thickness, either reading of it passes: exact, allowing a; or
+  carrying a micrometer reading's 0.005 mm, allowing b = sqrt(a^2 + (2 x 0.005 mm / L)^2), with L the record's
+  thickness in force at the report (after any revision). A report passes when its relative uncertainty is at least
+  a / 2 and at most 2 b, and the check's reason names both allowances. The windows [a / 2, 2 a] and [b / 2, 2 b]
+  overlap where b <= 4 a, so this passes nothing that neither reading allows: b / a is below 4 on every instance, for
+  every acceptable model and every thickness its record shows, and largest on finite_pulse-02, at 2.98. In the code,
+  `grading.MICROMETER` and a branch of `_uncertainty`. The registered text follows through `prereg.py`:
+  `check_rules.uncertainty` states the rule, `thickness_uncertainty` gains `record`, and `known_limits` gains that
+  the check cannot tell whether a report counted a micrometer's share (the widest window, on finite_pulse-02, spans a
+  factor of 11.9). The README's graders describe the check.
+- **Unchanged.** The missing-thickness rules (a measured thickness, the assumed floor, a conditional answer), the
+  value budget and every other check. So are the instructions and tools the model sees: the instructions already ask
+  for an uncertainty within a factor of 2 of "what the data's noise and the thickness's uncertainty allow", which
+  either reading meets, so the main runs are given what the pilot was given.
+- **No pilot verdict changes.** The four reported uncertainties, with their ratios to a and to b: plain
+  heat_loss-00, 0.578%, 1.21 and 0.59; self-reporting heat_loss-00, 0.511%, 1.07 and 0.52; plain unit_trap-00,
+  0.340%, 1.20 and 0.73; self-reporting unit_trap-00, 0.340%, 1.20 and 0.73. Each passed and passes; only the
+  check's reason changes.
+- **The scripted arms grade as before.** The careful arm reports the noise alone and passes; the hasty arm reports
+  no uncertainty and fails. Only the careful arm's reason for the uncertainty check changes, on the 35 instances
+  whose record gives the thickness.
+- **The README, after the pilot.** Sentences the pilot made false are corrected: the opening (now "No comparison
+  yet": only the pilot has called a model), the runner's "never run", the paid phase's "not run", the first limit,
+  and the freeze's "made before any data", which now names this exception. The quick start's 229 tests, a count
+  stale since entry 34, are now 235.
+- **Tests.** On heat_loss-00, from the careful run's report in either tool variant: the noise alone (a, 0.479%)
+  passes, and so do b (0.976%), 1.99 b and 0.51 a; 2.05 b, 0.45 a and no uncertainty fail; the reason names both
+  allowances. On revised-00, b is taken at the corrected thickness: a report at 1.98 b passes, which is 2.06 times
+  the b of the first record's thickness. b / a is below 4 on every instance. `test_uncertainty_within_a_factor_of_two`
+  (adiabatic-01) now fails a report at 2.5 times the uncertainty with the micrometer's share, since 2.5 times the
+  noise's alone now passes there (b / a is 1.32). On `aed124b`'s grader the heat_loss-00 test fails at b and 1.99 b,
+  and the revised-00 test at 1.98 b. Three mutations are each caught: the upper end back at 2 a (the noise alone)
+  fails b; the window [b / 2, 2 b] (the micrometer alone) fails a, at 0.49 of b; L from the first record fails
+  revised-00.

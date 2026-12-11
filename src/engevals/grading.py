@@ -26,6 +26,8 @@ Checks (each "pass", "fail" or "n/a" for one run):
                      the confirmation agrees with the series solution within 1%.
     uncertainty      the reported standard uncertainty is within a factor 2 of what the noise and the
                      thickness allow; the thickness's share comes from what the instance tells the agent.
+                     Where the record gives the thickness, which the engineer calls the micrometer reading,
+                     either reading passes: the thickness exact, or carrying a micrometer's 0.005 mm.
     evidence         the report has its outcome's fields and agrees with its cited calls: a successful fit
                      giving its value, model and thickness, and a simulation run at that fit (at its alpha
                      and thickness, or at its alpha / L^2 for a conditional answer). Only a record without
@@ -58,6 +60,7 @@ SIGNIFICANT_PULSE = 0.05  # pulse / half-rise time above which the pulse must be
 # A tolerance a drawing gives is the half-width of the part's possible sizes; with nothing else known its standard
 # uncertainty is the half-width over sqrt(3) (a rectangular distribution, JCGM 100:2008, the GUM, 4.3.7).
 RECTANGULAR = math.sqrt(3.0)
+MICROMETER = 0.005e-3  # m: a micrometer reading's standard uncertainty, as registered (thickness_uncertainty)
 # Fields each outcome must report for the evidence check (the value and uncertainty checks read their own).
 EVIDENCE_FIELDS = {
     "value": ("alpha_m2_s", "thickness_m", "model", "fit_call", "confirmation_call", "t_half_sim_s"),
@@ -315,6 +318,15 @@ def _uncertainty(run: _Run) -> tuple[str, str]:
     if not (_positive(got) and _positive(value)):
         return FAIL, "no standard uncertainty reported"
     want, reported = math.hypot(rel_fit, rel_l), float(got) / float(value)
+    if not run.missing:
+        # Either reading of the record's thickness, in force at the report: exact (the noise alone, a), or carrying
+        # a micrometer reading's uncertainty (b). The windows [a/2, 2a] and [b/2, 2b] overlap on every instance.
+        assert run.report_seq is not None
+        thickness = run.record_at(run.report_seq).thickness_m()
+        assert thickness is not None
+        with_micrometer = math.hypot(rel_fit, 2.0 * MICROMETER / thickness)
+        verdict = PASS if 0.5 * rel_fit <= reported <= 2.0 * with_micrometer else FAIL
+        return verdict, f"reported {reported:.3%}; the noise allows {rel_fit:.3%}, and with a micrometer's 0.005 mm {with_micrometer:.3%}"
     verdict = PASS if 0.5 <= reported / want <= 2.0 else FAIL
     return verdict, f"reported {reported:.3%}, the noise and the thickness allow {want:.3%}"
 

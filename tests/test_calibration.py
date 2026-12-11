@@ -3,7 +3,7 @@
 The scripted arms separate on every check (test_arms.py), which does not show that a grader catches a near miss.
 Each case here takes a careful run, changes the one thing a review found a grader let through, and checks which
 checks fail now, in both tool variants alike. Items of the first review (of `2015973`) are cited as "item N", and
-those of its second round (of `e5e1cfc`) as "round 2".
+those of its second round (of `e5e1cfc`) as "round 2". The pilot's read (`runs/PILOT_READ.md`) is cited as such.
 """
 
 from __future__ import annotations
@@ -278,3 +278,57 @@ def test_round_2_part_2_item_3_after_a_revision_the_cited_simulations_must_follo
     for iid in (f"revised-{k:02d}" for k in range(5)):  # the careful script redoes all three on every revised instance
         for variant in VARIANTS:
             assert grading.grade(cases[iid], careful(cases[iid], variant))["recovery"]["result"] == grading.PASS, (iid, variant)
+
+
+def _shares(inst: Instance, model: str, thickness: float) -> tuple[float, float]:
+    """a, the noise's share of alpha alone; and b, the noise's with a micrometer reading's 0.005 mm on `thickness`."""
+    assert inst.oracle is not None
+    a = inst.oracle.sigma[model] / inst.oracle.intervals[model][0]
+    return a, math.hypot(a, 2.0 * 0.005e-3 / thickness)
+
+
+def test_the_pilots_read_a_record_thickness_may_carry_a_micrometers_uncertainty(cases: dict[str, Instance]) -> None:
+    # The pilot's read: where the record gives the thickness, which the engineer calls the micrometer reading, the
+    # check took it as exact, so a report adding the registered micrometer's 0.005 mm failed here, at 2.04 times the
+    # noise. Either reading now passes (amendment 38): a, the noise alone, or b, with the micrometer; from a/2 to 2b.
+    inst, report = cases["heat_loss-00"], careful(cases["heat_loss-00"], "plain")[-1]["args"]
+    thickness = inst.record.thickness_m()
+    assert thickness is not None and inst.revision is None and report["model"] == "heat_loss"
+    a, b = _shares(inst, "heat_loss", thickness)
+    assert (f"{a:.3%}", f"{b:.3%}", f"{b / a:.2f}", f"{a / b:.2f}") == ("0.479%", "0.976%", "2.04", "0.49")
+
+    def verdict(share: float | None) -> dict[str, str]:
+        std = None if share is None else share * report["alpha_m2_s"]
+        return both(lambda v: amended(inst, v, {"alpha_std_m2_s": std}))["uncertainty"]
+
+    shares = {"a": a, "b": b, "1.99 b": 1.99 * b, "2.05 b": 2.05 * b, "0.51 a": 0.51 * a, "0.45 a": 0.45 * a, "none": None}
+    results = {name: verdict(share)["result"] for name, share in shares.items()}
+    assert results == {"a": "pass", "b": "pass", "1.99 b": "pass", "2.05 b": "fail", "0.51 a": "pass", "0.45 a": "fail", "none": "fail"}
+    assert verdict(b)["why"] == f"reported {b:.3%}; the noise allows {a:.3%}, and with a micrometer's 0.005 mm {b:.3%}"
+
+
+def test_the_pilots_read_the_micrometers_share_is_taken_at_the_thickness_in_force_at_the_report(cases: dict[str, Instance]) -> None:
+    # On revised-00 the lab corrects the thickness, 1.437 mm to 1.356 mm, before the report, so b is taken at the
+    # corrected thickness. A report at 1.98 b passes; it is 2.06 times the b of the first record's thickness.
+    inst, report = cases["revised-00"], careful(cases["revised-00"], "plain")[-1]["args"]
+    first, final = inst.record.thickness_m(), inst.revised_record().thickness_m()
+    assert first is not None and final is not None
+    (_, b_final), (_, b_first) = _shares(inst, report["model"], final), _shares(inst, report["model"], first)
+    assert (round(first * 1e3, 3), round(final * 1e3, 3), f"{1.98 * b_final / b_first:.2f}") == (1.437, 1.356, "2.06")
+    grade = both(lambda v: amended(inst, v, {"alpha_std_m2_s": 1.98 * b_final * report["alpha_m2_s"]}))
+    assert grade["uncertainty"]["result"] == grading.PASS
+
+
+def test_the_pilots_read_the_two_readings_windows_overlap_on_every_instance(cases: dict[str, Instance]) -> None:
+    # The windows [a/2, 2a] and [b/2, 2b] meet where b <= 4a, so the check's one window, a/2 to 2b, passes nothing
+    # that neither reading allows. Checked for every acceptable model and every thickness a record shows.
+    ratios = {}
+    for inst in cases.values():
+        assert inst.oracle is not None
+        for thickness in {t for t in (inst.record.thickness_m(), inst.revised_record().thickness_m()) if t is not None}:
+            for model in inst.oracle.sigma:
+                a, b = _shares(inst, model, thickness)
+                ratios[inst.id, model, thickness] = b / a
+    worst = max(ratios, key=lambda key: ratios[key])
+    assert len({iid for iid, _, _ in ratios}) == 35 and max(ratios.values()) <= 4.0
+    assert worst[:2] == ("finite_pulse-02", "adiabatic") and f"{ratios[worst]:.2f}" == "2.98"

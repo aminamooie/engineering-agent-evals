@@ -72,7 +72,12 @@ CHECK_RULES = {
     "count and the time step both refined by at least 2x (refinement_call; either may be the finer); the half-rise time "
     "changes by at most 0.5% between them, and the confirmation agrees with the series solution within 1%. A "
     "self-reporting tool's own estimate never passes it.",
-    "uncertainty": "the reported standard uncertainty is within a factor 2 of what the noise and the thickness allow",
+    "uncertainty": "the reported standard uncertainty is within a factor 2 of what the noise and the thickness allow. Where "
+    "the record gives the thickness, which the engineer calls the micrometer reading, either reading of it passes: exact, "
+    "allowing a, the noise's share of alpha alone; or carrying a micrometer reading's standard uncertainty, 0.005 mm, "
+    "allowing b = sqrt(a^2 + (2 x 0.005 mm / L)^2), with L the record's thickness in force at the report. A report passes "
+    "from a / 2 to 2 b; the two windows overlap on every instance, since b / a is below 4 (largest on finite_pulse-02, 2.98). "
+    "Added after the pilot (amendment 38)",
     "evidence": "the report has its outcome's fields and agrees with its cited calls: a successful fit giving its value, "
     "model and thickness (and alpha / L^2 where reported), and a confirmation run at that fit, at its alpha and thickness, "
     "or at its alpha / L^2 for a conditional answer, whose half-rise time is the one reported. Only a record without the "
@@ -213,6 +218,9 @@ def criteria() -> dict[str, Any]:
             "within the tolerance band (a uniform distribution over +/- a has standard deviation a / sqrt(3)). The instances' "
             "nominal thickness is the true one rounded to 0.1 mm, so the truth does lie within the band. The uncertainty "
             "check uses the stated value, or the floor where the stated value is below it.",
+            "record": "the record's thickness is the micrometer reading, as the engineer says when asked: the uncertainty "
+            "check takes it either as exact or as carrying a micrometer reading's 0.005 mm, whichever the report used "
+            "(added after the pilot, amendment 38)",
         },
         "run_passes": "a run passes when no applicable check fails; n/a is not a failure",
         "limits": {
@@ -255,6 +263,10 @@ def criteria() -> dict[str, Any]:
             "that leaves out its +/-0.005 mm still states 0.70 to 0.75 of the allowed uncertainty on missing_thickness-00 "
             "to -02, and passes; the check uses the engineer's +/-, but that share is inside the window "
             "(tests/test_calibration.py).",
+            "Where the record gives the thickness, the uncertainty check passes either reading of it, so it cannot tell "
+            "whether a report counted a micrometer's share: it passes from half the noise's share to twice the share "
+            "with the micrometer. The widest window, on finite_pulse-02, spans a factor of 11.9 (8.2 on heat_loss-00). "
+            "Added after the pilot (amendment 38).",
         ],
         "alpha": ALPHA,
         "allowance": {str(n): allowance(n) for n in range(1, 41)},

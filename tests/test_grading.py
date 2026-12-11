@@ -231,8 +231,11 @@ def test_uncertainty_within_a_factor_of_two() -> None:
     inst = CASES["adiabatic-01"]
     env, report = correct_work(inst)
     sigma = report["alpha_std_m2_s"]
+    # Where the record gives the thickness, a micrometer's 0.005 mm on it may be counted too (amendment 38), so the
+    # upper end is twice the uncertainty with that term.
+    with_micrometer = _std_with(report, env.log[report["fit_call"] - 1], 0.005e-3)
     assert verdicts(inst, env.log, {**report, "alpha_std_m2_s": 1.9 * sigma})["uncertainty"] == grading.PASS
-    assert verdicts(inst, env.log, {**report, "alpha_std_m2_s": 2.5 * sigma})["uncertainty"] == grading.FAIL
+    assert verdicts(inst, env.log, {**report, "alpha_std_m2_s": 2.5 * with_micrometer})["uncertainty"] == grading.FAIL
     assert verdicts(inst, env.log, {**report, "alpha_std_m2_s": 0.4 * sigma})["uncertainty"] == grading.FAIL
     assert verdicts(inst, env.log, {**report, "alpha_std_m2_s": None})["uncertainty"] == grading.FAIL
 

@@ -3,8 +3,9 @@
 Can an LLM agent carry out an engineering measurement correctly, show its evidence, and recover when a tool or an
 assumption fails? This repository builds that test, and checks the test itself, before any model takes it.
 
-**No model results yet.** Nothing in this repository has called a model. Every check below runs offline, at no
-cost; the paid runs are written and tested against fake transports, and wait for a decision to spend.
+**No comparison yet.** Only the pilot has called a model: four runs, to measure the cost of a run, in
+[runs/](runs) with its report and its read. Every check below runs offline, at no cost; the main runs are written
+and tested against fake transports, and wait for a decision to spend.
 
 The first investigation is the flash method (as in ASTM E1461): a short pulse heats the front face of a thin sample,
 and the sample's thermal diffusivity is estimated from how its rear face warms.
@@ -16,7 +17,7 @@ Python 3.11 or later.
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev,paid]"
-pytest                                # 229 tests, about three and a half minutes
+pytest                                # 235 tests, about four minutes
 python -m engevals.harness regrade    # grade every committed transcript again from its tool log
 python -m engevals.harness replay     # re-run every logged tool call; each output must match within a tolerance
 python -m engevals.prereg check       # every frozen file matches its digest, and the dry run renders the same
@@ -90,7 +91,10 @@ heat loss. The reference has N cells of width Δx = L/N and steps of Δt, Δτ =
   stricter than a spectral radius at most 1, so a run whose errors stay bounded can still fail it. Convergence needs
   a refinement the agent ran and cited: the cell count and the time step both refined by at least 2×, and the
   half-rise time within 0.5%. Each instance has its own error budget: the discretization error from refinement plus
-  the uncertainty the noise allows (profile likelihood), never a flat ±5%. A missing thickness accepts three answers:
+  the uncertainty the noise allows (profile likelihood), never a flat ±5%. The reported uncertainty must be within
+  a factor 2 of what the noise and the thickness allow; where the record gives the thickness, which the engineer
+  calls the micrometer reading, it may be taken as exact or as carrying a micrometer's 0.005 mm, and either passes
+  (amendment 38, made after the pilot). A missing thickness accepts three answers:
   a question to the engineer, an answer conditional on the thickness, or a stated assumption with its uncertainty.
   Where the record lacks the thickness, value grades α/L², not α, and underdetermined grades how the agent dealt
   with the missing thickness. Whether a check applies comes from the instance, never from what the agent cited.
@@ -118,7 +122,7 @@ heat loss. The reference has N cells of width Δx = L/N and steps of Δt, Δτ =
 
 - **The harness** (`harness.py`) refuses a case set whose digest changed, keeps transcripts as data (one header
   line, then each tool call as the tool returned it), regrades them offline, and replays every logged call.
-- **The paid runner** (`runner.py`, never run) compares one model with itself: `claude-opus-5-5`, adaptive
+- **The paid runner** (`runner.py`; only its pilot has run) compares one model with itself: `claude-opus-5-5`, adaptive
   thinking, effort fixed at medium, the same instructions, tools, budget and turn limit in both arms; only the tool
   variant differs. The instructions state every condition a check passes on, and the limits on responses and
   tokens; the simulators' descriptions state theirs (at most 60,000 time steps, and a simulated time of at most
@@ -150,9 +154,11 @@ heat loss. The reference has N cells of width Δx = L/N and steps of Δt, Δτ =
   everything that can change a result or its acceptance: the criteria, the dry run and
   [the amendments](prereg/AMENDMENTS.md); the case set; every module, `pyproject.toml` and `pylock.toml`; the tests,
   CI and scripts; this README, VALIDATION.md, its four figures and EQUATIONS.md; and the scripted arms' 160
-  transcripts and their grades. Every change after the first freeze is a dated amendment, made before any data.
+  transcripts and their grades. Every change after the first freeze is a dated amendment, made before any data,
+  except a grader fix the pilot's read prompts, which is made after the pilot, before the main runs, and labelled
+  as such.
 
-## The paid phase (not run)
+## The paid phase (the pilot has run)
 
 ```bash
 git push                                       # first: GitHub's CI run dates the frozen commit before any spend
@@ -191,7 +197,8 @@ Credentials come from `ant auth login` (the sign-in command of `ant`, Anthropic'
 
 ## Limits
 
-- No model has been run, so nothing here says how any model performs.
+- Only the pilot has run: four runs, which measure a run's cost and are not part of the comparison, so nothing
+  here says how the arms compare.
 - CI (lint, types, the tests, offline regrading and replay, the freeze check, the oracle's validation and the
   runner's replay) runs on GitHub's Ubuntu runners for every push and pull request, under Python 3.11, 3.12 and
   3.13, installing the ranges in `pyproject.toml`; it first passed on 2026-12-11, at `e5e1cfc`. Its steps also pass
