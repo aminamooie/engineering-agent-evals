@@ -42,9 +42,9 @@ Tool-provided, in runs: what the self-reporting tools added, the tools' act and 
 
 | run | ending | turns | requests | cost $ | passes |
 |---|---|---:|---:|---:|---|
-| pilot/plain/heat_loss-00-r0 | reported | 5 | 5 | 0.1135 | yes |
-| pilot/plain/unit_trap-00-r0 | reported | 7 | 7 | 0.1293 | yes |
-| pilot/self_reporting/heat_loss-00-r0 | reported | 6 | 6 | 0.1027 | yes |
-| pilot/self_reporting/unit_trap-00-r0 | reported | 5 | 5 | 0.1032 | yes |
+| pilot/plain/heat_loss-00-r0 | reported | 5 | 5 | 0.1031 | yes |
+| pilot/plain/unit_trap-00-r0 | reported | 7 | 7 | 0.1176 | yes |
+| pilot/self_reporting/heat_loss-00-r0 | reported | 6 | 6 | 0.0933 | yes |
+| pilot/self_reporting/unit_trap-00-r0 | reported | 5 | 5 | 0.0938 | yes |
 
 Unfinished attempts, each with its cause: none.
