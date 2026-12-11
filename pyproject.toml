@@ -24,6 +24,7 @@ where = ["src"]
 line-length = 140
 target-version = "py311"
 src = ["src"]
+extend-exclude = ["reviews"]  # the reviewers' probes, committed as they wrote them
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]

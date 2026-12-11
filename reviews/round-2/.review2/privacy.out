@@ -1,0 +1,13 @@
+history personal_path hits []
+history off_scope hits []
+history likely_secret hits []
+history email hits []
+working_tree personal_path hits []
+working_tree off_scope hits []
+working_tree likely_secret hits []
+working_tree email hits []
+commits_scanned= 20 history_lines= 37551 tracked_files= 202
+png_metadata validation/convergence.png [('tEXt', 'Software\x00Matplotlib version3.11.2, https://matplotlib.org/')]
+png_metadata validation/monotonicity.png [('tEXt', 'Software\x00Matplotlib version3.11.2, https://matplotlib.org/')]
+png_metadata validation/overshoot.png [('tEXt', 'Software\x00Matplotlib version3.11.2, https://matplotlib.org/')]
+png_metadata validation/rear_face.png [('tEXt', 'Software\x00Matplotlib version3.11.2, https://matplotlib.org/')]

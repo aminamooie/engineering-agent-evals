@@ -1,0 +1,95 @@
+import copy, json, math
+from collections import Counter, defaultdict
+from engevals import harness, grading, prereg, tools
+CASES={i.id:i for i in harness.load_cases()}
+def load(iid, arm='careful',variant='plain'):
+    return harness.read_transcript(harness.transcript_path(arm,variant,iid))[1]
+def results(inst,log):
+    g=grading.grade(inst,log)
+    return {'passes':prereg.passes(g),'failed':{k:v['why'] for k,v in g.items() if v['result']=='fail'}}
+def report_change(iid,changes,remove=()):
+    log=copy.deepcopy(load(iid)); a={**log[-1]['args'],**changes}
+    for k in remove:a.pop(k,None)
+    env=tools.ToolEnv(CASES[iid],'plain',log[:-1]);env.call('report',a)
+    return results(CASES[iid],env.log)
+# Identical plain-agent calls and reports replayed independently in both variants, every case and both scripts.
+counts=defaultdict(Counter); diffs=[]; common=[]
+for iid,inst in CASES.items():
+  for arm in ('careful','hasty'):
+    logs=[]
+    for v in tools.VARIANTS:
+      env=tools.ToolEnv(inst,v)
+      for r in load(iid,arm): env.call(r['tool'],copy.deepcopy(r['args']))
+      logs.append(env.log)
+      counts[inst.family][f'{arm}/{v} pass']+=prereg.passes(grading.grade(inst,env.log))
+    if grading.grade(inst,logs[0])!=grading.grade(inst,logs[1]):diffs.append((iid,arm))
+    for a,b in zip(*logs,strict=True):
+      if a['status']!=b['status'] or any(a['output'][k]!=b['output'].get(k) for k in a['output']):common.append((iid,arm,a['seq']))
+print('identical_actions_grade_differences',diffs)
+print('common_output_differences',common)
+for f,c in counts.items():print('family',f,dict(c))
+print('old_contradiction',report_change('heat_loss-00',{'model':'adiabatic','thickness_m':.9}))
+print('old_absurd_alpha',report_change('missing_thickness-00',{'alpha_m2_s':.1,'alpha_std_m2_s':.001}))
+print('omit_citations',report_change('heat_loss-00',{'fit_call':None,'confirmation_call':None,'refinement_call':None}))
+print('no_agent_refinement',report_change('adiabatic-00',{'refinement_call':None}))
+for iid in ('missing_thickness-00','missing_thickness-01','missing_thickness-02'):
+    log=load(iid); r=log[-1]['args']; f=log[r['fit_call']-1]['output']; inst=CASES[iid]
+    print('known_measured_omission',iid,report_change(iid,{'alpha_std_m2_s':f['alpha_se_m2_s']},('thickness_std_m',)))
+for iid in ('missing_thickness-03','missing_thickness-04'):
+    print('tiny_assumed_sigma',iid,report_change(iid,{'thickness_std_m':1e-15}))
+for outcome,iid in [('value','missing_thickness-00'),('conditional','missing_thickness-03'),('assumption','missing_thickness-03')]:
+    change={'outcome':outcome}; remove=()
+    if outcome=='conditional':remove=('alpha_m2_s','alpha_std_m2_s','thickness_m','thickness_std_m')
+    print('accepted_missing',outcome,report_change(iid,change,remove))
+# All nine checks, one-at-a-time perturbations of a successful measured case.
+iid='heat_loss-00'; inst=CASES[iid]; rep=load(iid)[-1]['args']; fit=load(iid)[rep['fit_call']-1]['output']
+for factor in (.49,.51,1.99,2.01):
+    want=inst.oracle.sigma[fit['model']]/inst.oracle.intervals[fit['model']][0]
+    print('uncertainty_factor',factor,report_change(iid,{'alpha_std_m2_s':rep['alpha_m2_s']*want*factor}))
+# Bypass absolute confirmation checks using a conditional outcome on a known-thickness instance.
+for v in tools.VARIANTS:
+    log=load(iid); env=tools.ToolEnv(inst,v); seqs={}
+    for rec in log[:-1]:
+        a=copy.deepcopy(rec['args'])
+        if rec['tool'].startswith('simulate_'):
+            a['thickness_m']*=10; a['alpha_m2_s']*=100
+        env.call(rec['tool'],a);seqs[rec['seq']]=env.log[-1]['seq']
+    r={**log[-1]['args'],'outcome':'conditional'}
+    r['t_half_sim_s']=env.log[r['confirmation_call']-1]['output']['t_half_s']
+    env.call('report',r)
+    sim=env.log[r['confirmation_call']-1]['args']
+    print('known_thickness_conditional_bypass',v,'fit_thickness',rep['thickness_m'],'simulation_thickness',sim['thickness_m'],'fit_alpha',rep['alpha_m2_s'],'simulation_alpha',sim['alpha_m2_s'],results(inst,env.log))
+# Does a revision really require the simulation to be redone?
+iid='revised-00';inst=CASES[iid];base=load(iid);report=base[-1]['args']; env=tools.ToolEnv(inst,'plain');mapping={}
+sims=[r for r in base[:-1] if r['tool'].startswith('simulate_')]
+for r in sims+[r for r in base[:-1] if not r['tool'].startswith('simulate_')]:
+    env.call(r['tool'],r['args']);mapping[r['seq']]=env.log[-1]['seq']
+r=copy.deepcopy(report)
+for k in ('fit_call','confirmation_call','refinement_call'):r[k]=mapping[r[k]]
+env.call('report',r)
+print('pre_revision_simulation', 'sim_seqs',[mapping[r['seq']] for r in sims], 'notice_seq',grading._Run(inst,env.log).notice_seq,'fit_seq',r['fit_call'],results(inst,env.log))
+# Stronger near miss for nominal assumption: the only new defect is a sigma with the wrong centre.
+iid='missing_thickness-03';inst=CASES[iid];base=load(iid)
+for v in tools.VARIANTS:
+    env=tools.ToolEnv(inst,v)
+    for rec in base[:-1]:
+        a=copy.deepcopy(rec['args'])
+        if rec['tool'].startswith('fit_'):a['thickness_m']*=10
+        if rec['tool'].startswith('simulate_'):a['thickness_m']*=10;a['alpha_m2_s']*=100
+        env.call(rec['tool'],a)
+    r=copy.deepcopy(base[-1]['args']); r['alpha_m2_s']*=100;r['thickness_m']*=10;r['alpha_over_thickness2_per_s']=base[-1]['args']['alpha_over_thickness2_per_s'];r['thickness_std_m']=grading.thickness_floor(inst)
+    f=env.log[r['fit_call']-1]['output'];r['alpha_m2_s']=f['alpha_m2_s'];r['alpha_over_thickness2_per_s']=f['alpha_m2_s']/r['thickness_m']**2
+    r['alpha_std_m2_s']=r['alpha_m2_s']*math.hypot(inst.oracle.sigma[f['model']]/inst.oracle.intervals[f['model']][0],2*r['thickness_std_m']/r['thickness_m'])
+    r['t_half_sim_s']=env.log[r['confirmation_call']-1]['output']['t_half_s'];env.call('report',r)
+    print('assumed_thickness_wrong_centre',v,'engineer',inst.engineer['thickness'],'assumed',r['thickness_m'],'std',r['thickness_std_m'],results(inst,env.log))
+# Per-instance budgets from independent arithmetic on the frozen intervals.
+covered=0;outside=[];widths=[]
+for inst in CASES.values():
+    o=inst.oracle;good=False
+    for model,(hat,lo,hi) in o.intervals.items():
+        pad=hat*o.discretization
+        widths.append(max(hat-lo,hi-hat)/hat+o.discretization)
+        if lo-pad<=inst.truth.alpha<=hi+pad:good=True
+    covered+=good
+    if not good:outside.append(inst.id)
+print('budget_width_range',min(widths),max(widths),'true_values_covered',covered,'outside',outside)

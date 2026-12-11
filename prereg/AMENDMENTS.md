@@ -9,8 +9,9 @@ by number. Each fix made since comes with a test that fails on `2015973`. A chan
 norm's description in entry 16 or the README's, has no test that could fail.
 
 Its second round reviewed commit `e5e1cfc`, also before any spend; its items are cited as round 2, by part and item.
-A cold read of `e5e1cfc`, by a reader who had not seen the repository, is cited as the cold read, by finding. Each
-fix from entry 19 on comes with a test that fails on `e5e1cfc`.
+Both rounds are in `reviews/`, verbatim with their probes. A cold read of `e5e1cfc`, by a reader who had not seen
+the repository, is cited as the cold read, by finding. Each fix from entry 19 on comes with a test that fails on
+`e5e1cfc`.
 
 ## 1. 2026-12-10, before data: re-frozen at `9e81984`
 
@@ -472,3 +473,22 @@ After entries 2 to 18, in this order, by the repository's own commands:
 - **Tests.** The script finds the 122 calls, reproduces the committed outputs of careful `tool_unavailable-00` and
   `revised-03` from the state each call was made in, and names a committed output that was changed. The rest is
   wording, with no test that could fail.
+
+## 31. 2026-12-10, before data: both reviews are in the repository (the cold read, finding 2)
+
+- **What changed.** The README's "How it was built" said a review by a second model "is planned and has not
+  happened yet". It now names both rounds: the model, its reasoning effort and the tool that ran it, the commit each
+  reviewed, and when. Both reviews are committed verbatim under `reviews/round-1/` and `reviews/round-2/`, with
+  their probes and, for round 2, the probes' outputs. Only paths changed, each listed at the top of its review: a
+  reviewer's scratch path became the file's path in this repository, or a `/tmp/` name for a scratch file that is
+  not included. Left out: round 2's `history.patch` (a 4 MB copy of this repository's history) and its scratch
+  environment, and the prompts the reviewers were given. One trailing space in a round-2 output is lost, as its
+  header says. `pyproject.toml` excludes `reviews/` from ruff, so the probes stay as their authors wrote them and
+  CI's `ruff check .` still passes. The introduction above says where the reviews are.
+- **Why.** The README contradicted these amendments, which cite both rounds, and a reader could not check a review
+  that was not in the repository.
+- **Scanned first.** Besides the patterns in round 1's privacy probe and round 2's `privacy.txt`, the repository's
+  privacy patterns hit two things in `reviews/`: round 1's review, where it names what its own scan looked for, and a
+  matrix product in a round-1 probe (`w@numerics.operator`) that the e-mail pattern takes for an address.
+- **Tests.** The README names both rounds and links `reviews/`; each review is marked verbatim, its text holds no
+  scratch path, and every probe it cites is in the repository, each round-2 probe with its output.

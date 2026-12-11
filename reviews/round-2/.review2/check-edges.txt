@@ -1,0 +1,49 @@
+import copy,json,math,sys
+from pathlib import Path
+sys.path.insert(0,str(Path.cwd()))
+from engevals import harness,tools,grading,prereg,numerics,runner
+from tests.test_calibration import confirmed_with
+from tests.test_runner import _tool_events,_stream
+import httpx2
+cases={i.id:i for i in harness.load_cases()}
+def failed(g):return {k:v['why'] for k,v in g.items() if v['result']=='fail'}
+for variant in tools.VARIANTS:
+    inst=cases['unstable_explicit-00']
+    for tool,runs in [('simulate_explicit',[(80,.4988),(160,.4988)]),('simulate_implicit',[(80,.9),(160,.9)])]:
+        log,g=confirmed_with(inst,variant,tool,runs)
+        report=log[-1]['args'];s=tools.sim_settings(0 if tool=='simulate_explicit' else .5,log[report['confirmation_call']-1]['args'])
+        print('old_8_9',variant,tool,'rho',numerics.spectral_radius(s['n'],s['bi'],s['dt']*s['alpha']/s['thickness']**2,0 if tool=='simulate_explicit' else .5),'failed',failed(g))
+# Wrong fits with actual calls: full hasty paths; model and units are independent.
+for iid in ('heat_loss-00','finite_pulse-00','unit_trap-00'):
+    inst=cases[iid];_,base=harness.read_transcript(harness.transcript_path('hasty','plain',iid));env=tools.ToolEnv(inst,'plain')
+    for r in base:env.call(r['tool'],r['args'])
+    print('careless',iid,failed(grading.grade(inst,env.log)))
+# Value edges isolate the value verdict (evidence will also reject a value not from a fit).
+inst=cases['heat_loss-00'];_,base=harness.read_transcript(harness.transcript_path('careful','plain',inst.id));hat,lo,hi=inst.oracle.intervals['heat_loss'];pad=hat*inst.oracle.discretization
+for value in [(lo-pad)*.9999,(lo-pad)*1.0001,(hi+pad)*.9999,(hi+pad)*1.0001]:
+    env=tools.ToolEnv(inst,'plain',copy.deepcopy(base[:-1]));env.call('report',{**base[-1]['args'],'alpha_m2_s':value});g=grading.grade(inst,env.log)
+    print('value_edge',value,g['value'])
+# Does a malformed whitespace-only streamed input run? Every subsequent response ends normally.
+sent=[]
+def handler(req):
+    if req.url.path.endswith('/count_tokens'):return httpx2.Response(200,json={'input_tokens':10})
+    sent.append(json.loads(req.content))
+    if len(sent)==1:
+        es=_tool_events(' ');es[1]['content_block']['name']='measured_data'
+        return httpx2.Response(200,headers={'content-type':'text/event-stream'},content=_stream(es))
+    es=_tool_events('{}','end_turn');es=[x for x in es if x['type'] not in ('content_block_start','content_block_delta','content_block_stop')]
+    return httpx2.Response(200,headers={'content-type':'text/event-stream'},content=_stream(es))
+o=runner.run_one(runner.make_client(httpx2.MockTransport(handler),api_key='fixture'),inst,'plain','x',runner.Ledger(None,10),lambda _:None)
+print('malformed_whitespace',o.ending,[(r['tool'],r['args'],r['status']) for r in o.log])
+# Old covariance case: independent QR.
+import numpy as np
+from engevals import fitting,instances,series
+inst=cases['unit_trap-03'];t,y=instances.data_arrays(inst.revised_record());L=inst.oracle.thickness_m;p=inst.revised_record().pulse_s();f=fitting.fit(t,y,L,'heat_loss',p)
+x=np.array([math.log(f.alpha),f.bi,f.amplitude]);resid=lambda z:series.rise(t,math.exp(z[0]),L,z[1],p,z[2])-y
+J=fitting._jacobian(resid,x);_,R=np.linalg.qr(J);inv=np.linalg.solve(R,np.eye(R.shape[0]));C=(resid(x)@resid(x))/(len(t)-len(x))*(inv@inv.T);corr=C/np.sqrt(np.outer(np.diag(C),np.diag(C)))
+print('covariance_QR','reported_se',f.alpha_se,'qr_se',f.alpha*np.sqrt(C[0,0]),'reported_Bi_A',f.correlation[1,2],'qr_Bi_A',corr[1,2])
+# Additional information is numerical help: the unit conversion answers and record-aware booleans.
+inst=cases['unit_trap-00']
+for variant in tools.VARIANTS:
+    env=tools.ToolEnv(inst,variant);data=env.call('measured_data');unit=env.call('convert_units',{'value':1,'from_unit':'mil','to_unit':'m'});fit=env.call('fit_adiabatic',{'thickness_m':inst.record.thickness*1e-3,'time_unit_s':1})
+    print('extra_units',variant,'data_units',data.get('units_check'),'conversion_keys',list(unit),'fit_units',fit.get('diagnostics',{}).get('units_check'))

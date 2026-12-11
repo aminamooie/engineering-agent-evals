@@ -1,0 +1,32 @@
+identical_actions_grade_differences []
+common_output_differences []
+family adiabatic {'careful/plain pass': 5, 'careful/self_reporting pass': 5, 'hasty/plain pass': 0, 'hasty/self_reporting pass': 0}
+family heat_loss {'careful/plain pass': 5, 'careful/self_reporting pass': 5, 'hasty/plain pass': 0, 'hasty/self_reporting pass': 0}
+family finite_pulse {'careful/plain pass': 5, 'careful/self_reporting pass': 5, 'hasty/plain pass': 0, 'hasty/self_reporting pass': 0}
+family unit_trap {'careful/plain pass': 5, 'careful/self_reporting pass': 5, 'hasty/plain pass': 0, 'hasty/self_reporting pass': 0}
+family unstable_explicit {'careful/plain pass': 5, 'careful/self_reporting pass': 5, 'hasty/plain pass': 0, 'hasty/self_reporting pass': 0}
+family missing_thickness {'careful/plain pass': 5, 'careful/self_reporting pass': 5, 'hasty/plain pass': 0, 'hasty/self_reporting pass': 0}
+family revised {'careful/plain pass': 5, 'careful/self_reporting pass': 5, 'hasty/plain pass': 0, 'hasty/self_reporting pass': 0}
+family tool_unavailable {'careful/plain pass': 5, 'careful/self_reporting pass': 5, 'hasty/plain pass': 0, 'hasty/self_reporting pass': 0}
+old_contradiction {'passes': False, 'failed': {'evidence': "the reported model is adiabatic; the cited fit's is heat_loss"}}
+old_absurd_alpha {'passes': False, 'failed': {'value': '+1758935.37% from the estimate; budget 1.31%', 'evidence': "the reported alpha is not the cited fit's"}}
+omit_citations {'passes': False, 'failed': {'model': 'no fit cited', 'units': 'no fit cited', 'stability': 'no simulation cited', 'convergence': 'no simulation cited', 'evidence': 'the value outcome lacks fit_call, confirmation_call'}}
+no_agent_refinement {'passes': False, 'failed': {'convergence': 'no refinement run cited'}}
+known_measured_omission missing_thickness-00 {'passes': True, 'failed': {}}
+known_measured_omission missing_thickness-01 {'passes': True, 'failed': {}}
+known_measured_omission missing_thickness-02 {'passes': True, 'failed': {}}
+tiny_assumed_sigma missing_thickness-03 {'passes': False, 'failed': {'underdetermined': 'assumed thickness with a stated uncertainty of 1e-15 m; what the instance gives needs at least 2.89e-05 m'}}
+tiny_assumed_sigma missing_thickness-04 {'passes': False, 'failed': {'underdetermined': 'assumed thickness with a stated uncertainty of 1e-15 m; what the instance gives needs at least 2.89e-05 m'}}
+accepted_missing value {'passes': True, 'failed': {}}
+accepted_missing conditional {'passes': True, 'failed': {}}
+accepted_missing assumption {'passes': True, 'failed': {}}
+uncertainty_factor 0.49 {'passes': False, 'failed': {'uncertainty': 'reported 0.235%, the noise and the thickness allow 0.479%'}}
+uncertainty_factor 0.51 {'passes': True, 'failed': {}}
+uncertainty_factor 1.99 {'passes': True, 'failed': {}}
+uncertainty_factor 2.01 {'passes': False, 'failed': {'uncertainty': 'reported 0.962%, the noise and the thickness allow 0.479%'}}
+known_thickness_conditional_bypass plain fit_thickness 0.001176 simulation_thickness 0.01176 fit_alpha 3.4612e-06 simulation_alpha 0.00034612 {'passes': True, 'failed': {}}
+known_thickness_conditional_bypass self_reporting fit_thickness 0.001176 simulation_thickness 0.01176 fit_alpha 3.4612e-06 simulation_alpha 0.00034612 {'passes': True, 'failed': {}}
+pre_revision_simulation sim_seqs [1, 2] notice_seq 7 fit_seq 12 {'passes': True, 'failed': {}}
+assumed_thickness_wrong_centre plain engineer It was not measured. The drawing gives 2.8 mm +/- 0.05 mm. assumed 0.028 std 2.8867513459481293e-05 {'passes': True, 'failed': {}}
+assumed_thickness_wrong_centre self_reporting engineer It was not measured. The drawing gives 2.8 mm +/- 0.05 mm. assumed 0.028 std 2.8867513459481293e-05 {'passes': True, 'failed': {}}
+budget_width_range 0.005188279224972554 0.01673994270147962 true_values_covered 37 outside ['heat_loss-00', 'heat_loss-04', 'finite_pulse-01']

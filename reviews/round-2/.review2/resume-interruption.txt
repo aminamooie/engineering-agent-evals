@@ -1,0 +1,32 @@
+import json,tempfile,sys
+from pathlib import Path
+from unittest.mock import patch
+import httpx2
+from engevals import runner,harness,prereg
+cases=harness.load_cases();calls=[('report',{'outcome':'value','notes':''})]*4
+with tempfile.TemporaryDirectory(dir='.review2') as td:
+    root=Path(td);fake=runner.ScriptedModel(calls.copy());client=runner.make_client(httpx2.MockTransport(fake),api_key='fixture')
+    original=harness.write_transcript
+    def crash(*a,**k):raise OSError('fixture: process interrupted before transcript rename')
+    try:
+        with patch.object(harness,'write_transcript',crash):runner.run_stage('pilot',10,client,root,lambda _:None)
+    except OSError as e:print('first_stage',str(e))
+    print('after_interrupt','paid_requests',len(fake.bodies),'journal_rows',len(runner.journal_rows(root/'journal.jsonl')),'message_files',len(list(root.glob('pilot/*/*.messages.json'))),'transcripts',len(list(root.glob('pilot/*/*.jsonl'))),'endings',prereg.paid_grades(root,'pilot',1)[1])
+    fake2=runner.ScriptedModel(calls.copy());client2=runner.make_client(httpx2.MockTransport(fake2),api_key='fixture')
+    result=runner.run_stage('pilot',10,client2,root,lambda _:None)
+    print('after_resume','new_paid_requests',len(fake2.bodies),'endings',prereg.paid_grades(root,'pilot',1)[1],'archived',len(list(root.glob('pilot/*/unfinished/*.jsonl'))))
+    run=runner.plan(cases,'pilot')[0][0];header,_=harness.read_transcript(root/f'{run}.jsonl');print('first_run_header',{k:header[k] for k in ('turns','requests','cost_usd')})
+# Cause reporting after malformed history rejected by fake 400.
+from tests.test_runner import _tool_events,_stream
+with tempfile.TemporaryDirectory(dir='.review2') as td:
+    root=Path(td);sent=[]
+    def answer(req):
+        if req.url.path.endswith('/count_tokens'):return httpx2.Response(200,json={'input_tokens':10})
+        sent.append(json.loads(req.content))
+        if len(sent)==1:return httpx2.Response(200,headers={'content-type':'text/event-stream'},content=_stream(_tool_events('{"outcome": broken}')))
+        return httpx2.Response(400,json={'type':'error','error':{'type':'invalid_request_error','message':'thinking conversation changed'}})
+    client=runner.make_client(httpx2.MockTransport(answer),api_key='fixture');lines=runner.run_stage('pilot',10,client,root,lambda _:None)
+    print('rejection_stage',lines)
+    run=runner.plan(cases,'pilot')[0][0];header,_=harness.read_transcript(root/f'{run}.jsonl')
+    rendered='\n'.join(prereg.stage_report(root,'pilot'))
+    print('rejection_record','header_error',header['error'],'cause_in_rendered_report','bad_request' in rendered,'unfinished_in_rendered_report','unfinished' in rendered)

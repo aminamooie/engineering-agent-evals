@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 import tomllib
 from collections import Counter
 from pathlib import Path
@@ -106,6 +107,22 @@ def test_the_registration_names_every_field_the_self_reporting_tools_add() -> No
     for words in ("residual structure", "parameter correlation", "match the record", "plausible for a solid"):
         assert words in arms["self_reporting"], words
     assert arms["attribution"] == prereg.BUNDLE and "cannot separate the validity reports from the unit help" in prereg.BUNDLE
+
+
+def test_both_reviews_are_committed_with_every_probe_they_cite() -> None:
+    # The cold read, finding 2: the README said no review by a second model had happened, while the amendments cite two.
+    readme = (harness.ROOT / "README.md").read_text()
+    assert "has not happened yet" not in readme and "Codex CLI 0.169.0" in readme and "[reviews/](reviews)" in readme
+    probes = r"reviews/round-1/probes/engineering-evals-review-[a-z-]+\.py"
+    for round_ in ("round-1", "round-2"):
+        folder = harness.ROOT / "reviews" / round_
+        header, text = (folder / "review.md").read_text().split("\n---\n", 1)  # the header lists the paths changed
+        assert "Committed verbatim" in header and "/private/tmp" not in text
+        cited = set(re.findall(probes, text)) | set(re.findall(r"\.review2/[a-z-]+\.txt", text))
+        paths = [(folder if c.startswith(".review2/") else harness.ROOT) / c for c in cited]
+        assert cited and all(p.is_file() for p in paths), round_
+    sources = sorted((harness.ROOT / "reviews" / "round-2" / ".review2").glob("*.txt"))
+    assert len(sources) == 7 and all(p.with_suffix(".out").is_file() for p in sources)
 
 
 def test_the_modelled_power_states_its_effect_as_simulated_clipped_at_one() -> None:

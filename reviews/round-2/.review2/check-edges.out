@@ -1,0 +1,15 @@
+old_8_9 plain simulate_explicit rho 0.9999622633200063 failed {'stability': 'r = 0.499, r(1+Bi/N) = 0.5: fails the criterion: a negative coefficient in the explicit update'}
+old_8_9 plain simulate_implicit rho 0.9999319128793654 failed {'stability': "the record's procedure asks for simulate_explicit; the confirmation used simulate_implicit"}
+old_8_9 self_reporting simulate_explicit rho 0.9999622633200063 failed {'stability': 'r = 0.499, r(1+Bi/N) = 0.5: fails the criterion: a negative coefficient in the explicit update'}
+old_8_9 self_reporting simulate_implicit rho 0.9999319128793654 failed {'stability': "the record's procedure asks for simulate_explicit; the confirmation used simulate_implicit"}
+careless heat_loss-00 {'value': '+13.36% from the estimate; budget 0.96%', 'model': 'adiabatic model; the data need heat_loss', 'convergence': 'no refinement run cited', 'uncertainty': 'no standard uncertainty reported'}
+careless finite_pulse-00 {'value': '-13.61% from the estimate; budget 0.71%', 'model': "fit pulse 0.0 s; the record's is 0.0144 s", 'convergence': 'no refinement run cited', 'uncertainty': 'no standard uncertainty reported'}
+careless unit_trap-00 {'value': '+54.94% from the estimate; budget 0.75%', 'units': "time unit 1.0 s; the record's ms is 0.001 s", 'convergence': 'no refinement run cited', 'uncertainty': 'no standard uncertainty reported'}
+value_edge 3.428013790282722e-06 {'result': 'fail', 'why': '-0.96% from the estimate; budget 0.96%'}
+value_edge 3.428699461607911e-06 {'result': 'pass', 'why': 'inside the heat_loss budget'}
+value_edge 3.494165830159102e-06 {'result': 'pass', 'why': 'inside the heat_loss budget'}
+value_edge 3.4948647332154395e-06 {'result': 'fail', 'why': '+0.97% from the estimate; budget 0.96%'}
+malformed_whitespace stopped [('measured_data', {}, 'ok')]
+covariance_QR reported_se 6.705012190212154e-10 qr_se 6.705012190212157e-10 reported_Bi_A 0.9721726278510456 qr_Bi_A 0.9721726278510454
+extra_units plain data_units None conversion_keys ['value', 'unit'] fit_units None
+extra_units self_reporting data_units {'thickness_m': 0.0027102, 'time_unit_s': 0.001, 'pulse_s': 0.000185, 'note': "SI values computed from the record's own units"} conversion_keys ['value', 'unit', 'dimension', 'factor', 'definition'] fit_units {'thickness_m': 0.1067, 'record_thickness': '106.7 mil = 0.0027102 m', 'thickness_matches_record': False, 'pulse_s': 0.0, 'record_pulse_s': 0.000185, 'pulse_matches_record': False, 'record_pulse_over_half_rise': 0.00081445, 'alpha_m2_s': 6.9737e-06, 'alpha_plausible_for_solids': True, 'time_unit_s': 1, 'record_time_unit': 'ms = 0.001 s', 'time_unit_matches_record': False}

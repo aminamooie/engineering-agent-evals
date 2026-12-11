@@ -1,0 +1,43 @@
+import json,sys,tempfile,math
+from pathlib import Path
+sys.path.insert(0,str(Path.cwd()))
+from engevals import runner,harness,prereg,grading
+import httpx2
+from tests.test_runner import _text_stream,_tool_events,_stream
+inst=harness.load_cases()[0]
+for stop in ('end_turn','max_tokens','refusal','pause_turn'):
+    seen=[]
+    def answer(req):
+        if req.url.path.endswith('/count_tokens'):return httpx2.Response(200,json={'input_tokens':10})
+        seen.append(1)
+        return httpx2.Response(200,headers={'content-type':'text/event-stream'},content=_text_stream(stop))
+    o=runner.run_one(runner.make_client(httpx2.MockTransport(answer),api_key='fixture'),inst,'plain','x',runner.Ledger(None,100),lambda _:None)
+    print('ending',stop,o.ending,o.error,o.turns,len(seen))
+seen=[]
+def bad_then_done(req):
+    if req.url.path.endswith('/count_tokens'):return httpx2.Response(200,json={'input_tokens':10})
+    seen.append(1)
+    content=_stream(_tool_events('{"outcome": broken}')) if len(seen)==1 else runner.tool_use_stream('report',{'outcome':'value','notes':''},10,'t2')
+    return httpx2.Response(200,headers={'content-type':'text/event-stream'},content=content)
+o=runner.run_one(runner.make_client(httpx2.MockTransport(bad_then_done),api_key='fixture'),inst,'plain','x',runner.Ledger(None,100),lambda _:None)
+print('malformed_then_report',o.ending,'turns',o.turns,'paid_requests',len(seen),'statuses',[r['status'] for r in o.log])
+with tempfile.TemporaryDirectory(dir='.review2') as td:
+    root=Path(td)
+    with runner.Ledger(root/'journal.jsonl',10) as ledger:
+        ledger.hold('a',.6)
+        try:runner.Ledger(root/'journal.jsonl',10)
+        except Exception as e:print('second_ledger',type(e).__name__)
+        for run,_,_ in runner.plan(harness.load_cases(),'pilot'):ledger.hold(run,.01)
+        print('open_pilot_holds',runner.pilot_cost(ledger,root),'fits',runner.fits(ledger,160,root)[0])
+    with runner.Ledger(root/'journal.jsonl',10) as ledger:print('open_holds_reopen_committed',ledger.committed())
+    (root/'journal.jsonl').write_text((root/'journal.jsonl').read_text()+'{"event":"close"')
+    try:runner.Ledger(root/'journal.jsonl',10)
+    except Exception as e:print('torn_journal',type(e).__name__,str(e).split(':')[-1])
+    path=root/'pilot/plain/heat_loss-00-r0.jsonl';path.parent.mkdir(parents=True);path.write_text('{"header":')
+    try:runner.finished(root,'pilot/plain/heat_loss-00-r0')
+    except Exception as e:print('torn_transcript',type(e).__name__)
+print('caps_refused',end=' ')
+for x in (0,-1,math.inf,math.nan):
+    try:runner.Ledger(None,x)
+    except ValueError:print(str(x),end=' ')
+print()

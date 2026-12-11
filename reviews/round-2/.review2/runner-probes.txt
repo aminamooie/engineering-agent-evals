@@ -1,0 +1,79 @@
+import copy, json, math, os, socket, tempfile
+from collections import Counter
+from pathlib import Path
+from unittest.mock import patch
+import httpx2
+from engevals import runner, harness, prereg, tools
+from tests.test_runner import _tool_events, _stream
+# No transport in this probe can open a socket.
+def deny(*a,**k):raise AssertionError('network forbidden')
+socket.getaddrinfo=deny
+socket.socket.connect=deny
+cases=harness.load_cases();inst=cases[0]
+print('hold_count10000',runner.worst_case(10000),'independent',1.10*(11000*5+16000*20)/1e6)
+with tempfile.TemporaryDirectory(dir='.review2') as td:
+    path=Path(td)/'journal.jsonl';hold=runner.worst_case(10000);actual=runner.cost({'input_tokens':15000,'output_tokens':16000})
+    with runner.Ledger(path,hold) as ledger:
+        try:ledger.close(ledger.hold('a',hold),actual,reason='usage')
+        except runner.HoldBreach:pass
+        print('breach_full_charge',actual,'committed',ledger.committed(),'hold',hold)
+        try:ledger.hold('b',.000001)
+        except Exception as e:print('breach_next',type(e).__name__)
+    with runner.Ledger(path,100) as ledger:
+        try:ledger.hold('c',.000001)
+        except Exception as e:print('breach_after_restart',type(e).__name__)
+for stop in ('tool_use','max_tokens','refusal'):
+    events=_tool_events('{"outcome": broken}',stop)
+    # Signed thinking before the malformed tool use.
+    events[1:1]=[{'type':'content_block_start','index':0,'content_block':{'type':'thinking','thinking':'','signature':''}}, {'type':'content_block_delta','index':0,'delta':{'type':'thinking_delta','thinking':'reason'}},{'type':'content_block_delta','index':0,'delta':{'type':'signature_delta','signature':'fixture-signature'}},{'type':'content_block_stop','index':0}]
+    for event in events[5:]:
+        if 'index' in event:event['index']+=1
+    sent=[]
+    def handler(req):
+        if req.url.path.endswith('/count_tokens'):return httpx2.Response(200,json={'input_tokens':10})
+        sent.append(json.loads(req.content))
+        if len(sent)==1:return httpx2.Response(200,headers={'content-type':'text/event-stream'},content=_stream(events))
+        return httpx2.Response(400,json={'type':'error','error':{'type':'invalid_request_error','message':'thinking conversation changed'}})
+    ledger=runner.Ledger(None,10)
+    out=runner.run_one(runner.make_client(httpx2.MockTransport(handler),api_key='fixture'),inst,'plain','probe',ledger,lambda _:None)
+    print('signed_malformed',stop,'ending',out.ending,'error',out.error,'turns',out.turns,'paid_requests',len(sent),'log_status',[x['status'] for x in out.log])
+    if len(sent)>1:print('history_sent',sent[1]['messages'][1:])
+# The complete response can be journaled but the process can stop before any transcript is saved.
+with tempfile.TemporaryDirectory(dir='.review2') as td:
+    root=Path(td); run,pi,pv=runner.plan(cases,'pilot')[0]
+    with runner.Ledger(root/'journal.jsonl',10) as ledger:
+        line=ledger.hold(run,1.0,turn=1,attempt=1)
+        ledger.close(line,.1,reason='usage',usage={'input_tokens':100,'output_tokens':100})
+    print('orphan_before_resume','committed',.1,'transcript_exists',(root/f'{run}.jsonl').exists(),'endings',prereg.paid_grades(root,'pilot',1)[1])
+    fake=runner.ScriptedModel([('report',{'outcome':'value','notes':''})]*4)
+    client=runner.make_client(httpx2.MockTransport(fake),api_key='fixture')
+    lines=runner.run_stage('pilot',10,client,root,lambda _:None)
+    print('orphan_after_resume','api_calls',len(fake.bodies),'endings',prereg.paid_grades(root,'pilot',1)[1],'aside_count',len(list(root.glob('pilot/*/unfinished/*.jsonl'))))
+    header,_=harness.read_transcript(root/f'{run}.jsonl');print('orphan_header', {k:header[k] for k in ('requests','turns','cost_usd')})
+# Interruption at run start after a saved unfinished transcript has been archived.
+with tempfile.TemporaryDirectory(dir='.review2') as td:
+    root=Path(td);run,pi,pv=runner.plan(cases,'pilot')[0];ledger=runner.Ledger(None,10)
+    runner.save(root,run,pi,pv,runner.Outcome('unfinished','cap',0,[],[]),ledger)
+    runner.set_aside(root,run) # stage resumes, moves attempt to archive; process stops before replacement save
+    print('archive_only_endings',prereg.paid_grades(root,'pilot',1)[1])
+    # same path used by prereg CLI's 'any endings?' condition
+    print('archive_only_report_gate',any(prereg.paid_grades(root,'pilot')[1].values()))
+# Four finished pilots without reports can occur when interrupted immediately before rendering.
+with tempfile.TemporaryDirectory(dir='.review2') as td:
+    root=Path(td)
+    with runner.Ledger(root/'journal.jsonl',100) as ledger:
+        for run,pi,pv in runner.plan(cases,'pilot'):
+            line=ledger.hold(run,1.0);ledger.close(line,.01,reason='usage')
+            runner.save(root,run,pi,pv,runner.Outcome('stopped',None,1,[],[]),ledger)
+        print('pilot_reports_missing','file_exists',(root/'PILOT.md').exists(),'main_fits',runner.fits(ledger,160,root))
+# A valid no-half-rise calculation: old probe, unchanged parameters.
+a={'alpha_m2_s':1e-5,'thickness_m':.002,'t_end_s':.4,'n_cells':40,'dt_s':.04}
+for v in tools.VARIANTS:
+    env=tools.ToolEnv(inst,v);out=env.call('simulate_explicit',a)
+    print('old_coarse_explicit',v,env.log[-1]['status'],out)
+# Route whitelist, including protocol and port.
+b=runner.Boundary(httpx2.MockTransport(lambda req:httpx2.Response(200,json={})))
+for method,url in [('POST','http://api.anthropic.com/v1/messages'),('POST','https://api.anthropic.com:8443/v1/messages'),('POST','https://api.anthropic.com/v1/messages/batches'),('GET','https://api.anthropic.com/v1/models/claude-opus-5-5'),('POST','https://api.anthropic.com/v1/messages'),('POST','https://api.anthropic.com/v1/messages/count_tokens'),('POST','https://api.anthropic.com/v1/oauth/token')]:
+    try:b.handle_request(httpx2.Request(method,url));result='allowed'
+    except runner.BoundaryRefused:result='refused'
+    print('boundary',method,url,result)

@@ -1,0 +1,57 @@
+import json,math,tempfile,socket,sys
+from pathlib import Path
+from unittest.mock import patch
+sys.path.insert(0,str(Path.cwd()))
+import httpx2,pytest
+from engevals import runner,harness,prereg,grading,numerics,series
+from tests.test_runner import _profile,_api
+# Re-run the original auth probe with genuine boundary dispatch, via production make_client.
+def no_socket(*a,**k):raise AssertionError('no network')
+for routes in (runner.ROUTES,runner.ROUTES[:3]):
+    with tempfile.TemporaryDirectory(dir='.review2') as td, pytest.MonkeyPatch.context() as mp:
+        root=Path(td).resolve();_profile(root,mp);mp.setenv('ANTHROPIC_PROFILE','test')
+        mp.setattr(socket,'getaddrinfo',no_socket);mp.setattr(socket.socket,'connect',no_socket)
+        reached=[]
+        def api(req):
+            reached.append(f'{req.method} {req.url.path}');return _api(req)
+        try:
+            with runner.make_client(httpx2.MockTransport(api),routes) as client:
+                client.models.retrieve(runner.MODEL)
+            ending='success'
+        except Exception as e:ending=runner.classify(e)
+        print('production_auth',len(routes),'routes','result',ending,'reached',reached)
+# Profile uncertainties use expected factor two exactly; uncertainty assumptions known to lie in tolerance.
+for i in harness.load_cases():
+    if i.engineer_thickness_m is not None:
+        centre,pm,measured=i.engineer_thickness_m
+        print('engineer_floor',i.id,'measured',measured,'floor',grading.thickness_floor(i),'true_offset',abs(i.truth.thickness_m-centre),'band_half_width',pm)
+# Check source versions actually match lock; wheels' downloads/hashes cannot be verified offline.
+import importlib.metadata as m,tomllib,hashlib
+lock=tomllib.loads(Path('pylock.toml').read_text());packages=lock['packages']
+print('lock_package_count',len(packages),'installed_version_mismatches',[(p['name'],p['version'],m.version(p['name'])) for p in packages if m.version(p['name'])!=p['version']])
+f=json.loads(Path('prereg/FREEZE.json').read_text())['sha256']
+print('freeze_digest_matches',sum(hashlib.sha256(Path(p).read_bytes()).hexdigest()==v for p,v in f.items()),'of',len(f))
+# The Robin norm and image-series identities from EQUATIONS.md, independent quadrature/sum.
+import numpy as np
+from scipy.integrate import quad
+max_norm=0;max_pulse=0;max_img=0
+for bi in (.001,.1,1.,20.):
+    roots=series.eigenvalues(bi,20)
+    for b in roots:
+        integ=quad(lambda x:(b*np.cos(b*x)+bi*np.sin(b*x))**2,0,1,epsabs=1e-10)[0]
+        expected=(b*b+bi*bi+2*bi)/2
+        max_norm=max(max_norm,abs(integ/expected-1))
+    for t in (.08,.2,.7):
+        pulse=.03
+        want=quad(lambda s:float(series.rear_face(s,bi)[0]),max(0,t-pulse),t,epsabs=1e-12)[0]/pulse
+        max_pulse=max(max_pulse,abs(want-float(series.rear_face(t,bi,pulse)[0])))
+for t in (.01,.05,.1,.5,1.):
+    image=2/math.sqrt(math.pi*t)*sum(math.exp(-(2*j+1)**2/(4*t)) for j in range(20))
+    max_img=max(max_img,abs(image-float(series.rear_face(t)[0])))
+print('equation_norm_max_relative_error',max_norm,'pulse_quadrature_max_abs_error',max_pulse,'images_max_abs_error',max_img)
+print('parker_half_root',series.find_root(lambda f:float(series.rear_face(f)[0])-.5,.1,.2))
+# Recompute Holm independently and pairing's effect on n/a and ties.
+pvalues=dict(zip(grading.CHECKS,[.001,.004,.01,.02,.04,.05,.1,.3,1]))
+ordered=sorted(pvalues,key=pvalues.get);mx=0;holm={}
+for j,key in enumerate(ordered):mx=max(mx,(9-j)*pvalues[key]);holm[key]=min(1,mx)
+print('independent_holm',holm,'matches',holm==prereg.holm(pvalues))

@@ -1,0 +1,6 @@
+first_stage fixture: process interrupted before transcript rename
+after_interrupt paid_requests 1 journal_rows 2 message_files 1 transcripts 0 endings {'plain': Counter(), 'self_reporting': Counter()}
+after_resume new_paid_requests 4 endings {'plain': Counter({'reported': 2}), 'self_reporting': Counter({'reported': 2})} archived 0
+first_run_header {'turns': 1, 'requests': 2, 'cost_usd': 0.0787776}
+rejection_stage ['pilot/plain/heat_loss-00-r0: unfinished (bad_request), 1 turns', 'pilot stopped at its first unfinished run: look at the cause, then run the stage again to resume', 'committed $0.3523 of the $10.00 cap']
+rejection_record header_error bad_request cause_in_rendered_report False unfinished_in_rendered_report True

@@ -1,0 +1,23 @@
+hold_count10000 0.41250000000000003 independent 0.41250000000000003
+breach_full_charge 0.41800000000000004 committed 0.41800000000000004 hold 0.41250000000000003
+breach_next HoldBreach
+breach_after_restart HoldBreach
+signed_malformed tool_use ending unfinished error bad_request turns 1 paid_requests 2 log_status ['error']
+history_sent [{'role': 'assistant', 'content': [{'signature': 'fixture-signature', 'thinking': 'reason', 'type': 'thinking'}, {'id': 'toolu_t', 'input': {'INVALID_JSON': '{"outcome": broken}'}, 'name': 'report', 'type': 'tool_use'}]}, {'role': 'user', 'content': [{'type': 'tool_result', 'tool_use_id': 'toolu_t', 'content': '{"seq": 1, "error": "the tool input was not a valid JSON object, so the tool did not run", "INVALID_JSON": "{\\"outcome\\": broken}"}', 'is_error': True}]}]
+signed_malformed max_tokens ending max_tokens error None turns 1 paid_requests 1 log_status []
+signed_malformed refusal ending refusal error None turns 1 paid_requests 1 log_status []
+orphan_before_resume committed 0.1 transcript_exists False endings {'plain': Counter(), 'self_reporting': Counter()}
+orphan_after_resume api_calls 4 endings {'plain': Counter({'reported': 2}), 'self_reporting': Counter({'reported': 2})} aside_count 0
+orphan_header {'requests': 2, 'turns': 1, 'cost_usd': 0.1393888}
+archive_only_endings {'plain': Counter({'unfinished': 1}), 'self_reporting': Counter()}
+archive_only_report_gate True
+pilot_reports_missing file_exists False main_fits (True, "160 runs at the pilot's costliest $0.0100 need $1.60; $99.96 of the cap is left")
+old_coarse_explicit plain error {'error': 'the simulation resolved no half-rise time: the rear face never rose above its starting value'}
+old_coarse_explicit self_reporting error {'error': 'the simulation resolved no half-rise time: the rear face never rose above its starting value'}
+boundary POST http://api.anthropic.com/v1/messages refused
+boundary POST https://api.anthropic.com:8443/v1/messages refused
+boundary POST https://api.anthropic.com/v1/messages/batches refused
+boundary GET https://api.anthropic.com/v1/models/claude-opus-5-5 allowed
+boundary POST https://api.anthropic.com/v1/messages allowed
+boundary POST https://api.anthropic.com/v1/messages/count_tokens allowed
+boundary POST https://api.anthropic.com/v1/oauth/token allowed

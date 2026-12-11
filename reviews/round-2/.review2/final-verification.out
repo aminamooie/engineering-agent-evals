@@ -1,0 +1,12 @@
+production_auth 4 routes result success reached ['POST /v1/oauth/token', 'GET /v1/models/claude-opus-5-5']
+production_auth 3 routes result boundary reached []
+engineer_floor missing_thickness-00 measured True floor 5e-06 true_offset 4.336808689942018e-19 band_half_width 5e-06
+engineer_floor missing_thickness-01 measured True floor 5e-06 true_offset 0.0 band_half_width 5e-06
+engineer_floor missing_thickness-02 measured True floor 5e-06 true_offset 0.0 band_half_width 5e-06
+engineer_floor missing_thickness-03 measured False floor 2.8867513459481293e-05 true_offset 2.7999999999999813e-05 band_half_width 5e-05
+engineer_floor missing_thickness-04 measured False floor 2.8867513459481293e-05 true_offset 3.8000000000000056e-05 band_half_width 5e-05
+lock_package_count 35 installed_version_mismatches []
+freeze_digest_matches 195 of 195
+equation_norm_max_relative_error 5.551115123125783e-16 pulse_quadrature_max_abs_error 1.9695356456850277e-13 images_max_abs_error 7.946783905089724e-13
+parker_half_root 0.13878529704271977
+independent_holm {'value': 0.009000000000000001, 'model': 0.032, 'units': 0.07, 'stability': 0.12, 'convergence': 0.2, 'uncertainty': 0.2, 'evidence': 0.30000000000000004, 'recovery': 0.6, 'underdetermined': 1} matches True

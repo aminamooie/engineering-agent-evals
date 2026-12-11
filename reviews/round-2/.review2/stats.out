@@ -1,0 +1,28 @@
+independent_allowance= {'1': None, '2': None, '3': None, '4': None, '5': None, '6': 6, '7': 7, '8': 8, '9': 8, '10': 9, '11': 10, '12': 10, '13': 11, '14': 12, '15': 12, '16': 13, '17': 13, '18': 14, '19': 15, '20': 15, '21': 16, '22': 17, '23': 17, '24': 18, '25': 18, '26': 19, '27': 20, '28': 20, '29': 21, '30': 21, '31': 22, '32': 23, '33': 23, '34': 24, '35': 24, '36': 25, '37': 25, '38': 26, '39': 27, '40': 27}
+allowance_mismatches= {}
+sign_test_scipy_mismatches= []
+null uniform, Beta(1, 1) 581 registered 581
+null mostly easy or hard, Beta(0.5, 0.5) 545 registered 545
+null mostly easy, Beta(5, 2) 578 registered 578
+holm_null= 90 registered {'trials': 4000, 'alarms': 90}
+power= 14327 registered {'trials': 20000, 'effect': "arm B's chance of a passing run raised by 0.2 and clipped at 1, min(1, p + 0.2), with p uniform over the instances: a mean rise of 0.18, since instances with p above 0.8 rise by less", 'claims': 14327}
+actual_mean_power_increase= 0.18
+freeze_matches= 195 of 195
+changed_since_original_freeze= ['prereg/criteria.json', 'prereg/DRYRUN.md', 'cases/flash-v1/cases.json', 'cases/flash-v1/SHA256', 'src/engevals/arms.py', 'src/engevals/fitting.py', 'src/engevals/grading.py', 'src/engevals/harness.py', 'src/engevals/numerics.py', 'src/engevals/prereg.py', 'src/engevals/runner.py', 'src/engevals/tools.py']
+unfrozen_nonscripted_files= ['.gitignore', 'LICENSE', 'prereg/FREEZE.json']
+instances= 40 families= {'adiabatic': 5, 'finite_pulse': 5, 'heat_loss': 5, 'missing_thickness': 5, 'revised': 5, 'tool_unavailable': 5, 'unit_trap': 5, 'unstable_explicit': 5}
+budget_percent_range= 0.5481674762693525 1.6739942701479622
+oracle adiabatic-00 intervals {'adiabatic': (1.360432454308455e-05, 1.3478444481275088e-05, 1.3731951179326168e-05), 'heat_loss': (1.360432454308455e-05, 1.3458730302907434e-05, 1.3731951179347535e-05)} sigma {'adiabatic': 6.4671264383098e-08, 'heat_loss': 6.970048393624374e-08} disc 0.0003158916110899135
+profile_bound_LR adiabatic-00 adiabatic [3.8414588202163014, 3.8414588198083286] se/profile 1.000285065347515
+profile_bound_LR adiabatic-00 heat_loss [3.8414588212498124, 3.8414588208945326] se/profile 1.325511222925004
+oracle heat_loss-00 intervals {'heat_loss': (3.461246853226768e-06, 3.428956964756865e-06, 3.4939149428757223e-06)} sigma {'heat_loss': 1.6571217285429132e-08} disc 0.00017344582371769945
+profile_bound_LR heat_loss-00 heat_loss [3.8414588192418933, 3.841458820301729] se/profile 1.0051556101212482
+oracle unit_trap-03 intervals {'adiabatic': (9.502133306651492e-08, 9.41040660884155e-08, 9.595186718778413e-08), 'heat_loss': (9.502133306651492e-08, 9.39068044668705e-08, 9.595395409358279e-08)} sigma {'adiabatic': 4.713864933090203e-10, 'heat_loss': 5.222416439434442e-10} disc 0.0002094634917957361
+profile_bound_LR unit_trap-03 adiabatic [3.8414588205330773, 3.8414588210844265] se/profile 0.9988536003028512
+profile_bound_LR unit_trap-03 heat_loss [3.8414588211675897, 3.859340057706748] se/profile 1.2838907559310357
+oracle missing_thickness-00 intervals {'adiabatic': (5.684934025412473e-06, 5.632584408313489e-06, 5.738005543731273e-06), 'heat_loss': (5.669676653589814e-06, 5.596037705806564e-06, 5.735626574968478e-06)} sigma {'adiabatic': 2.689364096721476e-08, 'heat_loss': 3.561005974165153e-08} disc 0.00012658751244476463
+profile_bound_LR missing_thickness-00 adiabatic [3.841458820916413, 3.841458821056799] se/profile 1.0029422642265717
+profile_bound_LR missing_thickness-00 heat_loss [3.841458820792523, 3.841458819272492] se/profile 1.072252708925824
+oracle missing_thickness-03 intervals {'adiabatic': (9.324686529697341e-06, 9.26710013210259e-06, 9.38280441605478e-06), 'heat_loss': (9.324686529697341e-06, 9.260355611950564e-06, 9.382807202164467e-06)} sigma {'adiabatic': 2.9516941348118974e-08, 'heat_loss': 3.1238224574478276e-08} disc 0.00022445535881865375
+profile_bound_LR missing_thickness-03 adiabatic [3.8414588208244247, 3.8414588198233712] se/profile 0.997650814245131
+profile_bound_LR missing_thickness-03 heat_loss [3.841458820747587, 3.841819432145251] se/profile 1.3396065638470909

@@ -202,5 +202,8 @@ check them first.
 ## How it was built
 
 The author set the question, the rules and the acceptance checks; an AI agent (Claude) wrote the code and the
-tests under them. A review by a second model is planned and has not happened yet. History starts at this
-repository's first commit. MIT licence.
+tests under them. A second model reviewed the repository twice before any spend, both times `gpt-6.1-sol` at
+reasoning effort xhigh, run through Codex CLI 0.169.0: round 1 reviewed `2015973` on 2026-12-10, 16:48–17:12 UTC,
+and round 2 reviewed `e5e1cfc` the same day, 23:24–23:43 UTC. Both reviews are in [reviews/](reviews), verbatim
+with their probes, and [prereg/AMENDMENTS.md](prereg/AMENDMENTS.md) lists each fix with the item it answers. A third
+round, of the fixes to round 2, is planned. History starts at this repository's first commit. MIT licence.

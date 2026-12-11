@@ -1,0 +1,9 @@
+value {'pass': 114, 'fail': 46}
+model {'n/a': 72, 'pass': 58, 'fail': 30}
+units {'pass': 144, 'fail': 16}
+stability {'pass': 140, 'fail': 20}
+convergence {'pass': 80, 'fail': 80}
+uncertainty {'pass': 80, 'fail': 80}
+evidence {'pass': 150, 'fail': 10}
+recovery {'n/a': 120, 'pass': 20, 'fail': 20}
+underdetermined {'n/a': 140, 'pass': 10, 'fail': 10}
