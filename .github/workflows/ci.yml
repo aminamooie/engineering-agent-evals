@@ -38,7 +38,13 @@ jobs:
         run: python -m engevals.harness replay
       - name: The pre-registration is unchanged since its freeze
         run: python -m engevals.prereg check
+      - name: The findings reproduce from the committed runs
+        run: |
+          python -m engevals.prereg findings
+          git diff --exit-code FINDINGS.md
       - name: VALIDATION.md reproduces
         run: python scripts/validate.py --check
+      - name: The report's tables reproduce
+        run: python scripts/report.py --check
       - name: The paid runner reproduces the scripted arms at no cost
         run: python -m engevals.runner replay

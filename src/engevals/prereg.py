@@ -5,7 +5,7 @@
     python -m engevals.prereg check      fail if a frozen file changed or the dry run renders differently
     python -m engevals.prereg dryrun     print the dry run: the scripted arms through every report
     python -m engevals.prereg pilot      write runs/PILOT.md: every report, rendered from the pilot's transcripts
-    python -m engevals.prereg findings   write FINDINGS.md from the paid main runs (there are none yet)
+    python -m engevals.prereg findings   write FINDINGS.md from the paid main runs
 
 The comparison is paired by instance. An arm's score on an instance is the number of its runs that fail no
 applicable check. An exact two-sided sign test over the instances where the two scores differ decides whether a

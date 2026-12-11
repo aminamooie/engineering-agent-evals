@@ -64,6 +64,43 @@ def test_replay_reproduces_transcripts_and_catches_a_changed_output(cases: list[
     assert harness.replay(cases, [tmp_path / "t.jsonl"]) == [f"careful/plain/heat_loss-01: seq {fit['seq']} differs"]
 
 
+def test_replay_takes_a_folder_of_paid_runs_and_finds_a_changed_output(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    # Amendment 41: `harness replay runs/main` re-runs the paid runs' tool calls at no cost. A folder holds other files
+    # too (the journal, each run's messages); only a *.jsonl whose first line is a header is a transcript.
+    kept = harness.ROOT / "runs" / "main" / "self_reporting" / "tool_unavailable-00-r0.jsonl"
+    folder = tmp_path / "main" / "self_reporting"
+    folder.mkdir(parents=True)
+    shutil.copy(kept, folder / kept.name)
+    shutil.copy(kept.with_name(f"{kept.stem}.messages.json"), folder)
+    with (harness.ROOT / "runs" / "journal.jsonl").open() as journal:
+        (tmp_path / "journal.jsonl").write_text(journal.readline())
+    (tmp_path / "notes.jsonl").write_text("not JSON\n")
+    assert harness.transcripts_under([tmp_path]) == harness.transcripts_under([folder / kept.name]) == [folder / kept.name]
+    assert harness.main(["replay", str(tmp_path)]) == 0
+    assert capsys.readouterr().out == "replay: all transcripts match (1 replayed)\n"
+    header, log = harness.read_transcript(folder / kept.name)
+    fit = next(r for r in log if r["tool"] == "fit_heat_loss" and r["status"] == "ok")
+    fit["output"]["alpha_m2_s"] *= 1.001
+    harness.write_transcript(folder / kept.name, header, log)
+    assert harness.main(["replay", str(tmp_path)]) == 1
+    assert capsys.readouterr().out == f"main/self_reporting/tool_unavailable-00-r0: seq {fit['seq']} differs\n"
+
+
+def test_replay_refuses_a_path_without_transcripts_and_paths_for_another_command(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    (tmp_path / "journal.jsonl").write_text('{"event": "hold", "line": 1}\n')
+    refused = {
+        ("replay", str(tmp_path)): f"no transcripts under {tmp_path}",
+        ("replay", str(tmp_path / "nowhere")): f"{tmp_path / 'nowhere'}: no such file or folder",
+        ("regrade", str(tmp_path)): "folders or files go with replay only",
+    }
+    for argv, message in refused.items():
+        with pytest.raises(SystemExit):
+            harness.main(list(argv))
+        assert capsys.readouterr().err.rstrip().endswith(f"error: {message}")
+
+
 def test_regrade_catches_a_changed_verdict_and_a_missing_transcript(cases: list[Instance], tmp_path: Path) -> None:
     keep = harness.transcript_path("hasty", "plain", "unit_trap-00")
     target = harness.transcript_path("hasty", "plain", "unit_trap-00", tmp_path)

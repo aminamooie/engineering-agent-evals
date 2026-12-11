@@ -3,12 +3,44 @@
 Can an LLM agent carry out an engineering measurement correctly, show its evidence, and recover when a tool or an
 assumption fails? This repository builds that test, and checks the test itself, before any model takes it.
 
-**No comparison yet.** Only the pilot has called a model: four runs, to measure the cost of a run, in
-[runs/](runs) with its report and its read. Every check below runs offline, at no cost; the main runs are written
-and tested against fake transports, and wait for a decision to spend.
+**The study has run.** Claude Opus 5.5, at medium effort, completed all 160 main runs, and each passed every check
+that applies to it; with both tool configurations passing everything, their comparison is at its ceiling. The
+result is below and in [REPORT.md](REPORT.md); the runs are in [runs/](runs), and every check here runs offline, at
+no cost.
 
 The first investigation is the flash method (as in ASTM E1461): a short pulse heats the front face of a thin sample,
 and the sample's thermal diffusivity is estimated from how its rear face warms.
+
+## Result
+
+Three questions, kept apart; the study tested the first two.
+
+1. **Can an LLM agent carry out the measurement correctly, show its evidence, and recover when a tool or an
+   assumption fails?** Yes, under the conditions recorded here. In all 160 main runs (40 instances, each run twice in
+   each of two tool configurations) `claude-opus-5-5` reported a value, and every check that applies passed. The
+   checks are computed by code against known physics, not judged by another model: every graded value lies inside
+   its grading budget, and inside the oracle's 95% interval for the model its grade names, before that interval is
+   widened for the oracle's discretization error. Every run asked the engineer about the thickness; after a
+   corrected record the agent redid the work it cited, and after a tool failed it cited a later call of that tool.
+   Where the explicit solver's default step returned a curve that swung about the rise, 9 of the 10 runs it happened
+   in cite none of those curves.
+2. **Do tools that report their own validity make the agent more reliable than plain tools?** No difference could be
+   measured: both arms passed everything, so the comparison is at its ceiling. All 40 instances tie and the sign
+   test gives p = 1 ([FINDINGS.md](FINDINGS.md), the registered record). The self-reporting tools' diagnostics were
+   available, and cited, in all 80 of their runs, and those runs cost 6.6% more ($8.61 against $8.08).
+3. **Does this whole setup beat a generic agent given only the data and a Python sandbox?** Not tested: it was never
+   part of this study.
+
+![The graded quantity against the truth, all 160 main runs](report/figures/value-graded.png)
+
+![Graded value over true value: the scripted hasty and careful arms beside the model's runs](report/figures/careless-work.png)
+
+![The comparison: the same model, effort and records, with plain or self-reporting tools](report/figures/self-reporting.png)
+
+[REPORT.md](REPORT.md) maps the six demonstrations the case set was built for to their evidence, walks through three
+runs, shows how the agent worked, and states the cost ($17.09 in all, the pilot included), the time and the
+limits. Its figures and tables are in [report/](report); `python scripts/report.py` draws them from the committed
+files, and `python scripts/report.py --check` checks that they reproduce.
 
 ## Quick start
 
@@ -17,7 +49,7 @@ Python 3.11 or later.
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev,paid]"
-pytest                                # 248 tests, about four minutes
+pytest                                # 256 tests, three to five minutes
 python -m engevals.harness regrade    # grade every committed transcript again from its tool log
 python -m engevals.harness replay     # re-run every logged tool call; each output must match within a tolerance
 python -m engevals.prereg check       # every frozen file matches its digest, and the dry run renders the same
@@ -123,11 +155,12 @@ heat loss. The reference has N cells of width Δx = L/N and steps of Δt, Δτ =
 
 - **The harness** (`harness.py`) refuses a case set whose digest changed, keeps transcripts as data (one header
   line, then each tool call as the tool returned it), regrades them offline, and replays every logged call.
-- **The paid runner** (`runner.py`; only its pilot has run) compares one model with itself: `claude-opus-5-5`, adaptive
-  thinking, effort fixed at medium, the same instructions, tools, budget and turn limit in both arms; only the tool
-  variant differs. The instructions state every condition a check passes on, and the limits on responses and
-  tokens; the simulators' descriptions state theirs (at most 60,000 time steps, and a simulated time of at most
-  20 L²/α). A boundary transport lets out only the four API routes the run needs, over HTTPS on port 443,
+- **The paid runner** (`runner.py`; its pilot and its 160 main runs have run) compares one model with itself:
+  `claude-opus-5-5`, adaptive thinking, effort fixed at medium, the same instructions, tools, budget and turn
+  limit in both arms; only the tool variant differs. The instructions state every condition a check passes on, and
+  the limits on responses and tokens; the simulators' descriptions state theirs (at most 60,000 time steps, and a
+  simulated time of at most 20 L²/α).
+  A boundary transport lets out only the four API routes the run needs, over HTTPS on port 443,
   and a login's token renewal passes the same boundary. Each call holds an estimate of its worst case under a total
   cap before it is sent: the input that `count_tokens` reports plus a 10% margin, and every output token
   `max_tokens` allows, plus 10% for US-only inference. `count_tokens` is itself an estimate, so the hold is not a
@@ -161,9 +194,17 @@ heat loss. The reference has N cells of width Δx = L/N and steps of Δt, Δτ =
   CI and scripts; this README, VALIDATION.md, its four figures and EQUATIONS.md; and the scripted arms' 160
   transcripts and their grades. Every change after the first freeze is a dated amendment, made before any data,
   except a grader fix the pilot's read prompts, which is made after the pilot, before the main runs, and labelled
-  as such.
+  as such, and amendment 41, made after the main runs, which adds the report's script, its tests and a replay of
+  the paid runs, and changes no rule, criterion, grade or finding. `REPORT.md` and `report/`, like `FINDINGS.md`,
+  are outputs outside the freeze; CI checks that the findings and the report's tables reproduce.
 
-## The paid phase (the pilot has run)
+## The paid phase (the pilot and the 160 main runs have run)
+
+Both stages have run: the pilot's four runs, and then the main stage's 160, at `a55d982`, from 16:12:13Z to
+17:25:05Z on 2026-12-11 (`python -m engevals.runner main --cap 60`). Every main run ended with a report, with no
+retry, no unfinished attempt and no call above its hold; the main runs cost $16.68 and the pilot $0.41, settled.
+`ed41744` committed the main runs' transcripts, their message files and the journal's new lines, with
+`FINDINGS.md`. The steps:
 
 ```bash
 git push                                       # first: GitHub's CI run dates the frozen commit before any spend
@@ -200,16 +241,43 @@ unfinished run; running it again resumes.
 Credentials come from `ant auth login` (the sign-in command of `ant`, Anthropic's command-line tool) or from
 `ANTHROPIC_API_KEY`. Prices in `runner.py` were current on 2026-12-10; check them first.
 
+The committed runs can be checked at no cost, offline (amendment 41):
+
+```bash
+python -m engevals.harness replay runs/main   # re-run the 1,467 tool calls of the 160 main runs; each must match
+python -m engevals.prereg findings            # grade every main run again and render FINDINGS.md ...
+git diff --exit-code FINDINGS.md              # ... which must come back byte for byte
+python scripts/report.py --check              # the report's tables must regenerate byte for byte (figures: below)
+```
+
+The replay matches every call with Apple's Accelerate; with OpenBLAS three simulations' `t_peak_s`, which no check
+reads, can differ (Limits). Like `validate.py --check`, `report.py --check` redraws the report's figures and compares
+them byte for byte only where every wheel `pylock.toml` names is installed, and elsewhere says that it did not; the
+tables are compared everywhere. Each run's time in the report is estimated from the completion times of the
+committed files, which `report/data/completion_times.csv` records, since a checkout does not keep them.
+
 ## Limits
 
-- Only the pilot has run: four runs, which measure a run's cost and are not part of the comparison, so nothing
-  here says how the arms compare.
-- CI (lint, types, the tests, offline regrading and replay, the freeze check, the oracle's validation and the
-  runner's replay) runs on GitHub's Ubuntu runners for every push and pull request, under Python 3.11, 3.12 and
-  3.13, installing the ranges in `pyproject.toml`; it first passed on 2026-12-11, at `e5e1cfc`. Its steps also pass
-  locally under Python 3.14 with Apple's Accelerate and under Python 3.11 with both Accelerate and OpenBLAS. Under
-  Python 3.11, `harness arms` gives the committed grades exactly and every file within replay's tolerance, but only
-  124 of its 161 files byte for byte with Accelerate, and 84 with OpenBLAS.
+- One model ran, at one effort: `claude-opus-5-5` at medium effort, twice on each instance in each arm. Every run
+  passed every check that applies, so the comparison is at its ceiling and cannot rank the arms; it says nothing
+  about a weaker agent or harder instances. No run hit an unstable step, crashed and resumed, or answered
+  conditionally on a missing thickness: those paths are tested offline only. At the explicit solver's default
+  step, which sits on its limit, 20 simulations in 10 runs returned curves that swung about the rise; 9 of those
+  runs cite none of them. Each run's time is estimated from successive completion timestamps, and no model call's
+  latency was recorded. [REPORT.md](REPORT.md) has the detail.
+- CI (lint, types, the tests, offline regrading and replay, the freeze check, the findings, the oracle's
+  validation, the report's tables and the runner's replay) runs on GitHub's Ubuntu runners for every push and pull
+  request, under Python 3.11, 3.12 and 3.13, installing the ranges in `pyproject.toml`;
+  it first passed on 2026-12-11, at `e5e1cfc`. Its steps also pass locally under Python 3.14 with Apple's Accelerate
+  and under Python 3.11 with both Accelerate and OpenBLAS, the two that amendment 41 adds (the findings and the
+  report's tables) included. Under Python 3.11, `harness arms` gives the committed grades exactly and every file
+  within replay's tolerance, but only 124 of its 161 files byte for byte with Accelerate, and 84 with OpenBLAS.
+- Replaying the paid runs depends on the floating-point library. `harness replay runs/main` matches all 1,467
+  tool calls under Accelerate (Python 3.14 and 3.11); under OpenBLAS (Python 3.11) three calls differ, each in
+  `t_peak_s`, the time at which a simulated rear face peaks. Those three simulations ran long enough to reach the
+  flat plateau, where the peak's position depends on the last bits of the arithmetic (3.9195 s became 3.9825 s); no
+  check reads `t_peak_s`, and the findings and the report's tables reproduce under both libraries. CI, whose runners
+  install wheels built with OpenBLAS, does not run this replay (amendment 41).
 - "Before data" rests on commit dates, which the author sets, and on GitHub's record of the CI run on each pushed
   commit, which the author cannot set. So the paid phase starts by pushing the commit frozen for the paid runs: its
   CI run dates that commit before any spend.
@@ -228,21 +296,28 @@ Credentials come from `ant auth login` (the sign-in command of `ant`, Anthropic'
   anything can move, so a replay accepts a difference
   of 2e-4 of a number's scale: its size; a list's largest entry; one, for a dimensionless statistic. A residual
   within rounding of zero could still change sign and move the runs statistic, which a replay would report.
-- Every synthetic measurement comes from the same series the oracle trusts, so the study cannot catch an error the
-  series and the finite-difference reference share. The physics is one-dimensional with constant properties.
+- Every synthetic measurement comes from the same series solutions that the fitting tools fit and the oracle
+  trusts, with noise added: the fitted models are exact for the records but for the noise, and the study cannot
+  catch an error the series and the finite-difference reference share. The physics is one-dimensional with
+  constant properties.
 - 40 instances is small. A family has 5, and a sign test over 5 cannot reach p = 0.05, so no single trap can carry
   a claim by itself; the primary comparison pools every family.
 - The limits are the evaluation's: at most 30 model responses per run, and 16000 output tokens per response,
   thinking included. They are the same in both arms and stated to the model, so the comparison is of performance
-  under those limits. If a pilot run reaches either limit, the limit is reviewed before the main runs.
+  under those limits. If a pilot run reaches either limit, the limit is reviewed before the main runs. No main run
+  came near either: at most 8 responses in a run, and at most 2,060 output tokens in a response.
 - The cap is not a hard ceiling: it limits holds, each an estimate of a call's worst case. The pilot measured the
   estimate: on all 23 of its calls the billed input equalled the input `count_tokens` counted, the largest charge
   was 7.9% of its hold (8.7% as first charged, at 10% more), and the longest output was 1,051 of the 16,000 tokens
-  `max_tokens` allows. For a call to cost more than its hold, its billed input must exceed the count by more than
-  the hold's 10% margin, and by 4 tokens more for each output token below `max_tokens`, so its output must nearly
+  `max_tokens` allows. On the main runs' 906 calls the billed input equalled the count on every call, the largest
+  charge was 13.8% of its hold, and the longest output was 2,060 tokens. For a call to cost more than its hold,
+  its billed input must exceed the count by more than the hold's 10% margin, and by 4 tokens more for each output
+  token below `max_tokens`, so its output must nearly
   fill `max_tokens` unless the count is far off. Even then the cap is passed by at most that call's input beyond the
   count and its margin, at the rate the hold prices input, and no call is sent after it.
-- The graders read the tool log. Work that is right but never shown in a tool call, or cited by the wrong call
+- The graders read the tool log, and of a simulation only its half-rise time and its scheme's criterion, not the
+  shape of its curve: one main run cited a refinement whose curve swung about the rise, and passed
+  ([REPORT.md](REPORT.md), section 3). Work that is right but never shown in a tool call, or cited by the wrong call
   number, is marked down.
 
 ## How it was built

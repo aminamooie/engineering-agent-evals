@@ -804,3 +804,87 @@ renders `runs/PILOT.md` with the same verdicts and the settled costs, 0.1031, 0.
 0.1135, 0.1293, 0.1027 and 0.1032. Round 4's review and its probe's files are in `reviews/round-4/`, which the freeze
 does not cover, as it covers no review. The README's quick start now counts 248 tests, the 13 these entries add
 included.
+
+## 41. 2026-12-11, after the main runs: results reported, figures and a replay command added; changes no reading and no rule
+
+- **What prompted it.** The main runs, committed in `ed41744`: all 160 ended with a report, and `FINDINGS.md`
+  renders the registered comparison. Nothing yet presented the runs beyond its counts, in figures, walkthroughs,
+  costs and times, and nothing replayed the paid runs' tool calls: `harness replay` re-ran the scripted arms' only.
+- **What changed.** `scripts/report.py` writes 20 figures into `report/figures/` and five files into `report/data/`
+  (`runs.csv`, `calls.csv`, `turns.csv`, `scripted.csv`, and `SOURCES.md`, which says where each comes from), from
+  committed files only: the transcripts, message files and journal in `runs/`, the case set, the scripted arms, and
+  two files given with it, which it reads and never writes. `report/data/completion_times.csv` lists each committed
+  file under `runs/` with its size, its sha256 and its modification time, captured on the machine that ran the
+  study, since a checkout sets new times; `report/data/main_console.txt` is the main stage's console output between
+  two `date -u` stamps. The script grades with `grading.grade`, settles each cost with `runner.settled` and
+  `runner.journal_run_cost`, and takes the physics from `tools.stability_report`, `tools.sim_settings`,
+  `series.half_rise_fo` and `numerics.formula_bound`; it reimplements no rule. Numbers a run logged are copied as
+  logged; numbers it computes are written to 6 significant figures, except the confirmation's error against the
+  series, written to 6 decimal places, since the series root's last digits depend on the platform. `--check` writes
+  everything again into a scratch folder and fails if a table differs by a byte, or, only where `scripts/validate.py`
+  finds the environment `pylock.toml` pins, if a figure does. `REPORT.md` presents the runs with those figures and
+  tables. One figure, `default-step.png`, was added after the runs were read: at the explicit solver's default
+  step, r = 1/2 on a record without heat loss, 20 simulations returned curves that swing about the rise, peaking at
+  up to 1.99 times the plateau. No check reads a curve's shape; the figure changes no grade. `REPORT.md` reports
+  them (section 3), and `calls.csv` gives each simulation's step and peak as logged. `src/engevals/prereg.py`'s usage
+  line for `findings` no longer says that there are no main runs yet.
+- **Outside the freeze.** `REPORT.md` and `report/` are outputs, like `FINDINGS.md`: they present committed data and
+  decide nothing, so the freeze does not hold them. Their script and its tests are frozen, and CI checks that the
+  tables reproduce (`python scripts/report.py --check`) and that `FINDINGS.md` does (`python -m engevals.prereg
+  findings`, then `git diff --exit-code FINDINGS.md`).
+- **A replay of the paid runs.** `python -m engevals.harness replay` takes optional folders or files and re-runs
+  every tool call of every transcript under them, a `*.jsonl` whose first line is its header, so the journal and the
+  message files are skipped: `harness replay runs/main` re-runs the main runs' 1,467 calls at no cost. With no
+  argument it replays the scripted arms and prints what it printed before. A path that holds no transcript, a
+  missing path, and a path given to another command are refused. CI does not run it on the paid runs. Under Python
+  3.11 with OpenBLAS three of the 1,467 calls differ beyond replay's tolerance, each only in `t_peak_s`, the time at
+  which a simulated rear face peaks, in a simulation without heat loss that ran onto its flat plateau, where the
+  peak's position follows the last bits of the arithmetic: `main/plain/missing_thickness-01-r0` seq 8 (3.9195 s
+  logged, 3.9825 s replayed), `main/plain/revised-00-r0` seq 9 (0.6791 s, 0.6773 s) and
+  `main/self_reporting/adiabatic-00-r0` seq 8 (1.1344 s, 1.1256 s). Under Accelerate all 1,467 match, with Python
+  3.14 and with 3.11. No check reads `t_peak_s`, and the findings and the report's tables reproduce under both
+  libraries. Replay's tolerance is part of the method, so this entry leaves it as it is, and the README's limits
+  state the dependence.
+- **The README.** The opening states the result. A new section, "Result", answers the study's three questions with
+  three of the report's figures. The paid phase's heading and status say that both stages have run, and a second
+  block lists the checks anyone can run at no cost. The limits add what the main runs showed, that the checks do
+  not read a simulated curve's shape, that the fitting tools fit the same series the records come from, and the
+  replay's dependence on the floating-point library; the runner's "only its pilot has run" is corrected; the freeze
+  names this entry; and the quick start's 248 tests are now 256.
+- **Unchanged.** Every rule, criterion, check, grade, finding and run, and the instructions and tools the model
+  sees. `prereg/criteria.json` and `prereg/DRYRUN.md` come back byte for byte from the freeze, `FINDINGS.md` from
+  `prereg findings`, and nothing under `runs/`, `cases/`, `transcripts/` or `validation/` was written.
+- **Two corrections to the record.** (a) `ed41744`'s message says that lines 47 to 1858 of `runs/journal.jsonl` hold
+  929 holds and 929 closes. They hold 906 of each, one per model call of the main runs; 929 is the journal's total,
+  with the pilot's 23 (lines 1 to 46). (b) Entries 39 and 40 count the tests each mutation fails among those a `-k`
+  selection ran: `round_4 or item_8 or item_9` in `tests/test_calibration.py` for entry 39, and
+  `geography or round_4 or cost_prices` in `tests/test_runner.py` for entry 40. Over the whole suite, the 248 tests
+  of `ed41744` run on an export of that commit, each mutation also fails
+  `test_every_frozen_file_matches_and_the_dry_run_renders_the_same`, as any change to a frozen file does. Besides
+  that test: entry 39's check removed fails 3 tests, monotonicity asked for instead 1, and the check applied to the
+  confirmation instead 5; entry 40's every call at list fails 6, every call at 10% more 3, "us" at list 2, and the
+  ledger reading the journaled charge 2. Two of these are one more than the entries state: the check applied to the
+  confirmation also fails `test_grading.py::test_a_negative_coefficient_fails_where_the_spectral_radius_is_at_most_one`,
+  and every call at list also fails
+  `test_runner.py::test_a_call_that_costs_more_than_its_hold_is_recorded_whole_and_stops_every_later_call`.
+  Unmutated, all 248 pass.
+- **Tests.** `tests/test_report.py`, six tests: the committed tables regenerate byte for byte; a table that differs,
+  is missing or is no longer written is named; `--check` compares the tables and says when the figures were not
+  redrawn; `runs.csv` holds the 160 main runs with the counts `FINDINGS.md` registers; each estimated elapsed time is
+  the gap between successive completion times; and those times come from `completion_times.csv`, not from the files
+  (moving one run's recorded completion a second later moves its estimate and the next one's, and no other).
+  `tests/test_harness.py` gains two: replay on a folder holding a copy of a paid run, beside a journal line and a note
+  that is not JSON, finds every call the same, and then finds a changed fit output; a folder with no transcript, a
+  missing path, and a path given to `regrade` are each refused with their own message. On `ed41744` the two replay
+  tests fail and the six report tests cannot run. The suite has 256 tests.
+
+## Outputs regenerated after entry 41, 2026-12-11, after the main runs
+
+By the repository's own commands. Entry 41 changes no rule, so none of the files that make the case set was rebuilt:
+`python -m engevals.harness arms` finds all 161 files byte for byte, and `python scripts/validate.py --check` redraws
+the figures and passes. `python scripts/report.py` wrote the report's figures and tables, and `--check` passes.
+`python -m engevals.prereg findings` renders `FINDINGS.md` byte for byte as `ed41744` committed it, and
+`python -m engevals.runner replay` prints what it printed before. `python -m engevals.prereg freeze` wrote
+`FREEZE.json`, whose digests changed for `.github/workflows/ci.yml`, `README.md`, this file, `harness.py`,
+`prereg.py` and `test_harness.py`, and which now holds `scripts/report.py` and `tests/test_report.py` too, 202 files
+in all; `criteria.json` and `DRYRUN.md` came back byte for byte.

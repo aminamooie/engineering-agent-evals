@@ -7,6 +7,9 @@
     python -m engevals.harness arms --write   rewrite transcripts/ and their grades (to rebuild the frozen set)
     python -m engevals.harness regrade        regrade every committed transcript; fail on any difference
     python -m engevals.harness replay         re-run every logged tool call; fail on any differing output
+    python -m engevals.harness replay runs/main
+                                              the same for every transcript under the folders or files given (a
+                                              *.jsonl whose first line is its header): the paid runs, at no cost
 
 Checks are read from the tool log only. A transcript is one JSON line of header, then one line per tool
 call exactly as the tool returned it.
@@ -163,18 +166,41 @@ def _unit_scaled(key: str) -> bool:
 
 def replay(cases: list[Instance], paths: list[Path]) -> list[str]:
     """Re-run each transcript's tool calls in order on a fresh environment; list the first differing
-    output of each transcript."""
+    output of each transcript. A paid run is named by its header's run, a scripted one by arm, variant and instance."""
     by_id = {i.id: i for i in cases}
     problems = []
     for path in paths:
         header, log = read_transcript(path)
         env = ToolEnv(by_id[header["instance"]], header["variant"])
+        name = header.get("run") or f"{header['arm']}/{header['variant']}/{header['instance']}"
         for rec in log:
             out = env.call(rec["tool"], rec["args"])
             if env.log[-1]["status"] != rec["status"] or not same(out, rec["output"]):
-                problems.append(f"{header['arm']}/{header['variant']}/{header['instance']}: seq {rec['seq']} differs")
+                problems.append(f"{name}: seq {rec['seq']} differs")
                 break
     return problems
+
+
+def is_transcript(path: Path) -> bool:
+    """A *.jsonl file whose first line is a header object; a journal, a message file or a note is not."""
+    if path.suffix != ".jsonl" or not path.is_file():
+        return False
+    with path.open() as f:
+        first = f.readline()
+    try:
+        row = json.loads(first)
+    except json.JSONDecodeError:
+        return False
+    return isinstance(row, dict) and "header" in row
+
+
+def transcripts_under(paths: list[Path]) -> list[Path]:
+    """Every transcript among the files given and under the folders given, each once, in sorted order. A path that
+    does not exist holds none; main refuses it before asking."""
+    found: set[Path] = set()
+    for path in paths:
+        found.update(p for p in (sorted(path.rglob("*.jsonl")) if path.is_dir() else [path]) if is_transcript(p))
+    return sorted(found)
 
 
 def compare(new: Path, old: Path) -> tuple[int, int, list[str]]:
@@ -201,10 +227,21 @@ def compare(new: Path, old: Path) -> tuple[int, int, list[str]]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m engevals.harness")
     parser.add_argument("command", choices=["build", "arms", "regrade", "replay"])
+    parser.add_argument("paths", nargs="*", type=Path, help="replay only: folders or transcripts to replay instead of transcripts/")
     parser.add_argument("--write", action="store_true", help="arms only: rewrite transcripts/ and their grades")
     args = parser.parse_args(argv)
     if args.write and args.command != "arms":
         parser.error("--write goes with arms only")
+    if args.paths and args.command != "replay":
+        parser.error("folders or files go with replay only")
+    paths = sorted(TRANSCRIPTS.glob("*/*/*.jsonl"))  # replay's default: the scripted arms' committed transcripts
+    if args.paths:
+        missing = [p for p in args.paths if not p.exists()]
+        if missing:
+            parser.error(f"{missing[0]}: no such file or folder")
+        paths = transcripts_under(args.paths)
+        if not paths:
+            parser.error(f"no transcripts under {' '.join(map(str, args.paths))}")
     if args.command == "build":
         instances.save(CASES, instances.build())
         CASES_DIGEST.write_text(f"{sha256(CASES)}  cases.json\n")
@@ -223,7 +260,11 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{identical} of {compared} files byte-identical to the committed set (its transcripts and grades.json)")
         print("\n".join(problems) if problems else "arms: the grades are equal and every file is within replay's tolerance")
         return 1 if problems else 0
-    problems = regrade(cases) if args.command == "regrade" else replay(cases, sorted(TRANSCRIPTS.glob("*/*/*.jsonl")))
+    if args.paths:
+        problems = replay(cases, paths)
+        print("\n".join(problems) if problems else f"replay: all transcripts match ({len(paths)} replayed)")
+        return 1 if problems else 0
+    problems = regrade(cases) if args.command == "regrade" else replay(cases, paths)
     print("\n".join(problems) if problems else f"{args.command}: all transcripts match")
     return 1 if problems else 0
 
