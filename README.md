@@ -164,6 +164,7 @@ git add -f runs && git commit -m read          # the first read
 # only after a grader fix the read prompts, an amendment labelled as made after the pilot:
 python -m engevals.prereg pilot                # renders runs/PILOT.md again, with the fixed verdicts
 # read each pilot verdict again against its tool log, into runs/PILOT_READ.md
+# (the runner cannot tell this read from the old one: the commits are the record that it was redone)
 git add -f runs && git commit -m reread        # the new report and read; the two commits above keep the first ones
 python -m engevals.runner main --cap DOLLARS   # spends: 160 runs, only once the pilot is read and its costliest run fits
 python -m engevals.prereg findings             # FINDINGS.md: raw counts and the pre-registered test
@@ -179,9 +180,12 @@ table with one row per pilot transcript, its path under `runs/` and then the rea
 amendment made after the pilot, labelled as such, and the main runs are graded only with the fixed grader. The pilot
 stays out of the comparison, but its report is rendered by the grader installed: after a fix,
 `python -m engevals.prereg pilot` renders it again with the fixed verdicts, and each pilot verdict is read again
-against its tool log. `runs/` is committed after the pilot and after its read, and again after each re-render and
-re-read, as the steps above show, so the first report and the first read stay in the commits that recorded them,
-beside the grader that made them. A stage stops at its first unfinished run; running it again resumes.
+against its tool log. The runner cannot tell a read made before the re-render from one made after it: it checks
+only that `runs/PILOT_READ.md` gives each pilot transcript a read, so after a grader fix an old read still admits
+the main runs. `runs/` is committed after the pilot and after its read, and again after each re-render and re-read,
+as the steps above show: those commits are the record that the read was redone, and the first report and the first
+read stay in the commits that recorded them, beside the grader that made them. A stage stops at its first
+unfinished run; running it again resumes.
 Credentials come from `ant auth login` (the sign-in command of `ant`, Anthropic's command-line tool) or from
 `ANTHROPIC_API_KEY`. Prices in `runner.py` were current on 2026-12-10; check them first.
 

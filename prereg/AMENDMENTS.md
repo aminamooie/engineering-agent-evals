@@ -621,9 +621,10 @@ files byte for byte, and `python scripts/validate.py --check` redraws the figure
 `FREEZE.json`, whose digests changed for `README.md`, this file, `prereg.py`, `test_prereg.py`, `test_runner.py` and
 `criteria.json`; `DRYRUN.md` came back byte for byte, and the freeze still holds 200 files.
 
-## 37. 2026-12-11, before data: where CI first passed, and what dates the freeze outside the repository (prompted by a check of `aa5a653`)
+## 37. 2026-12-11, before data: where CI first passed, what dates the freeze, and what the read's check cannot tell (a check of `aa5a653`; round 3, item 1)
 
-Wording only, in the README, made in `d8c8e43`; no code changed. Entries 26, 35 and 36 stay as written.
+Wording only, in the README, with one test; the code, the grading and the runner are unchanged. Entries 26, 35 and
+36 stay as written.
 
 - **Where CI first passed.** Entry 36 says the README names `8897568` as the commit where CI first passed. CI first
   ran and passed on 2026-12-11 at `e5e1cfc` (GitHub run 48692118099, created at 01:40:56 UTC), and passed again at
@@ -634,5 +635,12 @@ Wording only, in the README, made in `d8c8e43`; no code changed. Entries 26, 35 
   records when CI ran on each pushed commit, a date the author cannot set. The limits now say that "before data"
   rests on commit dates and on that record, and the paid phase's first step pushes the commit frozen for the paid
   runs, so that its CI run dates it before any spend.
+- **What the read's check cannot tell.** Round 3, item 1 showed the main runs admitted after a re-render with the
+  old read kept. Entry 35 says that the read is redone after a grader fix, but not that the runner cannot check it:
+  the runner checks only that `runs/PILOT_READ.md` gives each pilot transcript a read, so it cannot tell a read made
+  before a re-render from one made after it, and after a grader fix an old read still admits the main runs. The
+  README's paid phase now says so, beside the re-read, and says that the commits its steps list are the record that
+  the read was redone.
 - **Tests.** The README says that CI first passed at `e5e1cfc`, no longer says that nothing outside the repository
-  records the freeze, and its paid-phase steps start with `git push`. The test fails on `aa5a653`.
+  records the freeze, and its paid-phase steps start with `git push`; the test fails on `aa5a653`. The read's limit
+  is wording alone, so no test pins it.
