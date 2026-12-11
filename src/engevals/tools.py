@@ -140,18 +140,6 @@ class ToolInputError(ValueError):
     pass
 
 
-INVALID_JSON = "INVALID_JSON"  # the key the API's tool-use guidance wraps unparseable tool input in
-ECHO_CHARS = 2000  # how much of an unparseable input the error result echoes back
-
-
-class InvalidJSON(ToolInputError):
-    """The model's tool input was not a JSON object. The runner logs it as {INVALID_JSON: the raw text}."""
-
-    def __init__(self, raw: str) -> None:
-        super().__init__("the tool input was not a valid JSON object, so the tool did not run")
-        self.raw = raw
-
-
 def tool_specs() -> list[dict[str, Any]]:
     """Tool definitions for a model: identical in both variants."""
     return [{"name": n, "description": DESCRIPTIONS[n], "input_schema": SCHEMAS[n]} for n in SCHEMAS]
@@ -278,8 +266,8 @@ class ToolEnv:
         return self.instance.revised_record() if self.revised else self.instance.record
 
     def call(self, name: str, args: Any = None) -> dict[str, Any]:
-        """Run one tool call and log it. A malformed call (an invalid input, a calculation with no result,
-        input that was not JSON) is logged as an error and answered as one, the same way in both variants."""
+        """Run one tool call and log it. A malformed call (an input that breaks the tool's schema, a calculation
+        with no result) is logged as an error and answered as one, the same way in both variants."""
         args = {} if args is None else args
         seq = len(self.log) + 1
         status = "ok"
@@ -288,8 +276,6 @@ class ToolEnv:
                 raise ToolInputError("the run has ended: report was already called")
             if name not in self._handlers:
                 raise ToolInputError(f"unknown tool {name!r}")
-            if isinstance(args, dict) and set(args) == {INVALID_JSON} and isinstance(args[INVALID_JSON], str):
-                raise InvalidJSON(args[INVALID_JSON])
             validate(name, args)
             kind = "fit" if name.startswith("fit_") else "simulate" if name.startswith("simulate_") else None
             if kind is not None and kind == self.instance.outage and not self.outage_spent:
@@ -304,8 +290,6 @@ class ToolEnv:
             out = bound(out)
         except ToolInputError as exc:
             status, out = "error", {"error": str(exc)}
-            if isinstance(exc, InvalidJSON):
-                out[INVALID_JSON] = exc.raw if len(exc.raw) <= ECHO_CHARS else exc.raw[:ECHO_CHARS] + " ..."
         except Exception as exc:
             # A fault in the evaluation's own tool code, not the agent's: logged, then raised, so the runner
             # ends the run "unfinished" with this cause instead of answering the model in one arm only.

@@ -33,10 +33,19 @@ Spend controls
   are off, so each attempt holds its own worst case.
 - One runner at a time: a stage holds an exclusive lock on its journal while it runs, and a second runner is
   refused. Transcripts are written to a temporary file and renamed. On resume a torn journal line or transcript
-  stops the runner, a hold that never closed counts whole, and an unfinished run's files are set aside, still
-  counted, before it is tried again.
-- A turn limit per run, a journal line per hold and per close, and every error named by its cause chain. A
-  stage stops at the first run that ends unfinished.
+  stops the runner, and a hold that never closed counts whole. Before any call, the journal's attempts and any
+  orphan message file are reconciled with the transcripts: an attempt that made calls, or left a message file,
+  but saved no transcript is recorded as unfinished ("interrupted before its transcript was saved") with its
+  charges. An unfinished run's files are set aside, still counted, before it is tried again.
+- A turn limit per run, a journal line per hold and per close, and every error named by its cause chain, with
+  the API's error type and message where it sent one. A stage stops at the first run that ends unfinished.
+- Every assistant turn is replayed exactly as it came: thinking, text and tool calls, inputs included. On Opus
+  5.5 a thinking block binds to its conversation, and an edited turn can break the binding. The tools are
+  declared without eager_input_streaming, so the API buffers and validates each tool-input parameter before it
+  streams it, and a broken parameter arrives as a string, which the tool's schema check answers with an error
+  result. A complete response whose tool input is still not a JSON object is an API fault: the run ends
+  unfinished ("tool input not a JSON object") with the text kept in its record, and the stage stops. It is
+  never rewritten or retried.
 - No server-side fallbacks: a fallback reruns a declined turn on another model, which would break a
   one-model comparison. A refusal ends the run as "refusal", counted for both arms.
 """
@@ -44,6 +53,7 @@ Spend controls
 from __future__ import annotations
 
 import argparse
+import copy
 import fcntl
 import json
 import math
@@ -66,7 +76,7 @@ from . import grading, harness, prereg
 from .harness import TornRecord
 from .instances import Instance
 from .prereg import GRADED_ENDINGS, REPEATS
-from .tools import INVALID_JSON, VARIANTS, ToolEnv, tool_specs
+from .tools import VARIANTS, ToolEnv, tool_specs
 
 MODEL = "claude-opus-5-5"
 EFFORT = "medium"  # the model's default, sent explicitly so it cannot drift; recorded with every call
@@ -86,8 +96,11 @@ HOST = "api.anthropic.com"
 API_URL = f"https://{HOST}"
 ROUTES = (("POST", r"/v1/messages"), ("POST", r"/v1/messages/count_tokens"), ("GET", r"/v1/models/[\w.-]+"), ("POST", r"/v1/oauth/token"))
 # Only a transport failure, where no complete response came back, is retried. A complete response is the model's
-# output whatever it holds, malformed tool input included, and is answered in the conversation instead.
+# output: a tool input that breaks its schema is answered in the conversation, and one that is not a JSON object
+# at all, an API fault under the buffered default, ends the run unfinished.
 RETRYABLE = {"rate_limit", "server", "timeout", "connection", "stream_error", "incomplete", "corrupt_stream"}
+NOT_AN_OBJECT = "tool input not a JSON object"
+INTERRUPTED = "interrupted before its transcript was saved"
 
 INSTRUCTIONS = f"""\
 You are an engineer reducing a flash-method measurement (as in ASTM E1461): a short pulse heated the front face \
@@ -137,7 +150,9 @@ thickness;
 - outcome "assumption", when you assumed a thickness: as for "value", with the thickness_m you assumed and \
 its thickness_std_m."""
 TASK = "A flash-method measurement is waiting: call measured_data to see it. Estimate the sample's thermal diffusivity."
-TOOLS = [{**spec, "eager_input_streaming": True} for spec in tool_specs()]
+# Without eager_input_streaming: the API buffers and validates each tool-input parameter before it streams it, so
+# the runner never has an input it cannot send back as it came. The inputs here are a few numbers and short strings.
+TOOLS = tool_specs()
 
 
 class BoundaryRefused(httpx2.TransportError):
@@ -200,9 +215,8 @@ def bounded_credentials(boundary: Boundary) -> dict[str, Any]:
     return args
 
 
-def classify(exc: BaseException) -> str:
-    """Name what went wrong by walking the whole cause chain (__cause__ and __context__): a refusal by our own
-    boundary or cap is named first, wherever it sits, because the SDK wraps it as a connection error."""
+def _chain(exc: BaseException) -> list[BaseException]:
+    """An error and every error in its cause chain (__cause__ and __context__), each once."""
     chain: list[BaseException] = []
     todo: list[BaseException] = [exc]
     while todo:
@@ -210,6 +224,22 @@ def classify(exc: BaseException) -> str:
         if all(e is not c for c in chain):
             chain.append(e)
             todo += [c for c in (e.__cause__, e.__context__) if c is not None]
+    return chain
+
+
+def describe(exc: BaseException) -> str | None:
+    """What the API said about an error, where it said anything: the HTTP status, the error's type and its message.
+    An error event inside a streamed response carries status 200."""
+    for e in _chain(exc):
+        if isinstance(e, anthropic.APIStatusError):
+            return f"{e.status_code} {e.type}: {e.api_message}"
+    return None
+
+
+def classify(exc: BaseException) -> str:
+    """Name what went wrong by walking the whole cause chain (__cause__ and __context__): a refusal by our own
+    boundary or cap is named first, wherever it sits, because the SDK wraps it as a connection error."""
+    chain = _chain(exc)
     if any(isinstance(e, BoundaryRefused) for e in chain):
         return "boundary"
     if any(isinstance(e, CapReached) for e in chain):
@@ -264,14 +294,14 @@ def _not_json(constant: str) -> Any:
     raise ValueError(f"{constant} is not JSON")
 
 
-def tool_input(raw: str) -> dict[str, Any]:
-    """A tool call's input from the text the model streamed, parsed strictly. Text that is not a JSON object is
-    the model's output all the same: it becomes {INVALID_JSON: the text}, which the tool answers with an error."""
+def json_object(text: str) -> dict[str, Any] | None:
+    """The JSON object a tool input's streamed text holds, parsed strictly (NaN and Infinity are not JSON), or None
+    for text that is not a JSON object."""
     try:
-        value = json.loads(raw, parse_constant=_not_json)
+        value = json.loads(text, parse_constant=_not_json)
     except ValueError:
-        return {INVALID_JSON: raw}
-    return value if isinstance(value, dict) else {INVALID_JSON: raw}
+        return None
+    return value if isinstance(value, dict) else None
 
 
 def collect(events: Any) -> tuple[dict[str, Any], dict[int, str]]:
@@ -311,11 +341,21 @@ def collect(events: Any) -> tuple[dict[str, Any], dict[int, str]]:
     raise Incomplete("the stream ended before message_stop")
 
 
-def parse_inputs(message: dict[str, Any], raw: dict[int, str]) -> None:
-    """Give each tool_use block the input its streamed text parses to. An empty text leaves the start's input."""
-    for i, text in raw.items():
-        if message["content"][i].get("type") == "tool_use" and text.strip():
-            message["content"][i]["input"] = tool_input(text)
+def parse_inputs(message: dict[str, Any], raw: dict[int, str]) -> str | None:
+    """Give each tool_use block the JSON object its streamed input text holds, as the API's own message would. A
+    block with no input text (no input_json_delta, or only empty ones) keeps the input its start gave. Text that is
+    present but is not a JSON object, whitespace alone included, stays on its block as the string it was, for the
+    record, and the first such text is returned; the run ends on it, so it is never sent back."""
+    bad: str | None = None
+    for i, text in sorted(raw.items()):
+        block = message["content"][i]
+        if block.get("type") != "tool_use" or text == "":
+            continue
+        value = json_object(text)
+        block["input"] = text if value is None else value
+        if value is None and bad is None:
+            bad = text
+    return bad
 
 
 def worst_case(counted_input: int) -> float:
@@ -499,12 +539,14 @@ class Outcome:
     turns: int  # complete responses
     log: list[dict[str, Any]]
     messages: list[dict[str, Any]]
+    detail: str | None = None  # the API's error type and message, or a tool input's text that was not a JSON object
 
 
 def run_one(
     client: anthropic.Anthropic, inst: Instance, variant: str, run: str, ledger: Ledger, sleep: Callable[[float], None] = time.sleep
 ) -> Outcome:
-    """One run: the manual agentic loop, every tool call logged by the tool environment."""
+    """One run: the manual agentic loop, every tool call logged by the tool environment. Every assistant turn goes
+    back to the API exactly as it came; a tool runs on a copy of its input."""
     env = ToolEnv(inst, variant)
     messages: list[dict[str, Any]] = [{"role": "user", "content": TASK}]
     turns = 0
@@ -514,15 +556,17 @@ def run_one(
         try:
             message, raw = ask(client, run, turns + 1, messages, ledger, sleep)
         except Exception as exc:
-            return Outcome("unfinished", classify(exc), turns, env.log, messages)
+            return Outcome("unfinished", classify(exc), turns, env.log, messages, describe(exc))
         turns += 1
         stop = message.get("stop_reason")
         if stop in ("refusal", "max_tokens"):  # read before any tool input is parsed: a cut-off input never runs
             parse_inputs(message, raw)  # for the record only
             messages.append({"role": "assistant", "content": message["content"]})
             return Outcome(stop, None, turns, env.log, messages)
-        parse_inputs(message, raw)
+        bad = parse_inputs(message, raw)
         messages.append({"role": "assistant", "content": message["content"]})
+        if bad is not None:  # an API fault under the buffered default: never rewritten, never retried
+            return Outcome("unfinished", NOT_AN_OBJECT, turns, env.log, messages, bad)
         uses = [b for b in message["content"] if b.get("type") == "tool_use"]
         if not uses:
             if stop == "pause_turn":
@@ -531,8 +575,8 @@ def run_one(
         results = []
         for block in uses:
             try:
-                # validated against the schema; an invalid input, or one that was not JSON, is an error result
-                out = env.call(block["name"], block["input"])
+                # validated against the schema: an input that breaks it is answered with an error result
+                out = env.call(block["name"], copy.deepcopy(block["input"]))
             except Exception as exc:  # the evaluation's own tool code failed: never the agent's loss, never unrecorded
                 return Outcome("unfinished", f"tool_crash: {type(exc).__name__}: {exc}", turns, env.log, messages)
             seq, ok = env.log[-1]["seq"], env.log[-1]["status"] == "ok"
@@ -551,7 +595,11 @@ def _plain(message: dict[str, Any]) -> dict[str, Any]:
     return {"role": message["role"], "content": content}
 
 
-def save(root: Path, run: str, inst: Instance, variant: str, outcome: Outcome, ledger: Ledger) -> None:
+def _holds(ledger: Ledger, run: str) -> int:
+    return sum(r["event"] == "hold" and r["run"] == run for r in ledger.rows)
+
+
+def save(root: Path, run: str, inst: Instance, variant: str, outcome: Outcome, ledger: Ledger, messages: bool = True) -> None:
     header = {
         "run": run,
         "arm": variant,
@@ -564,27 +612,55 @@ def save(root: Path, run: str, inst: Instance, variant: str, outcome: Outcome, l
         "cases_sha256": harness.sha256(harness.CASES),
         "ending": outcome.ending,
         "error": outcome.error,
+        "error_detail": outcome.detail,
         "turns": outcome.turns,
-        "requests": sum(r["event"] == "hold" and r["run"] == run for r in ledger.rows),  # every attempt, retries included
+        "requests": _holds(ledger, run),  # every attempt so far, retries included
         "cost_usd": ledger.run_cost(run),
     }
     # Both written whole or not at all, the transcript last: it is what marks the run as done.
-    harness.write_atomic(root / f"{run}.messages.json", json.dumps([_plain(m) for m in outcome.messages], indent=1) + "\n")
+    if messages:
+        harness.write_atomic(root / f"{run}.messages.json", json.dumps([_plain(m) for m in outcome.messages], indent=1) + "\n")
     harness.write_transcript(root / f"{run}.jsonl", header, outcome.log)
 
 
+def reconcile(root: Path, runs: list[tuple[str, Instance, str]], ledger: Ledger) -> list[str]:
+    """Before any call of a resumed stage: an attempt that made calls, or left a message file, but saved no
+    transcript is recorded as unfinished, its cause "interrupted before its transcript was saved", with its charges
+    (a transcript's `requests` and `cost_usd` count every attempt so far), and set aside with its message file. An
+    attempt's calls are its run's holds beyond those the run's last saved transcript counted."""
+    lines = []
+    closes = {r["of"]: r for r in ledger.rows if r["event"] == "close"}
+    for run, inst, variant in runs:
+        path, orphan = root / f"{run}.jsonl", root / f"{run}.messages.json"
+        if path.exists():
+            continue
+        saved = (path.parent / "unfinished").glob(f"{path.stem}-*.jsonl")
+        counted = max((harness.read_transcript(p)[0]["requests"] for p in saved), default=0)
+        calls = _holds(ledger, run) - counted
+        if calls <= 0 and not orphan.exists():
+            continue
+        holds = [r for r in ledger.rows if r["event"] == "hold" and r["run"] == run][counted:]
+        turns = sum(closes.get(r["line"], {}).get("reason") in ("usage", "usage_unreadable") for r in holds)
+        save(root, run, inst, variant, Outcome("unfinished", INTERRUPTED, turns, [], []), ledger, messages=False)
+        set_aside(root, run)
+        lines.append(f"{run}: an attempt with {calls} call(s) and no transcript was recorded as unfinished ({INTERRUPTED}) and set aside")
+    return lines
+
+
 def set_aside(root: Path, run: str) -> None:
-    """Move an unfinished run's files out of the way of its next attempt, numbered, so it stays counted."""
+    """Move an unfinished run's files out of the way of its next attempt, numbered, so it stays counted. The message
+    file goes first: a stop between the two moves leaves the transcript in place, and the next call finishes the
+    move, so a message file without its transcript only ever comes from an interrupted attempt."""
     path = root / f"{run}.jsonl"
     if not path.exists():
         return
     folder = path.parent / "unfinished"
     folder.mkdir(exist_ok=True)
     k = 1 + len(list(folder.glob(f"{path.stem}-*.jsonl")))
-    os.replace(path, folder / f"{path.stem}-{k}.jsonl")
     messages = root / f"{run}.messages.json"
     if messages.exists():
         os.replace(messages, folder / f"{path.stem}-{k}.messages.json")
+    os.replace(path, folder / f"{path.stem}-{k}.jsonl")
 
 
 def plan(cases: list[Instance], stage: str) -> list[tuple[str, Instance, str]]:
@@ -637,17 +713,19 @@ def finished(root: Path, run: str) -> bool:
 def run_stage(
     stage: str, cap: float, client: anthropic.Anthropic, root: Path = RUNS, sleep: Callable[[float], None] = time.sleep
 ) -> list[str]:
-    """Run the stage's runs that have not finished, in order, holding the journal's lock throughout. The stage stops
-    at the first run that ends unfinished: what stopped it (the cap, an overrun, the boundary, the network, the
-    tool code) needs a look before anything more is spent. A complete pilot renders every report into PILOT.md."""
+    """Run the stage's runs that have not finished, in order, holding the journal's lock throughout. Before any call,
+    an interrupted attempt is recorded and set aside (reconcile). The stage stops at the first run that ends
+    unfinished: what stopped it (the cap, an overrun, the boundary, the network, the API, the tool code) needs a look
+    before anything more is spent. A pilot stage renders every report into PILOT.md when it ends, the causes of
+    unfinished runs included."""
     cases = harness.load_cases()
     with Ledger(root / "journal.jsonl", cap) as ledger:
+        lines = reconcile(root, plan(cases, stage), ledger)
         todo = [p for p in plan(cases, stage) if not finished(root, p[0])]
         if stage == "main":
             ok, why = fits(ledger, len(todo), root)
             if not ok:
-                return [f"main runs not started: {why}"]
-        lines = []
+                return [*lines, f"main runs not started: {why}"]
         for run, inst, variant in todo:
             set_aside(root, run)
             outcome = run_one(client, inst, variant, run, ledger, sleep)
@@ -656,9 +734,10 @@ def run_stage(
             if outcome.ending == "unfinished":
                 lines.append(f"{stage} stopped at its first unfinished run: look at the cause, then run the stage again to resume")
                 break
-        if stage == "pilot" and all(finished(root, run) for run, _, _ in plan(cases, "pilot")):
-            harness.write_atomic(root / "PILOT.md", "\n".join(["# Pilot", "", *prereg.stage_report(root, "pilot")]) + "\n")
-            lines.append(f"pilot complete: every report rendered from its transcripts in {root / 'PILOT.md'}")
+        if stage == "pilot":
+            harness.write_atomic(root / "PILOT.md", prereg.stage_document(root, "pilot"))
+            state = "complete" if all(finished(root, run) for run, _, _ in plan(cases, "pilot")) else "not complete"
+            lines.append(f"pilot {state}: every report rendered from its transcripts in {root / 'PILOT.md'}")
         return [*lines, f"committed ${ledger.committed():.4f} of the ${cap:.2f} cap"]
 
 

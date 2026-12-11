@@ -102,12 +102,17 @@ The oracle is checked before it judges anything ([VALIDATION.md](VALIDATION.md),
   cap before it is sent: the input that `count_tokens` reports plus a 10% margin, and every output token
   `max_tokens` allows. `count_tokens` is itself an estimate, so the hold is not a proven bound and the cap is not a
   hard one: a call that costs more than its hold is recorded at its full cost, and no call is sent after it. A run
-  the cap stops is recorded as unfinished, never as a model failure. A complete response is the model's output: a
-  tool input that is not a JSON object is answered in the conversation with an error result and counts as a turn.
-  Only a transport failure, where no complete response came back, is tried again, and every attempt is held,
-  journaled and counted. Errors are named by their cause chain, so a refused login renewal is not mistaken for a
-  failed model call. One runner at a time: a stage locks its journal, transcripts are written whole by a rename,
-  and a torn record stops a resume. A four-run pilot measures the cost of a run; the main runs start only once all
+  the cap stops is recorded as unfinished, never as a model failure. Every assistant turn goes back to the API
+  exactly as it came, thinking and tool inputs included. The tools are declared without `eager_input_streaming`, so
+  the API validates each tool-input parameter before it streams it. A tool input that breaks its schema is answered
+  in the conversation with an error result and counts as a turn; one that is still not a JSON object is an API
+  fault, and the run ends unfinished with the text kept, never rewritten or retried. Only a transport failure, where
+  no complete response came back, is tried again, and every attempt is held, journaled and counted. Errors are
+  named by their cause chain, with the API's error type and message, so a refused login renewal is not mistaken for
+  a failed model call, and every unfinished run's cause is in the rendered reports. One runner at a time: a stage
+  locks its journal, transcripts are written whole by a rename, a torn record stops a resume, and an attempt
+  interrupted before its transcript was saved is recorded as unfinished, with its charges, before its run is tried
+  again. A four-run pilot measures the cost of a run; the main runs start only once all
   four pilot runs have a graded ending and a cost from their usage, and every report has been rendered from the
   pilot's transcripts.
 - **Pre-registration** ([prereg/criteria.json](prereg/criteria.json)): an arm's score on an instance is the number

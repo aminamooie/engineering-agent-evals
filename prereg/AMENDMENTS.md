@@ -313,3 +313,64 @@ After entries 2 to 18, in this order, by the repository's own commands:
 - **Why.** Four graded requirements, the floor among them, were stated neither in the instructions nor in the tool
   schemas, and the ceilings showed only when a call hit them. A run should fail a check for its work, not for a
   rule it was never told.
+
+## 23. 2026-12-10, before data: an interrupted attempt is counted (round 2, part 1, item 12)
+
+- **What changed.** On resume, before any call, the runner reconciles the journal's attempts and any orphan message
+  file with the transcripts. An attempt that made calls, or left a message file, but saved no transcript is recorded
+  as unfinished, its cause "interrupted before its transcript was saved", with its charges (a hold that never closed
+  counts whole, as before) and its complete responses as turns. It is set aside with its message file and counted,
+  and only then is its run tried again. An attempt's calls are its run's holds beyond those its last set-aside
+  transcript counted. `criteria.json` says so (`runner`, and the unfinished ending's condition).
+- **And one change the ruling did not name.** Setting an attempt aside moved its transcript first and its message
+  file second, so a stop between the two moves would have left a message file that the reconciliation reads as an
+  interrupted attempt, a second record of one attempt. The message file now moves first: a stop between the moves
+  leaves the transcript in place, and the next set-aside finishes the move. A message file without its transcript
+  then only ever comes from an interrupted attempt.
+- **Why.** The review stopped a pilot after a charged response, before its transcript's rename. The resume made four
+  new calls and set nothing aside: the attempt's charge survived in the journal, but its unfinished ending did not.
+- **Tests.** The review's probe now ends with one attempt set aside, counted with its cause and charge, and the rerun
+  graded; so does an attempt whose hold was journaled with no response and no file. A stop between the two moves of
+  a set-aside leaves one attempt with both its files.
+
+## 24. 2026-12-10, before data: a replayed turn is never edited (round 2, part 2, item 6)
+
+- **What changed.**
+  - The tools are declared without `eager_input_streaming`. Under the API's default each tool-input parameter is
+    buffered and validated before it streams, and a parameter the model broke arrives as a string, which the tool's
+    schema check answers with an error result. The call is logged and counts as a turn, and the run goes on: the
+    model's mistakes stay in its run (entry 3).
+  - Every assistant turn goes back to the API exactly as it came: thinking, text and tool calls, inputs included. A
+    tool runs on a copy of its input.
+  - A complete response whose tool input is still not a JSON object is an API fault. The run ends unfinished, its
+    cause "tool input not a JSON object", the text kept in its transcript (the header's `error_detail`, and the
+    block's input in its message file), and the stage stops. It is not retried, rewritten or sent back. This
+    replaces entry 3's `{INVALID_JSON: the text}`, and entry 3's known limit with it; the tools' code for that
+    input is removed, since nothing produces it.
+  - Every transcript header gains `error_detail`: the API's HTTP status, error type and message where it sent an
+    error, or the text that was not a JSON object. `runs/PILOT.md` and FINDINGS.md list every unfinished attempt,
+    set-aside ones included, with its cause and detail. A pilot stage renders `runs/PILOT.md` whenever it ends, so a
+    pilot stopped at an unfinished run shows why.
+  - `criteria.json`: `model_output` says this; the known limit becomes "The pilot's first multi-turn run is the
+    first live test of the replayed history"; and the unfinished ending's condition names an error the API returned
+    that is not retried, a tool input that is not a JSON object, and an interrupted attempt (entry 23).
+  - The tools in every request shrink from 6,256 to 6,008 characters of JSON.
+- **Why.** On Opus 5.5 a thinking block binds to its conversation, and the API's guidance lists a rewritten
+  `tool_use.input` as a break: echo the input exactly as received, and normalize a copy for execution only. The
+  runner sent back `{INVALID_JSON: the text}` in place of a malformed input. With a fake API that rejected the
+  continuation with a 400, the run ended unfinished and the stage stopped, but the rendered report showed only the
+  ending, not its cause. The guidance advises against eager input streaming when the client has no way to handle
+  invalid JSON, and this study's tool inputs are a few numbers and short strings.
+- **Tests.** No request or token count carries `eager_input_streaming`. Each request's assistant turns equal the
+  parsed responses: those of a careful run, and a turn with signed thinking, text and a tool call. A string where
+  the schema wants a number gets an error result, and the run goes on. Text that is not a JSON object ends the run
+  unfinished after one call, with nothing sent back, and its cause is in `runs/PILOT.md`. A fake 400 on a
+  continuation puts "400 invalid_request_error: thinking conversation changed" in the rendered report.
+
+## 25. 2026-12-10, before data: no input text, or text that is not an object (round 2, part 2, item 5)
+
+- **What changed.** A tool call with no input text (no `input_json_delta`, or only empty ones) keeps the input its
+  start gave. Input text that is present but is not a JSON object takes entry 24's path, whitespace alone included.
+- **Why.** Whitespace was skipped, so a `measured_data` call whose streamed input was one space ran as a successful
+  call with the start's `{}`.
+- **Tests.** One space ends the run unfinished; no delta, and one empty delta, keep the start's input.

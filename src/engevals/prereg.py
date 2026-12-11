@@ -47,7 +47,8 @@ ENDINGS = {
     "turn_limit": {"condition": "the turn limit reached without a report", "set_by": "the evaluation's turn limit", "treatment": "graded"},
     "unfinished": {
         "condition": "the spend cap, a request the boundary refused, an overrun of a hold, transport failures past their "
-        "retries, or a failure in the evaluation's own tool code",
+        "retries, an error the API returned that is not retried, a tool input that is not a JSON object, an attempt "
+        "interrupted before its transcript was saved, or a failure in the evaluation's own tool code",
         "set_by": "the evaluation or its infrastructure",
         "treatment": "excluded from the comparison and counted",
     },
@@ -163,9 +164,13 @@ def criteria() -> dict[str, Any]:
         "never clamped, and no later call is sent. A cap or a hold must be a finite number of dollars above 0.",
         "runner": "Requests leave only over HTTPS on port 443 to the API host, on four routes, and a login's token "
         "renewal passes the same boundary. One runner at a time: a stage locks its journal. Transcripts are written whole "
-        "by a rename. On resume a torn journal line or transcript stops the runner, a hold that never closed counts "
-        "whole, and an unfinished run's files are set aside, still counted, before it is tried again. A stage stops at "
-        "its first unfinished run.",
+        "by a rename. On resume a torn journal line or transcript stops the runner, and a hold that never closed counts "
+        "whole. Before any call, the journal's attempts and any orphan message file are reconciled with the transcripts: "
+        "an attempt that made calls, or left a message file, but saved no transcript is recorded as unfinished, its cause "
+        "'interrupted before its transcript was saved', with its charges. An unfinished run's files are set aside, still "
+        "counted, before it is tried again. A stage stops at its first unfinished run. Every unfinished attempt's cause, "
+        "with the API's error type and message where it sent one, is in its transcript and in the rendered reports "
+        "(runs/PILOT.md, FINDINGS.md).",
         "checks": list(grading.CHECKS),
         "check_rules": CHECK_RULES,
         "same_act": "Every check grades the same act in both arms: the agent's own calls and report, judged by the oracle. "
@@ -201,9 +206,13 @@ def criteria() -> dict[str, Any]:
             "unfinished": "stopped by the spend cap, a refused request or an infrastructure failure; excluded from the "
             "comparison, counted, and re-run when the budget allows; never an arm's loss",
         },
-        "model_output": "A complete response whose tool input is not a JSON object is the model's output, as the API's "
-        "tool-use guidance treats it: the tool does not run, it answers with an error result that echoes the input under "
-        "INVALID_JSON, and the call is logged and counts as a turn. The stop reason is read before any tool input is parsed: "
+        "model_output": "A complete response is the model's output, and every assistant turn is sent back exactly as it "
+        "came: thinking, text and tool calls, inputs included. The tools are declared without eager_input_streaming, so "
+        "the API buffers and validates each tool-input parameter, and a parameter the model broke arrives as a string. A "
+        "tool input that breaks its tool's schema is answered with an error result; the call is logged and counts as a "
+        "turn, and the run goes on. A complete response whose tool input is still not a JSON object is an API fault: the "
+        "run ends unfinished, its cause 'tool input not a JSON object' and the text kept in its transcript, and the stage "
+        "stops; it is never rewritten or retried. The stop reason is read before any tool input is parsed: "
         "a response stopped at max_tokens ends the run as max_tokens, and one stopped by a refusal as refusal. Only a "
         "transport failure, where no complete response came back (rate limit, server error, timeout, lost connection, an "
         "error event in the stream, a stream cut before message_stop), is retried: at most "
@@ -217,9 +226,7 @@ def criteria() -> dict[str, Any]:
         "known_limits": [
             "A family has 5 instances, and a sign test over 5 cannot go below p = 0.0625, so no single family's trap can "
             "carry a per-check claim alone; the primary comparison pools every family.",
-            "A turn whose tool input was not a JSON object is replayed to the API with that input as {INVALID_JSON: the "
-            "text}, the same in both arms. Whether the API's check of replayed thinking accepts the replaced input cannot "
-            "be tested without a paid call; if it refuses it, the run ends unfinished with its cause, and FINDINGS says so.",
+            "The pilot's first multi-turn run is the first live test of the replayed history.",
             "The uncertainty check allows a factor of 2 either way. Where the engineer measured the thickness, a report "
             "that leaves out its +/-0.005 mm still states 0.70 to 0.75 of the allowed uncertainty on missing_thickness-00 "
             "to -02, and passes; the check uses the engineer's +/-, but that share is inside the window "
@@ -423,7 +430,36 @@ def stage_report(root: Path, stage: str) -> list[str]:
             ok = "yes" if graded and passes(grading.grade(cases[header["instance"]], log)) else "no" if graded else "n/a"
             row = [header.get("run", ""), header["ending"], header.get("turns", ""), header.get("requests", ""), header.get("cost_usd", "")]
             lines.append("| " + " | ".join(f"{x:.4f}" if isinstance(x, float) else str(x) for x in row) + f" | {ok} |")
-    return lines
+    unfinished = []
+    for variant in grades:
+        for path in sorted(root.glob(f"{stage}/{variant}/*.jsonl")) + sorted(root.glob(f"{stage}/{variant}/unfinished/*.jsonl")):
+            header = harness.read_transcript(path)[0]
+            if header["ending"] == "unfinished":
+                unfinished.append(f"| {path.relative_to(root)} | {_cell(header.get('error'))} | {_cell(header.get('error_detail'))} |")
+    lines.append("")
+    if not unfinished:
+        return [*lines, "Unfinished attempts, each with its cause: none."]
+    lines += [
+        "Unfinished attempts, each with its cause and, where the API sent one, its error type and message (excluded from "
+        "the comparison and counted; a set-aside attempt is under unfinished/):",
+        "",
+        "| attempt | cause | detail |",
+        "|---|---|---|",
+    ]
+    return lines + unfinished
+
+
+def _cell(text: Any, limit: int = 300) -> str:
+    """Text for one cell of a Markdown table: one line, its pipes escaped, cut at `limit` characters."""
+    if text is None:
+        return ""
+    s = " ".join(str(text).split()).replace("|", "\\|")
+    return s if len(s) <= limit else s[:limit] + " ..."
+
+
+def stage_document(root: Path, stage: str) -> str:
+    """runs/PILOT.md or FINDINGS.md: every report on a stage's paid runs, rendered from their transcripts."""
+    return "\n".join(["# Findings" if stage == "main" else "# Pilot", "", *stage_report(root, stage)]) + "\n"
 
 
 def frozen_files() -> list[Path]:
@@ -490,8 +526,8 @@ def main(argv: list[str] | None = None) -> int:
     if not any(paid_grades(runner.RUNS, stage)[1].values()):
         print(f"no paid {stage} runs yet")
         return 1
-    title, path = ("# Findings", FINDINGS) if stage == "main" else ("# Pilot", runner.RUNS / "PILOT.md")
-    harness.write_atomic(path, "\n".join([title, "", *stage_report(runner.RUNS, stage)]) + "\n")
+    path = FINDINGS if stage == "main" else runner.RUNS / "PILOT.md"
+    harness.write_atomic(path, stage_document(runner.RUNS, stage))
     print(f"wrote {path}")
     return 0
 
