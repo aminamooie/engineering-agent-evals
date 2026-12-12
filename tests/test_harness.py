@@ -78,6 +78,10 @@ def test_replay_takes_a_folder_of_paid_runs_and_finds_a_changed_output(tmp_path:
     assert harness.transcripts_under([tmp_path]) == harness.transcripts_under([folder / kept.name]) == [folder / kept.name]
     assert harness.main(["replay", str(tmp_path)]) == 0
     assert capsys.readouterr().out == "replay: all transcripts match (1 replayed)\n"
+    twice = [folder / kept.name, folder / ".." / "self_reporting" / kept.name]  # one file, spelled two ways
+    assert harness.transcripts_under(twice) == [folder / kept.name]
+    assert harness.main(["replay", *map(str, twice)]) == 0
+    assert capsys.readouterr().out == "replay: all transcripts match (1 replayed)\n"
     header, log = harness.read_transcript(folder / kept.name)
     fit = next(r for r in log if r["tool"] == "fit_heat_loss" and r["status"] == "ok")
     fit["output"]["alpha_m2_s"] *= 1.001
@@ -90,9 +94,14 @@ def test_replay_refuses_a_path_without_transcripts_and_paths_for_another_command
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     (tmp_path / "journal.jsonl").write_text('{"event": "hold", "line": 1}\n')
+    (tmp_path / "bad.jsonl").write_text("{not json}\n")
+    (tmp_path / "empty").mkdir()
+    good = harness.transcript_path("careful", "plain", "heat_loss-01")  # each path must hold a transcript on its own
     refused = {
-        ("replay", str(tmp_path)): f"no transcripts under {tmp_path}",
+        ("replay", str(tmp_path)): f"{tmp_path}: holds no transcript",
         ("replay", str(tmp_path / "nowhere")): f"{tmp_path / 'nowhere'}: no such file or folder",
+        ("replay", str(good), str(tmp_path / "bad.jsonl")): f"{tmp_path / 'bad.jsonl'}: holds no transcript",
+        ("replay", str(good), str(tmp_path / "empty")): f"{tmp_path / 'empty'}: holds no transcript",
         ("regrade", str(tmp_path)): "folders or files go with replay only",
     }
     for argv, message in refused.items():

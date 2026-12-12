@@ -1,0 +1,8 @@
+exit 1 seconds 145.9
+6 failed, 242 passed in 143.06s (0:02:23)
+FAILED tests/test_calibration.py::test_item_8_an_explicit_run_with_a_negative_coefficient_fails_stability_alone
+FAILED tests/test_calibration.py::test_round_4_a_cited_refinement_that_fails_its_schemes_criterion_fails_convergence_alone
+FAILED tests/test_calibration.py::test_round_4_an_explicit_refinement_meets_the_criterion_up_to_r_boundary_one_half[0.5001-fail]
+FAILED tests/test_calibration.py::test_round_4_the_criterion_applies_to_the_cited_refinement_when_it_is_the_coarser_run
+FAILED tests/test_grading.py::test_a_negative_coefficient_fails_where_the_spectral_radius_is_at_most_one
+FAILED tests/test_prereg.py::test_every_frozen_file_matches_and_the_dry_run_renders_the_same

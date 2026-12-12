@@ -1,0 +1,58 @@
+1: .venv/bin/python -m engevals.harness regrade
+exit=0 seconds=10.7
+regrade: all transcripts match
+2: .venv/bin/python -m engevals.harness replay
+exit=0 seconds=175.9
+replay: all transcripts match
+3: .venv/bin/python -m engevals.harness replay runs/main
+exit=0 seconds=226.7
+replay: all transcripts match (160 replayed)
+4: .venv/bin/python -m engevals.prereg check
+exit=0 seconds=3.2
+prereg: every frozen file matches and the dry run renders the same
+5: .venv/bin/python .venv/review/findings_guard.py
+exit=0 seconds=15.0
+wrote FINDINGS.md
+6: git diff --exit-code FINDINGS.md
+exit=0 seconds=0.0
+
+7: .venv/bin/python scripts/validate.py --check
+exit=0 seconds=4.6
+the figures were not redrawn: this is not the environment pylock.toml pins (idna 3.22 (pinned 3.21)); prereg check covers them by digest
+VALIDATION.md matches the oracle
+8: .venv/bin/python -m engevals.runner replay
+exit=0 seconds=65.5
+$0 replay of the scripted arms through the runner. Tokens are modelled as one per byte of request JSON
+and nothing is cached, so the dollar columns overstate a real run; the pilot measures one.
+arm      variant         runs  turns min/median/max  request MB per run median/max  modelled $ per run median/max
+careful  plain             40      9 /  9.0 / 14        0.127 /   0.232             0.591 /  1.063
+careful  self_reporting    40      9 /  9.0 / 14        0.139 /   0.256             0.642 /  1.168
+hasty    plain             40      3 /  4.0 /  4        0.050 /   0.051             0.233 /  0.237
+hasty    self_reporting    40      3 /  4.0 /  4        0.053 /   0.054             0.245 /  0.250
+all 160 runs reproduced; the turn limit is 30
+9: .venv/bin/python scripts/report.py --check
+exit=0 seconds=12.6
+the figures were not redrawn: this is not the environment pylock.toml pins (idna 3.22 (pinned 3.21))
+the report's tables match the committed runs
+10: .venv/bin/pytest
+exit=1 seconds=174.7
+E
+E         At index 0 diff: '.venv/review/tmp/pytest-of-<user>/pytest-1/test_a_table_that_differs_is_m0/kept/old.csv is no longer written: delete it' != '.venv/review/tmp/pytest-of-<user>/pytest-1/test_a_table_that_differs_is_m0/kept/old.csv is no longer written: delete it'
+E         Use -v to get more diff
+
+tests/test_report.py:75: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_report.py::test_a_table_that_differs_is_missing_or_is_no_longer_written_is_named
+1 failed, 255 passed in 171.56s (0:02:51)
+11: git status --short
+exit=0 seconds=0.0
+
+12: .venv/bin/ruff check .
+exit=0 seconds=0.8
+All checks passed!
+13: .venv/bin/ruff format --check .
+exit=0 seconds=0.1
+34 files already formatted
+14: .venv/bin/pyright
+exit=0 seconds=16.1
+0 errors, 0 warnings, 0 informations

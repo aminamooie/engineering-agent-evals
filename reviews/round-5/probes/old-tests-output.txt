@@ -1,0 +1,206 @@
+EEEEEEFF                                                                 [100%]
+==================================== ERRORS ====================================
+_____ ERROR at setup of test_the_committed_tables_regenerate_byte_for_byte _____
+
+    @pytest.fixture(scope="module")
+    def report() -> Any:
+        spec = importlib.util.spec_from_file_location("report_under_test", ROOT / "scripts" / "report.py")
+        assert spec is not None and spec.loader is not None
+        module = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(module)
+
+tests/test_report.py:29:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+<frozen importlib._bootstrap_external>:755: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:892: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x109c65d30>
+path = '.venv/review/ed41744-newtests/scripts/report.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '.venv/review/ed41744-newtests/scripts/report.py'
+
+<frozen importlib._bootstrap_external>:950: FileNotFoundError
+_ ERROR at setup of test_a_table_that_differs_is_missing_or_is_no_longer_written_is_named _
+
+    @pytest.fixture(scope="module")
+    def report() -> Any:
+        spec = importlib.util.spec_from_file_location("report_under_test", ROOT / "scripts" / "report.py")
+        assert spec is not None and spec.loader is not None
+        module = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(module)
+
+tests/test_report.py:29:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+<frozen importlib._bootstrap_external>:755: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:892: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x109c65d30>
+path = '.venv/review/ed41744-newtests/scripts/report.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '.venv/review/ed41744-newtests/scripts/report.py'
+
+<frozen importlib._bootstrap_external>:950: FileNotFoundError
+_ ERROR at setup of test_check_compares_the_tables_and_says_when_the_figures_were_not_redrawn _
+
+    @pytest.fixture(scope="module")
+    def report() -> Any:
+        spec = importlib.util.spec_from_file_location("report_under_test", ROOT / "scripts" / "report.py")
+        assert spec is not None and spec.loader is not None
+        module = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(module)
+
+tests/test_report.py:29:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+<frozen importlib._bootstrap_external>:755: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:892: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x109c65d30>
+path = '.venv/review/ed41744-newtests/scripts/report.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '.venv/review/ed41744-newtests/scripts/report.py'
+
+<frozen importlib._bootstrap_external>:950: FileNotFoundError
+_ ERROR at setup of test_runs_csv_holds_the_160_main_runs_with_the_counts_findings_registers _
+
+    @pytest.fixture(scope="module")
+    def report() -> Any:
+        spec = importlib.util.spec_from_file_location("report_under_test", ROOT / "scripts" / "report.py")
+        assert spec is not None and spec.loader is not None
+        module = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(module)
+
+tests/test_report.py:29:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+<frozen importlib._bootstrap_external>:755: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:892: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x109c65d30>
+path = '.venv/review/ed41744-newtests/scripts/report.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '.venv/review/ed41744-newtests/scripts/report.py'
+
+<frozen importlib._bootstrap_external>:950: FileNotFoundError
+_ ERROR at setup of test_each_estimated_elapsed_time_is_the_gap_between_successive_completion_times _
+
+    @pytest.fixture(scope="module")
+    def report() -> Any:
+        spec = importlib.util.spec_from_file_location("report_under_test", ROOT / "scripts" / "report.py")
+        assert spec is not None and spec.loader is not None
+        module = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(module)
+
+tests/test_report.py:29:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+<frozen importlib._bootstrap_external>:755: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:892: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x109c65d30>
+path = '.venv/review/ed41744-newtests/scripts/report.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '.venv/review/ed41744-newtests/scripts/report.py'
+
+<frozen importlib._bootstrap_external>:950: FileNotFoundError
+_ ERROR at setup of test_the_estimated_elapsed_times_come_from_completion_times_csv_and_not_from_the_files _
+
+    @pytest.fixture(scope="module")
+    def report() -> Any:
+        spec = importlib.util.spec_from_file_location("report_under_test", ROOT / "scripts" / "report.py")
+        assert spec is not None and spec.loader is not None
+        module = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(module)
+
+tests/test_report.py:29:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+<frozen importlib._bootstrap_external>:755: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:892: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x109c65d30>
+path = '.venv/review/ed41744-newtests/scripts/report.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '.venv/review/ed41744-newtests/scripts/report.py'
+
+<frozen importlib._bootstrap_external>:950: FileNotFoundError
+=================================== FAILURES ===================================
+______ test_replay_takes_a_folder_of_paid_runs_and_finds_a_changed_output ______
+
+tmp_path = PosixPath('.venv/review/tmp/pytest-of-<user>/pytest-4/test_replay_takes_a_folder_of_0')
+capsys = <_pytest.capture.CaptureFixture object at 0x109c82660>
+
+    def test_replay_takes_a_folder_of_paid_runs_and_finds_a_changed_output(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+        # Amendment 41: `harness replay runs/main` re-runs the paid runs' tool calls at no cost. A folder holds other files
+        # too (the journal, each run's messages); only a *.jsonl whose first line is a header is a transcript.
+        kept = harness.ROOT / "runs" / "main" / "self_reporting" / "tool_unavailable-00-r0.jsonl"
+        folder = tmp_path / "main" / "self_reporting"
+        folder.mkdir(parents=True)
+        shutil.copy(kept, folder / kept.name)
+        shutil.copy(kept.with_name(f"{kept.stem}.messages.json"), folder)
+        with (harness.ROOT / "runs" / "journal.jsonl").open() as journal:
+            (tmp_path / "journal.jsonl").write_text(journal.readline())
+        (tmp_path / "notes.jsonl").write_text("not JSON\n")
+>       assert harness.transcripts_under([tmp_path]) == harness.transcripts_under([folder / kept.name]) == [folder / kept.name]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'engevals.harness' has no attribute 'transcripts_under'
+
+tests/test_harness.py:78: AttributeError
+_ test_replay_refuses_a_path_without_transcripts_and_paths_for_another_command _
+
+tmp_path = PosixPath('.venv/review/tmp/pytest-of-<user>/pytest-4/test_replay_refuses_a_path_wit0')
+capsys = <_pytest.capture.CaptureFixture object at 0x109bc7250>
+
+    def test_replay_refuses_a_path_without_transcripts_and_paths_for_another_command(
+        tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        (tmp_path / "journal.jsonl").write_text('{"event": "hold", "line": 1}\n')
+        refused = {
+            ("replay", str(tmp_path)): f"no transcripts under {tmp_path}",
+            ("replay", str(tmp_path / "nowhere")): f"{tmp_path / 'nowhere'}: no such file or folder",
+            ("regrade", str(tmp_path)): "folders or files go with replay only",
+        }
+        for argv, message in refused.items():
+            with pytest.raises(SystemExit):
+                harness.main(list(argv))
+>           assert capsys.readouterr().err.rstrip().endswith(f"error: {message}")
+E           AssertionError: assert False
+E            +  where False = <built-in method endswith of str object at 0x109c81e60>('error: no transcripts under .venv/review/tmp/pytest-of-<user>/pytest-4/test_replay_refuses_a_path_wit0')
+E            +    where <built-in method endswith of str object at 0x109c81e60> = 'usage: python -m engevals.harness [-h] [--write] {build,arms,regrade,replay}\npython -m engevals.harness: error: unre....venv/review/tmp/pytest-of-<user>/pytest-4/test_replay_refuses_a_path_wit0'.endswith
+E            +      where 'usage: python -m engevals.harness [-h] [--write] {build,arms,regrade,replay}\npython -m engevals.harness: error: unre....venv/review/tmp/pytest-of-<user>/pytest-4/test_replay_refuses_a_path_wit0' = <built-in method rstrip of str object at 0x109c82790>()
+E            +        where <built-in method rstrip of str object at 0x109c82790> = 'usage: python -m engevals.harness [-h] [--write] {build,arms,regrade,replay}\npython -m engevals.harness: error: unre....venv/review/tmp/pytest-of-<user>/pytest-4/test_replay_refuses_a_path_wit0\n'.rstrip
+E            +          where 'usage: python -m engevals.harness [-h] [--write] {build,arms,regrade,replay}\npython -m engevals.harness: error: unre....venv/review/tmp/pytest-of-<user>/pytest-4/test_replay_refuses_a_path_wit0\n' = CaptureResult(out='', err='usage: python -m engevals.harness [-h] [--write] {build,arms,regrade,replay}\npython -m eng....venv/review/tmp/pytest-of-<user>/pytest-4/test_replay_refuses_a_path_wit0\n').err
+E            +            where CaptureResult(out='', err='usage: python -m engevals.harness [-h] [--write] {build,arms,regrade,replay}\npython -m eng....venv/review/tmp/pytest-of-<user>/pytest-4/test_replay_refuses_a_path_wit0\n') = readouterr()
+E            +              where readouterr = <_pytest.capture.CaptureFixture object at 0x109bc7250>.readouterr
+
+tests/test_harness.py:101: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_harness.py::test_replay_takes_a_folder_of_paid_runs_and_finds_a_changed_output
+FAILED tests/test_harness.py::test_replay_refuses_a_path_without_transcripts_and_paths_for_another_command
+ERROR tests/test_report.py::test_the_committed_tables_regenerate_byte_for_byte
+ERROR tests/test_report.py::test_a_table_that_differs_is_missing_or_is_no_longer_written_is_named
+ERROR tests/test_report.py::test_check_compares_the_tables_and_says_when_the_figures_were_not_redrawn
+ERROR tests/test_report.py::test_runs_csv_holds_the_160_main_runs_with_the_counts_findings_registers
+ERROR tests/test_report.py::test_each_estimated_elapsed_time_is_the_gap_between_successive_completion_times
+ERROR tests/test_report.py::test_the_estimated_elapsed_times_come_from_completion_times_csv_and_not_from_the_files
+2 failed, 6 errors in 0.45s

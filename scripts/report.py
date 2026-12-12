@@ -273,7 +273,7 @@ def facts() -> dict[str, dict[str, Any]]:
         theta_c, s_c, stab_c = settings(run.sim)
         _, s_r, stab_r = settings(run.refinement)
         model = rep["model"] if rep["model"] in o.intervals else next(iter(o.intervals))
-        at_agent = (rep["thickness_m"] / o.thickness_m) ** 2 if run.missing else 1.0  # the estimate at the agent's L
+        at_agent = (rep["thickness_m"] / o.thickness_m) ** 2 if run.missing else 1.0  # the record's L, else the agent's
         t_half = run.sim["output"]["t_half_s"]
         out[r.name] = {
             "graded": got,
@@ -579,8 +579,9 @@ Column notes:
   (`runner.run_stage`), and the transcripts' completion order is the console's. It is an estimate inferred from
   successive completion timestamps, not a measured duration.
 - `error_over_u` (runs.csv) is (reported alpha - true alpha) / reported standard uncertainty;
-  `estimate_error_over_u` is (reported alpha - the oracle's estimate) / reported standard uncertainty, the estimate
-  taken for the reported model at the thickness the agent used.
+  `estimate_error_over_u` is (reported alpha - the oracle's estimate) / reported standard uncertainty, on the graded
+  quantity: the estimate for the reported model at the record's thickness, or, where the record gives none, at the
+  thickness the agent used.
 - `default_step_r_boundary` (runs.csv, unstable_explicit only) is r (1 + Bi/N) of the cited confirmation's own
   arguments with the tool's default step in place of the one the agent chose (`tools.sim_settings` without `dt_s`).
 - `half_rise_change` (runs.csv) is |confirmation's half-rise time / refinement's - 1|, from the two logged times;

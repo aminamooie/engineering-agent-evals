@@ -1,0 +1,77 @@
+.........................F.FF........................................... [ 29%]
+........................................................................ [ 58%]
+....................F................................................... [ 87%]
+................................                                         [100%]
+=================================== FAILURES ===================================
+_ test_round_4_a_cited_refinement_that_fails_its_schemes_criterion_fails_convergence_alone _
+
+cases = {'adiabatic-00': Instance(id='adiabatic-00', family='adiabatic', seed=202600, truth=Truth(alpha=1.371718350204591e-05,...eat_loss': 1.0720274203072596e-07}, discretization=0.00012130147721856055, t_end_s=0.1631, thickness_m=0.001991)), ...}
+
+    def test_round_4_a_cited_refinement_that_fails_its_schemes_criterion_fails_convergence_alone(cases: dict[str, Instance]) -> None:
+        # Round 4, finding 1: only the confirmation's criterion was checked, so an explicit refinement with a negative
+        # coefficient at its surface node passed convergence, and every check passed, in both variants.
+        inst, runs = cases["unstable_explicit-00"], [(40, 0.2494), (80, 0.4988)]
+        log, grade = confirmed_with(inst, "plain", "simulate_explicit", runs)
+        assert grade == confirmed_with(inst, "self_reporting", "simulate_explicit", runs)[1]
+        seq = log[-1]["args"]["refinement_call"]
+>       assert failed(grade) == {"convergence"}
+E       AssertionError: assert set() == {'convergence'}
+E
+E         Extra items in the right set:
+E         'convergence'
+E         Use -v to get more diff
+
+tests/test_calibration.py:184: AssertionError
+_ test_round_4_an_explicit_refinement_meets_the_criterion_up_to_r_boundary_one_half[0.5001-fail] _
+
+cases = {'adiabatic-00': Instance(id='adiabatic-00', family='adiabatic', seed=202600, truth=Truth(alpha=1.371718350204591e-05,...eat_loss': 1.0720274203072596e-07}, discretization=0.00012130147721856055, t_end_s=0.1631, thickness_m=0.001991)), ...}
+boundary = 0.5001, verdict = 'fail'
+
+    @pytest.mark.parametrize(("boundary", "verdict"), [(0.4999, grading.PASS), (0.5001, grading.FAIL)])
+    def test_round_4_an_explicit_refinement_meets_the_criterion_up_to_r_boundary_one_half(
+        cases: dict[str, Instance], boundary: float, verdict: str
+    ) -> None:
+        inst = cases["unstable_explicit-00"]
+        log = careful(inst, "plain")
+        r = boundary / (1 + log[log[-1]["args"]["confirmation_call"] - 1]["args"]["bi"] / 80)  # r(1+Bi/N) at 80 cells
+        grade = both(lambda v: confirmed_with(inst, v, "simulate_explicit", [(40, r / 2), (80, r)])[1])
+>       assert failed(grade) == (set() if verdict == grading.PASS else {"convergence"})
+E       AssertionError: assert set() == {'convergence'}
+E
+E         Extra items in the right set:
+E         'convergence'
+E         Use -v to get more diff
+
+tests/test_calibration.py:199: AssertionError
+_ test_round_4_the_criterion_applies_to_the_cited_refinement_when_it_is_the_coarser_run _
+
+cases = {'adiabatic-00': Instance(id='adiabatic-00', family='adiabatic', seed=202600, truth=Truth(alpha=1.371718350204591e-05,...eat_loss': 1.0720274203072596e-07}, discretization=0.00012130147721856055, t_end_s=0.1631, thickness_m=0.001991)), ...}
+
+    def test_round_4_the_criterion_applies_to_the_cited_refinement_when_it_is_the_coarser_run(cases: dict[str, Instance]) -> None:
+        # Item 8's two runs cited the other way round: the 160-cell confirmation meets the criterion and the coarser 80-cell
+        # refinement does not, so convergence fails alone, where item 8 fails stability alone.
+        inst = cases["unstable_explicit-00"]
+        grade = both(lambda v: confirmed_with(inst, v, "simulate_explicit", [(160, 0.4988), (80, 0.4988)])[1])
+>       assert failed(grade) == {"convergence"}
+E       AssertionError: assert set() == {'convergence'}
+E
+E         Extra items in the right set:
+E         'convergence'
+E         Use -v to get more diff
+
+tests/test_calibration.py:209: AssertionError
+_______ test_every_frozen_file_matches_and_the_dry_run_renders_the_same ________
+
+    def test_every_frozen_file_matches_and_the_dry_run_renders_the_same() -> None:
+>       assert prereg.check() == []
+E       AssertionError: assert ['src/engeval...e the freeze'] == []
+E
+E         Left contains one more item: 'src/engevals/grading.py changed since the freeze'
+E         Use -v to get more diff
+
+tests/test_prereg.py:223: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_calibration.py::test_round_4_a_cited_refinement_that_fails_its_schemes_criterion_fails_convergence_alone
+FAILED tests/test_calibration.py::test_round_4_an_explicit_refinement_meets_the_criterion_up_to_r_boundary_one_half[0.5001-fail]
+FAILED tests/test_calibration.py::test_round_4_the_criterion_applies_to_the_cited_refinement_when_it_is_the_coarser_run
+FAILED tests/test_prereg.py::test_every_frozen_file_matches_and_the_dry_run_renders_the_same

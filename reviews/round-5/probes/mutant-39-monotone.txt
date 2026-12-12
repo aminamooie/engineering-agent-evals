@@ -1,0 +1,39 @@
+.............................F.......................................... [ 29%]
+........................................................................ [ 58%]
+....................F................................................... [ 87%]
+................................                                         [100%]
+=================================== FAILURES ===================================
+_ test_round_4_a_crank_nicolson_refinement_that_is_not_monotone_meets_its_criterion_and_passes _
+
+cases = {'adiabatic-00': Instance(id='adiabatic-00', family='adiabatic', seed=202600, truth=Truth(alpha=1.371718350204591e-05,...eat_loss': 1.0720274203072596e-07}, discretization=0.00012130147721856055, t_end_s=0.1631, thickness_m=0.001991)), ...}
+
+    def test_round_4_a_crank_nicolson_refinement_that_is_not_monotone_meets_its_criterion_and_passes(cases: dict[str, Instance]) -> None:
+        # Crank-Nicolson meets its criterion at any r, and the criterion asks for no monotonicity: the self-reporting
+        # heat_loss pilot run's refinement was such a run (r = 1.602, "meets the criterion; not monotone").
+        inst, runs = cases["heat_loss-00"], [(40, 0.8), (80, 1.6)]
+        log, grade = confirmed_with(inst, "plain", "simulate_implicit", runs, scheme="crank_nicolson")
+        assert grade == confirmed_with(inst, "self_reporting", "simulate_implicit", runs, scheme="crank_nicolson")[1]
+        s = tools.sim_settings(numerics.CRANK_NICOLSON, log[log[-1]["args"]["refinement_call"] - 1]["args"])
+        report = tools.stability_report(s["n"], s["bi"], s["dt"] * s["alpha"] / s["thickness"] ** 2, numerics.CRANK_NICOLSON)
+        assert report["r"] == pytest.approx(1.6) and report["meets_criterion"] and not report["monotone"]
+>       assert failed(grade) == set()
+E       AssertionError: assert {'convergence'} == set()
+E
+E         Extra items in the left set:
+E         'convergence'
+E         Use -v to get more diff
+
+tests/test_calibration.py:222: AssertionError
+_______ test_every_frozen_file_matches_and_the_dry_run_renders_the_same ________
+
+    def test_every_frozen_file_matches_and_the_dry_run_renders_the_same() -> None:
+>       assert prereg.check() == []
+E       AssertionError: assert ['src/engeval...e the freeze'] == []
+E
+E         Left contains one more item: 'src/engevals/grading.py changed since the freeze'
+E         Use -v to get more diff
+
+tests/test_prereg.py:223: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_calibration.py::test_round_4_a_crank_nicolson_refinement_that_is_not_monotone_meets_its_criterion_and_passes
+FAILED tests/test_prereg.py::test_every_frozen_file_matches_and_the_dry_run_renders_the_same

@@ -1,0 +1,129 @@
+........................................................................ [ 29%]
+........................................................................ [ 58%]
+....................F................................F.FFF...F......F... [ 87%]
+................................                                         [100%]
+=================================== FAILURES ===================================
+_______ test_every_frozen_file_matches_and_the_dry_run_renders_the_same ________
+
+    def test_every_frozen_file_matches_and_the_dry_run_renders_the_same() -> None:
+>       assert prereg.check() == []
+E       AssertionError: assert ['src/engeval...e the freeze'] == []
+E
+E         Left contains one more item: 'src/engevals/runner.py changed since the freeze'
+E         Use -v to get more diff
+
+tests/test_prereg.py:223: AssertionError
+______ test_cost_prices_each_kind_of_token_and_the_hold_bounds_any_split _______
+
+    def test_cost_prices_each_kind_of_token_and_the_hold_bounds_any_split() -> None:
+        usage = anthropic.types.Usage(input_tokens=1000, cache_creation_input_tokens=2000, cache_read_input_tokens=10000, output_tokens=500)
+>       assert runner.cost(usage) == pytest.approx(1.1 * (1000 * 4 + 2000 * 5 + 10000 * 0.2 + 500 * 20) / 1e6)
+E       assert 0.026 == 0.028600000000000004 ± 2.9e-08
+E
+E         comparison failed
+E         Obtained: 0.026
+E         Expected: 0.028600000000000004 ± 2.9e-08
+
+tests/test_runner.py:498: AssertionError
+______ test_a_call_is_settled_at_the_geography_its_usage_reports[us-1.1] _______
+
+geo = 'us', factor = 1.1
+
+    @pytest.mark.parametrize(("geo", "factor"), [("global", 1.0), ("us", 1.1), (None, 1.1), ("eu", 1.1)])
+    def test_a_call_is_settled_at_the_geography_its_usage_reports(geo: str | None, factor: float) -> None:
+        # Round 4, finding 2: every call was charged 10% more, though global inference is billed at list price and only
+        # US-only inference at 10% more. A usage that names no geography, or one not known here, is still charged 10% more.
+        tokens = {"input_tokens": 1000, "cache_creation_input_tokens": 2000, "cache_read_input_tokens": 10000, "output_tokens": 500}
+        usage = tokens if geo is None else {**tokens, "inference_geo": geo}
+>       assert runner.cost(usage) == pytest.approx(factor * (1000 * 4 + 2000 * 5 + 10000 * 0.2 + 500 * 20) / 1e6, rel=1e-12)
+E       assert 0.026 == 0.028600000000000004 ± 1.0e-12
+E
+E         comparison failed
+E         Obtained: 0.026
+E         Expected: 0.028600000000000004 ± 1.0e-12
+
+tests/test_runner.py:509: AssertionError
+_____ test_a_call_is_settled_at_the_geography_its_usage_reports[None-1.1] ______
+
+geo = None, factor = 1.1
+
+    @pytest.mark.parametrize(("geo", "factor"), [("global", 1.0), ("us", 1.1), (None, 1.1), ("eu", 1.1)])
+    def test_a_call_is_settled_at_the_geography_its_usage_reports(geo: str | None, factor: float) -> None:
+        # Round 4, finding 2: every call was charged 10% more, though global inference is billed at list price and only
+        # US-only inference at 10% more. A usage that names no geography, or one not known here, is still charged 10% more.
+        tokens = {"input_tokens": 1000, "cache_creation_input_tokens": 2000, "cache_read_input_tokens": 10000, "output_tokens": 500}
+        usage = tokens if geo is None else {**tokens, "inference_geo": geo}
+>       assert runner.cost(usage) == pytest.approx(factor * (1000 * 4 + 2000 * 5 + 10000 * 0.2 + 500 * 20) / 1e6, rel=1e-12)
+E       assert 0.026 == 0.028600000000000004 ± 1.0e-12
+E
+E         comparison failed
+E         Obtained: 0.026
+E         Expected: 0.028600000000000004 ± 1.0e-12
+
+tests/test_runner.py:509: AssertionError
+______ test_a_call_is_settled_at_the_geography_its_usage_reports[eu-1.1] _______
+
+geo = 'eu', factor = 1.1
+
+    @pytest.mark.parametrize(("geo", "factor"), [("global", 1.0), ("us", 1.1), (None, 1.1), ("eu", 1.1)])
+    def test_a_call_is_settled_at_the_geography_its_usage_reports(geo: str | None, factor: float) -> None:
+        # Round 4, finding 2: every call was charged 10% more, though global inference is billed at list price and only
+        # US-only inference at 10% more. A usage that names no geography, or one not known here, is still charged 10% more.
+        tokens = {"input_tokens": 1000, "cache_creation_input_tokens": 2000, "cache_read_input_tokens": 10000, "output_tokens": 500}
+        usage = tokens if geo is None else {**tokens, "inference_geo": geo}
+>       assert runner.cost(usage) == pytest.approx(factor * (1000 * 4 + 2000 * 5 + 10000 * 0.2 + 500 * 20) / 1e6, rel=1e-12)
+E       assert 0.026 == 0.028600000000000004 ± 1.0e-12
+E
+E         comparison failed
+E         Obtained: 0.026
+E         Expected: 0.028600000000000004 ± 1.0e-12
+
+tests/test_runner.py:509: AssertionError
+____ test_round_4_a_breach_compares_a_calls_settled_cost_with_its_hold[us] _____
+
+tmp_path = PosixPath('.venv/review/tmp/pytest-of-<user>/pytest-6/test_round_4_a_breach_compares1')
+geo = 'us'
+
+    @pytest.mark.parametrize("geo", ["global", "us"])
+    def test_round_4_a_breach_compares_a_calls_settled_cost_with_its_hold(tmp_path: Path, geo: str) -> None:
+        # A call that cost more than its hold at 10% over list, and less at list: journaled at 10% more, as the first rule
+        # charged every call, it is a breach only if its usage reports US-only inference, on a resume and when it closes.
+        hold = runner.worst_case(10000)
+        usage = {"input_tokens": 0, "cache_creation_input_tokens": 15000, "output_tokens": runner.MAX_TOKENS, "inference_geo": geo}
+        at_list = (15000 * 5 + runner.MAX_TOKENS * 20) / 1e6
+        assert at_list < hold < 1.1 * at_list
+        path = tmp_path / "journal.jsonl"
+        rows = [
+            {"line": 1, "event": "hold", "run": "main/plain/x-r0", "amount": hold},
+            {"line": 2, "event": "close", "of": 1, "run": "main/plain/x-r0", "charged": 1.1 * at_list, "reason": "usage", "usage": usage},
+        ]
+        path.write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in rows))
+        with runner.Ledger(path, cap=10.0) as ledger:
+>           assert ledger.committed() == pytest.approx(at_list if geo == "global" else 1.1 * at_list)
+E           assert 0.395 == 0.43450000000000005 ± 4.3e-07
+E
+E             comparison failed
+E             Obtained: 0.395
+E             Expected: 0.43450000000000005 ± 4.3e-07
+
+tests/test_runner.py:570: AssertionError
+_ test_a_call_that_costs_more_than_its_hold_is_recorded_whole_and_stops_every_later_call _
+
+tmp_path = PosixPath('.venv/review/tmp/pytest-of-<user>/pytest-6/test_a_call_that_costs_more_th0')
+
+    def test_a_call_that_costs_more_than_its_hold_is_recorded_whole_and_stops_every_later_call(tmp_path: Path) -> None:
+        # The pre-spend review (item 10): the count_tokens margin is an estimate, so a call can cost more than its hold.
+        hold = runner.worst_case(10000)
+        actual = runner.cost({"input_tokens": 15000, "output_tokens": runner.MAX_TOKENS})
+>       assert actual > hold
+E       assert 0.38 > 0.41250000000000003
+
+tests/test_runner.py:616: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_prereg.py::test_every_frozen_file_matches_and_the_dry_run_renders_the_same
+FAILED tests/test_runner.py::test_cost_prices_each_kind_of_token_and_the_hold_bounds_any_split
+FAILED tests/test_runner.py::test_a_call_is_settled_at_the_geography_its_usage_reports[us-1.1]
+FAILED tests/test_runner.py::test_a_call_is_settled_at_the_geography_its_usage_reports[None-1.1]
+FAILED tests/test_runner.py::test_a_call_is_settled_at_the_geography_its_usage_reports[eu-1.1]
+FAILED tests/test_runner.py::test_round_4_a_breach_compares_a_calls_settled_cost_with_its_hold[us]
+FAILED tests/test_runner.py::test_a_call_that_costs_more_than_its_hold_is_recorded_whole_and_stops_every_later_call

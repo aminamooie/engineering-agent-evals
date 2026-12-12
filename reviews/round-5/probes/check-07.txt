@@ -1,0 +1,2 @@
+the figures were not redrawn: this is not the environment pylock.toml pins (idna 3.22 (pinned 3.21)); prereg check covers them by digest
+VALIDATION.md matches the oracle

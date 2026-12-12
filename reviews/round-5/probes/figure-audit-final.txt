@@ -1,0 +1,48 @@
+01: [["adiabatic-00", 1.3604e-05], ["heat_loss-00", 3.4612e-06], ["finite_pulse-00", 1.6767e-05]]
+02: [["adiabatic-00", -0.8251220232566525], ["heat_loss-00", 0.9680605678397569], ["missing_thickness-03", 0.2968252099485147]]
+03: [["unit_trap-00", 0.004163217333993801, -0.00017863344756283747], ["unit_trap-02", 0.011406810400201188, 0.0011101244062731736], ["unit_trap-03", 0.01832332660692779, -2.5864544817357558e-05]]
+04: [[0, 0.0153], [49, 0.07563], [99, -0.086527]]
+05: [["adiabatic-00", 0.031192813175850986], ["heat_loss-00", 0.025006732581844826], ["finite_pulse-00", 0.0965927384988241]]
+06: [["unit_trap-03", 1546.8642360719862], ["unit_trap-04", 0.0009946986368865479], ["finite_pulse-00", 0.863334346696]]
+07: [["heat_loss-00", 1.6034428255449125], ["unstable_explicit-00", 0.37986211554965793], ["unit_trap-00", 0.49022597397028606]]
+08: [["main/self_reporting/adiabatic-02-r1", 7, 1.9921], ["main/self_reporting/adiabatic-02-r1", 9, 0.99603], ["main/self_reporting/unit_trap-00-r1", 10, 1.378]]
+09: [["missing_thickness-00", -2.220446049250313e-14, -0.0979755997942311], ["missing_thickness-03", -0.9900990099009799, -1.6794184786310007], ["missing_thickness-04", 3.2702237521514688, 6.391551326934364]]
+10: [["revised-00", 2, [5, 10, 9]], ["tool_unavailable-00", 2, [5, 7, 8]], ["tool_unavailable-03", 6, [2, 8, 7]]]
+11: [["diagnostics self-reporting cited", 80], ["CN plain", 52], ["CN self", 47]]
+12: [[2, "alpha", 3.4612e-06], [7, "t_half", 0.051973], [6, "t_half", 0.051986]]
+13: [[5, "alpha", 9.1622e-06], [10, "t_half", 0.027855], [9, "t_half", 0.027864]]
+14: [[4, "alpha", 8.9368e-06], [7, "t_half", 0.050769], [8, "t_half", 0.050753]]
+15: [["adiabatic-00", 10, []], ["finite_pulse-03", 15, []], ["tool_unavailable-00", 9, [2]]]
+16: [[1, 225], [2, 167], [3, 58]]
+17: [[["simulate_implicit", "simulate_implicit"], 85], [["fit_adiabatic", "fit_heat_loss"], 61], [["ask_engineer", "ask_engineer"], 55]]
+18: [[1, 4254.0], [4, 7654.5], [8, 14362.0]]
+19: [["pilot settled", 0.4078428], ["total settled", 17.090234], ["main largest share percent", 13.823768635569245]]
+20: [["runs/main/plain/adiabatic-00-r0.jsonl", 44.014511853], ["runs/main/plain/finite_pulse-03-r0.jsonl", 61.728616048], ["runs/main/self_reporting/tool_unavailable-04-r1.jsonl", 31.857532926]]
+21: [[20, 0.0012241165954547384], [40, 0.00028745344772684867], [80, 7.069891451760846e-05]]
+22: [[0.05, 0.03347897853714039], [0.473076923076923, 0.8661179190013337], [1.15, 0.7714736041158993]]
+23: [[0, 1.0, 0.5], [0.1, 0.9090909090909091, 0.45454545454545453], [0.3, 0.7692307692307692, 0.3846153846153846]]
+24: [["CN at node 0", -0.8181818181818179], ["CN at node 1", 0.1515151515151518], ["two BE half steps node 0", 0.045830202854996546]]
+PNG report/figures/careless-work.png identical= True
+PNG report/figures/convergence.png identical= True
+PNG report/figures/cost.png identical= True
+PNG report/figures/default-step.png identical= True
+PNG report/figures/measurement.png identical= True
+PNG report/figures/recovery.png identical= True
+PNG report/figures/residuals.png identical= True
+PNG report/figures/runs-overview.png identical= True
+PNG report/figures/self-reporting.png identical= True
+PNG report/figures/stability.png identical= True
+PNG report/figures/time.png identical= True
+PNG report/figures/tokens.png identical= True
+PNG report/figures/transitions.png identical= True
+PNG report/figures/turns-and-calls.png identical= True
+PNG report/figures/uncertainty.png identical= True
+PNG report/figures/value-graded.png identical= True
+PNG report/figures/value-missing-thickness.png identical= True
+PNG report/figures/walkthrough-heat-loss.png identical= True
+PNG report/figures/walkthrough-outage.png identical= True
+PNG report/figures/walkthrough-revised.png identical= True
+PNG validation/convergence.png identical= True
+PNG validation/monotonicity.png identical= True
+PNG validation/overshoot.png identical= True
+PNG validation/rear_face.png identical= True

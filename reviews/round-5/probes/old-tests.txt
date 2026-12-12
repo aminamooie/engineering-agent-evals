@@ -1,0 +1,2 @@
+exit 1
+2 failed, 6 errors in 0.45s

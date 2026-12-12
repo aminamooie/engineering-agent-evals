@@ -83,9 +83,11 @@ budget.*
 The reported standard uncertainties run from 0.26% to 4.9% of α (median 0.56%). Figure 3 sets them against the
 observed error. The ratio (reported α − true α) / reported uncertainty lies within ±1 in 111 runs and within ±2 in
 156. The four beyond ±2 are two runs on finite_pulse-01 and two on revised-00, records whose oracle intervals also
-miss the truth. Measured from the oracle's own estimate instead (same record and model, at the thickness the agent
-used), the same ratio runs from −0.0049 to +0.0029, so every reported α lies within 0.005 standard uncertainties
-of the oracle's estimate. The 160 runs reuse 40
+miss the truth. Measured from the oracle's own estimate instead, on the graded quantity (the same record and model,
+at the record's thickness, or at the agent's where the record gives none), the same ratio runs from −0.0049 to
++0.018: every reported α lies within 0.02 standard uncertainties of the oracle's estimate. The largest, on
+main/plain/unit_trap-03-r0, comes from the agent's rounding of the record's 1.051052 mm to 1.0511 mm; at the
+thickness each agent used, the ratio runs from −0.0049 to +0.0029. The 160 runs reuse 40
 records (two arms, two repeats). So the figure describes the reported uncertainties; it does not establish that
 they are calibrated. The uncertainty check, which every run passed, asks only that the reported relative
 uncertainty be within a factor of 2 of what the record's noise allows, with the thickness's uncertainty where it
@@ -95,7 +97,7 @@ applies (`grading._uncertainty`).
 
 *Figure 3. Reported uncertainty against observed error, all 160 runs. Left: (reported α − true α) / reported
 uncertainty, one point per run; the standard normal curve is a reference only. Right: the same, measured from the
-oracle's estimate. Open markers are the missing-thickness runs, whose α and uncertainty carry the thickness the
+oracle's estimate on the graded quantity. Open markers are the missing-thickness runs, whose α and uncertainty carry the thickness the
 agent used.*
 
 The model check applies where heat loss or the pulse matters: 88 runs, all passed. It asks that the cited fit use a
@@ -538,7 +540,7 @@ The checks rest on an oracle with two independent parts: series solutions, and a
 
 ![Figure 21: grid and step refinement](validation/convergence.png)
 
-*Figure 21. Refinement. Left: at a fixed r, the largest rear-face error against the series falls at second order as
+*Figure 21. Refinement, on logarithmic axes. Left: at a fixed r, the largest rear-face error against the series falls at second order as
 the cells double, in all four settings tested, two of Crank-Nicolson and one each of the explicit scheme and
 backward Euler (observed orders 1.99 to 2.01). Right: at 200 cells, the
 change when the step is halved falls at second order for Crank-Nicolson, with or without the Rannacher start-up

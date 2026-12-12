@@ -1,0 +1,36 @@
+........................................................................ [ 28%]
+........................................................................ [ 56%]
+........................F............................................... [ 84%]
+........................................                                 [100%]
+=================================== FAILURES ===================================
+____ test_a_table_that_differs_is_missing_or_is_no_longer_written_is_named _____
+
+report = <module 'report_under_test' from 'scripts/report.py'>
+tables = {'runs.csv': 'run,family,instance,arm,repeat,ending,model_turns,requests,tool_calls,failed_calls,asked_engineer,report...stable_explicit-04,unstable_explicit,value,2.8295e-05,0.002558,alpha,2.8295e-05,2.83211e-05,0.99908,pass,false\n', ...}
+tmp_path = PosixPath('.venv/review/tmp/pytest-of-<user>/pytest-1/test_a_table_that_differs_is_m0')
+
+    def test_a_table_that_differs_is_missing_or_is_no_longer_written_is_named(report: Any, tables: dict[str, str], tmp_path: Path) -> None:
+        fresh, kept = tmp_path / "fresh", tmp_path / "kept"
+        for folder in (fresh, kept):
+            folder.mkdir()
+            for name, text in tables.items():
+                (folder / name).write_text(text)
+        (kept / "completion_times.csv").write_text("given, so not compared\n")
+        assert report.compare(fresh, kept, report.GIVEN) == []
+        (kept / "runs.csv").write_text(tables["runs.csv"].replace(",reported,", ",unfinished,", 1))
+        (kept / "turns.csv").unlink()
+        (kept / "old.csv").write_text("")
+>       assert report.compare(fresh, kept, report.GIVEN) == [
+            f"{kept / 'old.csv'} is no longer written: delete it",
+            f"{kept / 'runs.csv'} differs from a fresh render: run python scripts/report.py",
+            f"{kept / 'turns.csv'} is missing: run python scripts/report.py",
+        ]
+E       AssertionError: assert ['.venv/revie...ts/report.py'] == ['/private/tm...ts/report.py']
+E
+E         At index 0 diff: '.venv/review/tmp/pytest-of-<user>/pytest-1/test_a_table_that_differs_is_m0/kept/old.csv is no longer written: delete it' != '.venv/review/tmp/pytest-of-<user>/pytest-1/test_a_table_that_differs_is_m0/kept/old.csv is no longer written: delete it'
+E         Use -v to get more diff
+
+tests/test_report.py:75: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_report.py::test_a_table_that_differs_is_missing_or_is_no_longer_written_is_named
+1 failed, 255 passed in 171.56s (0:02:51)

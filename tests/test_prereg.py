@@ -127,22 +127,26 @@ def test_the_findings_state_the_whole_bundle_as_registered(tmp_path: Path, monke
 def test_every_review_is_committed_with_every_probe_it_cites() -> None:
     # The cold read, finding 2: the README said no review by a second model had happened, while the amendments cite two.
     # Round 3, part 3: the README still said that CI had not run and that a third round was planned.
-    # Round 4 came after the README called round 3 the last.
+    # Round 4 came after the README called round 3 the last; round 5 reviewed the report package after the main runs.
     readme = (harness.ROOT / "README.md").read_text()
     assert "has not happened yet" not in readme and "Codex CLI 0.169.0" in readme and "[reviews/](reviews)" in readme
     assert "has not run" not in readme and "is planned" not in readme and "first passed on 2026-12-11" in readme
-    assert "the last round" not in readme and "A fourth round reviewed `0bb7c73`" in readme and "All four reviews" in readme
+    assert "the last round" not in readme and "A fourth round reviewed `0bb7c73`" in readme and "All five reviews" in readme
+    assert "A fifth round, after the main runs, reviewed the report package at `df7944c`" in readme
     reviews = harness.ROOT / "reviews"
     cites = (
         r"reviews/round-1/probes/engineering-evals-review-[a-z-]+\.py|\.review[23]/[a-z0-9-]+\.(?:txt|out)"
-        r"|reviews/round-4/probes/[a-z_-]+\.(?:py|json)"
+        r"|reviews/round-4/probes/[a-z_-]+\.(?:py|json)|\.venv/review/[a-z_-]+\.(?:py|txt)"
     )
     home = {".review2": reviews / "round-2", ".review3": reviews / "round-3"}  # each sat at its checkout's root
-    for round_ in ("round-1", "round-2", "round-3", "round-4"):
+    venv = reviews / "round-5" / "probes"  # round 5's sat in its checkout's ignored .venv, at .venv/review/
+    for round_ in ("round-1", "round-2", "round-3", "round-4", "round-5"):
         header, text = (reviews / round_ / "review.md").read_text().split("\n---\n", 1)  # the header lists the paths changed
         assert "Committed verbatim" in header and "/private/tmp" not in text and "/Users/" not in text
         cited = set(re.findall(cites, text))
-        paths = [home.get(c.split("/")[0], harness.ROOT) / c for c in cited]
+        paths = [
+            venv / c.removeprefix(".venv/review/") if c.startswith(".venv/") else home.get(c.split("/")[0], harness.ROOT) / c for c in cited
+        ]
         assert cited and all(p.is_file() for p in paths), round_
     sources = sorted((reviews / "round-2" / ".review2").glob("*.txt"))
     assert len(sources) == 7 and all(p.with_suffix(".out").is_file() for p in sources)
@@ -153,6 +157,12 @@ def test_every_review_is_committed_with_every_probe_it_cites() -> None:
     probes = sorted(p.name for p in (reviews / "round-4" / "probes").iterdir())
     assert probes == ["audit-refinement-plain.json", "audit-refinement-self_reporting.json", "engineering-evals-refinement-repro.py"]
     assert all(f"probes/{name}`" in (reviews / "round-4" / "review.md").read_text().split("\n---\n", 1)[0] for name in probes)
+    header = (reviews / "round-5" / "review.md").read_text().split("\n---\n", 1)[0]
+    left_out = ("ed41744/", "ed41744-newtests/", "confirmation-correct/", "probes/", "tmp/", "local-temp-repro/", "mpl/", "figures/")
+    left_out += ("validation/", "commits.patch")
+    kept = {p.name for p in venv.iterdir()}
+    assert len(kept) == 48 and all(f"`{name}`" in header for name in left_out) and not kept & {n.rstrip("/") for n in left_out}
+    assert (reviews / "round-5" / "materials" / "fresh-reader.md").is_file() and "`materials/fresh-reader.md`" in header
 
 
 def test_the_readme_names_where_ci_first_passed_and_pushes_the_frozen_commit_first() -> None:

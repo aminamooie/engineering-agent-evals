@@ -835,8 +835,10 @@ included.
 - **A replay of the paid runs.** `python -m engevals.harness replay` takes optional folders or files and re-runs
   every tool call of every transcript under them, a `*.jsonl` whose first line is its header, so the journal and the
   message files are skipped: `harness replay runs/main` re-runs the main runs' 1,467 calls at no cost. With no
-  argument it replays the scripted arms and prints what it printed before. A path that holds no transcript, a
-  missing path, and a path given to another command are refused. CI does not run it on the paid runs. Under Python
+  argument it replays the scripted arms and prints what it printed before. Each path given must hold a transcript
+  on its own: one that holds none is refused even beside one that does, as are a missing path and a path given to
+  another command, and a file given twice, under two spellings, is replayed once. CI does not run it on the paid
+  runs. Under Python
   3.11 with OpenBLAS three of the 1,467 calls differ beyond replay's tolerance, each only in `t_peak_s`, the time at
   which a simulated rear face peaks, in a simulation without heat loss that ran onto its flat plateau, where the
   peak's position follows the last bits of the arithmetic: `main/plain/missing_thickness-01-r0` seq 8 (3.9195 s
@@ -885,9 +887,24 @@ included.
   the gap between successive completion times; and those times come from `completion_times.csv`, not from the files
   (moving one run's recorded completion a second later moves its estimate and the next one's, and no other).
   `tests/test_harness.py` gains two: replay on a folder holding a copy of a paid run, beside a journal line and a note
-  that is not JSON, finds every call the same, and then finds a changed fit output; a folder with no transcript, a
-  missing path, and a path given to `regrade` are each refused with their own message. On `ed41744` the two replay
-  tests fail and the six report tests cannot run. The suite has 256 tests.
+  that is not JSON, finds every call the same, replays a file given under two spellings once, and then finds a
+  changed fit output; a folder with no transcript, a file that is not one and an empty folder each given beside a
+  transcript, a missing path, and a path given to `regrade` are each refused with their own message. On `ed41744`
+  the two replay tests fail and the six report tests cannot run. The suite has 256 tests.
+- **After a fifth review, the same day.** A fifth review read the package at `df7944c` (`reviews/round-5/`). From
+  the transcripts and the journal it confirmed the counts, costs, times, quotations and Table 1, and it redrew all 24
+  figures byte for byte. It found four defects, all fixed. (1) `report/data/SOURCES.md` said that
+  `estimate_error_over_u` takes the oracle's estimate at the thickness the agent used. Where the record gives a
+  thickness the estimate is taken at the record's, as the graded value is, so Figure 3 and the CSV show up to 0.018
+  of a reported uncertainty, while the report's sentence at `df7944c` gave the other reading, up to +0.0029. The
+  description now names the graded quantity, and the report gives both ranges. (2) `harness replay` refused a path
+  that holds no transcript only when no other path given held one; it now refuses each. (3) It replayed a file twice
+  when given under two spellings; it now replays it once. (4) A report test expected absolute paths, which `compare`
+  shows relative to the repository when the temporary folder lies inside it, so the test failed there; it now
+  expects what `compare` shows. Of its two minor findings, Figure 21's caption now says that its axes are
+  logarithmic; the other names the address in the standard `Co-Authored-By` trailer, which stays. The review is
+  committed like the four before it, and `tests/test_prereg.py`'s check that every review is committed with every
+  probe it cites now covers it.
 
 ## Outputs regenerated after entry 41, 2026-12-11, after the main runs
 
@@ -897,5 +914,5 @@ the figures and passes. `python scripts/report.py` wrote the report's figures an
 `python -m engevals.prereg findings` renders `FINDINGS.md` byte for byte as `ed41744` committed it, and
 `python -m engevals.runner replay` prints what it printed before. `python -m engevals.prereg freeze` wrote
 `FREEZE.json`, whose digests changed for `.github/workflows/ci.yml`, `README.md`, this file, `harness.py`,
-`prereg.py` and `test_harness.py`, and which now holds `scripts/report.py` and `tests/test_report.py` too, 202 files
-in all; `criteria.json` and `DRYRUN.md` came back byte for byte.
+`prereg.py`, `test_harness.py` and `test_prereg.py`, and which now holds `scripts/report.py` and
+`tests/test_report.py` too, 202 files in all; `criteria.json` and `DRYRUN.md` came back byte for byte.

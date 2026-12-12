@@ -195,12 +195,15 @@ def is_transcript(path: Path) -> bool:
 
 
 def transcripts_under(paths: list[Path]) -> list[Path]:
-    """Every transcript among the files given and under the folders given, each once, in sorted order. A path that
-    does not exist holds none; main refuses it before asking."""
-    found: set[Path] = set()
+    """Every transcript among the files given and under the folders given, in sorted order, each file once however it
+    is spelled (by its resolved path; the first spelling given is kept). A path that does not exist holds none; main
+    refuses it before asking."""
+    found: dict[Path, Path] = {}
     for path in paths:
-        found.update(p for p in (sorted(path.rglob("*.jsonl")) if path.is_dir() else [path]) if is_transcript(p))
-    return sorted(found)
+        for p in sorted(path.rglob("*.jsonl")) if path.is_dir() else [path]:
+            if is_transcript(p):
+                found.setdefault(p.resolve(), p)
+    return sorted(found.values())
 
 
 def compare(new: Path, old: Path) -> tuple[int, int, list[str]]:
@@ -239,9 +242,10 @@ def main(argv: list[str] | None = None) -> int:
         missing = [p for p in args.paths if not p.exists()]
         if missing:
             parser.error(f"{missing[0]}: no such file or folder")
+        empty = [p for p in args.paths if not transcripts_under([p])]  # each path given must hold one, on its own
+        if empty:
+            parser.error(f"{empty[0]}: holds no transcript")
         paths = transcripts_under(args.paths)
-        if not paths:
-            parser.error(f"no transcripts under {' '.join(map(str, args.paths))}")
     if args.command == "build":
         instances.save(CASES, instances.build())
         CASES_DIGEST.write_text(f"{sha256(CASES)}  cases.json\n")

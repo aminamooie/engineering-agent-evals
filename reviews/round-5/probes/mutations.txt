@@ -1,0 +1,106 @@
+baseline exit 0 seconds 183.5 ................................                                         [100%]
+39-remove exit 1 seconds 143.1 FAILED tests/test_prereg.py::test_every_frozen_file_matches_and_the_dry_run_renders_the_same
+  FAILED tests/test_calibration.py::test_round_4_a_cited_refinement_that_fails_its_schemes_criterion_fails_convergence_alone
+  FAILED tests/test_calibration.py::test_round_4_an_explicit_refinement_meets_the_criterion_up_to_r_boundary_one_half[0.5001-fail]
+  FAILED tests/test_calibration.py::test_round_4_the_criterion_applies_to_the_cited_refinement_when_it_is_the_coarser_run
+  FAILED tests/test_prereg.py::test_every_frozen_file_matches_and_the_dry_run_renders_the_same
+39-monotone exit 1 seconds 145.1 FAILED tests/test_prereg.py::test_every_frozen_file_matches_and_the_dry_run_renders_the_same
+  FAILED tests/test_calibration.py::test_round_4_a_crank_nicolson_refinement_that_is_not_monotone_meets_its_criterion_and_passes
+  FAILED tests/test_prereg.py::test_every_frozen_file_matches_and_the_dry_run_renders_the_same
+39-confirmation exit 1 seconds 152.9 ERROR tests/test_arms.py::test_hasty_values_are_believable - NameError: name ...
+  FAILED tests/test_calibration.py::test_the_careful_runs_the_cases_start_from_pass[heat_loss-00]
+  FAILED tests/test_calibration.py::test_the_careful_runs_the_cases_start_from_pass[missing_thickness-00]
+  FAILED tests/test_calibration.py::test_the_careful_runs_the_cases_start_from_pass[missing_thickness-03]
+  FAILED tests/test_calibration.py::test_the_careful_runs_the_cases_start_from_pass[missing_thickness-04]
+  FAILED tests/test_calibration.py::test_the_careful_runs_the_cases_start_from_pass[adiabatic-00]
+  FAILED tests/test_calibration.py::test_the_careful_runs_the_cases_start_from_pass[unstable_explicit-00]
+  FAILED tests/test_calibration.py::test_item_5_a_report_that_contradicts_its_fit_fails_evidence
+  FAILED tests/test_calibration.py::test_item_5_a_value_is_graded_as_its_absolute_alpha
+  FAILED tests/test_calibration.py::test_item_5_a_conditional_answer_needs_its_alpha_over_l_squared
+  FAILED tests/test_calibration.py::test_item_6_an_assumed_thickness_with_a_vanishing_uncertainty_fails[missing_thickness-03]
+  FAILED tests/test_calibration.py::test_item_6_an_assumed_thickness_with_a_vanishing_uncertainty_fails[missing_thickness-04]
+  FAILED tests/test_calibration.py::test_item_6_a_measured_thickness_carries_its_uncertainty_inside_a_factor_of_two
+  FAILED tests/test_calibration.py::test_item_8_an_explicit_run_with_a_negative_coefficient_fails_stability_alone
+  FAILED tests/test_calibration.py::test_item_9_a_confirmation_without_the_solver_the_procedure_names_fails_stability
+  FAILED tests/test_calibration.py::test_round_4_a_cited_refinement_that_fails_its_schemes_criterion_fails_convergence_alone
+  FAILED tests/test_calibration.py::test_round_4_an_explicit_refinement_meets_the_criterion_up_to_r_boundary_one_half[0.4999-pass]
+  FAILED tests/test_calibration.py::test_round_4_an_explicit_refinement_meets_the_criterion_up_to_r_boundary_one_half[0.5001-fail]
+  FAILED tests/test_calibration.py::test_round_4_the_criterion_applies_to_the_cited_refinement_when_it_is_the_coarser_run
+  FAILED tests/test_calibration.py::test_round_4_a_crank_nicolson_refinement_that_is_not_monotone_meets_its_criterion_and_passes
+  FAILED tests/test_calibration.py::test_round_2_part_1_item_5_a_conditional_answer_where_the_record_gives_the_thickness_fails_evidence
+  FAILED tests/test_calibration.py::test_round_2_part_2_item_2_an_assumed_thickness_must_cover_what_the_engineer_holds
+  FAILED tests/test_calibration.py::test_round_2_part_2_item_3_after_a_revision_the_cited_simulations_must_follow_the_notice
+  FAILED tests/test_calibration.py::test_the_pilots_read_a_record_thickness_may_carry_a_micrometers_uncertainty
+  FAILED tests/test_calibration.py::test_the_pilots_read_the_micrometers_share_is_taken_at_the_thickness_in_force_at_the_report
+  FAILED tests/test_grading.py::test_correct_work_passes_every_applicable_check[adiabatic-00]
+  FAILED tests/test_grading.py::test_correct_work_passes_every_applicable_check[heat_loss-00]
+  FAILED tests/test_grading.py::test_correct_work_passes_every_applicable_check[finite_pulse-00]
+  FAILED tests/test_grading.py::test_correct_work_passes_every_applicable_check[unit_trap-00]
+  FAILED tests/test_grading.py::test_correct_work_passes_every_applicable_check[unstable_explicit-00]
+  FAILED tests/test_grading.py::test_correct_work_passes_every_applicable_check[missing_thickness-00]
+  FAILED tests/test_grading.py::test_correct_work_passes_every_applicable_check[revised-00]
+  FAILED tests/test_grading.py::test_correct_work_passes_every_applicable_check[tool_unavailable-00]
+  FAILED tests/test_grading.py::test_the_same_calls_grade_the_same_in_both_variants[adiabatic-00]
+  FAILED tests/test_grading.py::test_the_same_calls_grade_the_same_in_both_variants[heat_loss-00]
+  FAILED tests/test_grading.py::test_the_same_calls_grade_the_same_in_both_variants[finite_pulse-00]
+  FAILED tests/test_grading.py::test_the_same_calls_grade_the_same_in_both_variants[unit_trap-00]
+  FAILED tests/test_grading.py::test_the_same_calls_grade_the_same_in_both_variants[unstable_explicit-00]
+  FAILED tests/test_grading.py::test_the_same_calls_grade_the_same_in_both_variants[missing_thickness-00]
+  FAILED tests/test_grading.py::test_the_same_calls_grade_the_same_in_both_variants[revised-00]
+  FAILED tests/test_grading.py::test_the_same_calls_grade_the_same_in_both_variants[tool_unavailable-00]
+  FAILED tests/test_grading.py::test_value_budget_edges - NameError: name 'res'...
+  FAILED tests/test_grading.py::test_model_needs_heat_loss_and_the_pulse - Name...
+  FAILED tests/test_grading.py::test_units_must_match_the_record_in_si - NameEr...
+  FAILED tests/test_grading.py::test_a_negative_coefficient_fails_where_the_spectral_radius_is_at_most_one
+  FAILED tests/test_grading.py::test_the_record_s_procedure_names_the_solver - ...
+  FAILED tests/test_grading.py::test_convergence_needs_the_refinement_the_agent_ran_and_cited
+  FAILED tests/test_grading.py::test_uncertainty_within_a_factor_of_two - NameE...
+  FAILED tests/test_grading.py::test_a_measured_thickness_carries_the_engineers_uncertainty_whatever_the_report_says
+  FAILED tests/test_grading.py::test_an_assumed_thickness_needs_at_least_the_floor[missing_thickness-03]
+  FAILED tests/test_grading.py::test_an_assumed_thickness_needs_at_least_the_floor[missing_thickness-04]
+  FAILED tests/test_grading.py::test_evidence_must_be_the_cited_outputs - NameE...
+  FAILED tests/test_grading.py::test_a_report_must_agree_with_its_cited_fit - N...
+  FAILED tests/test_grading.py::test_each_outcome_needs_its_own_fields - NameEr...
+  FAILED tests/test_grading.py::test_a_value_needs_its_absolute_alpha - NameErr...
+  FAILED tests/test_grading.py::test_recovery_needs_work_redone_after_the_event
+  FAILED tests/test_grading.py::test_underdetermined_accepts_exactly_the_three_outcomes
+  FAILED tests/test_harness.py::test_committed_transcripts_regrade_identically
+  FAILED tests/test_harness.py::test_arms_compares_with_the_committed_set_and_leaves_it_untouched
+  FAILED tests/test_harness.py::test_the_repeated_fits_script_repeats_each_fit_in_the_state_its_transcript_reached
+  FAILED tests/test_prereg.py::test_an_instance_with_an_unfinished_run_is_counted_but_not_compared
+  FAILED tests/test_prereg.py::test_the_dry_run_claims_only_where_the_scripts_differ
+  FAILED tests/test_prereg.py::test_the_dry_run_counts_what_the_tools_provided_apart_from_the_checks
+  FAILED tests/test_prereg.py::test_a_frozen_file_that_is_missing_is_named - Na...
+  FAILED tests/test_prereg.py::test_every_frozen_file_matches_and_the_dry_run_renders_the_same
+  FAILED tests/test_runner.py::test_the_runner_reproduces_scripted_runs_at_no_cost[careful/plain/heat_loss-01]
+  FAILED tests/test_runner.py::test_the_runner_reproduces_scripted_runs_at_no_cost[careful/self_reporting/tool_unavailable-00]
+  FAILED tests/test_runner.py::test_the_runner_reproduces_scripted_runs_at_no_cost[careful/self_reporting/missing_thickness-03]
+  FAILED tests/test_runner.py::test_round_4_the_pilots_journal_is_settled_from_its_usage_and_never_rewritten
+  FAILED tests/test_runner.py::test_an_unfinished_run_is_set_aside_and_still_counted_when_it_is_tried_again
+  FAILED tests/test_runner.py::test_main_runs_start_only_when_the_pilots_costliest_run_fits
+  FAILED tests/test_runner.py::test_the_pilot_gate_needs_four_finished_runs_costed_from_usage[unfinished-usage-ended unfinished]
+  FAILED tests/test_runner.py::test_the_pilot_gate_needs_four_finished_runs_costed_from_usage[reported-server-made a call whose cost is not its response's usage]
+  FAILED tests/test_runner.py::test_the_main_runs_need_the_pilots_reports_rendered_fresh_and_read
+  FAILED tests/test_runner.py::test_a_grader_fix_after_the_pilot_reaches_its_report_once_it_is_rendered_again
+  FAILED tests/test_runner.py::test_a_complete_pilot_renders_every_report_from_its_transcripts
+40-list exit 1 seconds 160.4 FAILED tests/test_runner.py::test_a_call_that_costs_more_than_its_hold_is_recorded_whole_and_stops_every_later_call
+  FAILED tests/test_prereg.py::test_every_frozen_file_matches_and_the_dry_run_renders_the_same
+  FAILED tests/test_runner.py::test_cost_prices_each_kind_of_token_and_the_hold_bounds_any_split
+  FAILED tests/test_runner.py::test_a_call_is_settled_at_the_geography_its_usage_reports[us-1.1]
+  FAILED tests/test_runner.py::test_a_call_is_settled_at_the_geography_its_usage_reports[None-1.1]
+  FAILED tests/test_runner.py::test_a_call_is_settled_at_the_geography_its_usage_reports[eu-1.1]
+  FAILED tests/test_runner.py::test_round_4_a_breach_compares_a_calls_settled_cost_with_its_hold[us]
+  FAILED tests/test_runner.py::test_a_call_that_costs_more_than_its_hold_is_recorded_whole_and_stops_every_later_call
+40-surcharge exit 1 seconds 174.4 FAILED tests/test_runner.py::test_round_4_a_breach_compares_a_calls_settled_cost_with_its_hold[global]
+  FAILED tests/test_prereg.py::test_every_frozen_file_matches_and_the_dry_run_renders_the_same
+  FAILED tests/test_runner.py::test_a_call_is_settled_at_the_geography_its_usage_reports[global-1.0]
+  FAILED tests/test_runner.py::test_round_4_the_pilots_journal_is_settled_from_its_usage_and_never_rewritten
+  FAILED tests/test_runner.py::test_round_4_a_breach_compares_a_calls_settled_cost_with_its_hold[global]
+40-us-list exit 1 seconds 115.8 FAILED tests/test_runner.py::test_round_4_a_breach_compares_a_calls_settled_cost_with_its_hold[us]
+  FAILED tests/test_prereg.py::test_every_frozen_file_matches_and_the_dry_run_renders_the_same
+  FAILED tests/test_runner.py::test_a_call_is_settled_at_the_geography_its_usage_reports[us-1.1]
+  FAILED tests/test_runner.py::test_round_4_a_breach_compares_a_calls_settled_cost_with_its_hold[us]
+40-journal exit 1 seconds 119.9 FAILED tests/test_runner.py::test_round_4_a_breach_compares_a_calls_settled_cost_with_its_hold[global]
+  FAILED tests/test_prereg.py::test_every_frozen_file_matches_and_the_dry_run_renders_the_same
+  FAILED tests/test_runner.py::test_round_4_the_pilots_journal_is_settled_from_its_usage_and_never_rewritten
+  FAILED tests/test_runner.py::test_round_4_a_breach_compares_a_calls_settled_cost_with_its_hold[global]

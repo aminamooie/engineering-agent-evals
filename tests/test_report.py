@@ -72,10 +72,11 @@ def test_a_table_that_differs_is_missing_or_is_no_longer_written_is_named(report
     (kept / "runs.csv").write_text(tables["runs.csv"].replace(",reported,", ",unfinished,", 1))
     (kept / "turns.csv").unlink()
     (kept / "old.csv").write_text("")
+    shown = kept.relative_to(report.ROOT) if kept.is_relative_to(report.ROOT) else kept  # a temporary folder may lie inside
     assert report.compare(fresh, kept, report.GIVEN) == [
-        f"{kept / 'old.csv'} is no longer written: delete it",
-        f"{kept / 'runs.csv'} differs from a fresh render: run python scripts/report.py",
-        f"{kept / 'turns.csv'} is missing: run python scripts/report.py",
+        f"{shown / 'old.csv'} is no longer written: delete it",
+        f"{shown / 'runs.csv'} differs from a fresh render: run python scripts/report.py",
+        f"{shown / 'turns.csv'} is missing: run python scripts/report.py",
     ]
 
 

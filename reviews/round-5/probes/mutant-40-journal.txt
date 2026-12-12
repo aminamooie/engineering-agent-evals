@@ -1,0 +1,77 @@
+........................................................................ [ 29%]
+........................................................................ [ 58%]
+....................F.....................................F.F........... [ 87%]
+................................                                         [100%]
+=================================== FAILURES ===================================
+_______ test_every_frozen_file_matches_and_the_dry_run_renders_the_same ________
+
+    def test_every_frozen_file_matches_and_the_dry_run_renders_the_same() -> None:
+>       assert prereg.check() == []
+E       AssertionError: assert ['src/engeval...e the freeze'] == []
+E
+E         Left contains one more item: 'src/engevals/runner.py changed since the freeze'
+E         Use -v to get more diff
+
+tests/test_prereg.py:223: AssertionError
+_ test_round_4_the_pilots_journal_is_settled_from_its_usage_and_never_rewritten _
+
+tmp_path = PosixPath('.venv/review/tmp/pytest-of-<user>/pytest-10/test_round_4_the_pilots_journa0')
+
+    def test_round_4_the_pilots_journal_is_settled_from_its_usage_and_never_rewritten(tmp_path: Path) -> None:
+        # Round 4, finding 2: the pilot's 23 calls all reported global inference and were journaled at 10% more. Each close
+        # is settled from the usage the journal kept, so the journal stays as written while the ledger, the gate and the
+        # pilot's report all read the settled cost. The holds are unchanged.
+        lines = [line for line in (runner.RUNS / "journal.jsonl").read_text().splitlines(keepends=True) if '"run": "pilot/' in line]
+        assert [json.loads(line)["line"] for line in lines] == list(range(1, 47))  # the pilot's lines open the journal
+        root = tmp_path / "runs"
+        shutil.copytree(runner.RUNS / "pilot", root / "pilot")
+        shutil.copy(runner.RUNS / "PILOT_READ.md", root / "PILOT_READ.md")
+        journal = root / "journal.jsonl"
+        journal.write_text("".join(lines))
+        written = journal.read_bytes()
+        rows = runner.journal_rows(journal)
+        closes = [r for r in rows if r["event"] == "close"]
+        assert len(closes) == 23 and {c["reason"] for c in closes} == {"usage"} and {c["usage"]["inference_geo"] for c in closes} == {"global"}
+        assert all(runner.worst_case(r["counted_input_tokens"]) == r["amount"] for r in rows if r["event"] == "hold")
+        assert round(sum(c["charged"] for c in closes), 5) == 0.44863  # as journaled
+        (root / "PILOT.md").write_text(prereg.stage_document(root, "pilot"))
+        with runner.Ledger(journal, cap=25.0) as ledger:
+>           assert round(ledger.committed(), 5) == 0.40784 and ledger.breaches() == []
+E           assert (0.44863 == 0.40784)
+E            +  where 0.44863 = round(0.44862708000000007, 5)
+E            +    where 0.44862708000000007 = committed()
+E            +      where committed = <engevals.runner.Ledger object at 0x10e4b91d0>.committed
+
+tests/test_runner.py:531: AssertionError
+__ test_round_4_a_breach_compares_a_calls_settled_cost_with_its_hold[global] ___
+
+tmp_path = PosixPath('.venv/review/tmp/pytest-of-<user>/pytest-10/test_round_4_a_breach_compares0')
+geo = 'global'
+
+    @pytest.mark.parametrize("geo", ["global", "us"])
+    def test_round_4_a_breach_compares_a_calls_settled_cost_with_its_hold(tmp_path: Path, geo: str) -> None:
+        # A call that cost more than its hold at 10% over list, and less at list: journaled at 10% more, as the first rule
+        # charged every call, it is a breach only if its usage reports US-only inference, on a resume and when it closes.
+        hold = runner.worst_case(10000)
+        usage = {"input_tokens": 0, "cache_creation_input_tokens": 15000, "output_tokens": runner.MAX_TOKENS, "inference_geo": geo}
+        at_list = (15000 * 5 + runner.MAX_TOKENS * 20) / 1e6
+        assert at_list < hold < 1.1 * at_list
+        path = tmp_path / "journal.jsonl"
+        rows = [
+            {"line": 1, "event": "hold", "run": "main/plain/x-r0", "amount": hold},
+            {"line": 2, "event": "close", "of": 1, "run": "main/plain/x-r0", "charged": 1.1 * at_list, "reason": "usage", "usage": usage},
+        ]
+        path.write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in rows))
+        with runner.Ledger(path, cap=10.0) as ledger:
+>           assert ledger.committed() == pytest.approx(at_list if geo == "global" else 1.1 * at_list)
+E           assert 0.43450000000000005 == 0.395 ± 3.9e-07
+E
+E             comparison failed
+E             Obtained: 0.43450000000000005
+E             Expected: 0.395 ± 3.9e-07
+
+tests/test_runner.py:570: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_prereg.py::test_every_frozen_file_matches_and_the_dry_run_renders_the_same
+FAILED tests/test_runner.py::test_round_4_the_pilots_journal_is_settled_from_its_usage_and_never_rewritten
+FAILED tests/test_runner.py::test_round_4_a_breach_compares_a_calls_settled_cost_with_its_hold[global]

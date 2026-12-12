@@ -335,5 +335,10 @@ round 2 reviewed `e5e1cfc` the same day, 23:24–23:43 UTC; and round 3 reviewed
 which amendments 34 and 35 complete. A fourth round reviewed `0bb7c73` on 2026-12-11, after the pilot, also through
 Codex; its model and reasoning effort were not recorded. It found two defects, which amendments 39 and 40 fix: the
 convergence check passed a refinement that fails its scheme's stability criterion, and every call was charged 10%
-more than global inference is billed. All four reviews are in [reviews/](reviews), verbatim with their probes, and [prereg/AMENDMENTS.md](prereg/AMENDMENTS.md) lists each fix with the item it answers. History
-starts at this repository's first commit. MIT licence.
+more than global inference is billed. A fifth round, after the main runs, reviewed the report package at `df7944c`
+from 23:57 UTC on 2026-12-11 to 00:30 UTC on 2026-12-12, `gpt-6.1-sol` at reasoning effort xhigh through Codex CLI
+0.169.0. It found four defects, which amendment 41 records as fixed: a column's description that did not match its
+computation, two gaps in how `harness replay` treats the paths it is given, and a test that failed when the
+temporary folder lay inside the checkout. All five reviews are in [reviews/](reviews), verbatim with their probes,
+and [prereg/AMENDMENTS.md](prereg/AMENDMENTS.md) lists each fix with the item it answers. History starts at this
+repository's first commit. MIT licence.
