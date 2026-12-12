@@ -1,0 +1,13 @@
+probe files: 48 Python: 11 text: 37
+pytest-of-<user>: 33 occurrences in 8 outputs: {"check-10.txt": 3, "checks.txt": 2, "mutant-39-confirmation.txt": 12, "mutant-40-journal.txt": 2, "mutant-40-list.txt": 2, "mutant-40-surcharge.txt": 2, "mutant-40-us-list.txt": 1, "old-tests-output.txt": 9}
+remaining trailing whitespace: 0
+old-tests-output.txt truncated-prefix candidate lines: [189, 190, 191, 192, 193]
+retained private path truncations: [('check-10.txt', 28, "E       AssertionError: assert ['.venv/revie...ts/report.py'] == ['/private/tm...ts/report.py']"), ('local-temp-test.txt', 25, "E       AssertionError: assert ['.venv/revie...ts/report.py'] == ['/private/tm...ts/report.py']")]
+finding 3 absolute /.../clone/ retained; no full reviewed-checkout prefix in review body
+root-relative review file:line targets valid at df7944c: 10
+explicit .venv/review script dependencies committed: 1
+redaction history untestable without originals: exact removed checkout prefix, 300 trailing-space lines in 12 files, reviewer timing/model/effort/CLI, and omitted scratch contents
+freeze files: 202
+frozen digest changes since ed41744: ['prereg/AMENDMENTS.md', 'src/engevals/harness.py', 'src/engevals/prereg.py', 'tests/test_harness.py', 'tests/test_prereg.py', '.github/workflows/ci.yml', 'README.md']
+frozen additions: ['scripts/report.py', 'tests/test_report.py']
+rules, cases, runs, grades, findings and validation unchanged: git diff exit=0, no output

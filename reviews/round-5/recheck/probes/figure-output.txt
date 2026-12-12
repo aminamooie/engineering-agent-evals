@@ -1,0 +1,14 @@
+grid theta=0.5, r=1, Bi=0, pulse=0: errors=[0.0012241165954547384, 0.00028745344772684867, 7.069891451760846e-05, 1.7601893555596604e-05]; final order=2.0059574
+grid theta=0.5, r=0.9, Bi=0.3, pulse=0.03: errors=[0.0006437472964851421, 0.0001782347769302417, 4.563500555954114e-05, 1.147983627980409e-05]; final order=1.9910388
+grid theta=0, r=0.4, Bi=0, pulse=0: errors=[0.0015855035550811358, 0.00039439469824942286, 9.847558220421604e-05, 2.4611213692016243e-05]; final order=2.0004502
+grid theta=1, r=1, Bi=0.1, pulse=0: errors=[0.007558860080388419, 0.0019344709453843478, 0.00048642332716275494, 0.00012178122324069118]; final order=1.9979207
+time theta=0.5, startup=True: differences=[0.0015048458782425111, 0.0003794887691065951, 9.507167610789402e-05]; final order=1.9969697
+time theta=0.5, startup=False: differences=[0.0008921271655238372, 0.0002186889692151195, 5.444317314029501e-05]; final order=2.0060574
+time theta=1, startup=False: differences=[0.011887063185142765, 0.0061510638868028655, 0.0031251528565393594]; final order=0.9769092
+uncertainty.png axes: [('linear', 'linear'), ('linear', 'linear')]
+uncertainty titles: ['Against the truth', "Against the oracle's estimate\n(largest: 0.018 u)"]
+Figure 3: all 160 right-panel coordinates equal independent graded ratios
+convergence.png axes: [('log', 'log'), ('log', 'log')]
+Figure 21: both panels log/log; all seven plotted series independently verified
+report/figures/uncertainty.png byte-identical redraw: True
+validation/convergence.png byte-identical redraw: True

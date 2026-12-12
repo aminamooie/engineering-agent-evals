@@ -1,0 +1,11 @@
+$ .venv/bin/python -m engevals.runner replay
+$0 replay of the scripted arms through the runner. Tokens are modelled as one per byte of request JSON
+and nothing is cached, so the dollar columns overstate a real run; the pilot measures one.
+arm      variant         runs  turns min/median/max  request MB per run median/max  modelled $ per run median/max
+careful  plain             40      9 /  9.0 / 14        0.127 /   0.232             0.591 /  1.063
+careful  self_reporting    40      9 /  9.0 / 14        0.139 /   0.256             0.642 /  1.168
+hasty    plain             40      3 /  4.0 /  4        0.050 /   0.051             0.233 /  0.237
+hasty    self_reporting    40      3 /  4.0 /  4        0.053 /   0.054             0.245 /  0.250
+all 160 runs reproduced; the turn limit is 30
+
+exit=0

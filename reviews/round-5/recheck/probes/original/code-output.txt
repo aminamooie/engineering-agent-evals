@@ -1,0 +1,14 @@
+explicit paths: ['bad.jsonl'] exit: 2 output: usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/original/probes/bad.jsonl: holds no transcript
+explicit paths: ['good.jsonl', 'bad.jsonl'] exit: 2 output: usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/original/probes/bad.jsonl: holds no transcript
+same file relative and absolute: selected 1 unique resolved 1
+changed runs.csv detected: True
+changed calls.csv detected: True
+changed turns.csv detected: True
+changed scripted.csv detected: True
+changed SOURCES.md detected: True
+changed completion_times.csv at comparison destination detected: False
+GIVEN inputs explicitly excluded: ('completion_times.csv', 'main_console.txt')

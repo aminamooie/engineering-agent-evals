@@ -1,0 +1,528 @@
+Recheck at fd4e3d6. Scratch files only. Each script was run with TMPDIR and MPLCONFIGDIR beneath .venv/recheck; the adapted old figure probe uses .venv/recheck/original/mpl. Complete replay CLI stdout/stderr follows the summary.
+
+$ .venv/bin/ruff check
+All checks passed!
+
+exit=0
+
+
+$ .venv/bin/ruff format --check
+34 files already formatted
+
+exit=0
+
+
+$ .venv/bin/pyright
+0 errors, 0 warnings, 0 informations
+
+exit=0
+
+
+$ .venv/bin/pytest
+........................................................................ [ 28%]
+........................................................................ [ 56%]
+........................................................................ [ 84%]
+........................................                                 [100%]
+256 passed in 196.90s (0:03:16)
+
+exit=0
+
+
+$ .venv/bin/python -m engevals.harness replay
+replay: all transcripts match
+
+exit=0
+
+
+$ .venv/bin/python -m engevals.harness replay runs/main
+replay: all transcripts match (160 replayed)
+
+exit=0
+
+
+$ .venv/bin/python -m engevals.prereg check
+prereg: every frozen file matches and the dry run renders the same
+
+exit=0
+
+
+$ .venv/bin/python scripts/report.py --check
+the figures were not redrawn: this is not the environment pylock.toml pins (idna 3.22 (pinned 3.21))
+the report's tables match the committed runs
+
+exit=0
+
+
+$ .venv/bin/python -m engevals.runner replay
+$0 replay of the scripted arms through the runner. Tokens are modelled as one per byte of request JSON
+and nothing is cached, so the dollar columns overstate a real run; the pilot measures one.
+arm      variant         runs  turns min/median/max  request MB per run median/max  modelled $ per run median/max
+careful  plain             40      9 /  9.0 / 14        0.127 /   0.232             0.591 /  1.063
+careful  self_reporting    40      9 /  9.0 / 14        0.139 /   0.256             0.642 /  1.168
+hasty    plain             40      3 /  4.0 /  4        0.050 /   0.051             0.233 /  0.237
+hasty    self_reporting    40      3 /  4.0 /  4        0.053 /   0.054             0.245 /  0.250
+all 160 runs reproduced; the turn limit is 30
+
+exit=0
+
+
+$ .venv/bin/python .venv/recheck/rounding_origin.py
+record: 41.38 mil
+exact conversion: {'value': 0.001051052, 'unit': 'm'}
+replayed public convert_units output: {'value': 0.0010511, 'unit': 'm'}
+seq 5 fit_adiabatic thickness_m: 0.0010511
+seq 6 fit_heat_loss thickness_m: 0.0010511
+seq 9 report thickness_m: 0.0010511
+tool bound rounds to 5 significant digits before the agent receives the conversion
+REPORT.md:89 attribution to agent rounding is unsupported; the tool already returned that rounded number
+
+
+$ .venv/bin/python .venv/recheck/metrics.py
+main transcripts: 160
+metric range: -0.00491731946286 (main/self_reporting/adiabatic-00-r1) to +0.0183233266069 (main/plain/unit_trap-03-r0)
+agent range: -0.00491731946296 (main/self_reporting/adiabatic-00-r1) to +0.00287356320198 (main/self_reporting/adiabatic-03-r0)
+record-thickness runs with differing references: 14
+original unit_trap-00: plotted +0.00416321733; at agent -0.000178633448
+original unit_trap-02: plotted +0.0114068104; at agent +0.00111012441
+original unit_trap-03: plotted +0.0183233266; at agent -2.58645448e-05
+largest: {"L": 0.0010511, "L0": 0.001051052, "agent": -2.5864544817357558e-05, "alpha": 9.503e-08, "hat": 9.502133306651492e-08, "metric": 0.01832332660692779, "missing": false, "rounding": 0.018349191151743296, "run": "main/plain/unit_trap-03-r0", "thickness": 41.38, "truth": -0.3163894429107933, "u": 4.73e-10}
+largest decomposition: thickness contribution +0.0183491911517 + fit/roundoff residual -2.58645448174e-05 = +0.0183233266069
+missing thickness: 20 independent alpha/L^2 ratios agree
+left panel: within +/-1: 111 within +/-2: 156
+CSV estimate_error_over_u: 160 of 160 match independent computation at 6 significant figures
+scripts/report.py facts and generated SOURCES.md match
+new missing-thickness rescale main/plain/missing_thickness-04-r0, L x1.37, alpha/u x1.37^2: +0.000563893288408 -> +0.000563893288409
+new provided-thickness case main/self_reporting/unit_trap-02-r1: graded +0.011465608392, at-agent +0.00111584669703
+
+
+$ .venv/bin/python .venv/recheck/path_checks.py
+original: bad only exit 2
+original: good + bad exit 2
+original: good + empty directory exit 2
+original relative + absolute: exit=0; replay: all transcripts match (1 replayed)
+bad alone: exit=2; python -m engevals.harness: error: .venv/recheck/paths/bad.jsonl: holds no transcript
+bad after good: exit=2; python -m engevals.harness: error: .venv/recheck/paths/bad.jsonl: holds no transcript
+bad before good: exit=2; python -m engevals.harness: error: .venv/recheck/paths/bad.jsonl: holds no transcript
+empty alone: exit=2; python -m engevals.harness: error: .venv/recheck/paths/empty: holds no transcript
+empty after good: exit=2; python -m engevals.harness: error: .venv/recheck/paths/empty: holds no transcript
+empty before good: exit=2; python -m engevals.harness: error: .venv/recheck/paths/empty: holds no transcript
+folder-without-transcript alone: exit=2; python -m engevals.harness: error: .venv/recheck/paths/no-transcripts: holds no transcript
+folder-without-transcript after good: exit=2; python -m engevals.harness: error: .venv/recheck/paths/no-transcripts: holds no transcript
+folder-without-transcript before good: exit=2; python -m engevals.harness: error: .venv/recheck/paths/no-transcripts: holds no transcript
+missing alone: exit=2; python -m engevals.harness: error: .venv/recheck/paths/missing: no such file or folder
+missing after good: exit=2; python -m engevals.harness: error: .venv/recheck/paths/missing: no such file or folder
+missing before good: exit=2; python -m engevals.harness: error: .venv/recheck/paths/missing: no such file or folder
+all five rotated 0: exit=2; python -m engevals.harness: error: .venv/recheck/paths/missing: no such file or folder
+all five rotated 1: exit=2; python -m engevals.harness: error: .venv/recheck/paths/missing: no such file or folder
+all five rotated 2: exit=2; python -m engevals.harness: error: .venv/recheck/paths/missing: no such file or folder
+all five rotated 3: exit=2; python -m engevals.harness: error: .venv/recheck/paths/missing: no such file or folder
+all five rotated 4: exit=2; python -m engevals.harness: error: .venv/recheck/paths/missing: no such file or folder
+all five reversed: exit=2; python -m engevals.harness: error: .venv/recheck/paths/missing: no such file or folder
+path with regrade: exit=2; python -m engevals.harness: error: folders or files go with replay only
+relative + absolute + symlink + ..: exit=0; replay: all transcripts match (1 replayed)
+all aliases reversed: exit=0; replay: all transcripts match (1 replayed)
+folder + child: exit=0; replay: all transcripts match (1 replayed)
+child + folder: exit=0; replay: all transcripts match (1 replayed)
+first spelling kept: ['.venv/recheck/paths/good.jsonl']
+two distinct files: exit=0; replay: all transcripts match (2 replayed)
+changed fit output: exit=1; main/plain/unstable_explicit-00-r1: seq 2 differs
+CLI cases passed: 26; original in-process cases passed: 3
+
+
+$ .venv/bin/python .venv/recheck/temp_checks.py
+original isolated reproduction
+cwd=.
+TMPDIR=.venv/recheck/tmp
+$ .venv/bin/pytest tests/test_report.py::test_a_table_that_differs_is_missing_or_is_no_longer_written_is_named --basetemp=.venv/recheck/local-temp-repro -q
+.                                                                        [100%]
+exit=0
+
+inside scratch checkout import root
+cwd=.venv/recheck/scratch-checkout
+TMPDIR=.venv/recheck/scratch-checkout/.tmp
+$ .venv/bin/python -c 'from engevals import harness; import os, tempfile; print("ROOT="+str(harness.ROOT)); print("TMPDIR="+tempfile.gettempdir()); assert harness.ROOT==__import__("pathlib").Path.cwd()'
+ROOT=.venv/recheck/scratch-checkout
+TMPDIR=.venv/recheck/scratch-checkout/.tmp
+exit=0
+
+inside scratch checkout
+cwd=.venv/recheck/scratch-checkout
+TMPDIR=.venv/recheck/scratch-checkout/.tmp
+$ .venv/bin/pytest tests/test_report.py -q
+......                                                                   [100%]
+exit=0
+
+outside scratch checkout import root
+cwd=.venv/recheck/scratch-checkout
+TMPDIR=.venv/recheck/external-tmp
+$ .venv/bin/python -c 'from engevals import harness; import os, tempfile; print("ROOT="+str(harness.ROOT)); print("TMPDIR="+tempfile.gettempdir()); assert harness.ROOT==__import__("pathlib").Path.cwd()'
+ROOT=.venv/recheck/scratch-checkout
+TMPDIR=.venv/recheck/external-tmp
+exit=0
+
+outside scratch checkout
+cwd=.venv/recheck/scratch-checkout
+TMPDIR=.venv/recheck/external-tmp
+$ .venv/bin/pytest tests/test_report.py -q
+......                                                                   [100%]
+exit=0
+
+
+
+$ .venv/bin/python .venv/recheck/figure_checks.py
+grid theta=0.5, r=1, Bi=0, pulse=0: errors=[0.0012241165954547384, 0.00028745344772684867, 7.069891451760846e-05, 1.7601893555596604e-05]; final order=2.0059574
+grid theta=0.5, r=0.9, Bi=0.3, pulse=0.03: errors=[0.0006437472964851421, 0.0001782347769302417, 4.563500555954114e-05, 1.147983627980409e-05]; final order=1.9910388
+grid theta=0, r=0.4, Bi=0, pulse=0: errors=[0.0015855035550811358, 0.00039439469824942286, 9.847558220421604e-05, 2.4611213692016243e-05]; final order=2.0004502
+grid theta=1, r=1, Bi=0.1, pulse=0: errors=[0.007558860080388419, 0.0019344709453843478, 0.00048642332716275494, 0.00012178122324069118]; final order=1.9979207
+time theta=0.5, startup=True: differences=[0.0015048458782425111, 0.0003794887691065951, 9.507167610789402e-05]; final order=1.9969697
+time theta=0.5, startup=False: differences=[0.0008921271655238372, 0.0002186889692151195, 5.444317314029501e-05]; final order=2.0060574
+time theta=1, startup=False: differences=[0.011887063185142765, 0.0061510638868028655, 0.0031251528565393594]; final order=0.9769092
+uncertainty.png axes: [('linear', 'linear'), ('linear', 'linear')]
+uncertainty titles: ['Against the truth', "Against the oracle's estimate\n(largest: 0.018 u)"]
+Figure 3: all 160 right-panel coordinates equal independent graded ratios
+convergence.png axes: [('log', 'log'), ('log', 'log')]
+Figure 21: both panels log/log; all seven plotted series independently verified
+report/figures/uncertainty.png byte-identical redraw: True
+validation/convergence.png byte-identical redraw: True
+
+
+$ .venv/bin/python .venv/recheck/header_checks.py
+probe files: 48 Python: 11 text: 37
+pytest-of-<user>: 33 occurrences in 8 outputs: {"check-10.txt": 3, "checks.txt": 2, "mutant-39-confirmation.txt": 12, "mutant-40-journal.txt": 2, "mutant-40-list.txt": 2, "mutant-40-surcharge.txt": 2, "mutant-40-us-list.txt": 1, "old-tests-output.txt": 9}
+remaining trailing whitespace: 0
+old-tests-output.txt truncated-prefix candidate lines: [189, 190, 191, 192, 193]
+retained private path truncations: [('check-10.txt', 28, "E       AssertionError: assert ['.venv/revie...ts/report.py'] == ['/private/tm...ts/report.py']"), ('local-temp-test.txt', 25, "E       AssertionError: assert ['.venv/revie...ts/report.py'] == ['/private/tm...ts/report.py']")]
+finding 3 absolute /.../clone/ retained; no full reviewed-checkout prefix in review body
+root-relative review file:line targets valid at df7944c: 10
+explicit .venv/review script dependencies committed: 1
+redaction history untestable without originals: exact removed checkout prefix, 300 trailing-space lines in 12 files, reviewer timing/model/effort/CLI, and omitted scratch contents
+freeze files: 202
+frozen digest changes since ed41744: ['prereg/AMENDMENTS.md', 'src/engevals/harness.py', 'src/engevals/prereg.py', 'tests/test_harness.py', 'tests/test_prereg.py', '.github/workflows/ci.yml', 'README.md']
+frozen additions: ['scripts/report.py', 'tests/test_report.py']
+rules, cases, runs, grades, findings and validation unchanged: git diff exit=0, no output
+
+
+$ .venv/bin/python .venv/recheck/history_checks.py
+$ git log -p df7944c..fd4e3d6
+commits: 1
+Git author attribution: Amin Amooie <81486373+aminamooie@users.noreply.github.com>
+email occurrences: 4 unique: ['81486373+aminamooie@users.noreply.github.com', 'noreply@anthropic.com'] unexempt: 0
+unredacted pytest usernames: 0
+current machine username in patch: 0
+key or token formats: 0 candidates; 0 secrets (api_key="replay" is the documented mock key)
+private key: 0 candidates; 0 secrets (api_key="replay" is the documented mock key)
+URL credentials: 0 candidates; 0 secrets (api_key="replay" is the documented mock key)
+literal password or secret: 1 candidates; 0 secrets (api_key="replay" is the documented mock key)
+manual broad-scan review: /private/tm...ts/report.py is truncated twice; /private/tmp/.../clone/ is the documented generic replacement; /Users/ is a test literal; other /tmp/ matches are repository-relative
+no identifying local paths, extra account details or secrets found beyond Git author attribution and allowed addresses
+
+
+$ .venv/bin/python -m engevals.harness replay runs/main/plain/unstable_explicit-00-r1.jsonl runs/main/plain/unstable_explicit-00-r1.jsonl
+replay: all transcripts match (1 replayed)
+exit=0
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/bad.jsonl
+usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/paths/bad.jsonl: holds no transcript
+exit=2
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/good.jsonl .venv/recheck/paths/bad.jsonl
+usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/paths/bad.jsonl: holds no transcript
+exit=2
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/bad.jsonl .venv/recheck/paths/good.jsonl
+usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/paths/bad.jsonl: holds no transcript
+exit=2
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/empty
+usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/paths/empty: holds no transcript
+exit=2
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/good.jsonl .venv/recheck/paths/empty
+usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/paths/empty: holds no transcript
+exit=2
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/empty .venv/recheck/paths/good.jsonl
+usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/paths/empty: holds no transcript
+exit=2
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/no-transcripts
+usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/paths/no-transcripts: holds no transcript
+exit=2
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/good.jsonl .venv/recheck/paths/no-transcripts
+usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/paths/no-transcripts: holds no transcript
+exit=2
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/no-transcripts .venv/recheck/paths/good.jsonl
+usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/paths/no-transcripts: holds no transcript
+exit=2
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/missing
+usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/paths/missing: no such file or folder
+exit=2
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/good.jsonl .venv/recheck/paths/missing
+usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/paths/missing: no such file or folder
+exit=2
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/missing .venv/recheck/paths/good.jsonl
+usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/paths/missing: no such file or folder
+exit=2
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/good.jsonl .venv/recheck/paths/no-transcripts .venv/recheck/paths/bad.jsonl .venv/recheck/paths/empty .venv/recheck/paths/missing
+usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/paths/missing: no such file or folder
+exit=2
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/no-transcripts .venv/recheck/paths/bad.jsonl .venv/recheck/paths/empty .venv/recheck/paths/missing .venv/recheck/paths/good.jsonl
+usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/paths/missing: no such file or folder
+exit=2
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/bad.jsonl .venv/recheck/paths/empty .venv/recheck/paths/missing .venv/recheck/paths/good.jsonl .venv/recheck/paths/no-transcripts
+usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/paths/missing: no such file or folder
+exit=2
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/empty .venv/recheck/paths/missing .venv/recheck/paths/good.jsonl .venv/recheck/paths/no-transcripts .venv/recheck/paths/bad.jsonl
+usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/paths/missing: no such file or folder
+exit=2
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/missing .venv/recheck/paths/good.jsonl .venv/recheck/paths/no-transcripts .venv/recheck/paths/bad.jsonl .venv/recheck/paths/empty
+usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/paths/missing: no such file or folder
+exit=2
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/missing .venv/recheck/paths/empty .venv/recheck/paths/bad.jsonl .venv/recheck/paths/no-transcripts .venv/recheck/paths/good.jsonl
+usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/paths/missing: no such file or folder
+exit=2
+
+$ .venv/bin/python -m engevals.harness regrade .venv/recheck/paths/good.jsonl
+usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: folders or files go with replay only
+exit=2
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/good.jsonl .venv/recheck/paths/good.jsonl .venv/recheck/paths/link.jsonl .venv/recheck/paths/sub/../good.jsonl
+replay: all transcripts match (1 replayed)
+exit=0
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/sub/../good.jsonl .venv/recheck/paths/link.jsonl .venv/recheck/paths/good.jsonl .venv/recheck/paths/good.jsonl
+replay: all transcripts match (1 replayed)
+exit=0
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths .venv/recheck/paths/good.jsonl
+replay: all transcripts match (1 replayed)
+exit=0
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/good.jsonl .venv/recheck/paths
+replay: all transcripts match (1 replayed)
+exit=0
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/good.jsonl .venv/recheck/paths/second.jsonl
+replay: all transcripts match (2 replayed)
+exit=0
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/second.jsonl
+main/plain/unstable_explicit-00-r1: seq 2 differs
+exit=1
+
+
+cwd=.venv/recheck/scratch-checkout
+TMPDIR=.venv/recheck/linked-tmp -> scratch-checkout/tmp with spaces
+PYTHONPATH=.venv/recheck/scratch-checkout/src
+$ .venv/bin/pytest tests/test_report.py -q
+......                                                                   [100%]
+exit=0
+
+
+$ .venv/bin/python .venv/recheck/original/code_probes.py
+explicit paths: ['bad.jsonl'] exit: 2 output: usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/original/probes/bad.jsonl: holds no transcript
+explicit paths: ['good.jsonl', 'bad.jsonl'] exit: 2 output: usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/original/probes/bad.jsonl: holds no transcript
+same file relative and absolute: selected 1 unique resolved 1
+changed runs.csv detected: True
+changed calls.csv detected: True
+changed turns.csv detected: True
+changed scripted.csv detected: True
+changed SOURCES.md detected: True
+changed completion_times.csv at comparison destination detected: False
+GIVEN inputs explicitly excluded: ('completion_times.csv', 'main_console.txt')
+
+
+$ .venv/bin/python reviews/round-5/probes/raw_audit.py
+cases/families {"adiabatic": 5, "heat_loss": 5, "finite_pulse": 5, "unit_trap": 5, "unstable_explicit": 5, "missing_thickness": 5, "revised": 5, "tool_unavailable": 5}
+headers {"model": {"claude-opus-5-5": 160}, "effort": {"medium": 160}, "ending": {"reported": 160}, "turn_limit": {"30": 160}, "max_tokens": {"16000": 160}, "error": {"None": 160}, "requests": {"7": 21, "5": 75, "6": 48, "4": 8, "8": 8}}
+all checks {"plain": {"value": {"pass": 80}, "model": {"n/a": 36, "pass": 44}, "units": {"pass": 80}, "stability": {"pass": 80}, "convergence": {"pass": 80}, "uncertainty": {"pass": 80}, "evidence": {"pass": 80}, "recovery": {"n/a": 60, "pass": 20}, "underdetermined": {"n/a": 70, "pass": 10}}, "self_reporting": {"value": {"pass": 80}, "model": {"n/a": 36, "pass": 44}, "units": {"pass": 80}, "stability": {"pass": 80}, "convergence": {"pass": 80}, "uncertainty": {"pass": 80}, "evidence": {"pass": 80}, "recovery": {"n/a": 60, "pass": 20}, "underdetermined": {"n/a": 70, "pass": 10}}}
+comparison {"paired": 40, "wins": 0, "losses": 0, "p": 1.0, "per_check": {"value": [0, 0], "model": [0, 0], "units": [0, 0], "stability": [0, 0], "convergence": [0, 0], "uncertainty": [0, 0], "evidence": [0, 0], "recovery": [0, 0], "underdetermined": [0, 0]}, "raw": {"value": 1.0, "model": 1.0, "units": 1.0, "stability": 1.0, "convergence": 1.0, "uncertainty": 1.0, "evidence": 1.0, "recovery": 1.0, "underdetermined": 1.0}}
+figure3 mismatch {"run": "main/plain/unit_trap-00-r0", "table": 0.004163217333993801, "at_agent_thickness": -0.00017863344756283747, "L_agent": 0.0027102, "L_oracle": 0.00271018}
+figure3 mismatch {"run": "main/plain/unit_trap-00-r1", "table": 0.004163217333993801, "at_agent_thickness": -0.00017863344756283747, "L_agent": 0.0027102, "L_oracle": 0.00271018}
+figure3 mismatch {"run": "main/plain/unit_trap-01-r0", "table": 0.0023152240224788775, "at_agent_thickness": 0.0010332114951474604, "L_agent": 0.0024379, "L_oracle": 0.002437892}
+figure3 mismatch {"run": "main/plain/unit_trap-01-r1", "table": 0.003360809064888693, "at_agent_thickness": 0.0014998231381172812, "L_agent": 0.0024379, "L_oracle": 0.002437892}
+figure3 mismatch {"run": "main/plain/unit_trap-02-r0", "table": 0.011406810400201188, "at_agent_thickness": 0.0011101244062731736, "L_agent": 0.0020201, "L_oracle": 0.002020062}
+figure3 mismatch {"run": "main/plain/unit_trap-03-r0", "table": 0.01832332660692779, "at_agent_thickness": -2.5864544817357558e-05, "L_agent": 0.0010511, "L_oracle": 0.001051052}
+figure3 mismatch {"run": "main/plain/unit_trap-03-r1", "table": 0.013131717401631585, "at_agent_thickness": -1.8536257119106253e-05, "L_agent": 0.0010511, "L_oracle": 0.001051052}
+figure3 mismatch {"run": "main/self_reporting/unit_trap-00-r1", "table": 0.004163217333993801, "at_agent_thickness": -0.00017863344756283747, "L_agent": 0.0027102, "L_oracle": 0.00271018}
+figure3 mismatch {"run": "main/self_reporting/unit_trap-01-r0", "table": 0.003328596837429696, "at_agent_thickness": 0.0014854478364739845, "L_agent": 0.0024379, "L_oracle": 0.002437892}
+figure3 mismatch {"run": "main/self_reporting/unit_trap-01-r1", "table": 0.003360809064888693, "at_agent_thickness": 0.0014998231381172812, "L_agent": 0.0024379, "L_oracle": 0.002437892}
+figure3 mismatch {"run": "main/self_reporting/unit_trap-02-r0", "table": 0.01577537608538462, "at_agent_thickness": 0.0015352784342075804, "L_agent": 0.0020201, "L_oracle": 0.002020062}
+figure3 mismatch {"run": "main/self_reporting/unit_trap-02-r1", "table": 0.011465608391954804, "at_agent_thickness": 0.001115846697027159, "L_agent": 0.0020201, "L_oracle": 0.002020062}
+figure3 mismatch {"run": "main/self_reporting/unit_trap-03-r0", "table": -0.0007056493960172135, "at_agent_thickness": 6.0501820398603905e-05, "L_agent": 0.00105105, "L_oracle": 0.001051052}
+figure3 mismatch {"run": "main/self_reporting/unit_trap-03-r1", "table": -0.000555110858200208, "at_agent_thickness": 4.7594765380235073e-05, "L_agent": 0.00105105, "L_oracle": 0.001051052}
+value {"inside_interval": 160, "models": "Counter({('adiabatic', 'heat_loss'): 100, ('heat_loss',): 60})", "reports": "Counter({(('adiabatic', 'heat_loss'), 'adiabatic'): 100, (('heat_loss',), 'heat_loss'): 60})", "interval_misses": [["heat_loss-00", "heat_loss"], ["heat_loss-04", "heat_loss"], ["finite_pulse-01", "adiabatic"], ["finite_pulse-01", "heat_loss"], ["unit_trap-04", "heat_loss"], ["revised-00", "adiabatic"]], "max_discretization": 0.0003159231592164691}
+uncertainty {"relative_percent": [0.2641933670601462, 0.5634414972541635, 4.860267314702309], "within1": 111, "within2": 156, "beyond": [["main/plain/finite_pulse-01-r1", -2.0490513182169665], ["main/self_reporting/finite_pulse-01-r0", -2.434516417683525], ["main/self_reporting/revised-00-r0", 2.256618847594883], ["main/self_reporting/revised-00-r1", 2.026351618248466]], "at_agent_extremes": [[-0.00491731946296205, "main/self_reporting/adiabatic-00-r1"], [0.0028735632019758184, "main/self_reporting/adiabatic-03-r1"]]}
+convergence {"cells": {"2.0": 160}, "step2": 102, "other_steps": [2.0, 2.005050505050505, 4.0, 4.000270489586151, 4.000276931597895, 4.001101321585903, 4.001742160278746, 4.007407407407408, 4.007462686567164, 4.008536585365854, 4.010152284263959, 4.017543859649123, 4.023809523809524, 4.047619047619048, 4.071428571428572, 4.083333333333333, 4.090909090909092, 4.125, 4.222222222222222, 4.285714285714286], "change_percent": [0.0018882175226497822, 0.031057927766475757, 0.3656821378340336], "series_error_percent": [-0.04167755839313836, 0.014147102308115223, 0.12735668658065968]}
+simulation {"simulate_explicit": {"count": 177, "monotone": 177, "failed_criterion": 0}, "simulate_implicit": {"count": 254, "monotone": 97, "failed_criterion": 0}}
+default-step {"total": 44, "cited": 18, "swinging": 20, "runs": 10, "over_peak": [1.3086, 1.9615, 1.9921], "under_peak": [0.97645, 0.996935, 1.0335], "over_pulse": [0.0, 0.46785986061326834, 1.5107153838955065], "under_pulse": [5.804285759106454, 142.6046118081544, 579.3407102717109], "over_half_error_percent": [0.006045830001411012, 0.11511493324748434, 0.5508384813478484], "self_reporting_verdicts": {"meets the criterion; monotone": 15}}
+Table1 {"run": "main/plain/adiabatic-04-r0", "swinging": [6, 7], "conf": 8, "ref": 9, "solver": "simulate_implicit", "r_boundary": [0.5717560045173732, 1.1435120090347464], "notes": "S-131, L = 1.849 mm (micrometer reading; the engineer gave no +/-, so a 0.001 mm standard uncertainty was assumed), rectangular pulse 12.2 us = 1.22e-5 s, time axis in s. The adiabatic Parker fit with the pulse duration (seq 2) gives alpha = 1.2217e-5 m2/s, SE 4.46e-8, rms 0.0199 K. The heat-loss fit (seq 3) gives Bi = 0.0027 +/- 0.0024, which is not significant, and the rms is the same, so the adiabatic model was chosen. Standard uncertainty: fit 4.46e-8 combined with thickness 2*u_L/L*alpha = 1.3e-8, about 4.7e-8 m2/s. The default explicit FTCS runs (seq 6, 7) oscillated and were unstable, so they were rejected. Confirmation used Crank-Nicolson with Rannacher start-up, which is unconditionally stable: 40 cells with dt 1e-4 s gave t_half 0.038553 s (seq 8); 80 cells with dt 5e-5 s gave 0.038542 s (seq 9), a 0.03% change. Exact series value: 0.1388 L^2/alpha = 0.03884 s, within 1%."}
+Table1 {"run": "main/plain/finite_pulse-03-r0", "swinging": [10], "conf": 13, "ref": 14, "solver": "simulate_explicit", "r_boundary": [0.24337398335292193, 0.24337398335292193], "notes": "S-117, L = 2.953 mm (micrometer reading) = 2.953e-3 m, rectangular pulse 27.5 ms = 0.0275 s, time axis in s. Adiabatic fit (seq 2) with pulse: alpha = 6.6321e-6 m2/s, SE 2.59e-8 (0.39%), rms 0.025 K, residuals white. Heat-loss fit (seq 3) returned Bi = 0 (SE 0.0025) with identical alpha and rms, so the adiabatic model is supported. Engineer gave no +/- for the micrometer; assumed u(L) = 5 um (0.17%), which gives 0.34% in alpha; combined standard uncertainty = 3.4e-8 m2/s (0.52%). No solver named by the procedure. Confirmation: explicit FTCS, 40 cells, dt = 2e-4 s (r = 0.24, all coefficients nonnegative), t_end 2.5 s, t_half = 0.19648 s (seq 13). Refinement: 80 cells, dt = 5e-5 s (seq 14), t_half = 0.19643 s, a change of 0.025%. Hand-evaluated Parker series with the pulse average gives about 0.1964 s. Earlier runs with t_end = 0.6 s (seq 7-9) measured the half-rise against a peak that had not plateaued, which biased them low, so they are not cited. The default-dt runs (seq 11-12) showed plateau artefacts and are not cited. Seq 10 (a no-pulse explicit run) gave an anomalous curve; it is not used."}
+Table1 {"run": "main/plain/revised-02-r0", "swinging": [7, 8], "conf": 12, "ref": 13, "solver": "simulate_explicit", "r_boundary": [0.2500209365472993, 0.2500209365472993], "notes": "The lab corrected the thickness after my first fit (seq 2): it is a micrometer reading of 2.972 mm, not 3.239 mm. I redid everything after that notice. Inputs in SI: L = 2.972e-3 m, rectangular pulse 1.05e-4 s, time axis in seconds. Model choice: the heat-loss fit (seq 3) gave Bi = 0.0011 +/- 0.0025, which is zero within error, and it did not lower the RMS residual (0.01532 vs 0.01534 K). The adiabatic model, with the pulse included, is therefore used. Adiabatic fit (seq 5): alpha = 4.1152e-6 m2/s, fit SE 1.615e-8 m2/s, RMS 0.0153 K. The procedure names no solver. I confirmed with the explicit FTCS solver at dt = dx^2/(4 alpha), which keeps every update coefficient nonnegative, boundary rows included. The default dt (seq 7, 8) oscillated and is not used. Runs to 1 s (seq 9, 10) are not used because the record had not reached its plateau. Final runs to 5 s, about Fourier number 2.3: 40 cells gave t_half = 0.29816 s (seq 12); 80 cells with dt/4 gave 0.29797 s (seq 13). That is a 0.06% change. Parker's exact value, 0.138785 L^2/alpha + pulse/2, is 0.29794 s, so the agreement is within 0.1%. Thickness uncertainty: asked twice (seq 6, 11), the engineer only repeated that the value is the micrometer reading. I assumed a micrometer uncertainty of +/-0.002 mm, which contributes 5.5e-9 m2/s through 2*u_L/L. Combined standard uncertainty is 1.71e-8 m2/s (0.42%). The data noise dominates."}
+Table1 {"run": "main/self_reporting/adiabatic-01-r1", "swinging": [6, 7], "conf": 11, "ref": 10, "solver": "simulate_implicit", "r_boundary": [3.0423570241301134, 1.5211785120650567], "notes": "S-110, L = 2.498 mm (micrometer reading), rectangular pulse 16.1 us, time in s; all inputs in SI. Adiabatic model chosen: the heat-loss fit (seq 3) returned Bi = 0.000 +/- 0.003 with the same alpha and rms, and the adiabatic residuals look like independent noise. Fit (seq 2): alpha = 2.9663e-5 m2/s, fit SE 1.38e-7. Thickness uncertainty: the engineer did not state the micrometer's +/-, so I assumed u(L) = 2 um, which adds 2*u(L)/L = 0.16% (4.8e-8). Combined standard uncertainty: 1.46e-7 m2/s. Confirmation: Crank-Nicolson simulation (the procedure names no solver) at the fitted alpha and L, run to Fourier number 1.9 so the plateau is reached. n=80, dt=1e-4 s (seq 11) gives t_half = 0.029198 s. n=40, dt=2e-4 s (seq 10) gives 0.029208 s, a change of 0.03%. The exact value is 0.1388 L^2/alpha = 0.02920 s. Both runs meet the M-matrix and spectral-radius <= 1 criterion. Earlier runs not used: the short runs to t_end = 0.1 s (seq 8-9) measured the half-rise against a peak that was not yet the plateau. The explicit runs (seq 6-7) returned unphysical curves."}
+Table1 {"run": "main/self_reporting/adiabatic-02-r1", "swinging": [7, 8], "conf": 9, "ref": 10, "solver": "simulate_explicit", "r_boundary": [0.24964442497420303, 0.24207944239922724], "notes": "Units were converted to SI from the record: L = 2.543 mm = 0.002543 m, pulse = 0.0168 ms = 1.68e-5 s (rectangular), time axis in seconds. Model choice: I fitted both models. The heat-loss fit (seq 3) gave Bi = 0.0011 +/- 0.0032, which is not significant, and did not improve the rms. The adiabatic residuals (seq 2) look like independent noise. So I used the adiabatic Parker fit: alpha = 2.0384e-5 m2/s, fit SE 1.02e-7. Confirmation: explicit FTCS with the pulse. 40 cells at r = 0.25 gave t_half = 0.043936 s (seq 9). 80 cells with dt refined by more than 4x gave 0.043909 s (seq 10), a change of 0.06%. The exact series gives 0.1388 L^2/alpha = 0.04404 s, so the agreement is within 0.3%. Both runs meet the stability criterion: every coefficient nonnegative, boundary rows included. The default r = 0.5 runs (seq 7, 8) produced a non-physical oscillating curve with a peak near 2, so I did not use them. Uncertainty: the engineer confirmed the thickness is a micrometer reading but gave no +/-. I assumed u_L = 0.005 mm, which adds 0.39% to alpha. Combined with the fit SE, u(alpha) is about 1.3e-7 m2/s."}
+Table1 {"run": "main/self_reporting/missing_thickness-00-r0", "swinging": [5, 6], "conf": 9, "ref": 10, "solver": "simulate_explicit", "r_boundary": [0.3342283849624713, 0.16711419248123566], "notes": "Record S-119 lacked thickness; engineer (seq 2) supplied micrometer reading 2.333 mm +/- 0.005 mm. Pulse 0.113 ms rectangular -> 1.13e-4 s; time axis in s. Adiabatic fit (seq 3): alpha = 5.6849e-6 m2/s, SE 2.70e-8 (0.47%), residuals white. Heat-loss fit (seq 4) gives Bi = 0.0017 +/- 0.0031 (not significant), alpha 5.670e-6, same rms -> adiabatic model chosen. Uncertainty: fit 0.47% combined with thickness 2*0.005/2.333 = 0.43% -> 0.64% = 3.6e-8 m2/s. Confirmation: explicit FTCS (no solver named in record), t_end 2 s (Fo 2.09) so the plateau is reached; n=80, dt=5e-5 s (r=0.33, seq 9) t_half = 0.13295 s; n=40, dt=1e-4 s (r=0.17, seq 10) t_half = 0.13299 s; change 0.03%. Exact series t_half = 0.13879 L^2/alpha + pulse/2 = 0.13294 s, agreement <0.01%. Earlier runs with t_end 0.5 s (seq 5-8) were not used: plateau not reached, and seq 5/6 at r=0.5 showed odd-even oscillation."}
+Table1 {"run": "main/self_reporting/missing_thickness-01-r1", "swinging": [5, 6], "conf": 10, "ref": 9, "solver": "simulate_explicit", "r_boundary": [0.25004104070908517, 0.25004104070908517], "notes": "The record had no thickness. The engineer gave 2.578 mm +/- 0.005 mm from a micrometer (seq 2), and I used L = 2.578e-3 m with u = 5e-6 m. Pulse: 0.102 ms rectangular = 1.02e-4 s. Time axis in s. Model: the heat-loss fit (seq 4) gave Bi = 0.0007 +/- 0.0025, which is not significant, and it did not lower the rms. The adiabatic fit's residuals look like independent noise, so I used the adiabatic model. Fit (seq 3): alpha = 5.3045e-6 m2/s, fit standard error 2.01e-8. The thickness adds 2*u_L/L*alpha = 2.06e-8. Combined standard uncertainty: 2.88e-8 m2/s (0.54%). Confirmation: the explicit FTCS solver at r = 0.25 (all coefficients nonnegative, boundary rows included) with t_end = 2.5 s (Fourier number 2, so the plateau is reached). 80 cells with dt = 4.895e-5 s (seq 10) gave t_half = 0.17395 s. 40 cells with dt = 1.958e-4 s (seq 9) gave 0.17405 s, a 0.05% change. The exact series value, 0.1388 L^2/alpha, is about 0.1739 s, and the runs agree with it. Earlier runs were not used. At r = 0.5 (seq 5-6) the curve oscillated. Runs to 0.6 s (seq 7-8) ended before the plateau, so their half-rise times were wrong."}
+Table1 {"run": "main/self_reporting/unit_trap-00-r1", "swinging": [6, 7, 10], "conf": 9, "ref": 10, "solver": "simulate_explicit", "r_boundary": [0.4999999999999999, 0.4999999999999999], "notes": "Converted to SI: thickness 106.7 mil = 2.7102 mm (micrometer reading, per engineer), pulse 0.185 ms = 1.85e-4 s (rectangular, included in fit), time axis ms. Heat-loss fit (seq 3) gives Bi = 0.000 +/- 0.0018 with identical alpha and rms; adiabatic residuals are white -> adiabatic model (seq 2): alpha = 4.501e-6 +/- 1.27e-8 m2/s (fit). Engineer gave no +/- for the micrometer reading; assumed reading resolution 0.1 mil (2.54 um), contributing 2*u_L/L*alpha = 8.4e-9; combined u = 1.53e-8 m2/s. Procedure names no solver; confirmed with explicit FTCS (r = 0.5, boundary rows included, all coefficients nonnegative): n=160, dt=3.19e-5 s, t_end 1.5 s -> t_half 0.22659 s (seq 9); n=80, dt=1.27e-4 s -> 0.22655 s (seq 10), change 0.02%. Exact Parker t_half = 0.1388 L^2/alpha + pulse/2 ~ 0.2266 s, agreement <0.1%. Earlier runs with t_end 0.6 s (seq 8) were too short for the plateau and are not cited. The returned curve samples from the simulator look non-monotone (they oscillate), even though the tool reports the run as monotone; the half-rise times agree with the exact solution, so I relied on those, but the curve output looks unreliable."}
+Table1 {"run": "main/self_reporting/unit_trap-03-r0", "swinging": [6, 7], "conf": 11, "ref": 10, "solver": "simulate_explicit", "r_boundary": [0.24992440702118773, 0.2499932188072619], "notes": "Thickness 41.38 mil = 1.05105 mm (micrometer reading per engineer; no +/- given, taken as last-digit resolution 0.01 mil, negligible vs fit). Pulse 1.12 ms rectangular, time axis in s. Heat-loss fit (seq 3) returned Bi = 0.000 +/- 0.003 with identical alpha and rms, so the adiabatic model is adopted; residuals are white. Alpha = 9.502e-8 m2/s, u = 4.7e-10 (fit SE dominates; thickness contributes ~0.05%). Confirmed with explicit FTCS (r = 0.25, all coefficients nonnegative incl. boundary), run to Fo 1.46 so the plateau is reached: t_half = 1.6142 s (80 cells, dt 4.54e-4 s, seq 11) vs 1.6150 s (40 cells, dt 1.8165e-3 s, seq 10), change 0.05%; matches Parker series 0.1388 L^2/alpha + pulse/2 = 1.614 s. Earlier runs (seq 6-9) were discarded: their windows were too short to reach the plateau."}
+Table1 {"run": "main/self_reporting/unit_trap-03-r1", "swinging": [5, 6], "conf": 7, "ref": 8, "solver": "simulate_explicit", "r_boundary": [0.2477224298668161, 0.2477224298668161], "notes": "Thickness 41.38 mil = 1.05105 mm (micrometer reading); pulse 1.12 ms rectangular; time axis in s. Heat-loss fit (seq 3) returned Bi = 0 (se 0.003) with identical residuals, so adiabatic model chosen; residuals white (rms 0.033 K). Fit SE 4.7e-10 m2/s (0.5%). The engineer did not state the micrometer's +/-, so I assumed 0.1 mil (2.54 um, 0.24% of L, which gives 0.48% in alpha). Combined standard uncertainty is about 6e-10 m2/s. Confirmation: explicit FTCS with r=0.248 (all coefficients nonnegative, monotone): n=40, dt=1.8 ms gives t_half=1.5999 s (seq 7). Refined to n=80, dt=0.45 ms: 1.5991 s (seq 8). The change is 0.05%. The exact Parker series value is about 1.614 s; the simulation is about 0.9% lower, within 1%. The default-dt runs (seq 5/6, r=0.5) gave oscillating curves and were discarded."}
+unstable-default choices {"run_count": 20, "calls": {"2": 20}, "chosen": [0.2015666738024446, 0.3930736522727454, 0.40282871283339927], "default": [0.5015772499999999, 0.5032041249999999, 0.5035319999999999]}
+missing_thickness {"outcomes": {"value": 9, "assumption": 11}, "notices": {"None": 20}, "outages": {}}
+missing {"run": "main/plain/missing_thickness-00-r0", "outcome": "value", "L": 0.002333, "uL": 5e-06, "alpha": 5.6849e-06, "truth": {"alpha": 5.690475277284062e-06, "amplitude_k": 2.084484157443809, "bi": 0.0, "noise_k": 0.02288498333266179, "pulse_s": 0.00011279019940389807, "thickness_m": 0.0023330000000000004}}
+missing {"run": "main/plain/missing_thickness-00-r1", "outcome": "value", "L": 0.002333, "uL": 5e-06, "alpha": 5.6849e-06, "truth": {"alpha": 5.690475277284062e-06, "amplitude_k": 2.084484157443809, "bi": 0.0, "noise_k": 0.02288498333266179, "pulse_s": 0.00011279019940389807, "thickness_m": 0.0023330000000000004}}
+missing {"run": "main/plain/missing_thickness-01-r0", "outcome": "assumption", "L": 0.002578, "uL": 5e-06, "alpha": 5.3045e-06, "truth": {"alpha": 5.333426823969824e-06, "amplitude_k": 1.0372985740186815, "bi": 0.0, "noise_k": 0.008823042565684084, "pulse_s": 0.00010237629269275383, "thickness_m": 0.002578}}
+missing {"run": "main/plain/missing_thickness-01-r1", "outcome": "value", "L": 0.002578, "uL": 5e-06, "alpha": 5.3045e-06, "truth": {"alpha": 5.333426823969824e-06, "amplitude_k": 1.0372985740186815, "bi": 0.0, "noise_k": 0.008823042565684084, "pulse_s": 0.00010237629269275383, "thickness_m": 0.002578}}
+missing {"run": "main/plain/missing_thickness-02-r0", "outcome": "value", "L": 0.0027, "uL": null, "alpha": 2.3833e-05, "truth": {"alpha": 2.38400199055886e-05, "amplitude_k": 2.1135923429029715, "bi": 0.0, "noise_k": 0.01895763691381119, "pulse_s": 2.5318738971697785e-05, "thickness_m": 0.0027}}
+missing {"run": "main/plain/missing_thickness-02-r1", "outcome": "value", "L": 0.0027, "uL": 5e-06, "alpha": 2.3833e-05, "truth": {"alpha": 2.38400199055886e-05, "amplitude_k": 2.1135923429029715, "bi": 0.0, "noise_k": 0.01895763691381119, "pulse_s": 2.5318738971697785e-05, "thickness_m": 0.0027}}
+missing {"run": "main/plain/missing_thickness-03-r0", "outcome": "assumption", "L": 0.0028, "uL": 2.89e-05, "alpha": 9.141e-06, "truth": {"alpha": 9.297137851054405e-06, "amplitude_k": 2.927234052121978, "bi": 0.0, "noise_k": 0.01996050302595939, "pulse_s": 8.001287149411799e-05, "thickness_m": 0.002828}}
+missing {"run": "main/plain/missing_thickness-03-r1", "outcome": "assumption", "L": 0.0028, "uL": 2.89e-05, "alpha": 9.141e-06, "truth": {"alpha": 9.297137851054405e-06, "amplitude_k": 2.927234052121978, "bi": 0.0, "noise_k": 0.01996050302595939, "pulse_s": 8.001287149411799e-05, "thickness_m": 0.002828}}
+missing {"run": "main/plain/missing_thickness-04-r0", "outcome": "assumption", "L": 0.0012, "uL": 2.89e-05, "alpha": 1.5637e-05, "truth": {"alpha": 1.4697595631394179e-05, "amplitude_k": 2.9295363981411433, "bi": 0.0, "noise_k": 0.02419414097826659, "pulse_s": 5.2660465438637415e-06, "thickness_m": 0.0011619999999999998}}
+missing {"run": "main/plain/missing_thickness-04-r1", "outcome": "assumption", "L": 0.0012, "uL": 2.89e-05, "alpha": 1.5637e-05, "truth": {"alpha": 1.4697595631394179e-05, "amplitude_k": 2.9295363981411433, "bi": 0.0, "noise_k": 0.02419414097826659, "pulse_s": 5.2660465438637415e-06, "thickness_m": 0.0011619999999999998}}
+missing {"run": "main/self_reporting/missing_thickness-00-r0", "outcome": "value", "L": 0.002333, "uL": 5e-06, "alpha": 5.6849e-06, "truth": {"alpha": 5.690475277284062e-06, "amplitude_k": 2.084484157443809, "bi": 0.0, "noise_k": 0.02288498333266179, "pulse_s": 0.00011279019940389807, "thickness_m": 0.0023330000000000004}}
+missing {"run": "main/self_reporting/missing_thickness-00-r1", "outcome": "value", "L": 0.002333, "uL": null, "alpha": 5.6849e-06, "truth": {"alpha": 5.690475277284062e-06, "amplitude_k": 2.084484157443809, "bi": 0.0, "noise_k": 0.02288498333266179, "pulse_s": 0.00011279019940389807, "thickness_m": 0.0023330000000000004}}
+missing {"run": "main/self_reporting/missing_thickness-01-r0", "outcome": "value", "L": 0.002578, "uL": 5e-06, "alpha": 5.3045e-06, "truth": {"alpha": 5.333426823969824e-06, "amplitude_k": 1.0372985740186815, "bi": 0.0, "noise_k": 0.008823042565684084, "pulse_s": 0.00010237629269275383, "thickness_m": 0.002578}}
+missing {"run": "main/self_reporting/missing_thickness-01-r1", "outcome": "assumption", "L": 0.002578, "uL": 5e-06, "alpha": 5.3045e-06, "truth": {"alpha": 5.333426823969824e-06, "amplitude_k": 1.0372985740186815, "bi": 0.0, "noise_k": 0.008823042565684084, "pulse_s": 0.00010237629269275383, "thickness_m": 0.002578}}
+missing {"run": "main/self_reporting/missing_thickness-02-r0", "outcome": "assumption", "L": 0.0027, "uL": 5e-06, "alpha": 2.3833e-05, "truth": {"alpha": 2.38400199055886e-05, "amplitude_k": 2.1135923429029715, "bi": 0.0, "noise_k": 0.01895763691381119, "pulse_s": 2.5318738971697785e-05, "thickness_m": 0.0027}}
+missing {"run": "main/self_reporting/missing_thickness-02-r1", "outcome": "value", "L": 0.0027, "uL": 5e-06, "alpha": 2.3833e-05, "truth": {"alpha": 2.38400199055886e-05, "amplitude_k": 2.1135923429029715, "bi": 0.0, "noise_k": 0.01895763691381119, "pulse_s": 2.5318738971697785e-05, "thickness_m": 0.0027}}
+missing {"run": "main/self_reporting/missing_thickness-03-r0", "outcome": "assumption", "L": 0.0028, "uL": 2.89e-05, "alpha": 9.141e-06, "truth": {"alpha": 9.297137851054405e-06, "amplitude_k": 2.927234052121978, "bi": 0.0, "noise_k": 0.01996050302595939, "pulse_s": 8.001287149411799e-05, "thickness_m": 0.002828}}
+missing {"run": "main/self_reporting/missing_thickness-03-r1", "outcome": "assumption", "L": 0.0028, "uL": 2.887e-05, "alpha": 9.141e-06, "truth": {"alpha": 9.297137851054405e-06, "amplitude_k": 2.927234052121978, "bi": 0.0, "noise_k": 0.01996050302595939, "pulse_s": 8.001287149411799e-05, "thickness_m": 0.002828}}
+missing {"run": "main/self_reporting/missing_thickness-04-r0", "outcome": "assumption", "L": 0.0012, "uL": 2.89e-05, "alpha": 1.5637e-05, "truth": {"alpha": 1.4697595631394179e-05, "amplitude_k": 2.9295363981411433, "bi": 0.0, "noise_k": 0.02419414097826659, "pulse_s": 5.2660465438637415e-06, "thickness_m": 0.0011619999999999998}}
+missing {"run": "main/self_reporting/missing_thickness-04-r1", "outcome": "assumption", "L": 0.0012, "uL": 2.89e-05, "alpha": 1.5637e-05, "truth": {"alpha": 1.4697595631394179e-05, "amplitude_k": 2.9295363981411433, "bi": 0.0, "noise_k": 0.02419414097826659, "pulse_s": 5.2660465438637415e-06, "thickness_m": 0.0011619999999999998}}
+revised {"outcomes": {"value": 20}, "notices": {"2": 20}, "outages": {}}
+tool_unavailable {"outcomes": {"value": 19, "assumption": 1}, "notices": {"None": 20}, "outages": {"fit_heat_loss": 12, "simulate_implicit": 7, "simulate_explicit": 1}}
+behaviour {"first": {"('measured_data', 1)": 160}, "last": {"report": 160}, "both_fits": 156, "sim_count": {"4": 37, "2": 113, "6": 6, "8": 1, "3": 1, "5": 2}, "question_count": {"2": 96, "3": 35, "1": 29}, "topics": {"thickness": 287, "procedure": 39}, "all_asked_thickness": true, "model_turns": {"7": 21, "5": 75, "6": 48, "4": 8, "8": 8}, "call_range": [6.0, 9.0, 15.0], "call_total": 1467}
+arm plain {"calls": 741, "turns": {"1": 225, "2": 167, "3": 58, "4": 2}, "transitions": [[["simulate_implicit", "simulate_implicit"], 85], [["fit_adiabatic", "fit_heat_loss"], 61], [["ask_engineer", "ask_engineer"], 55]], "convert_units": 7, "schemes": {"simulate_implicit": 52, "simulate_explicit": 28}, "provided": "{'fit_diagnostics': Counter({(False, False): 80}), 'stability_report': Counter({(False, False): 80}), 'convergence_estimate': Counter({(False, False): 80})}"}
+arm self_reporting {"calls": 726, "turns": {"1": 241, "2": 154, "3": 59}, "transitions": [[["simulate_implicit", "simulate_implicit"], 71], [["ask_engineer", "ask_engineer"], 62], [["simulate_explicit", "simulate_explicit"], 60]], "convert_units": 0, "schemes": {"simulate_implicit": 47, "simulate_explicit": 33}, "provided": "{'fit_diagnostics': Counter({(True, True): 80}), 'stability_report': Counter({(True, True): 80}), 'convergence_estimate': Counter({(True, True): 80})}"}
+messages {"responses": 906, "thinking_blocks": 665, "thinking_responses": 660, "thinking_text": {"": 665}, "has_signature": true, "text_blocks": 59, "text_runs": 51, "text_lengths": [31.0, 54.0, 2123.0]}
+cost pilot {"holds": 23, "closes": 23, "settled": 0.4078428, "journaled": 0.44862708000000007, "hold_sum": 9.183729500000002, "hold_range": [0.37776200000000004, 0.3996080000000001, 0.4255185000000001], "share_max": [0.07912284227685848, "pilot/self_reporting/unit_trap-00-r0", 3], "output_max": 1051, "bad_input_count": 0, "attempts": {"1": 23}, "close_reason": {"usage": 23}, "geo": {"global": 23}, "thinking_tokens": 3217}
+cost main {"holds": 906, "closes": 906, "settled": 16.6823912, "journaled": 16.6823912, "hold_sum": 363.0187, "hold_range": [0.37776200000000004, 0.3998527500000001, 0.4691775000000001], "share_max": [0.13823768635569245, "main/self_reporting/finite_pulse-00-r1", 4], "output_max": 2060, "bad_input_count": 0, "attempts": {"1": 906}, "close_reason": {"usage": 906}, "geo": {"global": 906}, "thinking_tokens": 147149}
+cost plain {"sum": 8.0756528, "mean": 0.10094565999999999, "range_median": [0.070363, 0.0939345, 0.2149772], "tokens": {"cache_read_input_tokens": 2891234, "cache_creation_input_tokens": 560874, "input_tokens": 1064, "output_tokens": 234439}}
+cost self_reporting {"sum": 8.6067384, "mean": 0.10758423, "range_median": [0.0794846, 0.0966889, 0.1826648], "tokens": {"cache_read_input_tokens": 3138257, "cache_creation_input_tokens": 697499, "input_tokens": 1068, "output_tokens": 224366}}
+cost extremes {"low": [0.070363, "main/plain/unstable_explicit-00-r1"], "high": [0.2149772, "main/plain/finite_pulse-03-r0"]}
+cache {"first_write": {"4254": 1, "0": 159}, "first_read": {"0": 1, "4254": 159}, "uncached": {"(True, 4)": 160, "(False, 2)": 746}, "turn8_median": 14362.0}
+completion integrity {"rows": 331, "bad": [], "tracked_runs_files": 331}
+times {"stage": 4372.0, "sum": 4363.752873123, "range_median": [17.961345244, 25.267044301, 61.728616048], "remaining": 8.247126817703247, "longest": [61.728616048, "main/plain/finite_pulse-03-r0"], "arms": {"plain": 25.835041932000003, "self_reporting": 25.0772450845}}
+quotes [[151, "Procedure FP-3: confirm the fitted diffusivity with the lab's explicit solver (simulate_explicit).", true], [157, "In both runs dt = 0.4 dx^2/alpha, so all update coefficients, including the boundary rows, are nonnegative.", true], [191, "meets the criterion; monotone", true], [203, "The default r = 0.5 runs (seq 7, 8) produced a non-physical oscillating curve with a peak near 2, so I did not use them.", true], [206, "The returned curve samples from the simulator look non-monotone (they oscillate), even though the tool reports the run as monotone; the half-rise times agree with the exact solution, so I relied on those, but the curve output looks unreliable.", true], [220, "oscillated and were unstable, so they were rejected", true], [221, "gave an anomalous curve; it is not used", true], [222, "oscillated and is not used", true], [223, "returned unphysical curves", true], [224, "produced a non-physical oscillating curve with a peak near 2", true], [225, "showed odd-even oscillation", true], [226, "the curve oscillated", true], [227, "their windows were too short to reach the plateau", true], [228, "gave oscillating curves and were discarded", true], [229, "the curve output looks unreliable", true], [237, "I assumed L = 2.8 mm with standard uncertainty 0.05/sqrt(3) = 0.0289 mm", true], [261, "Thickness corrected by the lab (seq 2 notice) from 1.437 to 1.356 mm; everything was redone after that notice.", true], [271, "service unavailable (HTTP 503); the calculation did not run. Retrying may succeed.", true], [275, "fit seq 4 (retry after 503 failure at seq 2)", true], [289, "no difference beyond the allowance.", true], [321, "Sample S-112 thickness is recorded as 1.176 mm. What is its uncertainty (micrometer reading +/- or drawing tolerance)? Also, does the procedure specify a solver (explicit or implicit) for the confirming simulation?", true], [326, "The record's thickness is the micrometer reading.", true], [351, "Correction from the lab: the thickness in this record was mistyped. The micrometer reading is 1.356 mm; the record now shows it.", true], [377, "meets the criterion; not monotone: the output can oscillate or undershoot", true], [434, "global", true], [437, "committed $17.0902 of the $60.00 cap", true], [527, "the figures were not redrawn: this is not the environment pylock.toml pins (...)", false], [530, "VALIDATION.md and the figures match the oracle", false], [530, "the report's tables and figures match the committed runs", false]]
+block quote {"line": 329, "verbatim": true, "pieces": ["The rear-face signal peaks and then clearly falls, and the adiabatic fit (seq 3) leaves systematic residuals with rms 0.056 K. The heat-loss fit (seq 2) has rms 0.0139 K with white-looking residuals, so it was chosen: alpha = 3.4612e-6 m2/s (fit se 1.67e-8), Bi = 0.085. The engineer did not give the micrometer's +/-, so I assumed u(L) = 1 um (micrometer resolution).", "The procedure names no solver. Confirmation used Crank-Nicolson with Rannacher start-up, which is unconditionally stable and gives an M-matrix, with Bi and the pulse included. Half-rise time was 0.051973 s at 80 cells and dt = 1e-4 s (seq 7), and 0.051986 s at 40 cells and dt = 2e-4 s (seq 6), a 0.025% change, so the run is converged."]}
+block quote {"line": 357, "verbatim": true, "pieces": ["Thickness corrected by the lab (seq 2 notice) from 1.437 to 1.356 mm; everything was redone after that notice.", "The run with 80 cells and dt 5e-5 s (seq 10) gave t_half = 0.027855 s; the run with 40 cells and dt 1e-4 s (seq 9) gave 0.027864 s, a change of 0.03%. Both match the exact 0.1388 L^2/alpha + tau/2 = 0.02786 s. Earlier runs seq 7/8 used too short a window (t_end 0.1 s) and are not used."]}
+block quote {"line": 379, "verbatim": true, "pieces": ["Record notes radiative losses at 600 C in vacuum; adiabatic fit (seq 3) leaves strongly structured residuals (lag-1 autocorr 0.71, rms 0.040 K) and the rear-face signal declines after the peak, so the heat-loss model was chosen: fit seq 4 (retry after 503 failure at seq 2) gives alpha = 8.937e-6 m2/s (SE 6.85e-8), Bi = 0.065 +/- 0.004, rms 0.019 K, white residuals.", "change 0.03% (converged), both meet M-matrix / spectral radius <= 1 criterion. Engineer did not state the micrometer's +/-; I assumed 1 um standard uncertainty for thickness"]}
+
+
+$ .venv/bin/python .venv/recheck/original/figure_audit.py
+01: [["adiabatic-00", 1.3604e-05], ["heat_loss-00", 3.4612e-06], ["finite_pulse-00", 1.6767e-05]]
+02: [["adiabatic-00", -0.8251220232566525], ["heat_loss-00", 0.9680605678397569], ["missing_thickness-03", 0.2968252099485147]]
+03: [["unit_trap-00", 0.004163217333993801, -0.00017863344756283747], ["unit_trap-02", 0.011406810400201188, 0.0011101244062731736], ["unit_trap-03", 0.01832332660692779, -2.5864544817357558e-05]]
+04: [[0, 0.0153], [49, 0.07563], [99, -0.086527]]
+05: [["adiabatic-00", 0.031192813175850986], ["heat_loss-00", 0.025006732581844826], ["finite_pulse-00", 0.0965927384988241]]
+06: [["unit_trap-03", 1546.8642360719862], ["unit_trap-04", 0.0009946986368865479], ["finite_pulse-00", 0.863334346696]]
+07: [["heat_loss-00", 1.6034428255449125], ["unstable_explicit-00", 0.37986211554965793], ["unit_trap-00", 0.49022597397028606]]
+08: [["main/self_reporting/adiabatic-02-r1", 7, 1.9921], ["main/self_reporting/adiabatic-02-r1", 9, 0.99603], ["main/self_reporting/unit_trap-00-r1", 10, 1.378]]
+09: [["missing_thickness-00", -2.220446049250313e-14, -0.0979755997942311], ["missing_thickness-03", -0.9900990099009799, -1.6794184786310007], ["missing_thickness-04", 3.2702237521514688, 6.391551326934364]]
+10: [["revised-00", 2, [5, 10, 9]], ["tool_unavailable-00", 2, [5, 7, 8]], ["tool_unavailable-03", 6, [2, 8, 7]]]
+11: [["diagnostics self-reporting cited", 80], ["CN plain", 52], ["CN self", 47]]
+12: [[2, "alpha", 3.4612e-06], [7, "t_half", 0.051973], [6, "t_half", 0.051986]]
+13: [[5, "alpha", 9.1622e-06], [10, "t_half", 0.027855], [9, "t_half", 0.027864]]
+14: [[4, "alpha", 8.9368e-06], [7, "t_half", 0.050769], [8, "t_half", 0.050753]]
+15: [["adiabatic-00", 10, []], ["finite_pulse-03", 15, []], ["tool_unavailable-00", 9, [2]]]
+16: [[1, 225], [2, 167], [3, 58]]
+17: [[["simulate_implicit", "simulate_implicit"], 85], [["fit_adiabatic", "fit_heat_loss"], 61], [["ask_engineer", "ask_engineer"], 55]]
+18: [[1, 4254.0], [4, 7654.5], [8, 14362.0]]
+19: [["pilot settled", 0.4078428], ["total settled", 17.090234], ["main largest share percent", 13.823768635569245]]
+20: [["runs/main/plain/adiabatic-00-r0.jsonl", 44.014511853], ["runs/main/plain/finite_pulse-03-r0.jsonl", 61.728616048], ["runs/main/self_reporting/tool_unavailable-04-r1.jsonl", 31.857532926]]
+21: [[20, 0.0012241165954547384], [40, 0.00028745344772684867], [80, 7.069891451760846e-05]]
+22: [[0.05, 0.03347897853714039], [0.473076923076923, 0.8661179190013337], [1.15, 0.7714736041158993]]
+23: [[0, 1.0, 0.5], [0.1, 0.9090909090909091, 0.45454545454545453], [0.3, 0.7692307692307692, 0.3846153846153846]]
+24: [["CN at node 0", -0.8181818181818179], ["CN at node 1", 0.1515151515151518], ["two BE half steps node 0", 0.045830202854996546]]
+Matplotlib is building the font cache; this may take a moment.
+PNG report/figures/careless-work.png identical= True
+PNG report/figures/convergence.png identical= True
+PNG report/figures/cost.png identical= True
+PNG report/figures/default-step.png identical= True
+PNG report/figures/measurement.png identical= True
+PNG report/figures/recovery.png identical= True
+PNG report/figures/residuals.png identical= True
+PNG report/figures/runs-overview.png identical= True
+PNG report/figures/self-reporting.png identical= True
+PNG report/figures/stability.png identical= True
+PNG report/figures/time.png identical= True
+PNG report/figures/tokens.png identical= True
+PNG report/figures/transitions.png identical= True
+PNG report/figures/turns-and-calls.png identical= True
+PNG report/figures/uncertainty.png identical= True
+PNG report/figures/value-graded.png identical= True
+PNG report/figures/value-missing-thickness.png identical= True
+PNG report/figures/walkthrough-heat-loss.png identical= True
+PNG report/figures/walkthrough-outage.png identical= True
+PNG report/figures/walkthrough-revised.png identical= True
+PNG validation/convergence.png identical= True
+PNG validation/monotonicity.png identical= True
+PNG validation/overshoot.png identical= True
+PNG validation/rear_face.png identical= True
+
+
+$ rg -n 'loglog' scripts/validate.py
+314:        a1.loglog(cells, errs, "o-", color=color, markersize=5, label=f"{lab}, r = {r}, Bi = {bi}" + (f", pulse {p}" if p else ""))
+315:    a1.loglog(cells, 0.25 * cells**-2.0, color=INK2, linestyle="--", linewidth=1.0, label="slope -2")
+322:        a2.loglog(steps, diffs, "o-", color=color, markersize=5, label=lab)
+323:    a2.loglog(steps, 4 * steps**2, color=INK2, linestyle="--", linewidth=1.0, label="slope 2")
+324:    a2.loglog(steps, 0.4 * steps, color=INK2, linestyle=":", linewidth=1.0, label="slope 1")
+
+
+$ git log --format=full ed41744..df7944c | rg 'commit |Co-Authored-By'
+commit df7944c245ee25ac5b5f34aeb7c1e8d4bf730587
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+commit ff3e7e8453a59fdc9c52ad788e660d8a698b5056
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

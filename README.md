@@ -339,6 +339,8 @@ more than global inference is billed. A fifth round, after the main runs, review
 from 23:57 UTC on 2026-12-11 to 00:30 UTC on 2026-12-12, `gpt-6.1-sol` at reasoning effort xhigh through Codex CLI
 0.169.0. It found four defects, which amendment 41 records as fixed: a column's description that did not match its
 computation, two gaps in how `harness replay` treats the paths it is given, and a test that failed when the
-temporary folder lay inside the checkout. All five reviews are in [reviews/](reviews), verbatim with their probes,
-and [prereg/AMENDMENTS.md](prereg/AMENDMENTS.md) lists each fix with the item it answers. History starts at this
+temporary folder lay inside the checkout. A re-check of those fixes at `fd4e3d6`, 01:16–01:28 UTC, found them
+holding and one more defect, also fixed: the report put down to the agent a rounding that a tool had done.
+All five reviews and the re-check are in [reviews/](reviews), verbatim with their probes, and
+[prereg/AMENDMENTS.md](prereg/AMENDMENTS.md) lists each fix with the item it answers. History starts at this
 repository's first commit. MIT licence.

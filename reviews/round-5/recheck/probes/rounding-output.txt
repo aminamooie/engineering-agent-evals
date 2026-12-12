@@ -1,0 +1,8 @@
+record: 41.38 mil
+exact conversion: {'value': 0.001051052, 'unit': 'm'}
+replayed public convert_units output: {'value': 0.0010511, 'unit': 'm'}
+seq 5 fit_adiabatic thickness_m: 0.0010511
+seq 6 fit_heat_loss thickness_m: 0.0010511
+seq 9 report thickness_m: 0.0010511
+tool bound rounds to 5 significant digits before the agent receives the conversion
+REPORT.md:89 attribution to agent rounding is unsupported; the tool already returned that rounded number

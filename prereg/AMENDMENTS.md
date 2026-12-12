@@ -904,7 +904,12 @@ included.
   expects what `compare` shows. Of its two minor findings, Figure 21's caption now says that its axes are
   logarithmic; the other names the address in the standard `Co-Authored-By` trailer, which stays. The review is
   committed like the four before it, and `tests/test_prereg.py`'s check that every review is committed with every
-  probe it cites now covers it.
+  probe it cites now covers it. The same reviewer then re-checked the fixes at `fd4e3d6`
+  (`reviews/round-5/recheck/`). It found all four holding and Figure 21's caption fixed. Every check passed, and it
+  recomputed both ranges from the transcripts and the oracle. It found one more defect: the report put the largest
+  ratio down to the agent's rounding of the record's thickness. In fact every tool output is rounded to 5
+  significant digits, so `convert_units` returned 1.0511 mm, and the agent used that value. The report now says so,
+  and the same test covers the re-check.
 
 ## Outputs regenerated after entry 41, 2026-12-11, after the main runs
 

@@ -1,0 +1,15 @@
+main transcripts: 160
+metric range: -0.00491731946286 (main/self_reporting/adiabatic-00-r1) to +0.0183233266069 (main/plain/unit_trap-03-r0)
+agent range: -0.00491731946296 (main/self_reporting/adiabatic-00-r1) to +0.00287356320198 (main/self_reporting/adiabatic-03-r0)
+record-thickness runs with differing references: 14
+original unit_trap-00: plotted +0.00416321733; at agent -0.000178633448
+original unit_trap-02: plotted +0.0114068104; at agent +0.00111012441
+original unit_trap-03: plotted +0.0183233266; at agent -2.58645448e-05
+largest: {"L": 0.0010511, "L0": 0.001051052, "agent": -2.5864544817357558e-05, "alpha": 9.503e-08, "hat": 9.502133306651492e-08, "metric": 0.01832332660692779, "missing": false, "rounding": 0.018349191151743296, "run": "main/plain/unit_trap-03-r0", "thickness": 41.38, "truth": -0.3163894429107933, "u": 4.73e-10}
+largest decomposition: thickness contribution +0.0183491911517 + fit/roundoff residual -2.58645448174e-05 = +0.0183233266069
+missing thickness: 20 independent alpha/L^2 ratios agree
+left panel: within +/-1: 111 within +/-2: 156
+CSV estimate_error_over_u: 160 of 160 match independent computation at 6 significant figures
+scripts/report.py facts and generated SOURCES.md match
+new missing-thickness rescale main/plain/missing_thickness-04-r0, L x1.37, alpha/u x1.37^2: +0.000563893288408 -> +0.000563893288409
+new provided-thickness case main/self_reporting/unit_trap-02-r1: graded +0.011465608392, at-agent +0.00111584669703

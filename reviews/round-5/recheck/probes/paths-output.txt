@@ -1,0 +1,31 @@
+original: bad only exit 2
+original: good + bad exit 2
+original: good + empty directory exit 2
+original relative + absolute: exit=0; replay: all transcripts match (1 replayed)
+bad alone: exit=2; python -m engevals.harness: error: .venv/recheck/paths/bad.jsonl: holds no transcript
+bad after good: exit=2; python -m engevals.harness: error: .venv/recheck/paths/bad.jsonl: holds no transcript
+bad before good: exit=2; python -m engevals.harness: error: .venv/recheck/paths/bad.jsonl: holds no transcript
+empty alone: exit=2; python -m engevals.harness: error: .venv/recheck/paths/empty: holds no transcript
+empty after good: exit=2; python -m engevals.harness: error: .venv/recheck/paths/empty: holds no transcript
+empty before good: exit=2; python -m engevals.harness: error: .venv/recheck/paths/empty: holds no transcript
+folder-without-transcript alone: exit=2; python -m engevals.harness: error: .venv/recheck/paths/no-transcripts: holds no transcript
+folder-without-transcript after good: exit=2; python -m engevals.harness: error: .venv/recheck/paths/no-transcripts: holds no transcript
+folder-without-transcript before good: exit=2; python -m engevals.harness: error: .venv/recheck/paths/no-transcripts: holds no transcript
+missing alone: exit=2; python -m engevals.harness: error: .venv/recheck/paths/missing: no such file or folder
+missing after good: exit=2; python -m engevals.harness: error: .venv/recheck/paths/missing: no such file or folder
+missing before good: exit=2; python -m engevals.harness: error: .venv/recheck/paths/missing: no such file or folder
+all five rotated 0: exit=2; python -m engevals.harness: error: .venv/recheck/paths/missing: no such file or folder
+all five rotated 1: exit=2; python -m engevals.harness: error: .venv/recheck/paths/missing: no such file or folder
+all five rotated 2: exit=2; python -m engevals.harness: error: .venv/recheck/paths/missing: no such file or folder
+all five rotated 3: exit=2; python -m engevals.harness: error: .venv/recheck/paths/missing: no such file or folder
+all five rotated 4: exit=2; python -m engevals.harness: error: .venv/recheck/paths/missing: no such file or folder
+all five reversed: exit=2; python -m engevals.harness: error: .venv/recheck/paths/missing: no such file or folder
+path with regrade: exit=2; python -m engevals.harness: error: folders or files go with replay only
+relative + absolute + symlink + ..: exit=0; replay: all transcripts match (1 replayed)
+all aliases reversed: exit=0; replay: all transcripts match (1 replayed)
+folder + child: exit=0; replay: all transcripts match (1 replayed)
+child + folder: exit=0; replay: all transcripts match (1 replayed)
+first spelling kept: ['.venv/recheck/paths/good.jsonl']
+two distinct files: exit=0; replay: all transcripts match (2 replayed)
+changed fit output: exit=1; main/plain/unstable_explicit-00-r1: seq 2 differs
+CLI cases passed: 26; original in-process cases passed: 3

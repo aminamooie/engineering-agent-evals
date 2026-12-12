@@ -1,0 +1,6 @@
+cwd=.venv/recheck/scratch-checkout
+TMPDIR=.venv/recheck/linked-tmp -> scratch-checkout/tmp with spaces
+PYTHONPATH=.venv/recheck/scratch-checkout/src
+$ .venv/bin/pytest tests/test_report.py -q
+......                                                                   [100%]
+exit=0

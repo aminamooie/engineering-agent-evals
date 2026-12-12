@@ -1,0 +1,5 @@
+314:        a1.loglog(cells, errs, "o-", color=color, markersize=5, label=f"{lab}, r = {r}, Bi = {bi}" + (f", pulse {p}" if p else ""))
+315:    a1.loglog(cells, 0.25 * cells**-2.0, color=INK2, linestyle="--", linewidth=1.0, label="slope -2")
+322:        a2.loglog(steps, diffs, "o-", color=color, markersize=5, label=lab)
+323:    a2.loglog(steps, 4 * steps**2, color=INK2, linestyle="--", linewidth=1.0, label="slope 2")
+324:    a2.loglog(steps, 0.4 * steps, color=INK2, linestyle=":", linewidth=1.0, label="slope 1")

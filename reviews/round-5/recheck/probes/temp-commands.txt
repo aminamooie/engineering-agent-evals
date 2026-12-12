@@ -1,0 +1,36 @@
+original isolated reproduction
+cwd=.
+TMPDIR=.venv/recheck/tmp
+$ .venv/bin/pytest tests/test_report.py::test_a_table_that_differs_is_missing_or_is_no_longer_written_is_named --basetemp=.venv/recheck/local-temp-repro -q
+.                                                                        [100%]
+exit=0
+
+inside scratch checkout import root
+cwd=.venv/recheck/scratch-checkout
+TMPDIR=.venv/recheck/scratch-checkout/.tmp
+$ .venv/bin/python -c 'from engevals import harness; import os, tempfile; print("ROOT="+str(harness.ROOT)); print("TMPDIR="+tempfile.gettempdir()); assert harness.ROOT==__import__("pathlib").Path.cwd()'
+ROOT=.venv/recheck/scratch-checkout
+TMPDIR=.venv/recheck/scratch-checkout/.tmp
+exit=0
+
+inside scratch checkout
+cwd=.venv/recheck/scratch-checkout
+TMPDIR=.venv/recheck/scratch-checkout/.tmp
+$ .venv/bin/pytest tests/test_report.py -q
+......                                                                   [100%]
+exit=0
+
+outside scratch checkout import root
+cwd=.venv/recheck/scratch-checkout
+TMPDIR=.venv/recheck/external-tmp
+$ .venv/bin/python -c 'from engevals import harness; import os, tempfile; print("ROOT="+str(harness.ROOT)); print("TMPDIR="+tempfile.gettempdir()); assert harness.ROOT==__import__("pathlib").Path.cwd()'
+ROOT=.venv/recheck/scratch-checkout
+TMPDIR=.venv/recheck/external-tmp
+exit=0
+
+outside scratch checkout
+cwd=.venv/recheck/scratch-checkout
+TMPDIR=.venv/recheck/external-tmp
+$ .venv/bin/pytest tests/test_report.py -q
+......                                                                   [100%]
+exit=0

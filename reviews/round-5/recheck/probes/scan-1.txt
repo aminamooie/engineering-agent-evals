@@ -1,0 +1,35 @@
+374:+tmp_path = PosixPath('.venv/review/tmp/pytest-of-<user>/pytest-1/test_a_table_that_differs_is_m0')
+392:+E       AssertionError: assert ['.venv/revie...ts/report.py'] == ['/private/tm...ts/report.py']
+394:+E         At index 0 diff: '.venv/review/tmp/pytest-of-<user>/pytest-1/test_a_table_that_differs_is_m0/kept/old.csv is no longer written: delete it' != '.venv/review/tmp/pytest-of-<user>/pytest-1/test_a_table_that_differs_is_m0/kept/old.csv is no longer written: delete it'
+470:+E         At index 0 diff: '.venv/review/tmp/pytest-of-<user>/pytest-1/test_a_table_that_differs_is_m0/kept/old.csv is no longer written: delete it' != '.venv/review/tmp/pytest-of-<user>/pytest-1/test_a_table_that_differs_is_m0/kept/old.csv is no longer written: delete it'
+813:+E       AssertionError: assert ['.venv/revie...ts/report.py'] == ['/private/tm...ts/report.py']
+3867:+tmp_path = PosixPath('.venv/review/tmp/pytest-of-<user>/pytest-5/test_arms_compares_with_the_co0')
+3921:+tmp_path = PosixPath('.venv/review/tmp/pytest-of-<user>/pytest-5/test_the_repeated_fits_script_0')
+3978:+tmp_path = PosixPath('.venv/review/tmp/pytest-of-<user>/pytest-5/test_an_instance_with_an_unfin0')
+4119:+tmp_path = PosixPath('.venv/review/tmp/pytest-of-<user>/pytest-5/test_a_frozen_file_that_is_mis0')
+4359:+tmp_path = PosixPath('.venv/review/tmp/pytest-of-<user>/pytest-5/test_round_4_the_pilots_journa0')
+4426:+tmp_path = PosixPath('.venv/review/tmp/pytest-of-<user>/pytest-5/test_an_unfinished_run_is_set_0')
+4480:+tmp_path = PosixPath('.venv/review/tmp/pytest-of-<user>/pytest-5/test_main_runs_start_only_when0')
+4535:+tmp_path = PosixPath('.venv/review/tmp/pytest-of-<user>/pytest-5/test_the_pilot_gate_needs_four0')
+4602:+tmp_path = PosixPath('.venv/review/tmp/pytest-of-<user>/pytest-5/test_the_pilot_gate_needs_four1')
+4670:+tmp_path = PosixPath('.venv/review/tmp/pytest-of-<user>/pytest-5/test_the_main_runs_need_the_pi0')
+4728:+tmp_path = PosixPath('.venv/review/tmp/pytest-of-<user>/pytest-5/test_a_grader_fix_after_the_pi0')
+4788:+tmp_path = PosixPath('.venv/review/tmp/pytest-of-<user>/pytest-5/test_a_complete_pilot_renders_0')
+5071:+tmp_path = PosixPath('.venv/review/tmp/pytest-of-<user>/pytest-10/test_round_4_the_pilots_journa0')
+5101:+tmp_path = PosixPath('.venv/review/tmp/pytest-of-<user>/pytest-10/test_round_4_a_breach_compares0')
+5220:+tmp_path = PosixPath('.venv/review/tmp/pytest-of-<user>/pytest-6/test_round_4_a_breach_compares1')
+5248:+tmp_path = PosixPath('.venv/review/tmp/pytest-of-<user>/pytest-6/test_a_call_that_costs_more_th0')
+5307:+tmp_path = PosixPath('.venv/review/tmp/pytest-of-<user>/pytest-8/test_round_4_the_pilots_journa0')
+5337:+tmp_path = PosixPath('.venv/review/tmp/pytest-of-<user>/pytest-8/test_round_4_a_breach_compares0')
+5409:+tmp_path = PosixPath('.venv/review/tmp/pytest-of-<user>/pytest-9/test_round_4_a_breach_compares1')
+5909:+tmp_path = PosixPath('.venv/review/tmp/pytest-of-<user>/pytest-4/test_replay_takes_a_folder_of_0')
+5930:+tmp_path = PosixPath('.venv/review/tmp/pytest-of-<user>/pytest-4/test_replay_refuses_a_path_wit0')
+5947:+E            +  where False = <built-in method endswith of str object at 0x109c81e60>('error: no transcripts under .venv/review/tmp/pytest-of-<user>/pytest-4/test_replay_refuses_a_path_wit0')
+5948:+E            +    where <built-in method endswith of str object at 0x109c81e60> = 'usage: python -m engevals.harness [-h] [--write] {build,arms,regrade,replay}\npython -m engevals.harness: error: unre....venv/review/tmp/pytest-of-<user>/pytest-4/test_replay_refuses_a_path_wit0'.endswith
+5949:+E            +      where 'usage: python -m engevals.harness [-h] [--write] {build,arms,regrade,replay}\npython -m engevals.harness: error: unre....venv/review/tmp/pytest-of-<user>/pytest-4/test_replay_refuses_a_path_wit0' = <built-in method rstrip of str object at 0x109c82790>()
+5950:+E            +        where <built-in method rstrip of str object at 0x109c82790> = 'usage: python -m engevals.harness [-h] [--write] {build,arms,regrade,replay}\npython -m engevals.harness: error: unre....venv/review/tmp/pytest-of-<user>/pytest-4/test_replay_refuses_a_path_wit0\n'.rstrip
+5951:+E            +          where 'usage: python -m engevals.harness [-h] [--write] {build,arms,regrade,replay}\npython -m engevals.harness: error: unre....venv/review/tmp/pytest-of-<user>/pytest-4/test_replay_refuses_a_path_wit0\n' = CaptureResult(out='', err='usage: python -m engevals.harness [-h] [--write] {build,arms,regrade,replay}\npython -m eng....venv/review/tmp/pytest-of-<user>/pytest-4/test_replay_refuses_a_path_wit0\n').err
+5952:+E            +            where CaptureResult(out='', err='usage: python -m engevals.harness [-h] [--write] {build,arms,regrade,replay}\npython -m eng....venv/review/tmp/pytest-of-<user>/pytest-4/test_replay_refuses_a_path_wit0\n') = readouterr()
+6509:+> - in finding 3's output, the review's own shortening of that folder, `/private/tmp/.../clone/` → `/.../clone/`,
+6514:+> Left as written: `/private/tm...ts/report.py` in `probes/check-10.txt` and `probes/local-temp-test.txt`, all that
+6930:         assert "Committed verbatim" in header and "/private/tmp" not in text and "/Users/" not in text

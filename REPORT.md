@@ -86,8 +86,9 @@ observed error. The ratio (reported α − true α) / reported uncertainty lies 
 miss the truth. Measured from the oracle's own estimate instead, on the graded quantity (the same record and model,
 at the record's thickness, or at the agent's where the record gives none), the same ratio runs from −0.0049 to
 +0.018: every reported α lies within 0.02 standard uncertainties of the oracle's estimate. The largest, on
-main/plain/unit_trap-03-r0, comes from the agent's rounding of the record's 1.051052 mm to 1.0511 mm; at the
-thickness each agent used, the ratio runs from −0.0049 to +0.0029. The 160 runs reuse 40
+main/plain/unit_trap-03-r0, comes from the thickness that run used: every tool output is rounded to 5 significant
+digits, so `convert_units` returned the record's 41.38 mil, 1.051052 mm, as 1.0511 mm, and the agent used that
+value. At the thickness each agent used, the ratio runs from −0.0049 to +0.0029. The 160 runs reuse 40
 records (two arms, two repeats). So the figure describes the reported uncertainties; it does not establish that
 they are calibrated. The uncertainty check, which every run passed, asks only that the reported relative
 uncertainty be within a factor of 2 of what the record's noise allows, with the thickness's uncertainty where it

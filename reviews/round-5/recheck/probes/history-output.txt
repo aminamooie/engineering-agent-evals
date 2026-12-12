@@ -1,0 +1,12 @@
+$ git log -p df7944c..fd4e3d6
+commits: 1
+Git author attribution: Amin Amooie <81486373+aminamooie@users.noreply.github.com>
+email occurrences: 4 unique: ['81486373+aminamooie@users.noreply.github.com', 'noreply@anthropic.com'] unexempt: 0
+unredacted pytest usernames: 0
+current machine username in patch: 0
+key or token formats: 0 candidates; 0 secrets (api_key="replay" is the documented mock key)
+private key: 0 candidates; 0 secrets (api_key="replay" is the documented mock key)
+URL credentials: 0 candidates; 0 secrets (api_key="replay" is the documented mock key)
+literal password or secret: 1 candidates; 0 secrets (api_key="replay" is the documented mock key)
+manual broad-scan review: /private/tm...ts/report.py is truncated twice; /private/tmp/.../clone/ is the documented generic replacement; /Users/ is a test literal; other /tmp/ matches are repository-relative
+no identifying local paths, extra account details or secrets found beyond Git author attribution and allowed addresses

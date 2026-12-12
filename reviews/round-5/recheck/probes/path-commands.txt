@@ -1,0 +1,141 @@
+$ .venv/bin/python -m engevals.harness replay runs/main/plain/unstable_explicit-00-r1.jsonl runs/main/plain/unstable_explicit-00-r1.jsonl
+replay: all transcripts match (1 replayed)
+exit=0
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/bad.jsonl
+usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/paths/bad.jsonl: holds no transcript
+exit=2
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/good.jsonl .venv/recheck/paths/bad.jsonl
+usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/paths/bad.jsonl: holds no transcript
+exit=2
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/bad.jsonl .venv/recheck/paths/good.jsonl
+usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/paths/bad.jsonl: holds no transcript
+exit=2
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/empty
+usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/paths/empty: holds no transcript
+exit=2
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/good.jsonl .venv/recheck/paths/empty
+usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/paths/empty: holds no transcript
+exit=2
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/empty .venv/recheck/paths/good.jsonl
+usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/paths/empty: holds no transcript
+exit=2
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/no-transcripts
+usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/paths/no-transcripts: holds no transcript
+exit=2
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/good.jsonl .venv/recheck/paths/no-transcripts
+usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/paths/no-transcripts: holds no transcript
+exit=2
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/no-transcripts .venv/recheck/paths/good.jsonl
+usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/paths/no-transcripts: holds no transcript
+exit=2
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/missing
+usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/paths/missing: no such file or folder
+exit=2
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/good.jsonl .venv/recheck/paths/missing
+usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/paths/missing: no such file or folder
+exit=2
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/missing .venv/recheck/paths/good.jsonl
+usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/paths/missing: no such file or folder
+exit=2
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/good.jsonl .venv/recheck/paths/no-transcripts .venv/recheck/paths/bad.jsonl .venv/recheck/paths/empty .venv/recheck/paths/missing
+usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/paths/missing: no such file or folder
+exit=2
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/no-transcripts .venv/recheck/paths/bad.jsonl .venv/recheck/paths/empty .venv/recheck/paths/missing .venv/recheck/paths/good.jsonl
+usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/paths/missing: no such file or folder
+exit=2
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/bad.jsonl .venv/recheck/paths/empty .venv/recheck/paths/missing .venv/recheck/paths/good.jsonl .venv/recheck/paths/no-transcripts
+usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/paths/missing: no such file or folder
+exit=2
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/empty .venv/recheck/paths/missing .venv/recheck/paths/good.jsonl .venv/recheck/paths/no-transcripts .venv/recheck/paths/bad.jsonl
+usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/paths/missing: no such file or folder
+exit=2
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/missing .venv/recheck/paths/good.jsonl .venv/recheck/paths/no-transcripts .venv/recheck/paths/bad.jsonl .venv/recheck/paths/empty
+usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/paths/missing: no such file or folder
+exit=2
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/missing .venv/recheck/paths/empty .venv/recheck/paths/bad.jsonl .venv/recheck/paths/no-transcripts .venv/recheck/paths/good.jsonl
+usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: .venv/recheck/paths/missing: no such file or folder
+exit=2
+
+$ .venv/bin/python -m engevals.harness regrade .venv/recheck/paths/good.jsonl
+usage: python -m engevals.harness [-h] [--write]
+                                  {build,arms,regrade,replay} [paths ...]
+python -m engevals.harness: error: folders or files go with replay only
+exit=2
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/good.jsonl .venv/recheck/paths/good.jsonl .venv/recheck/paths/link.jsonl .venv/recheck/paths/sub/../good.jsonl
+replay: all transcripts match (1 replayed)
+exit=0
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/sub/../good.jsonl .venv/recheck/paths/link.jsonl .venv/recheck/paths/good.jsonl .venv/recheck/paths/good.jsonl
+replay: all transcripts match (1 replayed)
+exit=0
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths .venv/recheck/paths/good.jsonl
+replay: all transcripts match (1 replayed)
+exit=0
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/good.jsonl .venv/recheck/paths
+replay: all transcripts match (1 replayed)
+exit=0
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/good.jsonl .venv/recheck/paths/second.jsonl
+replay: all transcripts match (2 replayed)
+exit=0
+
+$ .venv/bin/python -m engevals.harness replay .venv/recheck/paths/second.jsonl
+main/plain/unstable_explicit-00-r1: seq 2 differs
+exit=1

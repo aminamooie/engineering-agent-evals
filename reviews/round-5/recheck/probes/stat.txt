@@ -1,0 +1,101 @@
+$ git show --stat fd4e3d6
+commit fd4e3d67bd8b0decb225649a74ae09df72e10ede
+Author: Amin Amooie <81486373+aminamooie@users.noreply.github.com>
+Date:   Fri Dec 11 19:03:27 2026 -0600
+
+    Answer a fifth review: replay checks each path; a column described as computed
+
+    A fifth review read the report package at df7944c; it is in
+    reviews/round-5/ with its probes, verbatim except for what its header
+    lists (paths, a user name, trailing spaces). From the transcripts and the
+    journal it confirmed the counts, costs, times, quotations and Table 1, and
+    it redrew all 24 figures byte for byte. Its four material findings, all
+    fixed:
+
+    1. report/data/SOURCES.md said that estimate_error_over_u takes the
+       oracle's estimate at the thickness the agent used. Where the record
+       gives a thickness, it is taken at the record's, as the graded value
+       is, so Figure 3 and the CSV show up to 0.018 of a reported
+       uncertainty; df7944c's sentence in REPORT.md gave the other reading,
+       up to +0.0029. The description, written by scripts/report.py, now
+       names the graded quantity. REPORT.md gives both ranges, and says that
+       the largest is one run's rounding of the record's thickness to five
+       digits.
+    2. harness replay refused a path that holds no transcript only when no
+       other path given held one; it now refuses each.
+    3. It replayed a file twice when given under two spellings; it now keeps
+       each file once, by its resolved path.
+    4. tests/test_report.py expected absolute paths, which compare() shows
+       relative to the repository when the temporary folder lies inside it,
+       so the test failed there; it now expects what compare() shows.
+
+    Minor: Figure 21's caption says that its axes are logarithmic. The
+    README's "How it was built" adds the fifth round, tests/test_prereg.py's
+    check that every review is committed with every probe it cites covers it,
+    and amendment 41 records each fix. Re-frozen. No rule, criterion, check,
+    grade, finding or run changed.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ README.md                                          |    9 +-
+ REPORT.md                                          |   12 +-
+ prereg/AMENDMENTS.md                               |   31 +-
+ prereg/FREEZE.json                                 |   14 +-
+ report/data/SOURCES.md                             |    5 +-
+ reviews/round-5/materials/fresh-reader.md          |   60 +
+ reviews/round-5/probes/arms.txt                    |   11 +
+ reviews/round-5/probes/check-01.txt                |    1 +
+ reviews/round-5/probes/check-02.txt                |    1 +
+ reviews/round-5/probes/check-03.txt                |    1 +
+ reviews/round-5/probes/check-04.txt                |    1 +
+ reviews/round-5/probes/check-05.txt                |    1 +
+ reviews/round-5/probes/check-06.txt                |    0
+ reviews/round-5/probes/check-07.txt                |    2 +
+ reviews/round-5/probes/check-08.txt                |    8 +
+ reviews/round-5/probes/check-09.txt                |    2 +
+ reviews/round-5/probes/check-10.txt                |   36 +
+ reviews/round-5/probes/check-11.txt                |    0
+ reviews/round-5/probes/check-12.txt                |    1 +
+ reviews/round-5/probes/check-13.txt                |    1 +
+ reviews/round-5/probes/check-14.txt                |    1 +
+ reviews/round-5/probes/checks.txt                  |   58 +
+ reviews/round-5/probes/code-probes.txt             |   12 +
+ reviews/round-5/probes/code_probes.py              |   26 +
+ reviews/round-5/probes/confirmation-correct.txt    |    8 +
+ reviews/round-5/probes/confirmation_probe.py       |   14 +
+ reviews/round-5/probes/figure-audit-final.txt      |   48 +
+ reviews/round-5/probes/figure-audit.txt            |   49 +
+ reviews/round-5/probes/figure_audit.py             |   82 +
+ reviews/round-5/probes/findings_guard.py           |    7 +
+ reviews/round-5/probes/local-temp-test.txt         |   32 +
+ reviews/round-5/probes/mutant-39-confirmation.txt  | 4093 ++++++++++++++++++++
+ reviews/round-5/probes/mutant-39-monotone.txt      |   39 +
+ reviews/round-5/probes/mutant-39-remove.txt        |   77 +
+ reviews/round-5/probes/mutant-40-journal.txt       |   77 +
+ reviews/round-5/probes/mutant-40-list.txt          |  129 +
+ reviews/round-5/probes/mutant-40-surcharge.txt     |   96 +
+ reviews/round-5/probes/mutant-40-us-list.txt       |   65 +
+ reviews/round-5/probes/mutant-baseline.txt         |    4 +
+ .../round-5/probes/mutant-confirmation-correct.txt |  126 +
+ reviews/round-5/probes/mutation_summary.py         |   11 +
+ reviews/round-5/probes/mutations.py                |   38 +
+ reviews/round-5/probes/mutations.txt               |  106 +
+ reviews/round-5/probes/old-tests-output.txt        |  206 +
+ reviews/round-5/probes/old-tests.txt               |    2 +
+ reviews/round-5/probes/old_test_check.py           |   11 +
+ reviews/round-5/probes/raw-audit-clean.txt         |   73 +
+ reviews/round-5/probes/raw-audit.txt               |   72 +
+ reviews/round-5/probes/raw_audit.py                |  147 +
+ reviews/round-5/probes/run_checks.py               |   29 +
+ reviews/round-5/probes/tail-audit.txt              |   16 +
+ reviews/round-5/probes/tail_audit.py               |   96 +
+ reviews/round-5/probes/validate_figures.py         |    7 +
+ reviews/round-5/probes/validation-figures.txt      |    4 +
+ reviews/round-5/review.md                          |  319 ++
+ scripts/report.py                                  |    7 +-
+ src/engevals/harness.py                            |   18 +-
+ tests/test_harness.py                              |   11 +-
+ tests/test_prereg.py                               |   20 +-
+ tests/test_report.py                               |    7 +-
+ 60 files changed, 6398 insertions(+), 42 deletions(-)
+exit=0

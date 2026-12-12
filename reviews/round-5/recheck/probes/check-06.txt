@@ -1,0 +1,4 @@
+$ .venv/bin/python -m engevals.harness replay runs/main
+replay: all transcripts match (160 replayed)
+
+exit=0

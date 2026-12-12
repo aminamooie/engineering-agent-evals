@@ -1,0 +1,5 @@
+$ .venv/bin/python scripts/report.py --check
+the figures were not redrawn: this is not the environment pylock.toml pins (idna 3.22 (pinned 3.21))
+the report's tables match the committed runs
+
+exit=0

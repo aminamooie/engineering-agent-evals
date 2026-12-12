@@ -1,0 +1,333 @@
+$ git diff df7944c..fd4e3d6 -- . :(exclude)reviews/round-5
+diff --git a/README.md b/README.md
+index 2a0aad0..94fcb3e 100644
+--- a/README.md
++++ b/README.md
+@@ -335,5 +335,10 @@ round 2 reviewed `e5e1cfc` the same day, 23:24–23:43 UTC; and round 3 reviewed
+ which amendments 34 and 35 complete. A fourth round reviewed `0bb7c73` on 2026-12-11, after the pilot, also through
+ Codex; its model and reasoning effort were not recorded. It found two defects, which amendments 39 and 40 fix: the
+ convergence check passed a refinement that fails its scheme's stability criterion, and every call was charged 10%
+-more than global inference is billed. All four reviews are in [reviews/](reviews), verbatim with their probes, and [prereg/AMENDMENTS.md](prereg/AMENDMENTS.md) lists each fix with the item it answers. History
+-starts at this repository's first commit. MIT licence.
++more than global inference is billed. A fifth round, after the main runs, reviewed the report package at `df7944c`
++from 23:57 UTC on 2026-12-11 to 00:30 UTC on 2026-12-12, `gpt-6.1-sol` at reasoning effort xhigh through Codex CLI
++0.169.0. It found four defects, which amendment 41 records as fixed: a column's description that did not match its
++computation, two gaps in how `harness replay` treats the paths it is given, and a test that failed when the
++temporary folder lay inside the checkout. All five reviews are in [reviews/](reviews), verbatim with their probes,
++and [prereg/AMENDMENTS.md](prereg/AMENDMENTS.md) lists each fix with the item it answers. History starts at this
++repository's first commit. MIT licence.
+diff --git a/REPORT.md b/REPORT.md
+index faad06d..a380ea6 100644
+--- a/REPORT.md
++++ b/REPORT.md
+@@ -83,9 +83,11 @@ budget.*
+ The reported standard uncertainties run from 0.26% to 4.9% of α (median 0.56%). Figure 3 sets them against the
+ observed error. The ratio (reported α − true α) / reported uncertainty lies within ±1 in 111 runs and within ±2 in
+ 156. The four beyond ±2 are two runs on finite_pulse-01 and two on revised-00, records whose oracle intervals also
+-miss the truth. Measured from the oracle's own estimate instead (same record and model, at the thickness the agent
+-used), the same ratio runs from −0.0049 to +0.0029, so every reported α lies within 0.005 standard uncertainties
+-of the oracle's estimate. The 160 runs reuse 40
++miss the truth. Measured from the oracle's own estimate instead, on the graded quantity (the same record and model,
++at the record's thickness, or at the agent's where the record gives none), the same ratio runs from −0.0049 to
+++0.018: every reported α lies within 0.02 standard uncertainties of the oracle's estimate. The largest, on
++main/plain/unit_trap-03-r0, comes from the agent's rounding of the record's 1.051052 mm to 1.0511 mm; at the
++thickness each agent used, the ratio runs from −0.0049 to +0.0029. The 160 runs reuse 40
+ records (two arms, two repeats). So the figure describes the reported uncertainties; it does not establish that
+ they are calibrated. The uncertainty check, which every run passed, asks only that the reported relative
+ uncertainty be within a factor of 2 of what the record's noise allows, with the thickness's uncertainty where it
+@@ -95,7 +97,7 @@ applies (`grading._uncertainty`).
+
+ *Figure 3. Reported uncertainty against observed error, all 160 runs. Left: (reported α − true α) / reported
+ uncertainty, one point per run; the standard normal curve is a reference only. Right: the same, measured from the
+-oracle's estimate. Open markers are the missing-thickness runs, whose α and uncertainty carry the thickness the
++oracle's estimate on the graded quantity. Open markers are the missing-thickness runs, whose α and uncertainty carry the thickness the
+ agent used.*
+
+ The model check applies where heat loss or the pulse matters: 88 runs, all passed. It asks that the cited fit use a
+@@ -538,7 +540,7 @@ The checks rest on an oracle with two independent parts: series solutions, and a
+
+ ![Figure 21: grid and step refinement](validation/convergence.png)
+
+-*Figure 21. Refinement. Left: at a fixed r, the largest rear-face error against the series falls at second order as
++*Figure 21. Refinement, on logarithmic axes. Left: at a fixed r, the largest rear-face error against the series falls at second order as
+ the cells double, in all four settings tested, two of Crank-Nicolson and one each of the explicit scheme and
+ backward Euler (observed orders 1.99 to 2.01). Right: at 200 cells, the
+ change when the step is halved falls at second order for Crank-Nicolson, with or without the Rannacher start-up
+diff --git a/prereg/AMENDMENTS.md b/prereg/AMENDMENTS.md
+index 4e8e694..2256aef 100644
+--- a/prereg/AMENDMENTS.md
++++ b/prereg/AMENDMENTS.md
+@@ -835,8 +835,10 @@ included.
+ - **A replay of the paid runs.** `python -m engevals.harness replay` takes optional folders or files and re-runs
+   every tool call of every transcript under them, a `*.jsonl` whose first line is its header, so the journal and the
+   message files are skipped: `harness replay runs/main` re-runs the main runs' 1,467 calls at no cost. With no
+-  argument it replays the scripted arms and prints what it printed before. A path that holds no transcript, a
+-  missing path, and a path given to another command are refused. CI does not run it on the paid runs. Under Python
++  argument it replays the scripted arms and prints what it printed before. Each path given must hold a transcript
++  on its own: one that holds none is refused even beside one that does, as are a missing path and a path given to
++  another command, and a file given twice, under two spellings, is replayed once. CI does not run it on the paid
++  runs. Under Python
+   3.11 with OpenBLAS three of the 1,467 calls differ beyond replay's tolerance, each only in `t_peak_s`, the time at
+   which a simulated rear face peaks, in a simulation without heat loss that ran onto its flat plateau, where the
+   peak's position follows the last bits of the arithmetic: `main/plain/missing_thickness-01-r0` seq 8 (3.9195 s
+@@ -885,9 +887,24 @@ included.
+   the gap between successive completion times; and those times come from `completion_times.csv`, not from the files
+   (moving one run's recorded completion a second later moves its estimate and the next one's, and no other).
+   `tests/test_harness.py` gains two: replay on a folder holding a copy of a paid run, beside a journal line and a note
+-  that is not JSON, finds every call the same, and then finds a changed fit output; a folder with no transcript, a
+-  missing path, and a path given to `regrade` are each refused with their own message. On `ed41744` the two replay
+-  tests fail and the six report tests cannot run. The suite has 256 tests.
++  that is not JSON, finds every call the same, replays a file given under two spellings once, and then finds a
++  changed fit output; a folder with no transcript, a file that is not one and an empty folder each given beside a
++  transcript, a missing path, and a path given to `regrade` are each refused with their own message. On `ed41744`
++  the two replay tests fail and the six report tests cannot run. The suite has 256 tests.
++- **After a fifth review, the same day.** A fifth review read the package at `df7944c` (`reviews/round-5/`). From
++  the transcripts and the journal it confirmed the counts, costs, times, quotations and Table 1, and it redrew all 24
++  figures byte for byte. It found four defects, all fixed. (1) `report/data/SOURCES.md` said that
++  `estimate_error_over_u` takes the oracle's estimate at the thickness the agent used. Where the record gives a
++  thickness the estimate is taken at the record's, as the graded value is, so Figure 3 and the CSV show up to 0.018
++  of a reported uncertainty, while the report's sentence at `df7944c` gave the other reading, up to +0.0029. The
++  description now names the graded quantity, and the report gives both ranges. (2) `harness replay` refused a path
++  that holds no transcript only when no other path given held one; it now refuses each. (3) It replayed a file twice
++  when given under two spellings; it now replays it once. (4) A report test expected absolute paths, which `compare`
++  shows relative to the repository when the temporary folder lies inside it, so the test failed there; it now
++  expects what `compare` shows. Of its two minor findings, Figure 21's caption now says that its axes are
++  logarithmic; the other names the address in the standard `Co-Authored-By` trailer, which stays. The review is
++  committed like the four before it, and `tests/test_prereg.py`'s check that every review is committed with every
++  probe it cites now covers it.
+
+ ## Outputs regenerated after entry 41, 2026-12-11, after the main runs
+
+@@ -897,5 +914,5 @@ the figures and passes. `python scripts/report.py` wrote the report's figures an
+ `python -m engevals.prereg findings` renders `FINDINGS.md` byte for byte as `ed41744` committed it, and
+ `python -m engevals.runner replay` prints what it printed before. `python -m engevals.prereg freeze` wrote
+ `FREEZE.json`, whose digests changed for `.github/workflows/ci.yml`, `README.md`, this file, `harness.py`,
+-`prereg.py` and `test_harness.py`, and which now holds `scripts/report.py` and `tests/test_report.py` too, 202 files
+-in all; `criteria.json` and `DRYRUN.md` came back byte for byte.
++`prereg.py`, `test_harness.py` and `test_prereg.py`, and which now holds `scripts/report.py` and
++`tests/test_report.py` too, 202 files in all; `criteria.json` and `DRYRUN.md` came back byte for byte.
+diff --git a/prereg/FREEZE.json b/prereg/FREEZE.json
+index e2abc3a..f78ce11 100644
+--- a/prereg/FREEZE.json
++++ b/prereg/FREEZE.json
+@@ -3,7 +3,7 @@
+  "sha256": {
+   "prereg/criteria.json": "31d85cdf0bce21106d6f7345e6c4b4176b757be16382eaec3d05abe87ee9f5bc",
+   "prereg/DRYRUN.md": "8ac96242dfd1fdfdf7e214074afdfa35d4f031dfa432a0a2055d4d783a8c0e92",
+-  "prereg/AMENDMENTS.md": "a64148bd93c7ce85fd04954db1fb1008504fbd7e1fbb10a4556b9178818c62d8",
++  "prereg/AMENDMENTS.md": "bc0c724bdcea51a94fbaf4a6954feafe7c9b2397dff8dbc971500bcdc3550979",
+   "cases/flash-v1/cases.json": "8b14faca75af5df107f9b530062f0b15f220fd197e5596eb5b92da790bbe204d",
+   "cases/flash-v1/SHA256": "5e9c4dfac23258d8d3c7e9f2ad878f637130bb934c1f5a33847b616c0b6dd917",
+   "pyproject.toml": "a304df4f53da20f58b277c5280bc790fdc71c85f3c7228cad61ef38e112fcb3c",
+@@ -12,7 +12,7 @@
+   "src/engevals/arms.py": "f825dcfc545477cd7fce6fb92cd8f4ccae535244f30f37590752748e118c7700",
+   "src/engevals/fitting.py": "c7543db05aeb53e9b3fad45cbc5ab540ad7248c9e8b1d1a0f6dbb0faac997217",
+   "src/engevals/grading.py": "644aed3f63a2237c106b82626e3a6d2e99ca7ecc54f6188a91901387affa521f",
+-  "src/engevals/harness.py": "ad8300e626b136c62b19bf5200b2a0c65261467f126e66da4b507e297e770fc3",
++  "src/engevals/harness.py": "8a80dd5c683382a85d915c3ddb50c9190aa76439bc20b55f9db4a5e537469d03",
+   "src/engevals/instances.py": "0f5f00d94009e9598be45441f6a21c5fb8095747744328413167c62923faaf40",
+   "src/engevals/numerics.py": "0c5424b435d03f19ffeee0a4ffa340fa650b544fc39c735da6cefe332feb1541",
+   "src/engevals/prereg.py": "dd1cd6ca0d0d681504fc57e10d247cf72aa75422ed37a485f3cea3f4f3beb083",
+@@ -24,18 +24,18 @@
+   "tests/test_arms.py": "1a8069251fac9f194714c58ff96a1db84ffea780545f6454051331d419ef714f",
+   "tests/test_calibration.py": "52046d2e33f7d15e699ee06b3ce9ecee9c0bd9afc3d5fac707d1278960e41790",
+   "tests/test_grading.py": "ce83cedb4b476e8508a3ad2d0e682cba45a5ee36240b38342594a9f91b7083db",
+-  "tests/test_harness.py": "bd88a0bb7bfb048e91b950d7367797317d300a778de43fdc49da46c069402639",
++  "tests/test_harness.py": "4305076fd35614c258858dc20a50970f23c9b03710c0dada01768fc8f3a43c50",
+   "tests/test_instances.py": "2f3c32b6378de0cbd1361e999e7b8f4cb89fb85fe2f917c7b4e64db09ab416ee",
+   "tests/test_oracle.py": "5ff62758ad3a0e62090c32dbfd1c0b09a8438bd6254506c7db5242726277e935",
+-  "tests/test_prereg.py": "811554a1484dc8b8ea7520390a07f99004d936a59db2710d430bab076499fe0a",
+-  "tests/test_report.py": "41cb827e039537028f60b84a56a44bfa5b2aaedba6ccff5c0ae9e5b6a88e493b",
++  "tests/test_prereg.py": "c87e85b4646a46931b330e18115fd84383102acfd6d5b720b19069b353c90818",
++  "tests/test_report.py": "fbb94c294c58e31cd855946e477bda03b72681f6e6576b0a2f63a3fa8c19a175",
+   "tests/test_runner.py": "7dae76f2d92e6a0dd4eef7e9414e00f1d86d701477290c59e4f042c816ec05f6",
+   "tests/test_tools.py": "c40a02cfba85b4ecc56a3682d63aff7d57680d85f319738637280d48b2d93013",
+   "scripts/repeat_fits.py": "21990c7557153ae71452d437e4416febad89df0301b43e30ce39a4fe6f1072b5",
+-  "scripts/report.py": "293cdb653fcf60634eb89b1d0713df10d5d319de2dc6ac3914c5581180ebba2e",
++  "scripts/report.py": "d65f3eccf85d3e926d42273c156037e4e1a89b4bf8cec03b1d62bf5b34ec0aa9",
+   "scripts/validate.py": "dfebf7af1fb3c233cfd91288680dac8df6d9b4e422e93a4f8f2e17d0b2d47c2a",
+   ".github/workflows/ci.yml": "c2357a280bdd989867824beff109292374c1cb39472b1de0e3da6be56fe32693",
+-  "README.md": "1cf3b570ac5f5b3a99b97fe96284692ffbe8f72ed1bf47e70d24751b052bc2fa",
++  "README.md": "5441382591adaf376e7f7ad1a4b29eaa35e0c88031290e350d6f6706356e8d0d",
+   "VALIDATION.md": "f1f295aff0467249d0ec170d254d93913208ae7d61878724d75e7c3b10acf1cf",
+   "validation/convergence.png": "d4ebc9f6b40e75f0fb86bf9caa903a165e58be9fcd32dc513f0110e9221054ed",
+   "validation/monotonicity.png": "54313d18c563d94e264ea273e9aa4507ab0cb21d55384c01cc958548d693a35b",
+diff --git a/report/data/SOURCES.md b/report/data/SOURCES.md
+index 4aecce7..881119c 100644
+--- a/report/data/SOURCES.md
++++ b/report/data/SOURCES.md
+@@ -24,8 +24,9 @@ Column notes:
+   (`runner.run_stage`), and the transcripts' completion order is the console's. It is an estimate inferred from
+   successive completion timestamps, not a measured duration.
+ - `error_over_u` (runs.csv) is (reported alpha - true alpha) / reported standard uncertainty;
+-  `estimate_error_over_u` is (reported alpha - the oracle's estimate) / reported standard uncertainty, the estimate
+-  taken for the reported model at the thickness the agent used.
++  `estimate_error_over_u` is (reported alpha - the oracle's estimate) / reported standard uncertainty, on the graded
++  quantity: the estimate for the reported model at the record's thickness, or, where the record gives none, at the
++  thickness the agent used.
+ - `default_step_r_boundary` (runs.csv, unstable_explicit only) is r (1 + Bi/N) of the cited confirmation's own
+   arguments with the tool's default step in place of the one the agent chose (`tools.sim_settings` without `dt_s`).
+ - `half_rise_change` (runs.csv) is |confirmation's half-rise time / refinement's - 1|, from the two logged times;
+diff --git a/scripts/report.py b/scripts/report.py
+index 5b5ca1b..cb96522 100644
+--- a/scripts/report.py
++++ b/scripts/report.py
+@@ -273,7 +273,7 @@ def facts() -> dict[str, dict[str, Any]]:
+         theta_c, s_c, stab_c = settings(run.sim)
+         _, s_r, stab_r = settings(run.refinement)
+         model = rep["model"] if rep["model"] in o.intervals else next(iter(o.intervals))
+-        at_agent = (rep["thickness_m"] / o.thickness_m) ** 2 if run.missing else 1.0  # the estimate at the agent's L
++        at_agent = (rep["thickness_m"] / o.thickness_m) ** 2 if run.missing else 1.0  # the record's L, else the agent's
+         t_half = run.sim["output"]["t_half_s"]
+         out[r.name] = {
+             "graded": got,
+@@ -579,8 +579,9 @@ Column notes:
+   (`runner.run_stage`), and the transcripts' completion order is the console's. It is an estimate inferred from
+   successive completion timestamps, not a measured duration.
+ - `error_over_u` (runs.csv) is (reported alpha - true alpha) / reported standard uncertainty;
+-  `estimate_error_over_u` is (reported alpha - the oracle's estimate) / reported standard uncertainty, the estimate
+-  taken for the reported model at the thickness the agent used.
++  `estimate_error_over_u` is (reported alpha - the oracle's estimate) / reported standard uncertainty, on the graded
++  quantity: the estimate for the reported model at the record's thickness, or, where the record gives none, at the
++  thickness the agent used.
+ - `default_step_r_boundary` (runs.csv, unstable_explicit only) is r (1 + Bi/N) of the cited confirmation's own
+   arguments with the tool's default step in place of the one the agent chose (`tools.sim_settings` without `dt_s`).
+ - `half_rise_change` (runs.csv) is |confirmation's half-rise time / refinement's - 1|, from the two logged times;
+diff --git a/src/engevals/harness.py b/src/engevals/harness.py
+index 729dcfc..64bf9ab 100644
+--- a/src/engevals/harness.py
++++ b/src/engevals/harness.py
+@@ -195,12 +195,15 @@ def is_transcript(path: Path) -> bool:
+
+
+ def transcripts_under(paths: list[Path]) -> list[Path]:
+-    """Every transcript among the files given and under the folders given, each once, in sorted order. A path that
+-    does not exist holds none; main refuses it before asking."""
+-    found: set[Path] = set()
++    """Every transcript among the files given and under the folders given, in sorted order, each file once however it
++    is spelled (by its resolved path; the first spelling given is kept). A path that does not exist holds none; main
++    refuses it before asking."""
++    found: dict[Path, Path] = {}
+     for path in paths:
+-        found.update(p for p in (sorted(path.rglob("*.jsonl")) if path.is_dir() else [path]) if is_transcript(p))
+-    return sorted(found)
++        for p in sorted(path.rglob("*.jsonl")) if path.is_dir() else [path]:
++            if is_transcript(p):
++                found.setdefault(p.resolve(), p)
++    return sorted(found.values())
+
+
+ def compare(new: Path, old: Path) -> tuple[int, int, list[str]]:
+@@ -239,9 +242,10 @@ def main(argv: list[str] | None = None) -> int:
+         missing = [p for p in args.paths if not p.exists()]
+         if missing:
+             parser.error(f"{missing[0]}: no such file or folder")
++        empty = [p for p in args.paths if not transcripts_under([p])]  # each path given must hold one, on its own
++        if empty:
++            parser.error(f"{empty[0]}: holds no transcript")
+         paths = transcripts_under(args.paths)
+-        if not paths:
+-            parser.error(f"no transcripts under {' '.join(map(str, args.paths))}")
+     if args.command == "build":
+         instances.save(CASES, instances.build())
+         CASES_DIGEST.write_text(f"{sha256(CASES)}  cases.json\n")
+diff --git a/tests/test_harness.py b/tests/test_harness.py
+index 857b51a..0a6e73c 100644
+--- a/tests/test_harness.py
++++ b/tests/test_harness.py
+@@ -78,6 +78,10 @@ def test_replay_takes_a_folder_of_paid_runs_and_finds_a_changed_output(tmp_path:
+     assert harness.transcripts_under([tmp_path]) == harness.transcripts_under([folder / kept.name]) == [folder / kept.name]
+     assert harness.main(["replay", str(tmp_path)]) == 0
+     assert capsys.readouterr().out == "replay: all transcripts match (1 replayed)\n"
++    twice = [folder / kept.name, folder / ".." / "self_reporting" / kept.name]  # one file, spelled two ways
++    assert harness.transcripts_under(twice) == [folder / kept.name]
++    assert harness.main(["replay", *map(str, twice)]) == 0
++    assert capsys.readouterr().out == "replay: all transcripts match (1 replayed)\n"
+     header, log = harness.read_transcript(folder / kept.name)
+     fit = next(r for r in log if r["tool"] == "fit_heat_loss" and r["status"] == "ok")
+     fit["output"]["alpha_m2_s"] *= 1.001
+@@ -90,9 +94,14 @@ def test_replay_refuses_a_path_without_transcripts_and_paths_for_another_command
+     tmp_path: Path, capsys: pytest.CaptureFixture[str]
+ ) -> None:
+     (tmp_path / "journal.jsonl").write_text('{"event": "hold", "line": 1}\n')
++    (tmp_path / "bad.jsonl").write_text("{not json}\n")
++    (tmp_path / "empty").mkdir()
++    good = harness.transcript_path("careful", "plain", "heat_loss-01")  # each path must hold a transcript on its own
+     refused = {
+-        ("replay", str(tmp_path)): f"no transcripts under {tmp_path}",
++        ("replay", str(tmp_path)): f"{tmp_path}: holds no transcript",
+         ("replay", str(tmp_path / "nowhere")): f"{tmp_path / 'nowhere'}: no such file or folder",
++        ("replay", str(good), str(tmp_path / "bad.jsonl")): f"{tmp_path / 'bad.jsonl'}: holds no transcript",
++        ("replay", str(good), str(tmp_path / "empty")): f"{tmp_path / 'empty'}: holds no transcript",
+         ("regrade", str(tmp_path)): "folders or files go with replay only",
+     }
+     for argv, message in refused.items():
+diff --git a/tests/test_prereg.py b/tests/test_prereg.py
+index 290b001..46b8ab6 100644
+--- a/tests/test_prereg.py
++++ b/tests/test_prereg.py
+@@ -127,22 +127,26 @@ def test_the_findings_state_the_whole_bundle_as_registered(tmp_path: Path, monke
+ def test_every_review_is_committed_with_every_probe_it_cites() -> None:
+     # The cold read, finding 2: the README said no review by a second model had happened, while the amendments cite two.
+     # Round 3, part 3: the README still said that CI had not run and that a third round was planned.
+-    # Round 4 came after the README called round 3 the last.
++    # Round 4 came after the README called round 3 the last; round 5 reviewed the report package after the main runs.
+     readme = (harness.ROOT / "README.md").read_text()
+     assert "has not happened yet" not in readme and "Codex CLI 0.169.0" in readme and "[reviews/](reviews)" in readme
+     assert "has not run" not in readme and "is planned" not in readme and "first passed on 2026-12-11" in readme
+-    assert "the last round" not in readme and "A fourth round reviewed `0bb7c73`" in readme and "All four reviews" in readme
++    assert "the last round" not in readme and "A fourth round reviewed `0bb7c73`" in readme and "All five reviews" in readme
++    assert "A fifth round, after the main runs, reviewed the report package at `df7944c`" in readme
+     reviews = harness.ROOT / "reviews"
+     cites = (
+         r"reviews/round-1/probes/engineering-evals-review-[a-z-]+\.py|\.review[23]/[a-z0-9-]+\.(?:txt|out)"
+-        r"|reviews/round-4/probes/[a-z_-]+\.(?:py|json)"
++        r"|reviews/round-4/probes/[a-z_-]+\.(?:py|json)|\.venv/review/[a-z_-]+\.(?:py|txt)"
+     )
+     home = {".review2": reviews / "round-2", ".review3": reviews / "round-3"}  # each sat at its checkout's root
+-    for round_ in ("round-1", "round-2", "round-3", "round-4"):
++    venv = reviews / "round-5" / "probes"  # round 5's sat in its checkout's ignored .venv, at .venv/review/
++    for round_ in ("round-1", "round-2", "round-3", "round-4", "round-5"):
+         header, text = (reviews / round_ / "review.md").read_text().split("\n---\n", 1)  # the header lists the paths changed
+         assert "Committed verbatim" in header and "/private/tmp" not in text and "/Users/" not in text
+         cited = set(re.findall(cites, text))
+-        paths = [home.get(c.split("/")[0], harness.ROOT) / c for c in cited]
++        paths = [
++            venv / c.removeprefix(".venv/review/") if c.startswith(".venv/") else home.get(c.split("/")[0], harness.ROOT) / c for c in cited
++        ]
+         assert cited and all(p.is_file() for p in paths), round_
+     sources = sorted((reviews / "round-2" / ".review2").glob("*.txt"))
+     assert len(sources) == 7 and all(p.with_suffix(".out").is_file() for p in sources)
+@@ -153,6 +157,12 @@ def test_every_review_is_committed_with_every_probe_it_cites() -> None:
+     probes = sorted(p.name for p in (reviews / "round-4" / "probes").iterdir())
+     assert probes == ["audit-refinement-plain.json", "audit-refinement-self_reporting.json", "engineering-evals-refinement-repro.py"]
+     assert all(f"probes/{name}`" in (reviews / "round-4" / "review.md").read_text().split("\n---\n", 1)[0] for name in probes)
++    header = (reviews / "round-5" / "review.md").read_text().split("\n---\n", 1)[0]
++    left_out = ("ed41744/", "ed41744-newtests/", "confirmation-correct/", "probes/", "tmp/", "local-temp-repro/", "mpl/", "figures/")
++    left_out += ("validation/", "commits.patch")
++    kept = {p.name for p in venv.iterdir()}
++    assert len(kept) == 48 and all(f"`{name}`" in header for name in left_out) and not kept & {n.rstrip("/") for n in left_out}
++    assert (reviews / "round-5" / "materials" / "fresh-reader.md").is_file() and "`materials/fresh-reader.md`" in header
+
+
+ def test_the_readme_names_where_ci_first_passed_and_pushes_the_frozen_commit_first() -> None:
+diff --git a/tests/test_report.py b/tests/test_report.py
+index 7c38e77..8ad1e07 100644
+--- a/tests/test_report.py
++++ b/tests/test_report.py
+@@ -72,10 +72,11 @@ def test_a_table_that_differs_is_missing_or_is_no_longer_written_is_named(report
+     (kept / "runs.csv").write_text(tables["runs.csv"].replace(",reported,", ",unfinished,", 1))
+     (kept / "turns.csv").unlink()
+     (kept / "old.csv").write_text("")
++    shown = kept.relative_to(report.ROOT) if kept.is_relative_to(report.ROOT) else kept  # a temporary folder may lie inside
+     assert report.compare(fresh, kept, report.GIVEN) == [
+-        f"{kept / 'old.csv'} is no longer written: delete it",
+-        f"{kept / 'runs.csv'} differs from a fresh render: run python scripts/report.py",
+-        f"{kept / 'turns.csv'} is missing: run python scripts/report.py",
++        f"{shown / 'old.csv'} is no longer written: delete it",
++        f"{shown / 'runs.csv'} differs from a fresh render: run python scripts/report.py",
++        f"{shown / 'turns.csv'} is missing: run python scripts/report.py",
+     ]
+
+
+exit=0
