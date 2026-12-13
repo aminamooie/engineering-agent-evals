@@ -7,10 +7,11 @@ from xml.etree import ElementTree
 import numpy as np
 import pytest
 
+from checked_flash.guard import StepLimit, solve
+from checked_flash.split import split_step
+
 from .__main__ import check_files, diagram, main
 from .compare import HERE, error
-from .guard import StepLimit, solve
-from .split import split_step
 from .trial import summarize, transfer, trial
 
 BASE = {"alpha_m2_s": 1e-6, "thickness_m": 0.001, "n_cells": 16, "t_end_s": 0.61234}

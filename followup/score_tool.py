@@ -10,11 +10,11 @@ from collections.abc import Iterator
 from itertools import product
 from typing import Any
 
+from checked_flash.guard import flags_for
+from checked_flash.tool import evaluate
 from engevals import harness
 
 from .compare import HERE, LIMIT, Case, error, records, stress
-from .guard import flags_for
-from .tool import evaluate
 from .trial import transfer
 
 TOOL_PLAN = "83a39bdc00a18731077ab3149ed06ab43debba1a4e9f0068b2ad029464364d3a"

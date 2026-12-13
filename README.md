@@ -8,7 +8,7 @@ work. All 20 after a simulated outage cited a later successful call to the faile
 oscillated. In a separate offline experiment, splitting one solver step cut the maximum error in this
 curve from **37.82% to 0.038%** of the final rise.
 
-[Run the tool](#quick-start) · [Explore five examples offline](followup/explorer.html) · [See the model study](REPORT.md)
+[Run the tool](#quick-start) · [The experiment in plain language](followup/measurement.md) · [Model study](REPORT.md)
 
 ![One additional solver step damps an oscillation. The original range surrounds the new rise.](followup/waveform.svg)
 
@@ -18,14 +18,14 @@ solve took 11,767. We scored every internal sample, including the extra one.
 
 ## Quick start
 
-From a clone, with Python 3.11 or newer. After installation, the demonstration runs locally without a key.
+From a clone, with Python 3.11 or newer. The demonstration runs locally without a key.
 
 ```bash
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -e .
 python -m followup
-python -m followup.tool < followup/input.json
+python -m checked_flash < followup/input.json
 ```
 
 Look for 37.8208% and 0.0376% in call 10. In call 9, halving every step would exceed the step budget.
@@ -34,8 +34,9 @@ The split fits.
 **What would a tool now send the agent?** The tool command catches the oscillation, retries
 and returns only the checked curve. Its JSON starts with `"status": "recovered"`. This reactive
 tool pays for a second solve. The one-split solver above prevents that particular oscillation
-on the first solve. Open `followup/explorer.html` from the clone to inspect real steps in both
-cited requests, a refusal, a missed error and a clean result. No installation is needed to view it.
+on the first solve. Open [the explorer](followup/explorer.html) from the clone to inspect real steps in both
+cited requests, a refusal, a missed error and a clean result. No installation is needed to view it. The tool itself installs with the package.
+[Call it from Python](followup/README.md#try-the-agent-tool) outside the checkout.
 
 On 129 saved requests, the [new tool](followup/README.md#try-the-agent-tool) brought **104 to 129**
 within 1% of the reference. On 87 new stress cases it brought **44 to 79** within tolerance.

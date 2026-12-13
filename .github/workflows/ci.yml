@@ -48,6 +48,10 @@ jobs:
         run: python scripts/report.py --check
       - name: The paid runner reproduces the scripted arms at no cost
         run: python -m engevals.runner replay
+      - name: Check the installed adapter from outside the repository
+        run: |
+          cd "$RUNNER_TEMP"
+          python -m checked_flash < "$GITHUB_WORKSPACE/followup/input.json"
       - name: Verify the separate solver comparisons
         if: matrix.python-version == '3.12'
         run: |

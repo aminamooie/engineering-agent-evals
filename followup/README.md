@@ -22,7 +22,7 @@ shows a different example where the model did choose a smaller step.
 ## Two decisions at different points
 
 **After a solve**, a plain tool can report an impossible peak or a decline even though stability passed.
-[The check](guard.py) sees the same five-significant-digit peak and 41 rise samples as the agent.
+[The check](../src/checked_flash/guard.py) sees the same five-significant-digit peak and 41 rise samples as the agent.
 It tries one smaller time step when needed, checks again and withholds an answer if the retry fails.
 The check is restricted to an insulated slab. A body losing heat may cool legitimately.
 
@@ -30,7 +30,7 @@ The check is restricted to an insulated slab. A body losing heat may cool legiti
 The explicit update takes weights `r, 1 − 2r, r`, with `r = α Δt / Δx²`. At r = 0.5 the center gets
 zero weight. Apply those weights to the alternating pattern `+1, −1, +1, …`. The pattern
 reverses on each update without shrinking. Two half steps multiply it by `(1 − 2r)²`, zero
-at that boundary. The source can excite it again, so [the solver](split.py) splits the first
+at that boundary. The source can excite it again, so [the solver](../src/checked_flash/split.py) splits the first
 full step **after** the pulse when r exceeds 0.25. This costs one extra update. The other
 time intervals and spatial grid are unchanged. That argument concerns a specific mode.
 Other errors remain possible.
@@ -81,16 +81,18 @@ new language model calls, real specimens or change to the registered study.
 
 ## Try the agent tool
 
-After installing the project, call the tool directly from the repository root.
+The [Python tool](../src/checked_flash/tool.py) ships with the installed package. Its input
+file is in the source checkout. From that directory run
 
 ```bash
-python -m followup.tool < followup/input.json
+python -m checked_flash < followup/input.json
 ```
 
-Or use the Python interface in your agent adapter.
+Or use the Python interface in an agent adapter from any directory. The schema omits
+`bi` because this tool always simulates an insulated slab. Leave that key out of requests.
 
 ```python
-from followup.tool import checked_flash, definition
+from checked_flash import checked_flash, definition
 
 schema = definition()
 reply = checked_flash(dict(alpha_m2_s=4.501e-6, thickness_m=0.0027102, pulse_s=0.000185, n_cells=80, t_end_s=1.5))
@@ -153,8 +155,8 @@ the 160-cell call is labeled confirmation and the 80-cell call refinement. The s
 command accepts [JSON](input.json) using the explicit simulator's SI units, with `bi` absent or
 zero. Set `dt_s` to choose the base step or omit it to use the explicit limit. The solver
 returns a JSON curve with times in seconds. Invalid inputs and impossible budgets return 2.
-For code, `followup.guard.guarded` exposes the retry decision and `followup.split.split_step`
-returns the entire history. These modules run from the source checkout.
+For code, `checked_flash.guard.guarded` exposes the retry decision and `checked_flash.split.split_step`
+returns the entire history. Both are installed. The experiments and their records stay in the checkout.
 
 ## Inspect the numbers
 

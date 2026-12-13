@@ -944,3 +944,12 @@ the figures and passes. `python scripts/report.py` wrote the report's figures an
   The root README and this inventory note were refreshed after the study. The original
   graded trials, agent behavior, source tools and the two previous solver comparisons
   are unchanged. The inventory is regenerated using the same convention as entry 42.
+
+## 44. 2026-12-13 UTC, installable tool and worked explanation
+
+The follow-up tool moved to `src/checked_flash` so a user can install it alongside the
+unchanged `engevals` and run it from another project. The public adapter now enforces the
+schema's exclusion of `bi`, even when zero. The solver comparisons and their inputs are
+unchanged. The README, this inventory note and CI reflect the move and a new explanation.
+The registration and file inventory have the same scope as entries 42 and 43. The new
+package, like the separate `followup` directory, is outside the original experiment.

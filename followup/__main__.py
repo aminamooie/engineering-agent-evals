@@ -6,11 +6,12 @@ import argparse
 import json
 from pathlib import Path
 
+from checked_flash.split import split_step
+
 from .compare import EXAMPLE, HERE, compare, error, records, render
 from .exhibits import exhibits
 from .figure import figure
 from .score_tool import render_tool
-from .split import split_step
 from .trial import render_trials
 
 

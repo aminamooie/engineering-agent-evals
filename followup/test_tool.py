@@ -9,13 +9,13 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
+from checked_flash import tool
+from checked_flash.guard import solve
+from checked_flash.tool import checked_flash, definition, evaluate, inspect, main
 from engevals.tools import SCHEMAS
 
-from . import tool
 from .compare import EXAMPLE, HERE, error, records
-from .guard import solve
 from .score_tool import boundary_cases, summarize_tool
-from .tool import checked_flash, definition, evaluate, inspect, main
 
 SAMPLE = {"alpha_m2_s": 1e-6, "thickness_m": 0.001, "t_end_s": 0.45, "n_cells": 16}
 
@@ -124,3 +124,38 @@ def test_all_stored_output_summaries_include_refusals():
         selected = [r for r in rows if r["set"] == label or (label == "cited" and r["cited_as"])]
         assert metrics == summarize_tool(selected)
         assert metrics["tool_usable"] == metrics["inputs"] - metrics["withheld"] - metrics["out_of_tolerance_returned"]
+
+
+def test_adapter_rejects_keys_excluded_from_its_own_schema():
+    from checked_flash import checked_flash as public_tool
+
+    for bad in ({"bi": 0}, {1: "key"}, {"extra": 0}):
+        assert public_tool(SAMPLE | bad)["status"] == "invalid"
+
+
+def test_cli_works_outside_the_repository(tmp_path):
+    import subprocess
+
+    proc = subprocess.run(
+        [sys.executable, "-m", "checked_flash"],
+        cwd=tmp_path,
+        input=json.dumps(SAMPLE),
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert json.loads(proc.stdout) == checked_flash(SAMPLE)
+
+
+def test_tool_is_independent_of_the_scoring_and_replay_package(tmp_path):
+    import subprocess
+
+    subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            "import sys, checked_flash as t; assert t.definition()['name']=='checked_flash'; assert 'followup' not in sys.modules",
+        ],
+        cwd=tmp_path,
+        check=True,
+    )

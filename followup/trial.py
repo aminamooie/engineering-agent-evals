@@ -9,11 +9,11 @@ import random
 from collections.abc import Iterator
 from typing import Any
 
+from checked_flash.guard import StepLimit, solve
+from checked_flash.split import split_step
 from engevals import harness
 
 from .compare import HERE, LIMIT, PROTOCOL, Case, compare, error, records, stress
-from .guard import StepLimit, solve
-from .split import split_step
 
 PLAN = "8a0cb7de798d5c458a275e67dcbe448674417a465b4470b8c564dbd70af37f5c"
 POLICIES = ("original", "retry", "half", "split")

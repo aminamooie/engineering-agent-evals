@@ -4,8 +4,9 @@ from dataclasses import replace
 
 import pytest
 
+from checked_flash.guard import guarded, screen, solve
+
 from .compare import EXAMPLE, Case, compare, records, stress, summary
-from .guard import guarded, screen, solve
 
 SAMPLE = {"alpha_m2_s": 1e-6, "thickness_m": 0.001, "n_cells": 16, "t_end_s": 0.6}
 

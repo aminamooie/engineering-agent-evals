@@ -7,8 +7,9 @@ from itertools import pairwise
 
 import numpy as np
 
+from checked_flash.guard import Reading
+
 from .compare import error
-from .guard import Reading
 
 
 def figure(first: Reading, split: Reading) -> str:

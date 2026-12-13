@@ -8,12 +8,12 @@ from typing import Any
 
 import numpy as np
 
+from checked_flash.guard import Reading
+from checked_flash.tool import evaluate
 from engevals import series
 
 from .compare import EXAMPLE, Case, error, records
-from .guard import Reading
 from .score_tool import boundary_cases
-from .tool import evaluate
 
 
 def envelope(r: Reading) -> list[list[float]]:

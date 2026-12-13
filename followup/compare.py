@@ -15,9 +15,8 @@ from typing import Any
 
 import numpy as np
 
+from checked_flash.guard import Args, Decision, Reading, guarded
 from engevals import harness, series
-
-from .guard import Args, Decision, Reading, guarded
 
 HERE = Path(__file__).resolve().parent
 MAIN = HERE.parent / "runs" / "main"
