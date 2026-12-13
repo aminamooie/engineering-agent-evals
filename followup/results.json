@@ -1,0 +1,47 @@
+{
+  "cited": {
+    "after": 73,
+    "before": 71,
+    "extra_steps": 32744,
+    "flagged": 4,
+    "improved": 2,
+    "initial_steps": 1061688,
+    "inputs": 74,
+    "lost": 0,
+    "missed": 0,
+    "unnecessary_flags": 1,
+    "withheld": 1
+  },
+  "eligibility": {
+    "included": 129,
+    "runs": 160,
+    "unsuccessful_explicit": 1,
+    "with_heat_loss": 48
+  },
+  "saved": {
+    "after": 128,
+    "before": 104,
+    "extra_steps": 251886,
+    "flagged": 27,
+    "improved": 24,
+    "initial_steps": 1420728,
+    "inputs": 129,
+    "lost": 0,
+    "missed": 0,
+    "unnecessary_flags": 2,
+    "withheld": 1
+  },
+  "sweep": {
+    "after": 121,
+    "before": 94,
+    "extra_steps": 212001,
+    "flagged": 27,
+    "improved": 27,
+    "initial_steps": 717464,
+    "inputs": 128,
+    "lost": 0,
+    "missed": 7,
+    "unnecessary_flags": 0,
+    "withheld": 0
+  }
+}
