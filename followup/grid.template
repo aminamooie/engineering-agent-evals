@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>When a smooth curve is wrong · Engineering agent evaluations</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#182e30;font:16px/1.55 system-ui,-apple-system,sans-serif;--green:#126653;--red:#aa4421;--line:#d7dad3}
+main,header,footer{width:min(1080px,93%);margin:auto}header,footer{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:20px 0;font-size:14px}header{border-bottom:1px solid var(--line)}header strong{margin-right:auto}
+a{color:var(--green);text-underline-offset:4px}h1,h2,p{margin:0}h1,h2{font-family:Georgia,serif;letter-spacing:-.028em;font-weight:500;line-height:1.08}h1{font-size:clamp(32px,4vw,58px);max-width:22ch}h2{font-size:clamp(26px,3vw,36px)}
+.top{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;margin:32px 0}.eyebrow,th{font-size:12px;text-transform:uppercase;letter-spacing:.085em;font-weight:670;color:#52615d}.eyebrow{margin-bottom:10px}.top p,.caption{color:#465d58}.caption{font-size:14px;max-width:90ch}section{border-bottom:1px solid var(--line);padding:22px 0}
+.controls{display:flex;gap:12px 18px;flex-wrap:wrap;margin-bottom:20px;align-items:end}label{display:grid;gap:4px;font-size:14px;font-weight:620}select,button{border:1px solid #aab9b4;border-radius:6px;background:#fff;color:inherit;padding:10px 12px;font:inherit;max-width:100%;min-height:44px}select{min-width:16ch;font-weight:475}button{cursor:pointer;color:var(--green);font-size:14px;font-weight:600}button:hover{background:#e9f4ed}button:disabled{opacity:.6;cursor:default}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #d29227;outline-offset:3px}
+.output{padding:17px 22px;background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:13px}
+.leg{font-size:13px;display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:16px}.leg span{display:flex;align-items:center;gap:6px}.leg i{border-radius:2px;height:12px;width:12px;background:currentColor}.pass{color:var(--green)}.miss{color:var(--red)}.hold{color:#605c50}
+.bars{display:grid;grid-template-columns:140px minmax(120px,1fr) 134px 140px;align-items:center;gap:17px 15px;text-align:right;font-variant-numeric:tabular-nums}.bars b{text-align:left}.bar{display:flex;border-radius:3px;height:26px;overflow:hidden}.bar span{display:block}.bar span:nth-child(1){background:#12715e}.bar span:nth-child(2){background:#bd4e27}.bar span:nth-child(3){background:repeating-linear-gradient(120deg,#e3e3da,#e3e3da 4px,#a8afa7 4px,#a8afa7 6px)}.notes{margin:15px 0 0;font-size:15px;max-width:90ch}.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}.row h2{margin-right:auto;overflow-wrap:anywhere}
+.status{font-size:14px;color:var(--green);font-weight:650}.inputs{display:flex;gap:8px 25px;flex-wrap:wrap;font-size:14px;margin:10px 0 18px}.inputs strong{font-size:15px}.table{overflow:auto}table{width:100%;text-align:right;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:10px 6px;border-bottom:1px solid #e5e6df}td:first-child,th:first-child{text-align:left;padding-left:0}thead{background:#fff}td:last-child{padding-right:0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}details{margin-top:14px}summary{color:var(--green);cursor:pointer;font-weight:570}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}article p{margin:4px 0 12px}article strong{color:var(--green)}.blank{padding:20px 0}
+[hidden]{display:none!important}
+@media(max-width:820px){.top,.grid{grid-template-columns:1fr;gap:15px}.bars{grid-template-columns:130px 1fr 1fr;gap:7px 5px}.bar{grid-column:1/4;grid-row:auto;order:unset;margin-bottom:10px;height:16px}.bars .eyebrow:nth-child(2){display:none}.output{padding:16px}.top{margin:23px 0 10px}.bars b{font-size:14px}.eyebrow,th{letter-spacing:.04em}.grid{gap:5px}.controls{gap:12px}label{max-width:100%}table{font-size:14px}.table{margin:0 -3px}}
+@media(max-width:560px){.bars{font-size:13px;grid-template-columns:109px 1fr 1fr}.bars .eyebrow{font-size:10px}header strong{width:100%}.controls label{width:100%}td,th{padding:10px 4px}thead{display:none}tbody,tr,td{display:block}tr{display:grid;grid-template-columns:1fr 1fr;margin-bottom:15px;padding:10px 0;border-bottom:1px solid #aaa}td{border:0;text-align:left}td:first-child{grid-column:span 2;font-weight:700}td:nth-child(n+2):before{content:attr(data-key);display:block;color:#576762;font-size:12px}td:last-child{padding-right:4px}.output{padding:13px}.row h2{width:100%}}
+</style>
+</head><body>
+<header><strong>Engineering agent evaluations</strong><a href="resolution.md">Study</a><a href="resolution-plan.md">Plan</a><a href="resolution.csv">336 records</a><a href="explorer.html">Waveforms</a></header>
+<main>
+<div class="top"><div><p class="eyebrow">Insulated slab · Offline comparison</p><h1>When a smooth curve is still wrong</h1></div>
+<p>Every solver sees the same physical request. Change the grid rule, then compare the error, the work and the number of answers withheld. A pass requires an error of at most 1% of the final rise at every internal time step.</p></div>
+<noscript>Open the study or the CSV for a version without JavaScript.</noscript>
+<section aria-label="Accuracy and work">
+<div class="controls"><label>Input set<select id="set"><option value="fresh">120 new synthetic inputs</option><option value="new_grid">87 earlier stress cases</option><option value="saved">129 archived calls</option><option value="cited">74 cited calls within those 129</option></select></label>
+<label>Requested cells<select id="size"><option value="0-160">All grids</option><option value="4-7">4–7</option><option value="8-15">8–15</option><option value="16-31">16–31</option><option value="32-63">32–63</option><option value="64-160">64–160</option></select></label>
+<button id="reset">Reset</button><span id="total" class="status" aria-live="polite"></span></div>
+<div class="output"><div id="bars" class="bars"></div>
+<div class="leg"><span class="pass"><i></i>Within tolerance</span><span class="miss"><i></i>Outside tolerance</span><span class="hold"><i style="background:repeating-linear-gradient(120deg,#e3e3da,#e3e3da 4px,#89928a 4px,#89928a 6px)"></i>Withheld</span></div>
+<p class="notes" id="change"></p></div>
+<p class="caption">Counts above are passes / errors / refusals. Node updates include discarded solves. These totals describe numerical work. The model did not receive the alternative results.</p>
+</section>
+<section id="inspect"><div class="controls"><label>Inspect a request<select id="record"></select></label><button id="prev">Previous</button><button id="next">Next</button></div>
+<div class="output">
+<div class="row"><h2 id="name"></h2><span class="status" id="caseid"></span></div>
+<div id="inputs" class="inputs"></div>
+<div class="table"><table><thead><tr><th>Policy</th><th>Returned cells</th><th>Max. error</th><th>Node updates</th><th>Decision</th></tr></thead><tbody id="body"></tbody></table></div>
+<p id="reason" class="notes"></p>
+<details><summary>Replay this input</summary><p class="caption">Save the JSON as input.json. Choose the minimum grid or change the policy to “agreement”. Run from the installed package with <code>python -m checked_flash.resolution &lt; input.json</code>.</p><pre id="json"></pre></details>
+</div>
+<p class="caption">The reference solution is used only after the policy decides. The maximum error is measured against the analytical final rise. A blank means no result was returned.</p>
+</section>
+<section class="grid"><article><strong>Requested</strong><p>Run once at the requested resolution, without checks.</p><strong>Shape</strong><p>Check every step for overshoot, decline or negative rise. Retry once with smaller steps if necessary.</p></article>
+<article><strong>Minimum grid</strong><p>Apply the same checks on at least 32 cells, with a smaller base time step when the mesh changes.</p><strong>Agreement</strong><p>Double the number of cells up to three times. Return the finer result only when consecutive curves agree within 1% and the calculation fits the work limits.</p></article>
+</section></main>
+<footer><a href="recovery.html">See actual recovery after a changed measurement</a><a href="reports.md">Check the 320 cited curves</a></footer>
+<script type="application/json" id="data"><!--ROWS--></script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),{keys,rows}=JSON.parse(el('data').textContent);
+const data=rows.map(row=>Object.fromEntries(keys.map((k,i)=>[k,row[i]])));
+const names={requested:'Requested',shape:'Shape',minimum:'Minimum grid',agreement:'Agreement'};
+const fmt=x=>x.toLocaleString('en-US'), acc=r=>r==='accurate', states=['accurate','inaccurate','withheld'];
+const uid=r=>r.set==='saved'?r.case+'-'+r.seq:r.case;
+let pool=[],current=0;
+const make=(tag,text,cls)=>{const a=document.createElement(tag);a.textContent=text;if(cls)a.className=cls;return a};
+function show(){
+ const r=pool[current]; if(!r)return;
+ el('prev').disabled=current===0;el('next').disabled=current===pool.length-1;el('record').value=String(current);
+ el('caseid').textContent=(current+1)+' / '+pool.length;el('name').textContent=r.case+(r.set==='saved'?' · call '+r.seq:'');
+ el('inputs').replaceChildren(...[r.cells+' requested cells',Number(r.thickness_m*1000).toPrecision(4)+' mm thick',Number(r.pulse_s*1e3).toPrecision(3)+' ms pulse', Number(r.t_end_s).toPrecision(4)+' s window'].map(x=>make('span',x)));
+ let reasons=[]; el('body').replaceChildren();
+ for(const [p,title] of Object.entries(names)){
+  const row=make('tr',''),status=r[p],values=[title,r[p+'_grid']||'—',status==='withheld'?'—':Number(r[p+'_error']*100).toPrecision(4)+'%',fmt(r[p+'_work']),['Pass','Outside limit','Withheld'][states.indexOf(status)]];
+  values.forEach((v,i)=>{const cell=make('td',v,i===4?['pass','miss','hold'][states.indexOf(status)]:'');cell.dataset.key=['','Returned cells','Max. error','Node updates','Decision'][i];row.append(cell)});el('body').append(row);
+  if(r[p+'_reason'])reasons.push(title+' withheld because of '+r[p+'_reason']+'.')
+ }
+ if(r.agreement_gaps)reasons.push('Successive gaps as a share of final rise: '+r.agreement_gaps.split('|').map(x=>(100*x).toPrecision(4)+'%').join(' → ')+'.');
+ el('reason').textContent=reasons.join(' ');
+ const request={policy:'minimum',n_cells:r.cells};for(const k of ['alpha_m2_s','thickness_m','dt_s','pulse_s','t_end_s'])request[k]=r[k];el('json').textContent=JSON.stringify(request,null,2);
+}
+function redraw(start){
+ const group=el('set').value,[lo,hi]=el('size').value.split('-').map(Number);
+ pool=data.filter(r=>(group==='cited'?r.set==='saved'&&r.cited_as:r.set===group)&&r.cells>=lo&&r.cells<=hi);
+ const n=pool.length; el('total').textContent=n+' requests';el('inspect').hidden=!n;
+ el('bars').replaceChildren();el('record').replaceChildren();
+ if(!n){el('change').textContent='No requests in this range. Choose a different grid.';return}
+ const wide=!matchMedia('(max-width:820px)').matches;
+ for(const title of ['Policy','Outcomes','Pass / Err / Held','Node updates'])el('bars').append(make('b',title,'eyebrow'));
+ let all={};
+ for(const [p,title] of Object.entries(names)){
+  const counts=states.map(k=>pool.filter(r=>r[p]===k).length),work=pool.reduce((a,r)=>a+r[p+'_work'],0);
+  all[p]={counts,work};
+  const b=make('div','','bar');b.role='img';b.setAttribute('aria-label',title+' · '+counts[0]+' passes, '+counts[1]+' inaccurate, '+counts[2]+' withheld');
+  for(const count of counts){const s=make('span','');s.style.width=(100*count/n)+'%';b.append(s)}
+  el('bars').append(make('b',title));if(wide)el('bars').append(b);
+  el('bars').append(make('span',counts.join(' / ')),make('span',fmt(work)));
+  if(!wide)el('bars').append(b)
+ }
+ const pc=(all.minimum.work/all.shape.work-1)*100;
+ const delta=pool.filter(r=>acc(r.minimum)&&!acc(r.shape)).length,loss=pool.filter(r=>!acc(r.minimum)&&acc(r.shape)).length;
+ el('change').textContent='Against shape alone, the minimum grid added '+delta+' passes and lost '+loss+'. Total node updates changed by '+(pc>0?'+':'')+pc.toFixed(1)+'%.';
+ pool.forEach((r,i)=>{const op=make('option',r.case+(r.set==='saved'?' · call '+r.seq:''));op.value=i;el('record').append(op)});
+ current=Math.max(0,pool.findIndex(r=>uid(r)===start));show()
+}
+function navigate(i){
+ if(i<0||i>=pool.length)return;
+ current=i;show();
+ try{history.replaceState(null,'','#'+encodeURIComponent(uid(pool[current])))}catch{}
+}
+function init(){
+ let initial;try{initial=decodeURIComponent(location.hash.slice(1))}catch{}
+ const choice=data.find(r=>uid(r)===initial)||data.find(r=>r.case==='trial-4-7-08');
+ el('set').value=choice.set;el('size').selectedIndex=0;redraw(uid(choice));
+}
+for(const id of ['set','size'])el(id).onchange=()=>{redraw('');if(pool.length)navigate(0)};
+el('prev').onclick=()=>navigate(current-1);el('next').onclick=()=>navigate(current+1);el('record').onchange=()=>navigate(+el('record').value);
+el('reset').onclick=()=>{el('set').value='fresh';el('size').selectedIndex=0;redraw('trial-4-7-08');navigate(current)};
+matchMedia('(max-width:820px)').addEventListener('change',()=>redraw(pool[current]?uid(pool[current]):''));
+window.addEventListener('hashchange',init);
+init();
+</script></body></html>

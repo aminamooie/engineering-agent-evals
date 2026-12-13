@@ -1,0 +1,380 @@
+{
+  "saved": {
+    "requested": {
+      "inputs": 129,
+      "accurate": 104,
+      "inaccurate": 25,
+      "withheld": 0,
+      "gained_vs_shape": 0,
+      "lost_vs_shape": 25,
+      "bad_to_refusal": 0,
+      "node_updates": 110636968
+    },
+    "shape": {
+      "inputs": 129,
+      "accurate": 129,
+      "inaccurate": 0,
+      "withheld": 0,
+      "gained_vs_shape": 0,
+      "lost_vs_shape": 0,
+      "bad_to_refusal": 0,
+      "node_updates": 140094894
+    },
+    "minimum": {
+      "inputs": 129,
+      "accurate": 129,
+      "inaccurate": 0,
+      "withheld": 0,
+      "gained_vs_shape": 0,
+      "lost_vs_shape": 0,
+      "bad_to_refusal": 0,
+      "node_updates": 140303730
+    },
+    "agreement": {
+      "inputs": 129,
+      "accurate": 61,
+      "inaccurate": 0,
+      "withheld": 68,
+      "gained_vs_shape": 0,
+      "lost_vs_shape": 68,
+      "bad_to_refusal": 0,
+      "node_updates": 231551850
+    }
+  },
+  "cited": {
+    "requested": {
+      "inputs": 74,
+      "accurate": 71,
+      "inaccurate": 3,
+      "withheld": 0,
+      "gained_vs_shape": 0,
+      "lost_vs_shape": 3,
+      "bad_to_refusal": 0,
+      "node_updates": 80531488
+    },
+    "shape": {
+      "inputs": 74,
+      "accurate": 74,
+      "inaccurate": 0,
+      "withheld": 0,
+      "gained_vs_shape": 0,
+      "lost_vs_shape": 0,
+      "bad_to_refusal": 0,
+      "node_updates": 91239312
+    },
+    "minimum": {
+      "inputs": 74,
+      "accurate": 74,
+      "inaccurate": 0,
+      "withheld": 0,
+      "gained_vs_shape": 0,
+      "lost_vs_shape": 0,
+      "bad_to_refusal": 0,
+      "node_updates": 91448148
+    },
+    "agreement": {
+      "inputs": 74,
+      "accurate": 35,
+      "inaccurate": 0,
+      "withheld": 39,
+      "gained_vs_shape": 0,
+      "lost_vs_shape": 39,
+      "bad_to_refusal": 0,
+      "node_updates": 151981635
+    }
+  },
+  "new_grid": {
+    "requested": {
+      "inputs": 87,
+      "accurate": 44,
+      "inaccurate": 43,
+      "withheld": 0,
+      "gained_vs_shape": 0,
+      "lost_vs_shape": 35,
+      "bad_to_refusal": 0,
+      "node_updates": 151363092
+    },
+    "shape": {
+      "inputs": 87,
+      "accurate": 79,
+      "inaccurate": 6,
+      "withheld": 2,
+      "gained_vs_shape": 0,
+      "lost_vs_shape": 0,
+      "bad_to_refusal": 0,
+      "node_updates": 231827936
+    },
+    "minimum": {
+      "inputs": 87,
+      "accurate": 85,
+      "inaccurate": 0,
+      "withheld": 2,
+      "gained_vs_shape": 6,
+      "lost_vs_shape": 0,
+      "bad_to_refusal": 0,
+      "node_updates": 233185518
+    },
+    "agreement": {
+      "inputs": 87,
+      "accurate": 45,
+      "inaccurate": 0,
+      "withheld": 42,
+      "gained_vs_shape": 6,
+      "lost_vs_shape": 40,
+      "bad_to_refusal": 0,
+      "node_updates": 251397489
+    }
+  },
+  "fresh": {
+    "requested": {
+      "inputs": 120,
+      "accurate": 62,
+      "inaccurate": 58,
+      "withheld": 0,
+      "gained_vs_shape": 0,
+      "lost_vs_shape": 32,
+      "bad_to_refusal": 0,
+      "node_updates": 80825744
+    },
+    "shape": {
+      "inputs": 120,
+      "accurate": 94,
+      "inaccurate": 26,
+      "withheld": 0,
+      "gained_vs_shape": 0,
+      "lost_vs_shape": 0,
+      "bad_to_refusal": 0,
+      "node_updates": 121702976
+    },
+    "minimum": {
+      "inputs": 120,
+      "accurate": 120,
+      "inaccurate": 0,
+      "withheld": 0,
+      "gained_vs_shape": 26,
+      "lost_vs_shape": 0,
+      "bad_to_refusal": 0,
+      "node_updates": 127097596
+    },
+    "agreement": {
+      "inputs": 120,
+      "accurate": 95,
+      "inaccurate": 0,
+      "withheld": 25,
+      "gained_vs_shape": 26,
+      "lost_vs_shape": 25,
+      "bad_to_refusal": 0,
+      "node_updates": 189266141
+    }
+  },
+  "fresh-4-7": {
+    "requested": {
+      "inputs": 24,
+      "accurate": 2,
+      "inaccurate": 22,
+      "withheld": 0,
+      "gained_vs_shape": 0,
+      "lost_vs_shape": 2,
+      "bad_to_refusal": 0,
+      "node_updates": 9808
+    },
+    "shape": {
+      "inputs": 24,
+      "accurate": 4,
+      "inaccurate": 20,
+      "withheld": 0,
+      "gained_vs_shape": 0,
+      "lost_vs_shape": 0,
+      "bad_to_refusal": 0,
+      "node_updates": 15173
+    },
+    "minimum": {
+      "inputs": 24,
+      "accurate": 24,
+      "inaccurate": 0,
+      "withheld": 0,
+      "gained_vs_shape": 20,
+      "lost_vs_shape": 0,
+      "bad_to_refusal": 0,
+      "node_updates": 2088009
+    },
+    "agreement": {
+      "inputs": 24,
+      "accurate": 24,
+      "inaccurate": 0,
+      "withheld": 0,
+      "gained_vs_shape": 20,
+      "lost_vs_shape": 0,
+      "bad_to_refusal": 0,
+      "node_updates": 1103513
+    }
+  },
+  "fresh-8-15": {
+    "requested": {
+      "inputs": 24,
+      "accurate": 12,
+      "inaccurate": 12,
+      "withheld": 0,
+      "gained_vs_shape": 0,
+      "lost_vs_shape": 6,
+      "bad_to_refusal": 0,
+      "node_updates": 89483
+    },
+    "shape": {
+      "inputs": 24,
+      "accurate": 18,
+      "inaccurate": 6,
+      "withheld": 0,
+      "gained_vs_shape": 0,
+      "lost_vs_shape": 0,
+      "bad_to_refusal": 0,
+      "node_updates": 121820
+    },
+    "minimum": {
+      "inputs": 24,
+      "accurate": 24,
+      "inaccurate": 0,
+      "withheld": 0,
+      "gained_vs_shape": 6,
+      "lost_vs_shape": 0,
+      "bad_to_refusal": 0,
+      "node_updates": 2122560
+    },
+    "agreement": {
+      "inputs": 24,
+      "accurate": 24,
+      "inaccurate": 0,
+      "withheld": 0,
+      "gained_vs_shape": 6,
+      "lost_vs_shape": 0,
+      "bad_to_refusal": 0,
+      "node_updates": 1225221
+    }
+  },
+  "fresh-16-31": {
+    "requested": {
+      "inputs": 24,
+      "accurate": 16,
+      "inaccurate": 8,
+      "withheld": 0,
+      "gained_vs_shape": 0,
+      "lost_vs_shape": 8,
+      "bad_to_refusal": 0,
+      "node_updates": 667817
+    },
+    "shape": {
+      "inputs": 24,
+      "accurate": 24,
+      "inaccurate": 0,
+      "withheld": 0,
+      "gained_vs_shape": 0,
+      "lost_vs_shape": 0,
+      "bad_to_refusal": 0,
+      "node_updates": 971169
+    },
+    "minimum": {
+      "inputs": 24,
+      "accurate": 24,
+      "inaccurate": 0,
+      "withheld": 0,
+      "gained_vs_shape": 0,
+      "lost_vs_shape": 0,
+      "bad_to_refusal": 0,
+      "node_updates": 2292213
+    },
+    "agreement": {
+      "inputs": 24,
+      "accurate": 24,
+      "inaccurate": 0,
+      "withheld": 0,
+      "gained_vs_shape": 0,
+      "lost_vs_shape": 0,
+      "bad_to_refusal": 0,
+      "node_updates": 8589285
+    }
+  },
+  "fresh-32-63": {
+    "requested": {
+      "inputs": 24,
+      "accurate": 16,
+      "inaccurate": 8,
+      "withheld": 0,
+      "gained_vs_shape": 0,
+      "lost_vs_shape": 8,
+      "bad_to_refusal": 0,
+      "node_updates": 6219991
+    },
+    "shape": {
+      "inputs": 24,
+      "accurate": 24,
+      "inaccurate": 0,
+      "withheld": 0,
+      "gained_vs_shape": 0,
+      "lost_vs_shape": 0,
+      "bad_to_refusal": 0,
+      "node_updates": 8724141
+    },
+    "minimum": {
+      "inputs": 24,
+      "accurate": 24,
+      "inaccurate": 0,
+      "withheld": 0,
+      "gained_vs_shape": 0,
+      "lost_vs_shape": 0,
+      "bad_to_refusal": 0,
+      "node_updates": 8724141
+    },
+    "agreement": {
+      "inputs": 24,
+      "accurate": 23,
+      "inaccurate": 0,
+      "withheld": 1,
+      "gained_vs_shape": 0,
+      "lost_vs_shape": 1,
+      "bad_to_refusal": 0,
+      "node_updates": 66477449
+    }
+  },
+  "fresh-64-159": {
+    "requested": {
+      "inputs": 24,
+      "accurate": 16,
+      "inaccurate": 8,
+      "withheld": 0,
+      "gained_vs_shape": 0,
+      "lost_vs_shape": 8,
+      "bad_to_refusal": 0,
+      "node_updates": 73838645
+    },
+    "shape": {
+      "inputs": 24,
+      "accurate": 24,
+      "inaccurate": 0,
+      "withheld": 0,
+      "gained_vs_shape": 0,
+      "lost_vs_shape": 0,
+      "bad_to_refusal": 0,
+      "node_updates": 111870673
+    },
+    "minimum": {
+      "inputs": 24,
+      "accurate": 24,
+      "inaccurate": 0,
+      "withheld": 0,
+      "gained_vs_shape": 0,
+      "lost_vs_shape": 0,
+      "bad_to_refusal": 0,
+      "node_updates": 111870673
+    },
+    "agreement": {
+      "inputs": 24,
+      "accurate": 0,
+      "inaccurate": 0,
+      "withheld": 24,
+      "gained_vs_shape": 0,
+      "lost_vs_shape": 24,
+      "bad_to_refusal": 0,
+      "node_updates": 111870673
+    }
+  }
+}

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="406" viewBox="0 0 840 406" role="img" aria-labelledby="title desc">
+<title id="title">What changed when the simulation tool checked the grid?</title>
+<desc id="desc">Accuracy, bad returns, refusals and work across 120 synthetic requests. Data are provided in the adjacent table.</desc>
+<rect width="840" height="406" rx="16" fill="#fcfaf5"/>
+<g fill="#172a2b" font-family="system-ui, sans-serif">
+<text x="26" y="43" font-size="26" font-weight="680">A smooth curve can still be wrong</text>
+<text x="26" y="73" font-size="17">120 new inputs · 1% error limit at every time step</text>
+<g font-size="15" fill="#344f4e">
+<text x="26" y="115">Policy</text>
+<text x="184" y="115">Within limit</text>
+<text x="808" y="115" text-anchor="end">Node updates</text>
+</g>
+<text x="26" y="150" font-size="18">Requested</text>
+<text x="242" y="150" text-anchor="end" font-size="20" font-weight="700">62</text>
+<rect x="260.000" y="131" width="204.083" height="24" fill="#12715e"/>
+<rect x="464.083" y="131" width="190.917" height="24" fill="#bd4e27"/>
+<text x="559.542" y="149" text-anchor="middle" font-size="16" fill="#fff">58</text>
+<text x="808" y="150" font-size="18" text-anchor="end">80.8M</text>
+<text x="26" y="198" font-size="18">Shape</text>
+<text x="242" y="198" text-anchor="end" font-size="20" font-weight="700">94</text>
+<rect x="260.000" y="179" width="309.417" height="24" fill="#12715e"/>
+<rect x="569.417" y="179" width="85.583" height="24" fill="#bd4e27"/>
+<text x="612.208" y="197" text-anchor="middle" font-size="16" fill="#fff">26</text>
+<text x="808" y="198" font-size="18" text-anchor="end">121.7M</text>
+<text x="26" y="246" font-size="18">Minimum grid</text>
+<text x="242" y="246" text-anchor="end" font-size="20" font-weight="700">120</text>
+<rect x="260.000" y="227" width="395.000" height="24" fill="#12715e"/>
+<text x="808" y="246" font-size="18" text-anchor="end">127.1M</text>
+<text x="26" y="294" font-size="18">Agreement</text>
+<text x="242" y="294" text-anchor="end" font-size="20" font-weight="700">95</text>
+<rect x="260.000" y="275" width="312.708" height="24" fill="#12715e"/>
+<rect x="572.708" y="275" width="82.292" height="24" fill="#b5b6b1"/>
+<text x="613.854" y="293" text-anchor="middle" font-size="16" fill="#162f30">25</text>
+<text x="808" y="294" font-size="18" text-anchor="end">189.3M</text>
+<rect x="26" y="326" width="18" height="18" rx="3" fill="#12715e"/>
+<text x="53" y="341" font-size="16">Within limit</text>
+<rect x="223" y="326" width="18" height="18" rx="3" fill="#bd4e27"/>
+<text x="250" y="341" font-size="16">Outside limit</text>
+<rect x="472" y="326" width="18" height="18" rx="3" fill="#b5b6b1"/>
+<text x="499" y="341" font-size="16">Withheld</text>
+<text x="26" y="380" font-size="15" fill="#425d59">Insulated slab · Work includes retries · No model was rerun</text>
+</g></svg>

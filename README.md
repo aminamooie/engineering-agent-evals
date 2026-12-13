@@ -11,7 +11,7 @@ one solver step cut the maximum error in that curve from **37.82% to 0.038%** of
 
 Claude Opus 5.5 · Dec 11, 2026 · $17.09 including the pilot · [Study history](#how-it-was-built)
 
-[Run the tool](#quick-start) · [The experiment in plain language](followup/measurement.md) · [Model study](REPORT.md)
+[Run the tool](#quick-start) · [When smooth curves are wrong](followup/resolution.md) · [The physics](followup/measurement.md) · [Model study](REPORT.md)
 
 ![One additional solver step damps an oscillation. The original range surrounds the new rise.](followup/waveform.svg)
 
@@ -44,8 +44,12 @@ cited requests, a refusal, a missed error and a clean result. No installation is
 
 On 129 saved requests, the [new tool](followup/README.md#try-the-agent-tool) brought **104 to 129**
 within 1% of the reference. On 87 new stress cases it brought **44 to 79** within tolerance.
-It withheld two and missed six. These are offline calculations. What a model would do with the
-new evidence remains untested. Run `python -m followup --check` to regenerate the comparisons in memory.
+It withheld two and missed six. Letting the tool increase the grid size [fixed all six](followup/resolution.md).
+The two refusals remained. On 120 further synthetic inputs, **62** calculations met the
+error limit as requested, **94** after checking shape, and **120** with a grid minimum.
+A second-grid agreement test withheld 25. [Inspect the tradeoff](followup/resolution.html)
+from a local clone. These solver tests did not rerun the agent or change its grades.
+Run `python -m followup --check` and `python -m followup.resolution_study --check` locally.
 
 **What counts as recovery?** A lab corrected a thickness from 1.437 to 1.356 mm. The model
 used fit 5 with the new value. Pointing a copy at fit 2 leaves the reported diffusivity

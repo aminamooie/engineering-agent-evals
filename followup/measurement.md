@@ -42,6 +42,9 @@ We then [checked every simulation cited in the 160 reports](reports.md). Three o
 320 curves missed our temperature limit. Two were in this report. The third came
 from a different sample and a different tool setup.
 
+Even a smooth trace can miss the temperature target. A [separate experiment](resolution.md)
+compares four ways to handle a coarse grid and lets you inspect the results one request at a time.
+
 We tried two changes, separately.
 
 - **Change how the simulator advances the clock.** Replace one step after the flash

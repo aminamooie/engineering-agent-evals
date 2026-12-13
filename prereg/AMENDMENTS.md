@@ -963,3 +963,15 @@ between the evidence and recovery checks. The original logs, grades, rules and g
 are unchanged. The readme links to the controls and the archived account of the study.
 The inventory convention from entries 42–44 is unchanged. The follow-up is outside
 the experiment. The original inventory is in [after-main](after-main/).
+
+## 46. 2026-12-13 UTC, offline checks of final reports and spatial resolution
+
+Two development studies use the existing records. [The first](../followup/reports.md)
+follows the paired histories cited in the 160 final reports (plan `da895b2`).
+[The second](../followup/resolution.md) compares four solver policies on 129 saved
+requests, 87 previously studied inputs and 120 new synthetic inputs. Its plan
+(`2f87757`) records the prior knowledge of six misses. No model saw these changes.
+The model study, solver used by the agent, historical logs, scores, grading rules
+and archived [after-main](after-main/) inventory remain unchanged. As in entries
+42–45, the working inventory reflects this note, the README and CI. The extra
+tool and separate studies remain outside the original registration.

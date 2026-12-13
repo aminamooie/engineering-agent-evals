@@ -58,3 +58,4 @@ jobs:
           pyright followup
           python -m pytest followup -q
           python -m followup --check
+          python -m followup.resolution_study --check

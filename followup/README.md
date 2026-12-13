@@ -1,6 +1,6 @@
 # When a plausible time comes from the wrong curve
 
-[What the model recovered](recovery.md) · [All 160 reports](reports.md) · [Offline explorer](explorer.html) · [Agent tool](#try-the-agent-tool) · [First protocol](protocol.md) · [Second protocol](split-plan.md) · [Reproducible rows](#inspect-the-numbers)
+[When a smooth curve is still wrong](resolution.md) · [What the model recovered](recovery.md) · [All 160 reports](reports.md) · [Offline explorer](explorer.html) · [Agent tool](#try-the-agent-tool) · [First protocol](protocol.md) · [Second protocol](split-plan.md) · [Reproducible rows](#inspect-the-numbers)
 
 In a flash experiment a brief pulse heats one side of a slab. The time it takes the far side
 to warm halfway helps estimate thermal diffusivity. A synthetic sample lets us compare the
@@ -138,6 +138,12 @@ on `n12-r0.5-w4` rose without violating the rule, but its maximum error reached 
 Both refusals occurred at 60,000 steps. [See the plan](tool-plan.md) recorded in `baf42db`,
 the [440 rows](tool.csv) and the [counts](tool-results.json). The 87 cases were specified
 after seeing the first three sets. These sets were chosen to test numerical failure modes.
+
+**Could the tool fix the six remaining errors?** [Let it change the grid](resolution.md)
+and all six come within tolerance. The two refusals remain. On 120 new requests
+the original solver yielded 62 accurate results. Checking shape raised that to 94.
+Adding a minimum grid size raised it to 120. Requiring two grids to agree instead
+cut yield to 95. [Inspect each case and the cost of the checks](resolution.html).
 
 Open **`followup/explorer.html`** locally in a browser to step through five examples.
 The chart uses [generated data](exhibits.py), with no downloads or model calls. The
