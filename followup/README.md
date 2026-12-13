@@ -1,6 +1,6 @@
 # When a plausible time comes from the wrong curve
 
-[Quick start](../README.md#quick-start) · [First protocol](protocol.md) · [Second protocol](split-plan.md) · [Reproducible rows](#inspect-the-numbers)
+[Offline explorer](explorer.html) · [Agent tool](#try-the-agent-tool) · [First protocol](protocol.md) · [Second protocol](split-plan.md) · [Reproducible rows](#inspect-the-numbers)
 
 In a flash experiment a brief pulse heats one side of a slab. The time it takes the far side
 to warm halfway helps estimate thermal diffusivity. A synthetic sample lets us compare the
@@ -79,6 +79,65 @@ results, before running it on the [additional seeded inputs](split-plan.md). The
 model underlies both solver and reference. These are tests of numerical methods, with no
 new language model calls, real specimens or change to the registered study.
 
+## Try the agent tool
+
+After installing the project, call the tool directly from the repository root.
+
+```bash
+python -m followup.tool < followup/input.json
+```
+
+Or use the Python interface in your agent adapter.
+
+```python
+from followup.tool import checked_flash, definition
+
+schema = definition()
+reply = checked_flash(dict(alpha_m2_s=4.501e-6, thickness_m=0.0027102, pulse_s=0.000185, n_cells=80, t_end_s=1.5))
+print(reply["status"], reply["total_steps"])  # recovered 35297
+if "result" in reply:
+    print(reply["result"]["t_half_s"])  # 0.22656
+```
+
+This is a separate, opt-in tool. The historical agents never saw it. It checks the entire
+internal rise for the same half-percentage-point violations as the first screen, before
+rounding or sampling. On a violation it tries **one** smaller-step solve. If halving every
+step would exceed the cap, it tries the split instead. It inspects the replacement too.
+Each solve can take at most 60,000 steps. The original and retry both count as work.
+
+The JSON reply contains a `result` only for `unchanged` or `recovered` (exit 0). A refused
+replacement (`withheld`, exit 3) or invalid request (`invalid`, exit 2) has a reason and no
+curve. A reported time is relative to half the peak **in that window**. Choosing a short
+window can distort it. The physical model assumes an insulated slab. Shape alone cannot
+establish adequate temporal or spatial resolution.
+
+| Requests | Within 1% before | Within 1% after | Good results retried | Withheld | Bad results returned |
+|---|---:|---:|---:|---:|---:|
+| 129 recorded | 104 | 129 | 7 | 0 | 0 |
+| ↳ 74 cited, included above | 71 | 74 | 6 | 0 | 0 |
+| 128 stress | 94 | 124 | 3 | 0 | 4 |
+| 96 additional | 64 | 94 | 1 | 0 | 2 |
+| 87 new grid | 44 | 79 | 1 | 2 | 6 |
+
+**The cost of reacting.** The tool took 1,740,334 updates on the saved requests, up from
+1,420,728. Call 10 used a uniform retry and reached 0.0137% error after 35,297 total updates.
+The preventive split in the figure took 11,767 updates and reached 0.0376%. Call 9 needed
+the split because the uniform retry would not fit. None of these results changes the scores
+of the original agent.
+
+**What the check missed.** The 41 samples and peak missed 11 errors on the new grid.
+Using every update cut that to six. All six used 12 cells. For example, the temperature
+on `n12-r0.5-w4` rose without violating the rule, but its maximum error reached 2.48%.
+Both refusals occurred at 60,000 steps. [See the plan](tool-plan.md) recorded in `baf42db`,
+the [440 rows](tool.csv) and the [counts](tool-results.json). The 87 cases were specified
+after seeing the first three sets. These sets were chosen to test numerical failure modes.
+
+Open **`followup/explorer.html`** locally in a browser to step through five examples.
+The chart uses [generated data](exhibits.py), with no downloads or model calls. The
+full view uses extrema for the original and midranges for the retry. Zoom shows individual
+updates at common physical times. Comparison against the series happens after the tool
+decides what to return.
+
 ## Use the solver
 
 Run from the repository root after [installation](../README.md#quick-start).
@@ -105,7 +164,7 @@ returns the entire history. These modules run from the source checkout.
 * In the CSVs, `seq` is a tool call within a saved run. Synthetic cases have one request each.
   Error columns use a fraction of the plateau. A blank error indicates no answer.
   Decisions use unrounded errors. Counts include retries and exclude preflight refusals.
-* `--check` regenerates all eight files in memory and compares their bytes. `--write` is
+* `--check` regenerates all eleven files in memory and compares their bytes. `--write` is
   an explicit maintenance command that changes only those follow-up outputs. To test with
   developer dependencies installed, run `python -m pytest followup`. The tests check an
   independent grid update, energy conservation, limits, refusal paths and the historical snapshot.

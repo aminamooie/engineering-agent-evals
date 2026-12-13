@@ -1,0 +1,95 @@
+{
+  "additional": {
+    "flagged_good": 1,
+    "improved": 30,
+    "inputs": 96,
+    "lost": 0,
+    "methods": {
+      "half": 31,
+      "original": 65
+    },
+    "missed": 2,
+    "missed_by_41_and_peak": 2,
+    "original_steps": 423038,
+    "original_usable": 64,
+    "out_of_tolerance_returned": 2,
+    "tool_steps": 604297,
+    "tool_usable": 94,
+    "withheld": 0
+  },
+  "cited": {
+    "flagged_good": 6,
+    "improved": 3,
+    "inputs": 74,
+    "lost": 0,
+    "methods": {
+      "half": 8,
+      "original": 65,
+      "split": 1
+    },
+    "missed": 0,
+    "missed_by_41_and_peak": 0,
+    "original_steps": 1061688,
+    "original_usable": 71,
+    "out_of_tolerance_returned": 0,
+    "tool_steps": 1162152,
+    "tool_usable": 74,
+    "withheld": 0
+  },
+  "new_grid": {
+    "flagged_good": 1,
+    "improved": 35,
+    "inputs": 87,
+    "lost": 0,
+    "methods": {
+      "half": 32,
+      "original": 49,
+      "split": 6
+    },
+    "missed": 6,
+    "missed_by_41_and_peak": 11,
+    "original_steps": 1042777,
+    "original_usable": 44,
+    "out_of_tolerance_returned": 6,
+    "tool_steps": 1602839,
+    "tool_usable": 79,
+    "withheld": 2
+  },
+  "saved": {
+    "flagged_good": 7,
+    "improved": 25,
+    "inputs": 129,
+    "lost": 0,
+    "methods": {
+      "half": 31,
+      "original": 97,
+      "split": 1
+    },
+    "missed": 0,
+    "missed_by_41_and_peak": 0,
+    "original_steps": 1420728,
+    "original_usable": 104,
+    "out_of_tolerance_returned": 0,
+    "tool_steps": 1740334,
+    "tool_usable": 129,
+    "withheld": 0
+  },
+  "sweep": {
+    "flagged_good": 3,
+    "improved": 30,
+    "inputs": 128,
+    "lost": 0,
+    "methods": {
+      "half": 33,
+      "original": 95
+    },
+    "missed": 4,
+    "missed_by_41_and_peak": 7,
+    "original_steps": 717464,
+    "original_usable": 94,
+    "out_of_tolerance_returned": 4,
+    "tool_steps": 938777,
+    "tool_usable": 124,
+    "withheld": 0
+  }
+}

@@ -934,3 +934,12 @@ the figures and passes. `python scripts/report.py` wrote the report's figures an
   The three explanatory files use the extra extension `.txt` so the old links are treated as historical text.
 - The original `freeze` command retains the protocol date. This log dates this later refresh of its file
   inventory. No later activity is evidence of registration before the original data.
+
+## 43. 2026-12-13 UTC, after the solver comparisons
+
+- An opt-in agent tool now screens each internal step. It uses one budget-aware retry
+  and withholds a failed replacement. A separate grid and five interactive examples
+  accompany the new tool. Its protocol is recorded in `baf42db`.
+- The root README and this inventory note were refreshed after the study. The original
+  graded trials, agent behavior, source tools and the two previous solver comparisons
+  are unchanged. The inventory is regenerated using the same convention as entry 42.

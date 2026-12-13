@@ -8,7 +8,7 @@ work. All 20 after a simulated outage cited a later successful call to the faile
 oscillated. In a separate offline experiment, splitting one solver step cut the maximum error in this
 curve from **37.82% to 0.038%** of the final rise.
 
-[Run the example](#quick-start) · [Compare four solver policies](followup/README.md) · [Inspect the agent study](REPORT.md)
+[Run the tool](#quick-start) · [Explore five examples offline](followup/explorer.html) · [See the model study](REPORT.md)
 
 ![One additional solver step damps an oscillation. The original range surrounds the new rise.](followup/waveform.svg)
 
@@ -25,11 +25,22 @@ python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -e .
 python -m followup
+python -m followup.tool < followup/input.json
 ```
 
 Look for 37.8208% and 0.0376% in call 10. In call 9, halving every step would exceed the step budget.
-The split fits. [Try your own slab](followup/README.md#use-the-solver) or run `python -m followup --check`
-to reproduce both numerical comparisons, including their failures.
+The split fits.
+
+**What would a tool now send the agent?** The second command catches the oscillation, retries
+and returns only the checked curve. Its JSON starts with `"status": "recovered"`. This reactive
+tool pays for a second solve. The one-split solver above prevents that particular oscillation
+on the first solve. Open `followup/explorer.html` from the clone to inspect real steps in both
+cited requests, a refusal, a missed error and a clean result. No installation is needed to view it.
+
+On 129 saved requests, the [new tool](followup/README.md#try-the-agent-tool) brought **104 to 129**
+within 1% of the reference. On 87 new stress cases it brought **44 to 79** within tolerance.
+It withheld two and missed six. These are offline calculations. What a model would do with the
+new evidence remains untested. Run `python -m followup --check` to regenerate the comparisons in memory.
 
 ## What the evidence supports
 

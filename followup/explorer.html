@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>What the agent sees • Insulated flash experiment</title>
+  <style>
+    :root {
+      font:
+        16px/1.5 system-ui,
+        sans-serif;
+      color-scheme: light dark;
+      --bg: #f6f5f0;
+      --paper: #fff;
+      --ink: #162d36;
+      --muted: #50616b;
+      --line: #d3dbd7;
+      --green: #006858;
+      --orange: #b74922;
+      --tint: #dff2ea;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b171c;
+        --paper: #13252e;
+        --ink: #edf4f4;
+        --muted: #b2c3cb;
+        --line: #354b52;
+        --green: #6ee3c7;
+        --orange: #ff976f;
+        --tint: #123f3d;
+      }
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      max-width: 1120px;
+      margin: auto;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 2.5em 4%;
+    }
+    h1 {
+      font:
+        600 clamp(2.1rem, 5vw, 3.5rem)/1.06 Georgia,
+        serif;
+      letter-spacing: -0.04em;
+      margin: 12px 0;
+    }
+    h2 {
+      font-size: 1.23rem;
+      margin: 0 0 6px;
+    }
+    p {
+      margin: 0 0 0.75em;
+    }
+    header {
+      max-width: 770px;
+    }
+    header p,
+    footer,
+    .small {
+      color: var(--muted);
+    }
+    .k {
+      font: 650 0.75rem/1.35 system-ui;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green);
+    }
+    button {
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 0.6em 0.85em;
+      min-height: 44px;
+      font: inherit;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    button[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+    button:hover {
+      box-shadow: 0 0 0 2px var(--green);
+    }
+    button:focus-visible {
+      outline: 3px solid var(--orange);
+      outline-offset: 3px;
+    }
+    nav,
+    .bar,
+    .options,
+    .key {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    nav {
+      margin: 1.4em 0 1em;
+    }
+    nav button {
+      font-size: 0.93rem;
+      flex: auto;
+      font-weight: 560;
+    }
+    article,
+    aside {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      border-radius: 14px;
+      padding: clamp(12px, 2.5vw, 25px);
+    }
+    .bar {
+      justify-content: space-between;
+    }
+    .options button {
+      font-size: 0.85rem;
+      min-height: 40px;
+    }
+    .key {
+      gap: 1.1em;
+      font-size: 0.88em;
+      color: var(--muted);
+    }
+    .key b {
+      font-size: 1.35em;
+    }
+    .original {
+      color: var(--orange);
+    }
+    .new {
+      color: var(--green);
+    }
+    svg {
+      display: block;
+      width: 100%;
+    }
+    svg text {
+      fill: var(--muted);
+      font: 13px system-ui;
+      font-variant-numeric: tabular-nums;
+    }
+    aside {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+    }
+    .nums {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 15px;
+    }
+    .nums > div {
+      background: var(--bg);
+      padding: 14px;
+      border-radius: 9px;
+    }
+    .num {
+      display: block;
+      font-size: clamp(1.35rem, 3.4vw, 2.05rem);
+      letter-spacing: -0.04em;
+      font-weight: 620;
+      font-variant-numeric: tabular-nums;
+    }
+    #read {
+      padding: 0.65em 0.85em;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+      background: var(--bg);
+    }
+    input {
+      width: 100%;
+      height: 22px;
+      accent-color: var(--green);
+    }
+    small,
+    .small {
+      font-size: 0.875rem;
+    }
+    #reason {
+      margin: 0.75em 0;
+    }
+    #outcome {
+      display: inline-block;
+      font-weight: 650;
+      background: var(--tint);
+      border-radius: 6px;
+      padding: 4px 10px;
+    }
+    #outcome.alert {
+      color: var(--orange);
+      background: var(--bg);
+    }
+    footer {
+      font-size: 0.88rem;
+      margin: 1.4em 0;
+    }
+    a {
+      color: var(--green);
+      text-underline-offset: 3px;
+    }
+    pre {
+      font-size: 0.85rem;
+      max-width: 100%;
+      overflow: auto;
+    }
+    details,
+    summary {
+      min-width: 0;
+      cursor: pointer;
+    }
+    #source {
+      overflow-wrap: anywhere;
+    }
+    aside > div {
+      min-width: 0;
+    }
+    @media (max-width: 670px) {
+      body {
+        padding: 25px 12px;
+      }
+      aside {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      nav button {
+        padding: 0.52em;
+      }
+      aside > div:last-child {
+        grid-row: 1;
+      }
+      .key {
+        gap: 0.65em;
+        font-size: 0.78rem;
+      }
+      .nums > div {
+        padding: 10px;
+      }
+      .nums {
+        margin-bottom: 10px;
+      }
+    }
+  </style>
+  <header>
+    <div class="k">Thermal diffusivity &nbsp; / &nbsp; Offline tool replay</div>
+    <h1>Which curve reaches the agent?</h1>
+    <p>
+      A short pulse warms the front of an insulated slab. The back should warm
+      steadily. Inspect an actual solver request, the response the new tool
+      would send, and a failure the tool still misses.
+    </p>
+  </header>
+  <noscript
+    >This explorer needs JavaScript. The same evidence is available in tool.csv
+    and README.md alongside this file.</noscript
+  >
+  <nav aria-label="Choose a simulation" id="choices"></nav>
+  <main>
+    <article>
+      <div class="bar">
+        <h2 id="heading"></h2>
+        <div class="options" role="group" aria-label="Time interval">
+          <button id="all">Full rise</button
+          ><button id="zoom">19 actual steps</button>
+        </div>
+      </div>
+      <div class="key">
+        <span><b class="original">━</b> Original</span
+        ><span id="retry"><b class="new">━</b> Retry</span
+        ><span id="ref"><b>┄</b> Series solution</span>
+      </div>
+      <svg
+        id="plot"
+        role="img"
+        aria-label="Temperature rise by elapsed time"
+      ></svg>
+      <label class="small" id="label" for="cursor"
+        >Inspect the calculation</label
+      ><input type="range" id="cursor" min="0" value="0" step="1" />
+      <div id="read"></div>
+    </article>
+    <aside>
+      <div aria-live="polite">
+        <span id="outcome"></span>
+        <p id="reason"></p>
+        <p id="cost" class="small"></p>
+        <details>
+          <summary>Input and decision record</summary>
+          <pre id="record"></pre>
+        </details>
+      </div>
+      <div>
+        <div class="k">Maximum error &nbsp; / &nbsp; 1% tolerance</div>
+        <div class="nums">
+          <div>
+            <small>Original</small
+            ><strong class="num original" id="before"></strong>
+          </div>
+          <div>
+            <small>Returned</small><strong class="num" id="after"></strong>
+          </div>
+        </div>
+        <p class="small" id="half"></p>
+        <p class="small" id="source"></p>
+      </div>
+    </aside>
+  </main>
+  <footer>
+    <p>
+      The chart compares temperature rise as a fraction of the final rise. The
+      full view shows the minimum and maximum in each time bin. Zoom to see 19
+      original samples near the largest error and compare values at the same
+      times. The series scores each calculation on its own complete time grid.
+      The tool checks shape without consulting that reference.
+    </p>
+    <p>
+      Two recorded requests and three synthetic stress cases. No model ran in
+      this replay. The new tool cannot change a historical report.
+      <a href="README.md">Methods</a> ·
+      <a href="tool.csv">All 440 requests</a> ·
+      <a href="tool-results.json">Counts</a>
+    </p>
+  </footer>
+  <script src="exhibits.js"></script>
+  <script src="explorer.js"></script>
+</html>

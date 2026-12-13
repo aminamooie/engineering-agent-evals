@@ -7,7 +7,9 @@ import json
 from pathlib import Path
 
 from .compare import EXAMPLE, HERE, compare, error, records, render
+from .exhibits import exhibits
 from .figure import figure
+from .score_tool import render_tool
 from .split import split_step
 from .trial import render_trials
 
@@ -44,7 +46,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--check", action="store_true", help="compare all regenerated files, without writing")
-    modes.add_argument("--write", action="store_true", help="regenerate only the follow-up CSVs, summaries and diagram")
+    modes.add_argument("--write", action="store_true", help="regenerate only the follow-up CSVs, summaries, explorer data and diagram")
     modes.add_argument("--simulate", type=Path, help="run the split-step tool on a JSON object of explicit solver arguments")
     args = parser.parse_args(argv)
     try:
@@ -69,7 +71,7 @@ def main(argv: list[str] | None = None) -> int:
                 )
             )
         elif args.check or args.write:
-            files = {**render(), **render_trials(), "waveform.svg": diagram()}
+            files = {**render(), **render_trials(), **render_tool(), "waveform.svg": diagram(), "exhibits.js": exhibits()}
             if args.write:
                 for name, text in files.items():
                     (HERE / name).write_text(text, encoding="utf-8")
