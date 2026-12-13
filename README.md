@@ -4,12 +4,11 @@
 lab records, a set of tools and a physics-based grader. All 20 reports after a lab correction cited fresh
 work. All 20 after a simulated outage cited a later successful call to the failed tool.
 
-**Both tool configurations passed 80/80. What did that miss?** One time passed despite
-an oscillating temperature. In a separate offline experiment, splitting one solver step cut the maximum error in this
-curve from **37.82% to 0.038%** of the final rise.
+**Both tool configurations passed 80/80. What did that miss?** The grader accepted a
+heating time even though the temperature oscillated. In an offline follow-up, splitting
+one solver step cut the maximum error in that curve from **37.82% to 0.038%** of the final rise.
 
-I set the checks and directed AI coding agents. [Build history](#how-it-was-built).
-Claude Opus 5.5 · Dec 11, 2026 · $17.09 including the pilot · offline solver follow-up
+Claude Opus 5.5 · Dec 11, 2026 · $17.09 including the pilot · [Study history](#how-it-was-built)
 
 [Run the tool](#quick-start) · [The experiment in plain language](followup/measurement.md) · [Model study](REPORT.md)
 

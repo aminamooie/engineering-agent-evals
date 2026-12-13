@@ -2,7 +2,7 @@
 
 Imagine flashing a lamp at the front of a thin disk and timing how long it takes
 the back to warm up. A material that spreads heat quickly should give a shorter
-time. In one of our simulations, an AI agent reported a time of **0.22655 seconds**.
+time. In a simulated experiment with a synthetic lab record, an AI agent reported a time of **0.22655 seconds**.
 When we corrected the calculation, we got **0.22657 seconds**.
 
 Twenty millionths of a second hardly sounds worth investigating. Look at the
@@ -57,5 +57,3 @@ question we have to measure separately.
 
 [See the exact steps and the six misses](README.md#try-the-agent-tool) ·
 [Run the example](../README.md#quick-start) · [Read the original record](../runs/main/self_reporting/unit_trap-00-r1.jsonl)
-
-*This explanation uses synthetic measurements. Codex assisted with the analysis, code and writing.*
