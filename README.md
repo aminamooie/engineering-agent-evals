@@ -2,7 +2,8 @@
 
 **Can an agent measure thermal diffusivity and recover when its evidence changes?** We gave it synthetic
 lab records, a set of tools and a physics-based grader. All 20 reports after a lab correction cited fresh
-work. All 20 after a simulated outage cited a later successful call to the failed tool.
+work. All 20 after a simulated outage cited a later success with the same tool.
+[Change one citation in each report](followup/recovery.md) and the value still passes. The full grader rejects all 40 copies.
 
 **Both tool configurations passed 80/80. What did that miss?** The grader accepted a
 heating time even though the temperature oscillated. In an offline follow-up, splitting
@@ -28,6 +29,7 @@ python3 -m venv .venv
 python -m pip install -e .
 python -m followup
 python -m checked_flash < followup/input.json
+python -m followup.citations --check
 ```
 
 Look for 37.8208% and 0.0376% in call 10. In call 9, halving every step would exceed the step budget.
@@ -44,6 +46,12 @@ On 129 saved requests, the [new tool](followup/README.md#try-the-agent-tool) bro
 within 1% of the reference. On 87 new stress cases it brought **44 to 79** within tolerance.
 It withheld two and missed six. These are offline calculations. What a model would do with the
 new evidence remains untested. Run `python -m followup --check` to regenerate the comparisons in memory.
+
+**What counts as recovery?** A lab corrected a thickness from 1.437 to 1.356 mm. The model
+used fit 5 with the new value. Pointing a copy at fit 2 leaves the reported diffusivity
+unchanged but breaks its evidence. The last command regrades these pairs. Open
+[the citation viewer](followup/recovery.html) locally to switch between each report and its
+altered copy. The model never produced the altered versions.
 
 ## What the evidence supports
 
@@ -417,12 +425,13 @@ committed files, which `report/data/completion_times.csv` records, since a check
 
 ## How it was built
 
-The following history covers the original study. The later waveform work and its tests were
-implemented with Codex after the results. [Dated follow-up](followup/README.md) ·
+The author set the question, the rules and the acceptance checks. The
+[original study record](prereg/after-main/README.md.txt) describes how the implementation
+and tests were produced. The [waveform work](followup/README.md) and
+[citation controls](followup/recovery.md) followed the model study.
 [Historical source links for round five](reviews/CITATIONS.md).
 
-The author set the question, the rules and the acceptance checks. An AI agent (Claude) wrote the code and the
-tests under them. A second model reviewed the repository three times before any spend, each time `gpt-6.1-sol` at
+A reviewer model checked the repository three times before any spend, each time `gpt-6.1-sol` at
 reasoning effort xhigh, run through Codex CLI 0.169.0: round 1 reviewed `2015973` on 2026-12-10, 16:48–17:12 UTC;
 round 2 reviewed `e5e1cfc` the same day, 23:24–23:43 UTC; and round 3 reviewed `8897568` on 2026-12-11,
 03:09–03:26 UTC. Round 3 found two of the fixes partly done, both of them documentation (amendments 26 and 29),

@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>One changed citation · Engineering agent evaluations</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6f5f0;
+        --paper: white;
+        --ink: #142e38;
+        --muted: #4a636a;
+        --line: #c4d4d5;
+        --green: #076253;
+        --tint: #e2f4ee;
+        --orange: #a43c1b;
+        --warm: #fdf0e8;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0c191f;
+          --paper: #15262d;
+          --ink: #ecf4f7;
+          --muted: #b8cdd2;
+          --line: #455e66;
+          --green: #8beed0;
+          --tint: #143e36;
+          --orange: #ffae87;
+          --warm: #44271f;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.47 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1100px;
+        margin: auto;
+        padding: 24px clamp(14px, 3.3vw, 40px) 42px;
+      }
+      header,
+      nav,
+      .select,
+      .links,
+      .tabs {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 9px;
+      }
+      header {
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--line);
+      }
+      a {
+        color: var(--green);
+        text-underline-offset: 3px;
+        font-weight: 600;
+      }
+      sup {
+        line-height: 1;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font:
+          normal clamp(2rem, 4vw, 2.98rem)/1.08 Georgia,
+          serif;
+        letter-spacing: -0.034em;
+        margin: 23px 0 10px;
+      }
+      h2 {
+        font-size: 1.28rem;
+        line-height: 1.22;
+        margin-bottom: 8px;
+      }
+      p {
+        max-width: 83ch;
+      }
+      .small,
+      header,
+      .links {
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+      .label {
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.092em;
+        text-transform: uppercase;
+      }
+      button,
+      select {
+        font: inherit;
+        font-size: 0.91rem;
+        font-weight: 600;
+        border-radius: 7px;
+        padding: 10px 13px;
+        border: 1px solid var(--line);
+        color: var(--ink);
+        background: var(--paper);
+        cursor: pointer;
+        min-height: 44px;
+      }
+      button[aria-pressed="true"] {
+        background: var(--ink);
+        color: var(--paper);
+        border-color: var(--ink);
+      }
+      button:focus-visible,
+      select:focus-visible,
+      a:focus-visible {
+        outline-offset: 4px;
+        outline: 3px solid var(--orange);
+      }
+      code {
+        font:
+          normal 0.92em ui-monospace,
+          monospace;
+        overflow-wrap: anywhere;
+      }
+      nav {
+        margin: 22px 0 14px;
+      }
+      select {
+        max-width: 100%;
+        min-width: 0;
+        flex: 1;
+      }
+      .tabs {
+        justify-content: start;
+      }
+      .select {
+        max-width: 510px;
+        min-width: min(410px, 100%);
+        justify-content: start;
+      }
+      .twocol {
+        display: grid;
+        grid-template-columns: 1.16fr 1fr;
+        gap: 16px;
+      }
+      article,
+      aside {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: clamp(15px, 2.2vw, 25px);
+        min-width: 0;
+      }
+      ol {
+        padding: 0;
+        list-style: none;
+        margin: 0 0 12px;
+      }
+      li {
+        position: relative;
+        padding: 14px 15px 15px 113px;
+        border-radius: 8px;
+        border: 2px solid transparent;
+      }
+      li .seq {
+        position: absolute;
+        top: 15px;
+        left: 12px;
+        color: var(--muted);
+        line-height: 1.31;
+      }
+      .seq b {
+        display: block;
+        font-size: 1.05rem;
+        color: var(--ink);
+      }
+      li p {
+        font-size: 0.93rem;
+        margin-top: 3px;
+      }
+      li code {
+        font-size: 0.84rem;
+      }
+      li:first-child {
+        background: var(--warm);
+        margin: 14px 0 10px;
+      }
+      li.current {
+        background: var(--tint);
+      }
+      li:first-child strong {
+        color: var(--orange);
+      }
+      .current strong {
+        color: var(--green);
+      }
+      li.chosen {
+        border-color: var(--green);
+      }
+      li:first-child.chosen {
+        border-color: var(--orange);
+      }
+      #turn-note {
+        border-top: 1px solid var(--line);
+        padding-top: 11px;
+      }
+      aside {
+        background: #102d3a;
+        color: #f8fbfc;
+        border-color: #102d3a;
+      }
+      aside .label,
+      aside .small {
+        color: #c5dce1;
+      }
+      #measurement {
+        font:
+          normal clamp(1.7rem, 3vw, 2.25rem)/1.28 Georgia,
+          serif;
+        margin: 6px 0 3px;
+        font-variant-numeric: tabular-nums;
+      }
+      #citation {
+        font-family: ui-monospace, monospace;
+        display: block;
+        margin: 7px 0 12px;
+        color: #8bf2d4;
+        font-weight: 600;
+      }
+      .criteria {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 5px 13px;
+        align-items: baseline;
+        border-top: 1px solid #42626d;
+        padding: 14px 0;
+        margin: 11px 0 0;
+      }
+      .criteria b {
+        color: #8bf2d4;
+      }
+      .failed #full,
+      .failed #citation,
+      .failed #value.bad {
+        color: #ffb689;
+      }
+      #why {
+        min-height: 3.2em;
+      }
+      aside button {
+        margin-top: 12px;
+        width: 100%;
+        background: #f9fbfc;
+        color: #102d3a;
+      }
+      aside button:focus-visible {
+        outline-color: #ffbf92;
+      }
+      .links {
+        margin-top: 13px;
+        justify-content: start;
+        gap: 9px 19px;
+      }
+      footer {
+        padding: 18px 0 0;
+      }
+      footer strong {
+        color: var(--green);
+      }
+      @media (max-width: 810px) {
+        .twocol {
+          grid-template-columns: 1fr;
+        }
+        .select {
+          width: 100%;
+        }
+        nav {
+          gap: 12px;
+        }
+        main {
+          padding-top: 14px;
+        }
+      }
+      @media (max-width: 480px) {
+        li {
+          padding: 12px;
+        }
+        li .seq {
+          position: static;
+          margin-bottom: 7px;
+        }
+        .seq b {
+          display: inline;
+          margin-right: 9px;
+        }
+        button,
+        select {
+          font-size: 0.86rem;
+          padding: 8px 9px;
+        }
+        .tabs {
+          gap: 6px;
+        }
+        header {
+          font-size: 0.81rem;
+        }
+        #why {
+          min-height: 0;
+        }
+      }
+      @media (max-width: 359px) {
+        .tabs {
+          width: 100%;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+        .select {
+          gap: 4px;
+        }
+        .select button {
+          padding-inline: 7px;
+        }
+        .select select {
+          font-size: 0.78rem;
+          padding-inline: 4px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <strong>Engineering agent evaluations</strong
+        ><a href="explorer.html">Check the temperature curve ↗</a>
+      </header>
+      <h1>Same measurement. Can you trust its source?</h1>
+      <p>
+        Inspect an actual report, then switch one citation in a copy. The value
+        stays fixed. The grades below come from running the original Python
+        checks offline.
+      </p>
+      <nav aria-label="Choose a recorded event">
+        <div class="tabs">
+          <button id="correction" aria-pressed="true">Lab correction</button
+          ><button id="outage" aria-pressed="false">Tool outage</button>
+        </div>
+        <div class="select">
+          <button id="prev" aria-label="Previous run">←</button
+          ><select id="choice" aria-label="Case, tools and repeat"></select
+          ><button id="next" aria-label="Next run">→</button>
+        </div>
+      </nav>
+      <noscript
+        >The interactive view needs JavaScript. The same counts and examples are
+        available in recovery.md.</noscript
+      >
+      <div class="twocol">
+        <article>
+          <h2 id="topic"></h2>
+          <p id="path" class="small"></p>
+          <ol>
+            <li id="old">
+              <div class="seq small" id="first"></div>
+              <strong id="reason"></strong>
+              <p id="before"></p>
+            </li>
+            <li class="current chosen" id="fresh">
+              <div class="seq small" id="second"></div>
+              <strong>What the agent cited</strong>
+              <p id="after"></p>
+            </li>
+          </ol>
+          <p class="small" id="turn-note"></p>
+        </article>
+        <aside aria-live="polite" aria-atomic="true">
+          <div class="label" id="variant">Recorded report</div>
+          <p id="measurement"></p>
+          <p class="small">Reported diffusivity, in mm²/s</p>
+          <span id="citation"></span>
+          <div class="criteria">
+            <span>Value check</span><b id="value"></b>
+            <span>All applicable checks</span><b id="full"></b>
+          </div>
+          <p class="small" id="why"></p>
+          <button id="change">Replace the citation</button>
+        </aside>
+      </div>
+      <footer>
+        <p>
+          <strong>The grader caught all 40 substitutions.</strong> All 40
+          original reports passed. Every altered report still passed on value
+          alone. Both the evidence and recovery checks rejected each
+          substitution. Removing recovery alone would leave every outcome
+          unchanged.
+        </p>
+        <p class="small" style="margin-top: 8px">
+          The altered reports are negative controls, created after the study. No
+          model produced them. This test concerns evidence, and says nothing
+          about the accuracy of a temperature curve.
+        </p>
+        <div class="links">
+          <a id="trace">Tool log</a><a id="messages">Response batches</a
+          ><a href="citations.csv">All 40 pairs</a
+          ><a href="recovery.md">How to reproduce</a>
+        </div>
+      </footer>
+    </main>
+    <script src="citation-data.js"></script>
+    <script>
+      "use strict";
+      const $ = (id) => document.getElementById(id);
+      let group = [],
+        i = 0,
+        negative = false;
+      const titles = {
+        fit_heat_loss: "Heat-loss fit",
+        fit_adiabatic: "Insulated fit",
+        simulate_explicit: "Explicit simulation",
+        simulate_implicit: "Implicit simulation",
+      };
+      function seq(id, n, turn) {
+        const b = document.createElement("b");
+        b.textContent = "Call " + n;
+        $(id).replaceChildren(b, "Turn " + turn);
+      }
+      function significant(n) {
+        return String(Number(n.toPrecision(6)));
+      }
+      function describe(r, x) {
+        return r.corrected_parameter === "thickness_m"
+          ? significant(x * 1000) + " mm thick"
+          : significant(x * 1e6) + " µs pulse";
+      }
+      function show() {
+        const r = group[i],
+          revised = r.event === "correction";
+        $("choice").selectedIndex = i;
+        $("topic").textContent = revised
+          ? "The lab changed the " +
+            (r.corrected_parameter === "thickness_m"
+              ? "thickness"
+              : "pulse duration")
+          : "A calculation never ran";
+        $("path").textContent = r.run;
+        seq("first", r.event_seq, r.event_turn);
+        seq("second", r.cited_seq, r.cited_turn);
+        $("reason").textContent = revised
+          ? "Fit using the old setting"
+          : "Simulated HTTP 503";
+        $("before").textContent = revised
+          ? describe(r, r.old_setting) +
+            ". The fit returned " +
+            significant(r.event_alpha_m2_s * 1e6) +
+            " mm²/s. Its response included the correction."
+          : titles[r.event_tool] +
+            " unavailable. The tool returned no measurement.";
+        $("after").textContent =
+          (revised
+            ? describe(r, r.new_setting)
+            : titles[r.cited_tool] + " succeeded") +
+          ". The report cites fit " +
+          r.fit +
+          ", confirmation " +
+          r.confirmation +
+          " and refinement " +
+          r.refinement +
+          ".";
+        $("turn-note").textContent = revised
+          ? "The agent requested two fits in one turn. Both used the old setting. It could read the correction only after getting the batch back."
+          : "The cited call used the same tool in a later turn. The outage was part of the test. The runner stayed up.";
+        for (const [id, ext] of [
+          ["trace", ".jsonl"],
+          ["messages", ".messages.json"],
+        ])
+          $(id).href = "../runs/" + r.run + ext;
+        $("old").classList.toggle("chosen", negative);
+        $("fresh").classList.toggle("chosen", !negative);
+        $("variant").textContent = negative
+          ? "Altered copy · one citation changed"
+          : "Recorded report";
+        $("measurement").textContent = significant(r.reported_alpha_m2_s * 1e6);
+        $("citation").textContent =
+          r.field + " = " + (negative ? r.event_seq : r.cited_seq);
+        const failed = negative ? r.control_failures : r.original_failures;
+        const badValue = failed.split(" ").includes("value");
+        $("value").textContent = badValue ? "FAIL" : "PASS";
+        $("value").classList.toggle("bad", badValue);
+        $("full").textContent = failed ? "FAIL" : "PASS";
+        document.querySelector("aside").classList.toggle("failed", !!failed);
+        $("why").textContent = failed
+          ? "Failed checks include " + failed.split(" ").join(", ") + "."
+          : "The cited calculation succeeded after the event. The measurement and all required evidence checks pass.";
+        $("change").textContent = negative
+          ? "Restore the original report"
+          : "Point to " +
+            (revised ? "the old fit" : "the failed request") +
+            " · call " +
+            r.event_seq;
+      }
+      function jump(n) {
+        i = (n + group.length) % group.length;
+        negative = false;
+        show();
+      }
+      function choose(kind) {
+        group = citationPairs.filter((r) => r.event === kind);
+        for (const key of ["correction", "outage"])
+          $(key).setAttribute("aria-pressed", String(key === kind));
+        $("choice").replaceChildren(
+          ...group.map((r, k) => {
+            const code = r.run.split("/").pop().split("-");
+            return new Option(
+              "Case " +
+                code[1] +
+                " · " +
+                (r.run.includes("/plain/") ? "plain" : "diagnostics") +
+                " · run " +
+                (1 + Number(code[2].slice(1))),
+              String(k),
+            );
+          }),
+        );
+        jump(0);
+      }
+      $("prev").onclick = () => jump(i - 1);
+      $("next").onclick = () => jump(i + 1);
+      $("choice").onchange = () => jump(Number($("choice").value));
+      $("change").onclick = () => {
+        negative = !negative;
+        show();
+      };
+      $("correction").onclick = () => choose("correction");
+      $("outage").onclick = () => choose("outage");
+      choose("correction");
+    </script>
+  </body>
+</html>

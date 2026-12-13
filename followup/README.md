@@ -1,6 +1,6 @@
 # When a plausible time comes from the wrong curve
 
-[Offline explorer](explorer.html) · [Agent tool](#try-the-agent-tool) · [First protocol](protocol.md) · [Second protocol](split-plan.md) · [Reproducible rows](#inspect-the-numbers)
+[What the model recovered](recovery.md) · [Offline explorer](explorer.html) · [Agent tool](#try-the-agent-tool) · [First protocol](protocol.md) · [Second protocol](split-plan.md) · [Reproducible rows](#inspect-the-numbers)
 
 In a flash experiment a brief pulse heats one side of a slab. The time it takes the far side
 to warm halfway helps estimate thermal diffusivity. A synthetic sample lets us compare the

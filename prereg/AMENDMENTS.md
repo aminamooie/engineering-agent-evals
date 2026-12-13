@@ -953,3 +953,13 @@ schema's exclusion of `bi`, even when zero. The solver comparisons and their inp
 unchanged. The README, this inventory note and CI reflect the move and a new explanation.
 The registration and file inventory have the same scope as entries 42 and 43. The new
 package, like the separate `followup` directory, is outside the original experiment.
+
+## 45. 2026-12-13 UTC, citation controls on saved reports
+
+A retrospective check uses the original grader on in-memory copies of the 40 main
+reports with a correction or outage. The [plan](../followup/citation-plan.md) preceded
+the substitutions at `feaab29`. [Results](../followup/recovery.md) include the overlap
+between the evidence and recovery checks. The original logs, grades, rules and grader
+are unchanged. The readme links to the controls and the archived account of the study.
+The inventory convention from entries 42–44 is unchanged. The follow-up is outside
+the experiment. The original inventory is in [after-main](after-main/).

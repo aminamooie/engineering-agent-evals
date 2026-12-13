@@ -1,0 +1,5 @@
+event,citation,reports,value_pass,recovery_pass,pass_without_recovery,pass_all,recovery_alone_decisive
+correction,original,20,20,20,20,20,0
+correction,control,20,20,0,0,0,0
+outage,original,20,20,20,20,20,0
+outage,control,20,20,0,0,0,0

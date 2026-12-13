@@ -1,4 +1,4 @@
-"""Run an offline example, your own numerical case, or reproduce the two comparisons."""
+"""Run an offline example, your own numerical case, or reproduce the comparisons."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ from pathlib import Path
 
 from checked_flash.split import split_step
 
+from .citations import render_citations
 from .compare import EXAMPLE, HERE, compare, error, records, render
 from .exhibits import exhibits
 from .figure import figure
@@ -72,7 +73,14 @@ def main(argv: list[str] | None = None) -> int:
                 )
             )
         elif args.check or args.write:
-            files = {**render(), **render_trials(), **render_tool(), "waveform.svg": diagram(), "exhibits.js": exhibits()}
+            files = {
+                **render(),
+                **render_trials(),
+                **render_tool(),
+                **render_citations(),
+                "waveform.svg": diagram(),
+                "exhibits.js": exhibits(),
+            }
             if args.write:
                 for name, text in files.items():
                     (HERE / name).write_text(text, encoding="utf-8")
