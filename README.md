@@ -4,7 +4,7 @@
 lab records, a set of tools and a physics-based grader. All 20 reports after a lab correction cited fresh
 work. All 20 after a simulated outage cited a later successful call to the failed tool.
 
-**What could still go wrong?** A reported heating time passed even though the simulated temperature
+**Both tool configurations passed 80/80. What did that miss?** A reported heating time passed even though the simulated temperature
 oscillated. In a separate offline experiment, splitting one solver step cut the maximum error in this
 curve from **37.82% to 0.038%** of the final rise.
 
@@ -31,7 +31,7 @@ python -m followup.tool < followup/input.json
 Look for 37.8208% and 0.0376% in call 10. In call 9, halving every step would exceed the step budget.
 The split fits.
 
-**What would a tool now send the agent?** The second command catches the oscillation, retries
+**What would a tool now send the agent?** The tool command catches the oscillation, retries
 and returns only the checked curve. Its JSON starts with `"status": "recovered"`. This reactive
 tool pays for a second solve. The one-split solver above prevents that particular oscillation
 on the first solve. Open `followup/explorer.html` from the clone to inspect real steps in both
@@ -60,6 +60,14 @@ oscillations across ten runs. Nine reports avoided citing those curves. The tent
 used its half-rise time. The registered grader tested scalar convergence and scheme stability and left
 the waveform unchecked. The [new comparison](followup/README.md) asks how much a solver intervention
 helps. The historical grades are unchanged. Neither experiment establishes accuracy on physical specimens.
+
+**Can a correct measurement give the wrong material property?** In 140 runs the grader
+tested absolute diffusivity, α. In 20 it tested α/L² because thickness L was missing from
+the record. Eight of those used only a drawing's nominal thickness. All eight recovered
+the ratio within tolerance while their absolute estimates fell outside the reference
+intervals at the true thickness. At the same measured ratio, assuming a thickness 5%
+too large raises the implied diffusivity by 10.25%. The waveform fix cannot recover a
+missing length. [Inspect the eight runs](REPORT.md#insufficient-information).
 
 ## Replay the model's work
 

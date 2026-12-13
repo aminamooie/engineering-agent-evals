@@ -940,6 +940,7 @@ the figures and passes. `python scripts/report.py` wrote the report's figures an
 - An opt-in agent tool now screens each internal step. It uses one budget-aware retry
   and withholds a failed replacement. A separate grid and five interactive examples
   accompany the new tool. Its protocol is recorded in `baf42db`.
-- The root README and this inventory note were refreshed after the study. The original
+- The README now also links to the eight nominal-thickness runs and explains α/L².
+  The root README and this inventory note were refreshed after the study. The original
   graded trials, agent behavior, source tools and the two previous solver comparisons
   are unchanged. The inventory is regenerated using the same convention as entry 42.
