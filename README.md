@@ -4,9 +4,12 @@
 lab records, a set of tools and a physics-based grader. All 20 reports after a lab correction cited fresh
 work. All 20 after a simulated outage cited a later successful call to the failed tool.
 
-**Both tool configurations passed 80/80. What did that miss?** A reported heating time passed even though the simulated temperature
-oscillated. In a separate offline experiment, splitting one solver step cut the maximum error in this
+**Both tool configurations passed 80/80. What did that miss?** One time passed despite
+an oscillating temperature. In a separate offline experiment, splitting one solver step cut the maximum error in this
 curve from **37.82% to 0.038%** of the final rise.
+
+I set the checks and directed AI coding agents. [Build history](#how-it-was-built).
+Claude Opus 5.5 · Dec 11, 2026 · $17.09 including the pilot · offline solver follow-up
 
 [Run the tool](#quick-start) · [The experiment in plain language](followup/measurement.md) · [Model study](REPORT.md)
 
@@ -52,9 +55,8 @@ new evidence remains untested. Run `python -m followup --check` to regenerate th
 | Did a general agent or a different model do better? | Neither comparison was run. Both arms used the same model and task tools. |
 | Did a solver change improve waveform accuracy? | In a later replay, 104 of 129 eligible calls met a 1% tolerance before the split and 129 after. On 96 additional inputs the split passed 94. Uniformly halving the step passed all 96 at about twice the step count. |
 
-The **agent study** used Claude Opus 5.5 at medium effort on December 11, 2026. Each of 40 synthetic
-samples ran twice per configuration. Recorded cost at the study's rates was $17.09 including the pilot.
-I set the question and acceptance checks and directed AI coding agents. [Build and review history](#how-it-was-built).
+The **agent study** ran each of 40 synthetic samples twice per configuration at medium effort.
+The [cost breakdown](REPORT.md) uses the study’s recorded rates.
 
 The **solver follow-up** used no model calls. The original [report](REPORT.md) documented 20 large
 oscillations across ten runs. Nine reports avoided citing those curves. The tenth warned about one but
