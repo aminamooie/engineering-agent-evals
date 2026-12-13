@@ -1,0 +1,50 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install into .venv, where pyproject.toml points pyright
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install -e ".[dev,paid]"
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Types
+        run: pyright
+      - name: Tests (no test may reach the network)
+        run: pytest
+      - name: Regrade every committed transcript offline
+        run: python -m engevals.harness regrade
+      - name: Replay every logged tool call
+        run: python -m engevals.harness replay
+      - name: The pre-registration is unchanged since its freeze
+        run: python -m engevals.prereg check
+      - name: The findings reproduce from the committed runs
+        run: |
+          python -m engevals.prereg findings
+          git diff --exit-code FINDINGS.md
+      - name: VALIDATION.md reproduces
+        run: python scripts/validate.py --check
+      - name: The report's tables reproduce
+        run: python scripts/report.py --check
+      - name: The paid runner reproduces the scripted arms at no cost
+        run: python -m engevals.runner replay

@@ -32,9 +32,9 @@ jobs:
         run: pyright
       - name: Tests (no test may reach the network)
         run: pytest
-      - name: Regrade every committed transcript offline
+      - name: Regrade both scripted arms offline
         run: python -m engevals.harness regrade
-      - name: Replay every logged tool call
+      - name: Replay the scripted arms (the paid transcript replay is platform dependent)
         run: python -m engevals.harness replay
       - name: The pre-registration is unchanged since its freeze
         run: python -m engevals.prereg check
@@ -48,3 +48,9 @@ jobs:
         run: python scripts/report.py --check
       - name: The paid runner reproduces the scripted arms at no cost
         run: python -m engevals.runner replay
+      - name: Verify the separate solver comparisons
+        if: matrix.python-version == '3.12'
+        run: |
+          pyright followup
+          python -m pytest followup -q
+          python -m followup --check

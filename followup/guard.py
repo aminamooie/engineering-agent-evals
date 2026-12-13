@@ -67,8 +67,8 @@ def screen(peak: float, samples: Sequence[float]) -> tuple[str, ...]:
     return tuple(flags)
 
 
-def solve(args: Args) -> Reading:
-    """Run the frozen FTCS solver and retain its internal grid for *later* scoring."""
+def settings(args: Args) -> tuple[Args, float, float, float, float]:
+    """Validate the physical domain before running either explicit solver."""
     tools.validate("simulate_explicit", args)
     if args.get("bi", 0.0) != 0:
         raise ValueError("this check requires an insulated slab (Bi = 0)")
@@ -85,7 +85,18 @@ def solve(args: Args) -> Reading:
     except ArithmeticError as e:
         raise ValueError("unrepresentable time or length scale") from e
 
+    return s, scale, end, step, pulse
+
+
+def solve(args: Args) -> Reading:
+    """Run the frozen FTCS solver and retain its internal grid for later scoring."""
+    s, scale, end, step, pulse = settings(args)
     run = numerics.run(s["n"], step, end, 0.0, pulse, numerics.EXPLICIT)
+    return observation(s, scale, pulse, run)
+
+
+def observation(s: Args, scale: float, pulse: float, run: numerics.Run) -> Reading:
+    """Expose the same rounded measurements for both solvers."""
     half, peak = run.half_rise()
     times = np.linspace(0.0, s["t_end"], tools.CURVE_POINTS)
     output = tools.bound(

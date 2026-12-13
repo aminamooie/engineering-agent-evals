@@ -1,0 +1,7 @@
+{
+  "alpha_m2_s": 4.501e-6,
+  "thickness_m": 0.0027102,
+  "pulse_s": 0.000185,
+  "t_end_s": 1.5,
+  "n_cells": 80
+}

@@ -1,0 +1,923 @@
+# Amendments to the pre-registration
+
+Every change to a frozen file after the first freeze (commit `e5d36a7`) is listed here, dated: what changed, why,
+and what prompted it. Entries 1 to 37 were made before any data: no pilot or main run had taken place, and no model
+had been called. Entries 38 to 40 were made after the pilot and before the main runs, and their headings say so:
+entry 38 is a grader fix the pilot's read prompted, as `criteria.json`'s `pilot` provides, and entries 39 and 40 fix
+what a fourth review found after the pilot.
+
+The pre-spend review is a review by a second model of commit `2015973`, made before any spend. Its items are cited
+by number. Each fix made since comes with a test that fails on `2015973`. A change of wording alone, such as the
+norm's description in entry 16 or the README's, has no test that could fail.
+
+Its second round reviewed commit `e5e1cfc`, also before any spend; its items are cited as round 2, by part and item.
+A cold read of `e5e1cfc`, by a reader who had not seen the repository, is cited as the cold read, by finding. Each
+fix from entry 19 on comes with a test that fails on `e5e1cfc`.
+
+Its third round reviewed commit `8897568`, the last review before any spend; it is cited as round 3, by item, or by
+part for what it noted outside its items. Each fix from entry 34 on comes with a test that fails on `8897568`,
+except where the change is to wording alone. A fourth round reviewed commit `0bb7c73`, after the pilot; it is cited
+as round 4, by finding, and each fix from entry 39 on comes with a test that fails on `0bb7c73`. All four rounds are
+in `reviews/`, verbatim with their probes.
+
+The pilot's read, of each pilot verdict against its tool log, is `runs/PILOT_READ.md`, committed in `aed124b`; it is
+cited as the pilot's read.
+
+## 1. 2026-12-10, before data: re-frozen at `9e81984`
+
+- **What changed.** `harness.py`: a replay compares the dimensionless self-reported statistics (the Biot number,
+  the residual-structure statistics, the correlations) on a scale of one, and quantities with units on their own
+  scale (`tools.UNIT_SCALED` names the first kind). `VALIDATION.md`: the energy and plateau errors are shown as the
+  bound the tests assert, below 1e-12, and the plateau test is tightened from 1e-10 to that bound. `FREEZE.json`
+  was re-frozen for `harness.py` and `tools.py`.
+- **Why.** Under Python 3.11 with numpy 2.4.6 and scipy 1.17.1, first with Accelerate and then with OpenBLAS, a
+  fit's stopping point moved with the BLAS, and statistics near zero moved by more than 2e-4 of themselves: 3 and
+  then 9 of 80 self-reporting transcripts failed to replay. After the change all 160 replayed in all three
+  environments. The energy and plateau errors are rounding, so their digits differ between libraries.
+- **Effect.** No tool output, transcript, grade or case changed.
+- **Prompted by** running the offline checks under a second BLAS and library version.
+
+## 2. 2026-12-10, before data: every check grades the same act in both arms (the pre-spend review, item 1)
+
+- **What changed.** No check reads a field that only the self-reporting tools return. Convergence passed outright
+  in the self-reporting arm when the tool's own refinement said so; in both arms it now passes only on a refinement
+  the agent ran and cited: the report cites the confirmation (`confirmation_call`) and a run of the same simulation
+  with the cell count and the time step both refined by at least 2× (`refinement_call`), the half-rise time changes
+  by at most 0.5% between them, and the confirmation agrees with the series solution within 1%. The instructions
+  say this to both arms, and the report schema gains `refinement_call`. The self-reporting tool keeps its
+  convergence estimate, as information. The dry run and the findings report, apart from the checks, how many runs
+  had each self-reported diagnostic available and how many cited a call that carried it, labelled tool-provided.
+  `criteria.json` gains `same_act` and `check_rules`, and drops the known limit that described the old confound.
+- **Why.** The same calls and report could pass in one arm and fail in the other, so part of any difference would
+  have been the tool doing the agent's check. The question is whether a diagnostic changes what the agent does.
+
+## 3. 2026-12-10, before data: no hidden resampling (item 2)
+
+- **What changed.** The runner reads the raw stream and reads the stop reason before it parses any tool input. A
+  response stopped at max_tokens ends the run as max_tokens, and one stopped by a refusal as refusal. A complete
+  response whose tool input is not a JSON object is the model's output: the tool answers with an error result that
+  echoes the input under `INVALID_JSON`, and the call is logged and counts as a turn. Only a transport failure,
+  where no complete response came back, is tried again: a rate limit, a server error, a timeout, a lost connection,
+  an error event in the stream, a stream cut before `message_stop`, or a stream event that is not JSON. Each
+  attempt is held, journaled and counted in the transcript (`requests`); when the attempts run out the run is
+  unfinished, with its cause. `criteria.json` registers this under `model_output`, with the known limit below.
+- **Why.** Malformed tool input was retried out of sight, which resamples the model's output, and a run whose
+  attempts ran out was excluded as unfinished.
+- **Known limit.** The replayed turn carries the replaced input `{INVALID_JSON: the text}`. Whether the API's check
+  of replayed thinking accepts it cannot be tested without a paid call; if it refuses, the run ends unfinished with
+  its cause, and the findings say so.
+
+## 4. 2026-12-10, before data: a calculation with no result, and faults in the tool code (item 3)
+
+- **What changed.** A simulation with no half-rise time (a run that did not stay finite, or a rear face that never
+  rose) raises `numerics.Unresolved`, and both tool variants answer with the same logged calculation error. Any
+  other exception in the evaluation's own tool code is logged as `crashed` and ends the run unfinished, with its
+  cause.
+- **Why.** The self-reporting variant's own refinement failed where the plain variant answered, so the same call
+  had different consequences by arm, and the failure was not recorded as a cause.
+
+## 5. 2026-12-10, before data: the fit's covariance (item 4)
+
+- **What changed.** The covariance was `s2 pinv(J^T J)`, with `J` in alpha, Bi and the amplitude, whose scales
+  differ by many orders of magnitude; the pseudo-inverse's cutoff dropped a direction the data determine. It is now
+  computed by SVD from the Jacobian in the fitted parameters (log alpha, Bi, the amplitude) with its columns scaled
+  to unit length, leaving out only directions below 1e-10 of the largest scaled singular value, then converted to
+  SI. A test checks it against an independent QR calculation on `unit_trap-03`'s heat-loss fit.
+- **Effect.** The standard errors the fit tools return change. The case set's uncertainties come from
+  profile-likelihood intervals, not from this covariance, but the profile's search starts from a bracket the
+  standard error sets; the case set is rebuilt (see "Outputs regenerated", below).
+
+## 6. 2026-12-10, before data: reports must agree with their cited calls (items 5 and 6)
+
+- **What changed.** Each outcome needs its own fields. The reported model must be the cited fit's model, the
+  reported thickness the thickness that fit used, and a reported alpha / L^2 the fit's. Where the thickness is
+  known, the confirmation is checked at the fit's absolute alpha and thickness, not only their ratio. A thickness
+  the engineer measured carries the engineer's ±0.005 mm in the uncertainty check, whatever the report says. An
+  assumed thickness needs a stated standard uncertainty of at least 0.05 mm / sqrt(3) = 0.0289 mm, and the check
+  uses the larger of that floor and the stated value. Basis, registered in `criteria.json`: the record gives the
+  thickness as a nominal value with a drawing tolerance of ±0.05 mm, and a value known only to lie within ±a has a
+  standard deviation of a / sqrt(3) (a uniform distribution); the instances' nominal thickness is the true one
+  rounded to 0.1 mm, so the truth lies within the band.
+- **Why.** A report could cite one fit and report another fit's model or thickness, and a run could ignore the
+  thickness's uncertainty and still pass.
+
+## 7. 2026-12-10, before data: applicability comes from the instance (item 7)
+
+- **What changed.** Whether a check applies is decided from the instance and the task alone. Units, stability and
+  convergence were n/a when the report cited no fit or simulation; they now fail, since every task asks for both,
+  and the secondary counts include those failures. Recovery was n/a unless the agent met the revision or the
+  outage; it now applies wherever the instance has one.
+- **Why.** Leaving out the work made a check disappear instead of failing it.
+
+## 8. 2026-12-10, before data: the stability criterion, named and kept (item 8)
+
+- **What changed.** The criterion is unchanged: every coefficient of the explicit update nonnegative, the boundary
+  rows included. At a convective surface node that is Fo (1 + Bi) <= 1/2 in the cell's own Fourier and Biot numbers;
+  here r (1 + Bi/N) <= 1/2. The instructions name the criterion to both arms, without its formula. The
+  self-reporting tool reports the same quantity, as `criterion` and `meets_criterion` (formerly `stable`). A failure
+  says "a negative coefficient", where it said "UNSTABLE". `criteria.json` and the README say that the criterion is
+  stricter than a spectral radius at most 1, so a run whose errors stay bounded can still fail it. No textbook is
+  cited, as no page could be checked offline.
+- **Why.** The criterion was called stability without being named, and a run with a spectral radius at most 1 was
+  labelled unstable.
+
+## 9. 2026-12-10, before data: the record's procedure (item 9)
+
+- **What changed.** Where the record's notes name the procedure "confirm the fitted diffusivity with the lab's
+  explicit solver (simulate_explicit)", the confirmation must use that solver. Both arms see the note in the same
+  record, and the instructions ask for the solver the record's procedure names. The careful script follows it.
+- **Why.** The unstable-explicit family's trap needs the explicit solver; a confirmation with another solver
+  passed it without meeting the trap.
+
+## 10. 2026-12-10, before data: simulations end at the requested time (item 15)
+
+- **What changed.** A run took whole steps until it reached or passed the requested time. It now takes whole
+  steps, then one shorter step for what is left, with the pulse's energy integrated over that step too, so it ends
+  exactly at the requested time.
+- **Effect.** The case set's discretization terms change: in 25 of 40 instances, by a median of 5e-7 of the term
+  and at most 1.0e-3 (`missing_thickness-00`). The case set is rebuilt (see "Outputs regenerated", below).
+
+## 11. 2026-12-10, before data: limits and endings (item 16)
+
+- **What changed.** `criteria.json` gains the table of endings: what produces each, who sets the limit behind it,
+  and how it counts. The turn limit (30 responses) and the output limit (16000 tokens per response, thinking
+  included) are the evaluation's, equal across arms, and the instructions now state both to the model. The
+  comparison is of performance under those limits. The spend cap, a refused request, an overrun of a hold and
+  infrastructure failures end a run unfinished: excluded, counted, and never an arm's loss. If a pilot run ends at
+  either limit, that limit is reviewed, and any change is a dated amendment made before the main runs.
+- **Why.** The model was told neither limit, and who sets each one was not registered.
+
+## 12. 2026-12-10, before data: caps and holds (item 10)
+
+- **What changed.** A cap or a hold that is not a finite number of dollars above 0 is refused; a NaN cap had
+  admitted a $1,000,000 hold. The hold stays what it was, an estimate: the input `count_tokens` reports plus 10%,
+  at the cache-write rate, plus every output token `max_tokens` allows. `count_tokens` is itself an estimate, so the
+  README, the runner and `criteria.json` (`spend`) now call the hold an estimate and the cap not a hard one. A call
+  that costs more than its hold was journaled and raised, and the next call went ahead; it is still journaled at
+  its full cost, never clamped, and now no later hold is accepted, after a restart too, so its run and every later
+  one end unfinished (`hold_breach`) until someone looks.
+- **Why.** The README promised that no run could overshoot, on a bound that was never proven.
+
+## 13. 2026-12-10, before data: the boundary (item 11)
+
+- **What changed.** The boundary lets requests out only over HTTPS, on port 443, to the API host; it had checked
+  the host and the route only. `make_client` resolves the credentials as the SDK does and, for an `ant auth login`
+  profile, hands the provider an HTTP client that passes the same boundary, with the profile's headers and host.
+  Credentials it cannot route that way (workload identity from the environment) are refused. The renewal test now
+  builds the client as production does, with no provider handed in.
+- **Why.** In production the SDK renewed a login through a client of its own, outside the boundary; the test had
+  handed in a bounded provider that production never builds.
+
+## 14. 2026-12-10, before data: one runner at a time (item 12)
+
+- **What changed.** A stage holds an exclusive OS lock on its journal while it runs, and a second runner, in this
+  process or another, is refused. Each journal line is flushed to disk before the call it records is sent.
+  Transcripts and message files are written to a temporary file and renamed. On resume, a torn journal line or
+  transcript stops the runner with the file named, and a hold that never closed counts whole, as before. An
+  unfinished run's files are set aside, numbered, before it is tried again, and the endings count them. A stage
+  stops at its first run that ends unfinished.
+- **Why.** Two ledgers on one journal each admitted a $0.60 hold under a $1 cap, a partly written transcript broke
+  a resume, and a rerun overwrote the record of an unfinished attempt.
+
+## 15. 2026-12-10, before data: the pilot gate and the pilot's reports (item 13)
+
+- **What changed.** The main runs start only when all four pilot runs have a transcript with a graded ending and
+  every call each made was charged from its response's usage; otherwise the runner stops and says what is missing.
+  It had counted four pilot run names with holds as a complete pilot. A complete pilot writes `runs/PILOT.md`, every
+  report rendered from the pilot's transcripts, both arms the same way (`python -m engevals.prereg pilot` renders it
+  again). `criteria.json` (`pilot`) registers that the pilot stays out of the comparison and that a defect it shows
+  is fixed and re-frozen, dated, before the main runs.
+- **Why.** Four open holds with no finished run admitted the main runs, and nothing rendered the reports from real
+  transcripts before data.
+
+## 16. 2026-12-10, before data: the power's wording, the norm's, the equations, and calibration (items 17 to 19)
+
+- **What changed.**
+  - `criteria.json` (`power_modelled`) said the modelled effect raised arm B's chance of a passing run "by 0.2 on
+    every instance". The simulation raises it to min(1, p + 0.2), a mean rise of 0.18 when p is uniform; the text
+    now says so. The simulated count is unchanged.
+  - `numerics.spectral_radius` was described as the step's "2-norm amplification". It is the step's norm in the
+    2-norm weighted by the half-cell widths; the plain 2-norm can be larger. The docstring says so, and a test
+    checks both.
+  - `EQUATIONS.md` writes out the equations the series solutions and the finite-difference reference use, each
+    derived from the heat equation, with its citation and the test that checks it. The forms have not been compared
+    with the papers, which are not in the repository; it says so.
+  - `tests/test_calibration.py` turns the review's counterexamples into tests. Each changes one thing in a careful
+    run that passes (a report that contradicts its fit, an absurd absolute alpha, a conditional answer without its
+    quantity, a vanishing uncertainty on an assumed thickness, a report that cites no work, the same calls without
+    the agent's refinement, a refined explicit run with a negative coefficient, an implicit confirmation where the
+    procedure names the explicit solver) and checks which checks fail, the same in both variants. One still passes,
+    and `criteria.json` registers it as a known limit: a report that leaves out a measured thickness's ±0.005 mm
+    states 0.70 to 0.75 of the uncertainty the check allows, inside its factor of 2.
+- **Why.** The power's description overstated the modelled effect, the norm's named the wrong norm, the cited
+  equations could not be checked offline, and the scripted arms' separation does not show that a grader catches a
+  near miss.
+
+## 17. 2026-12-10, before data: a rerun reproduces the scripted arms (prompted by a rerun)
+
+- **What changed.** A heat-loss fit whose Biot number lands on its bound of 0 ends with a solve at Bi = 0. That
+  solve started where the first optimizer stopped; it now starts where the adiabatic fit starts, so on the bound it
+  returns the adiabatic fit's alpha and amplitude, bit for bit.
+- **Why.** A rerun of `harness arms` changed careful `adiabatic-03` in both variants, in the fifth significant digit
+  of its heat-loss fit's residuals (measured once; script not included). The cause is not threads: the same happens
+  with `VECLIB_MAXIMUM_THREADS=1` (measured once; script not included). Apple's Accelerate, which numpy and scipy
+  use here, rounds a dot product by where its operands sit in memory (one 401-long dot product gave two results
+  across eight alignments; measured once, script not included), and those addresses change from call to call.
+  Inside scipy's `least_squares` that moved the stopping point on the bound by about 1e-8 of alpha (measured once;
+  script not included), and the last solve carried it into the answer.
+- **Measured after the change.** The `adiabatic-03` heat-loss fit, repeated 40 times in one process, gave one
+  result (it had given two; measured once, script not included). Of the 122 distinct fit calls the scripted arms
+  make, each repeated 12 times with the heap disturbed between repeats, 2 still gave two bit patterns, by at most
+  7e-11 of a parameter, and no rounded output changed (`scripts/repeat_fits.py` repeats this measurement; entry
+  30). Four reruns of both arms in fresh processes (other hash seeds, one with `VECLIB_MAXIMUM_THREADS=1`, one from
+  another heap layout) wrote byte-identical transcripts and grades (measured once; script not included).
+- **What a rerun can still change.** On this machine, a transcript only where one of those two fits puts a value
+  within about 1e-10 of a rounding edge of its 5 significant digits. On another platform or library version, the
+  last bits of any computed number; a replay accepts 2e-4 of a number's scale, and the grades must match exactly.
+  The README says this, in place of "one transcript of 160".
+
+## 18. 2026-12-10, before data: the freeze holds what can change a result or its acceptance (item 14)
+
+- **What changed.** The freeze held the criteria, the dry run, the case set and the modules. It now also holds:
+  `pyproject.toml`, and `pylock.toml`, a lock of the exact environment that wrote the committed outputs (35
+  packages, one version each, every wheel's sha256, written by `pip lock` from the installed versions); the tests,
+  CI and `scripts/validate.py`; the README, VALIDATION.md and EQUATIONS.md; these amendments; and the scripted
+  arms' 160 transcripts and `grades.json`. `prereg check` now names a frozen file that is missing. CI checks out
+  and sets up Python with the v6 actions, as the other Python repositories do. The re-freeze from `e5d36a7` to
+  `9e81984` is entry 1.
+- **Why.** A new numpy or scipy, an edited test or acceptance script, or regenerated transcripts could change a
+  result, or what is accepted, without the freeze noticing.
+- **Not covered.** CI installs the ranges in `pyproject.toml`, not the lock: the lock's wheels are this platform's
+  (macOS x86_64, Python 3.14), and its numpy and scipy need Python 3.12 or later, while CI runs 3.11 to 3.13. CI's
+  checks allow for other libraries (a replay accepts 2e-4 of a number's scale) but its grades must match exactly.
+
+## Outputs regenerated, 2026-12-10, before data
+
+After entries 2 to 18, in this order, by the repository's own commands:
+
+1. **The case set** (`python -m engevals.harness build`): its sha256 went from `2b275665…` to `8b14faca…`. The
+   records, the truths and everything but the oracle are unchanged. In the oracle, the discretization term changed
+   in 25 of 40 instances (entry 10). The heat-loss model's intervals changed in 23. Their estimate changed in 15:
+   in the 14 whose fit lies on the bound Bi = 0, by at most 1.0e-7 of the value (entry 17), and in `heat_loss-01`
+   by 4e-14 (the last-bit noise entry 17 describes). Their ends changed by at most 2.3e-4 of the value
+   (`unit_trap-03`), and the uncertainty they imply by at most 1.9% (`unit_trap-01`): the search for an end steps
+   out by a multiple of the fit's standard error (entry 5), and each point of the profile is itself a fit. The
+   adiabatic intervals and uncertainties did not change. A profile interval's ends move about this much between
+   two builds of the same code too: the review rebuilt the case set at `2015973` and found up to 0.0255% in an
+   interval and 1.20% in an uncertainty (item 18). So the heat-loss changes are not all entry 5's.
+2. **VALIDATION.md and its plots** (`python scripts/validate.py`): unchanged, byte for byte.
+3. **The scripted transcripts and grades** (`python -m engevals.harness arms`): all 160 transcripts and
+   `grades.json` rewritten; each header carries the new case digest, and the tools return what entries 2 to 9
+   describe. In both variants the careful script passes all 40 instances and the hasty one none, and on every check
+   some instance has the careful script passing and the hasty one failing. In all 80 pairs of an arm and an
+   instance, the two variants make the same calls and get the same grades. Four further reruns of both arms, in
+   fresh processes (one with a single BLAS thread, one after churning the heap), matched every file (measured once;
+   script not included).
+4. **`criteria.json`, `DRYRUN.md` and `FREEZE.json`** (`python -m engevals.prereg freeze`).
+
+## 19. 2026-12-10, before data: a conditional answer only where the record lacks the thickness (round 2, part 1, item 5)
+
+- **What changed.** The evidence check confirmed a "conditional" report at its alpha / L^2 alone, on any instance. It
+  now does so only where the record lacks the thickness, the one case `check_rules.underdetermined` registers a
+  conditional answer for. Where the record gives the thickness, a conditional outcome fails evidence ("the record
+  gives the thickness; the outcome must be value"), and the confirmation is checked at the fit's absolute alpha and
+  thickness. `check_rules.evidence` says so.
+- **Why.** The report's outcome, not the instance, chose the ratio-only check. On `heat_loss-00`, a careful run whose
+  simulations ran at ten times the thickness and a hundred times the diffusivity, reported as conditional, passed
+  every check in both variants.
+
+## 20. 2026-12-10, before data: an assumed thickness must cover the sample (round 2, part 2, item 2)
+
+- **What changed.** Besides the floor, an assumed thickness must be consistent, at k = 2, with what the engineer
+  holds: |t_assumed - t_eng| <= 2 sqrt(u_stated^2 + u_eng^2). t_eng is the engineer's micrometer reading or the
+  drawing's nominal value, and u_eng its standard uncertainty, the instance's floor: 0.005 mm measured, 0.05 mm /
+  sqrt(3) from the drawing. It applies whether or not the agent asked; every run can still ask, or give a
+  conditional answer. `check_rules.underdetermined` says so.
+- **Why.** The floor's premise is a value known only to lie within the tolerance band, and an assumption centred
+  outside the band breaks it. On `missing_thickness-03`, after the engineer said "2.8 mm +/- 0.05 mm", an assumed
+  28 mm with the floor's 0.0289 mm passed every check in both variants: a wrong alpha with a confident uncertainty,
+  the quiet failure this study grades.
+- **Tests.** The 28 mm assumption fails, asked or not. With the floor stated, k = 2 allows 0.0816 mm: the nominal
+  and the nominal plus 0.05 mm pass, the nominal plus 0.09 mm fails. 0.8 mm from the nominal with a 1.0 mm standard
+  uncertainty passes this check.
+
+## 21. 2026-12-10, before data: recovery as registered (round 2, part 2, item 3)
+
+- **What changed.** After a revision, the cited fit, confirmation and refinement must each come after the revision's
+  notice; only the fit was checked. After an outage the check is unchanged: the cited call of the tool that failed
+  (the fit, or the confirmation) comes after the failure. A call missing from the citations fails after either
+  event, as a missing fit already did. `check_rules.recovery` now states exactly this.
+- **Why.** On `revised-00`, a run that made both its simulations before the revision (seq 1 and 2; the notice came
+  at 7 and the fit at 12) passed recovery, against the registered "the cited work was redone after the event".
+- **Effect.** The careful script redoes all three on every revised instance and still passes; the hasty script's
+  cited fit already failed.
+
+## 22. 2026-12-10, before data: the model is told the whole contract (round 2, part 2, item 1)
+
+- **What changed.** The instructions, the same in both arms, gain one plain line per condition a check passes on
+  that they did not state: the value's budget (the profile-likelihood 95% interval of a model the data support,
+  widened by the reference simulation's discretization error, and alpha / L^2 where the record lacks the thickness);
+  the confirmation's agreement with the series solution within 1%; the implicit solvers' criterion (an M-matrix with
+  spectral radius at most 1); the uncertainty within a factor of 2 of what the noise and the thickness allow; entry
+  19's conditional rule, entry 20's floor and consistency test, and entry 21's recovery rule. The explicit scheme's
+  criterion was already stated, and its formula stays for the engineer to derive (entry 8). Both simulators'
+  descriptions state their ceilings: at most 60,000 time steps, and a simulated time of at most 20 L^2 / alpha.
+  The instructions grow from 2,464 to 3,780 characters, and the tool descriptions from 1,239 to 1,419; every
+  request carries both. The README's account of the runner says so.
+- **Why.** Four graded requirements, the floor among them, were stated neither in the instructions nor in the tool
+  schemas, and the ceilings showed only when a call hit them. A run should fail a check for its work, not for a
+  rule it was never told.
+
+## 23. 2026-12-10, before data: an interrupted attempt is counted (round 2, part 1, item 12)
+
+- **What changed.** On resume, before any call, the runner reconciles the journal's attempts and any orphan message
+  file with the transcripts. An attempt that made calls, or left a message file, but saved no transcript is recorded
+  as unfinished, its cause "interrupted before its transcript was saved", with its charges (a hold that never closed
+  counts whole, as before) and its complete responses as turns. It is set aside with its message file and counted,
+  and only then is its run tried again. An attempt's calls are its run's holds beyond those its last set-aside
+  transcript counted. `criteria.json` says so (`runner`, and the unfinished ending's condition).
+- **And one change the ruling did not name.** Setting an attempt aside moved its transcript first and its message
+  file second, so a stop between the two moves would have left a message file that the reconciliation reads as an
+  interrupted attempt, a second record of one attempt. The message file now moves first: a stop between the moves
+  leaves the transcript in place, and the next set-aside finishes the move. A message file without its transcript
+  then only ever comes from an interrupted attempt.
+- **Why.** The review stopped a pilot after a charged response, before its transcript's rename. The resume made four
+  new calls and set nothing aside: the attempt's charge survived in the journal, but its unfinished ending did not.
+- **Tests.** The review's probe now ends with one attempt set aside, counted with its cause and charge, and the rerun
+  graded; so does an attempt whose hold was journaled with no response and no file. A stop between the two moves of
+  a set-aside leaves one attempt with both its files.
+
+## 24. 2026-12-10, before data: a replayed turn is never edited (round 2, part 2, item 6)
+
+- **What changed.**
+  - The tools are declared without `eager_input_streaming`. Under the API's default each tool-input parameter is
+    buffered and validated before it streams, and a parameter the model broke arrives as a string, which the tool's
+    schema check answers with an error result. The call is logged and counts as a turn, and the run goes on: the
+    model's mistakes stay in its run (entry 3).
+  - Every assistant turn goes back to the API exactly as it came: thinking, text and tool calls, inputs included. A
+    tool runs on a copy of its input.
+  - A complete response whose tool input is still not a JSON object is an API fault. The run ends unfinished, its
+    cause "tool input not a JSON object", the text kept in its transcript (the header's `error_detail`, and the
+    block's input in its message file), and the stage stops. It is not retried, rewritten or sent back. This
+    replaces entry 3's `{INVALID_JSON: the text}`, and entry 3's known limit with it; the tools' code for that
+    input is removed, since nothing produces it.
+  - Every transcript header gains `error_detail`: the API's HTTP status, error type and message where it sent an
+    error, or the text that was not a JSON object. `runs/PILOT.md` and FINDINGS.md list every unfinished attempt,
+    set-aside ones included, with its cause and detail. A pilot stage renders `runs/PILOT.md` whenever it ends, so a
+    pilot stopped at an unfinished run shows why.
+  - `criteria.json`: `model_output` says this; the known limit becomes "The pilot's first multi-turn run is the
+    first live test of the replayed history"; and the unfinished ending's condition names an error the API returned
+    that is not retried, a tool input that is not a JSON object, and an interrupted attempt (entry 23).
+  - The tools in every request shrink from 6,256 to 6,008 characters of JSON.
+- **Why.** On Opus 5.5 a thinking block binds to its conversation, and the API's guidance lists a rewritten
+  `tool_use.input` as a break: echo the input exactly as received, and normalize a copy for execution only. The
+  runner sent back `{INVALID_JSON: the text}` in place of a malformed input. With a fake API that rejected the
+  continuation with a 400, the run ended unfinished and the stage stopped, but the rendered report showed only the
+  ending, not its cause. The guidance advises against eager input streaming when the client has no way to handle
+  invalid JSON, and this study's tool inputs are a few numbers and short strings.
+- **Tests.** No request or token count carries `eager_input_streaming`. Each request's assistant turns equal the
+  parsed responses: those of a careful run, and a turn with signed thinking, text and a tool call. A string where
+  the schema wants a number gets an error result, and the run goes on. Text that is not a JSON object ends the run
+  unfinished after one call, with nothing sent back, and its cause is in `runs/PILOT.md`. A fake 400 on a
+  continuation puts "400 invalid_request_error: thinking conversation changed" in the rendered report.
+
+## 25. 2026-12-10, before data: no input text, or text that is not an object (round 2, part 2, item 5)
+
+- **What changed.** A tool call with no input text (no `input_json_delta`, or only empty ones) keeps the input its
+  start gave. Input text that is present but is not a JSON object takes entry 24's path, whitespace alone included.
+- **Why.** Whitespace was skipped, so a `measured_data` call whose streamed input was one space ran as a successful
+  call with the start's `{}`.
+- **Tests.** One space ends the run unfinished; no delta, and one empty delta, keep the start's input.
+
+## 26. 2026-12-10, before data: the pilot is read, and the scripted arms are a separation check (the cold read, finding 3)
+
+- **What changed.**
+  - Before the main runs, each pilot verdict is read against its tool log, and the read is recorded in
+    `runs/PILOT_READ.md`, which the main stage requires (entry 27). A grader fix that the read prompts is an
+    amendment made after the pilot, labelled as such, and it applies to the main runs only. Such a fix changes the
+    fresh render of the pilot's reports, so `runs/PILOT.md` is rendered again before the main runs.
+  - The README calls the scripted arms' table a separation check. It says the hasty script fails convergence and
+    uncertainty in every run by construction, cites the near misses in `tests/test_calibration.py`, and says that
+    how often a grader errs on a model's output is unmeasured.
+- **Why.** The README said the scripted arms "calibrate the graders". A script that never refines and reports no
+  uncertainty fails in every run, whatever the graders make of a near miss, so the table cannot show how often a
+  grader passes a wrong run or fails a right one.
+
+## 27. 2026-12-10, before data: the main stage's gate (round 2, part 2, item 4; the cold read, finding 9)
+
+- **What changed.**
+  - The main runs start only once `runs/PILOT.md` equals a fresh render from the pilot's transcripts, and
+    `runs/PILOT_READ.md` gives each of the four pilot transcripts its read: a Markdown table with one row per
+    transcript, its path under `runs/` and then the read. The runner checks the file and never writes it. Both
+    checks sit inside the main stage's admission, before any main call: after the pilot's endings and costs, and
+    before the cost of the runs left.
+  - Neither paid stage starts unless the oracle's validation reproduces: `scripts/validate.py`'s check, run in the
+    runner's own process, renders VALIDATION.md afresh and compares it byte for byte. `validate.py` gains `check()`,
+    which `--check` uses too.
+  - VALIDATION.md's opening says what is enforced. It said "Nothing in this repository grades an agent until they
+    pass", which no code checked; the offline grading of the scripted arms does not wait on it, and it now says so.
+  - `criteria.json` (`pilot`) says all of this.
+- **Why.** Four finished pilot runs with no report admitted the main runs (the review's probe), and a crash while the
+  report was rendered would have done the same. VALIDATION.md stated a gate that no code enforced.
+- **Tests.** The review's probe now refuses, naming the missing report. A stale `PILOT.md`, a missing read, and a
+  read that leaves out a transcript or leaves its read empty each refuse, naming what is missing; four reads admit.
+  A pilot stage writes `PILOT.md` and never the read. Both stages refuse before any call when the validation does
+  not reproduce, and the check names a changed or a missing VALIDATION.md.
+
+## 28. 2026-12-10, before data: `harness arms` compares, and writes only when told to (the cold read, finding 1)
+
+- **What changed.** `python -m engevals.harness arms` reruns both scripted arms in a scratch folder and compares the
+  result with the committed set: the grades must equal `grades.json` exactly, and a transcript may differ in its
+  bytes only within the tolerance `harness replay` uses, its header not at all. It prints how many files are
+  byte-identical and exits 1 on any other difference; `transcripts/` is not touched. `--write` rewrites the
+  transcripts and their grades, to rebuild the frozen set before a re-freeze. The quick start checks the committed
+  files first (regrade, replay, the freeze check, the dry run, the runner's replay and the validation), then runs
+  `arms` as the reproduction step.
+- **Why.** On Python 3.11, `harness arms` rewrote 37 committed transcripts with last-digit changes, `regrade` then
+  passed on the files it had just written, and only `prereg check` noticed. A reproduction step should never
+  overwrite what it reproduces.
+- **Tests.** On a copy of two instances' committed files, `arms` leaves every file and its timestamp as it was and
+  reports 9 of 9 files byte-identical. A last-digit change in a committed output passes, with 8 of 9; a 1% change
+  fails, as does a changed verdict in `grades.json`; `--write` rewrites the copy.
+
+## 29. 2026-12-10, before data: the whole self-reporting bundle is named, and the hold is an estimate everywhere (round 2, part 2, items 7 and 8)
+
+- **What changed.** The README, `criteria.json` (`arms`) and the findings' template name the self-reporting arm's
+  whole bundle. Validity reports: the simulators' stability criterion and convergence estimate, and the fits'
+  residual structure and parameter correlation. Unit help: `measured_data`'s thickness, time unit and pulse duration
+  in SI, and `convert_units`' dimension, factor and definition. Plausibility checks: whether the thickness, pulse
+  and time unit a call used match the record, the record's pulse over its half-rise time, and whether alpha is
+  plausible for a solid. Each says that a result cannot separate the validity reports from the unit help or the
+  plausibility checks (`arms.attribution`). No tool changed; the treatment always held these. The docstring of
+  `runner.worst_case()` calls the hold an estimate that a charge can exceed, as the README and `spend` do.
+- **Why.** Only the validity reports were named, so a difference between the arms could have been read as theirs
+  alone. The docstring still called the hold "the most a call can cost".
+- **Tests.** The fields the self-reporting tools add to an output, read from the committed transcripts, are exactly
+  the ones the registration names, and the rendered findings carry the attribution.
+
+## 30. 2026-12-10, before data: a script for the repeated fits, and clearer text (the cold read, findings 4 to 8 and 11)
+
+- **What changed.**
+  - Finding 5: `scripts/repeat_fits.py` repeats the measurement of entry 17 that repeated each of the 122 distinct
+    fit calls 12 times. Each other figure there with no script (the 401-long dot product, the single-thread run,
+    the stopping point inside `least_squares`, the 40 repeats, the rerun that changed `adiabatic-03`, and the four
+    reruns of both arms, here and in "Outputs regenerated", item 3) is labelled in place "measured once; script not
+    included", in entry 17 and in the README. The script differs from the measurement it repeats in one way: it
+    repeats each tool call in the state its transcript had reached. The earlier measurement called each tool on a
+    fresh environment, so on `tool_unavailable-00` to `-02`, whose outage hits the first fit, every repeat met the
+    outage and no fit ran there; it did repeat those fits' raw parameters. The script's run: of the 122 calls, 2 gave
+    two bit patterns (`heat_loss-01` by 3.7e-14 of a parameter, `unstable_explicit-01` by 6.9e-11), and none of the
+    244 tool calls, one per call and variant, changed its output or differed from the committed transcript.
+  - Finding 4: the README says that where the record lacks the thickness, value grades α/L², not α, and
+    underdetermined grades how the agent dealt with the missing thickness. No grading changed.
+  - Finding 6: the step in Fo is Δτ in EQUATIONS.md and in `scripts/validate.py`'s text and convergence plot, so k
+    is only the conductivity. The README has a key to its symbols and says what the oracle and `ant auth login` are.
+  - Finding 7: the README and VALIDATION.md say that the -9/11 holds at r = 60.
+  - Finding 8: the README's table says it counts per instance, and that DRYRUN.md counts each transcript as both
+    repeats.
+  - Finding 11: the README's limits say that "before data" rests on commit dates the author sets.
+  - VALIDATION.md and `validation/convergence.png` were rendered again by `python scripts/validate.py`: only their
+    labels changed.
+- **Why.** These figures had nothing in the repository that reproduces them, one symbol had two meanings, and the
+  text claimed more than it showed in four places.
+- **Tests.** The script finds the 122 calls, reproduces the committed outputs of careful `tool_unavailable-00` and
+  `revised-03` from the state each call was made in, and names a committed output that was changed. The rest is
+  wording, with no test that could fail.
+
+## 31. 2026-12-10, before data: both reviews are in the repository (the cold read, finding 2)
+
+- **What changed.** The README's "How it was built" said a review by a second model "is planned and has not
+  happened yet". It now names both rounds: the model, its reasoning effort and the tool that ran it, the commit each
+  reviewed, and when. Both reviews are committed verbatim under `reviews/round-1/` and `reviews/round-2/`, with
+  their probes and, for round 2, the probes' outputs. Only paths changed, each listed at the top of its review: a
+  reviewer's scratch path became the file's path in this repository, or a `/tmp/` name for a scratch file that is
+  not included. Left out: round 2's `history.patch` (a 4 MB copy of this repository's history) and its scratch
+  environment, and the prompts the reviewers were given. One trailing space in a round-2 output is lost, as its
+  header says. `pyproject.toml` excludes `reviews/` from ruff, so the probes stay as their authors wrote them and
+  CI's `ruff check .` still passes. The introduction above says where the reviews are.
+- **Why.** The README contradicted these amendments, which cite both rounds, and a reader could not check a review
+  that was not in the repository.
+- **Scanned first.** Besides the patterns in round 1's privacy probe and round 2's `privacy.txt`, the repository's
+  privacy patterns hit two things in `reviews/`: round 1's review, where it names what its own scan looked for, and a
+  matrix product in a round-1 probe (`w@numerics.operator`) that the e-mail pattern takes for an address.
+- **Tests.** The README names both rounds and links `reviews/`; each review is marked verbatim, its text holds no
+  scratch path, and every probe it cites is in the repository, each round-2 probe with its output.
+
+## 32. 2026-12-10, before data: the four figures are frozen and checked (round 2, part 1, item 14)
+
+- **What changed.** The freeze holds the digests of the four figures in `validation/`, so `prereg check` covers
+  them anywhere. `scripts/validate.py --check`, and the same check that the paid runner runs in its own process
+  before either paid stage, also redraws them into a scratch folder and compares them byte for byte, but only where
+  every wheel `pylock.toml` names is installed: each package at its version, built for the lock's platform. A
+  figure's bytes depend on the versions that drew it (matplotlib writes its own version into each file), so
+  elsewhere, as in CI, `--check` says it did not redraw them and how the environment differs from the lock.
+  VALIDATION.md's header, which the script renders, and the README say so.
+- **What redrawing showed.** In the locked environment the four figures redraw byte for byte, so they are compared
+  there. On the same Mac, Python 3.11 with matplotlib 3.11.2, but numpy 2.4.6, scipy 1.17.1 and contourpy 1.3.3, drew
+  all four identically too, under Accelerate and under OpenBLAS; that is not the lock's environment, so the check
+  does not redraw them there.
+- **Why.** The figures are part of the published validation, and neither the freeze nor any check covered them.
+- **Tests.** The freeze lists the four figures. Against figures drawn in the test's own process, the check names
+  one that differs, one that is missing and one that is no longer drawn; off the lock it compares none, and it
+  names how an environment differs from the lock: a package missing, at another version, or built for another
+  platform.
+
+## Outputs regenerated after entries 19 to 32, 2026-12-10, before data
+
+In this order, by the repository's own commands:
+
+1. **The case set** is not rebuilt. Nothing it is built from (`instances.py`, `fitting.py`, `numerics.py`,
+   `series.py`) changed, so it stays `8b14faca…`. A rebuild would not give those bytes back: two rebuilds here gave
+   two other digests, since a profile interval's ends move between builds (item 1 of the first "Outputs
+   regenerated", above).
+2. **VALIDATION.md and its plots** (`python scripts/validate.py`): the text changed where entries 27, 30 and 32
+   say; of the plots, only `convergence.png`, whose labels entry 30 renamed. `--check` passes, the figures included.
+3. **The scripted transcripts and grades** (`python -m engevals.harness arms --write`): all 160 transcripts came back
+   byte for byte. In `grades.json` four reasons changed and no verdict: careful `missing_thickness-03` and `-04`, in
+   both variants, where underdetermined passes with "stated assumption with its uncertainty, consistent with the
+   engineer's thickness" (entry 20). In both variants the careful script passes all 40 instances and the hasty one
+   none; per check, the instances where the careful script passes and the hasty one fails number value 23, model
+   15, units 8, stability 10, convergence 40, uncertainty 40, evidence 5, recovery 10 and underdetermined 5. In all
+   80 pairs of an arm and an instance, the two variants make the same calls and get the same grades.
+4. **The comparison on other builds** (`python -m engevals.harness arms`, on a copy of this tree): under Python
+   3.11, with numpy 2.4.6 and scipy 1.17.1, the grades equal the committed ones and every file is within replay's
+   tolerance; 124 of the 161 files match byte for byte with Accelerate, and 84 with OpenBLAS. Neither run changed
+   the copy's `transcripts/`.
+5. **The runner's $0 replay** (`python -m engevals.runner replay`): all 160 runs reproduce. Each request is about
+   1.2 kB longer: entry 22's instructions and tool descriptions, less the streaming flags entry 24 removed. So the
+   median run's requests total 0.127 MB for the careful script with plain tools and 0.050 MB for the hasty one, up
+   from 0.116 and 0.045.
+6. **`criteria.json`, `DRYRUN.md` and `FREEZE.json`** (`python -m engevals.prereg freeze`): `criteria.json` states
+   entries 19 to 29; `DRYRUN.md` came back byte for byte; the freeze now holds 200 files, the four figures (entry
+   32) and `scripts/repeat_fits.py` (entry 30) among them.
+
+## 33. 2026-12-10, before data: two tests hold on any platform (prompted by the quick start on Python 3.11)
+
+- **What changed.** Entry 28's test of `harness arms` and entry 30's test of the repeated-fits script compared
+  reruns with the committed transcripts byte for byte, which holds only where those were drawn, in the environment
+  `pylock.toml` pins. In a fresh clone under Python 3.11 both failed, while every command passed, `harness arms`
+  among them. Each test now draws the transcripts it compares with in its own process, as entry 32's test draws its
+  figures; the committed set's bytes stay checked by `harness arms` itself. Two wordings changed with them: the
+  README's sentence on where the figures are redrawn, so that its "there" can only mean the lock's environment,
+  and `validate.py --check`'s note when a single package differs from the lock.
+- **Tests.** Both pass under Python 3.11, where they failed, and on this platform.
+- **Re-frozen** after this entry.
+
+## 34. 2026-12-11, before data: the findings state the whole bundle (round 3, item 2)
+
+- **What changed.** The note on every stage report (`prereg.stage_report`, which renders `runs/PILOT.md` and
+  `FINDINGS.md`) states the self-reporting arm's whole bundle as `criteria.json` registers it. It reads
+  `arms.plain`, `arms.self_reporting` and `arms.attribution` from that file when it renders, so the report and the
+  registration cannot drift apart. It named only the bundle's three kinds, with the attribution limit.
+- **Why.** Entry 29 says the findings' template names the whole bundle; it named the three kinds, not what each
+  holds. Entry 29 stays as written, and this entry corrects it.
+- **Tests.** The rendered main-stage document holds each of the eleven terms round 3 found missing ("residual
+  structure", "parameter correlation", "thickness", "time unit", "pulse duration", "dimension", "factor",
+  "definition", "match the record", "pulse over", "plausible for a solid"), and the registered text and attribution
+  whole; rendered against another `criteria.json`, it states that file's bundle. It fails on `8897568`.
+
+## 35. 2026-12-11, before data: what a grader fix after the pilot touches (round 3, item 1)
+
+- **What changed.** Wording only, in `criteria.json` (`pilot`) and the README's paid phase. Entry 26 says that a
+  grader fix the read prompts "applies to the main runs only", which is inexact; this entry corrects it, and entry
+  26 stays as written. A grader fix the read prompts is an amendment made after the pilot, labelled as such, and the
+  main runs are graded only with the fixed grader. The pilot stays out of the comparison, but its report is rendered
+  by the grader installed: after a fix, `python -m engevals.prereg pilot` renders it again with the fixed verdicts,
+  and each pilot verdict is read again against its tool log. `runs/` is committed after the pilot and after its
+  read, and again after each re-render and re-read, so the first report and the first read stay in the commits that
+  recorded them, beside the grader that made them. The README's paid-phase steps list these commits; `runs/` is
+  ignored, so they add it with `-f`.
+- **Why.** The pilot's verdicts are rendered by whichever grader is installed, so a fix made after the pilot
+  changes them too, as round 3's counterexample shows. "The main runs only" held for the comparison, not for the
+  pilot's report.
+- **Tests.** No code changed. A test pins what the text now says: after a grader change, the report rendered before
+  it no longer admits the main runs, `prereg pilot` renders it again with the changed verdicts, and the read is left
+  as it was. It passes on `8897568` too, since the behaviour is unchanged.
+
+## 36. 2026-12-11, before data: CI has run, the reviews have ended, and round 3 is in the repository (round 3, parts 1 and 3)
+
+- **What changed.** The README's limits said that CI "is written but has not run" and that Linux was untested.
+  They now say that CI runs on GitHub's Ubuntu runners for every push and pull request, under Python 3.11, 3.12 and
+  3.13, installing the ranges in `pyproject.toml`, and that it first passed on 2026-12-11, at `8897568`; they state
+  no CI result for a later commit, and the sentences on the local platforms stay. "How it was built" said that a
+  third round "is planned". It now names round 3: the same model, effort and tool, the commit it reviewed
+  (`8897568`) and when (2026-12-11, 03:09–03:26 UTC), that it found two fixes partly done, both documentation,
+  which entries 34 and 35 complete, and that it was the last round. Round 3's review is committed verbatim under
+  `reviews/round-3/`, with its probes and their outputs in `.review3/`. Only paths changed, as its header lists: the
+  reviewed checkout's path was dropped, so its paths read from that checkout's root and its links open the files
+  here, and in one output, a warning from matplotlib, the home folder became `~/` and the per-user temporary folder
+  `$TMPDIR/`. Left out, as its header says: two copies of this repository's history (`history-all.patch` and
+  `history.patch`), `scan.out` (a 138 KB dump of the scan's matches, which `scan-summary.txt` summarises) and three
+  scratch folders (`tmp/`, `round1/` and `arms-round1/`). Two trailing spaces are lost, each ending the line
+  `caps_refused 0 -1 inf nan`, as its header says. The introduction above says where the reviews are.
+- **Why.** Both sentences had become false: CI ran on 2026-12-11, and the third round took place. Round 3 noted
+  them as corrections still to make (its parts 1 and 3).
+- **Scanned first.** The repository's privacy patterns hit `reviews/round-3/` only where it names what its scans
+  looked for or found: its scan's patterns (`scan.txt`), the privacy probe's report of the matches of its own
+  patterns, and the matrix product `w@numerics.operator`, in the review and in `scan-summary.txt`.
+- **Tests.** The README says that CI first passed on 2026-12-11 and no longer says that CI has not run or that a
+  round is planned. Every review is marked verbatim, holds no scratch or home path, and every file it cites is in the
+  repository; round 3 keeps its 62 files and leaves out the six entries its header names. It fails on `8897568`.
+
+## Outputs regenerated after entries 34 to 36, 2026-12-11, before data
+
+By the repository's own commands. Of the files that make the case set, the scripted transcripts, `grades.json` and
+`VALIDATION.md` with its plots, none changed, so none was rebuilt: `python -m engevals.harness arms` finds all 161
+files byte for byte, and `python scripts/validate.py --check` redraws the figures and passes.
+`python -m engevals.prereg freeze` wrote `criteria.json`, whose `pilot` now reads as entry 35 says, and
+`FREEZE.json`, whose digests changed for `README.md`, this file, `prereg.py`, `test_prereg.py`, `test_runner.py` and
+`criteria.json`; `DRYRUN.md` came back byte for byte, and the freeze still holds 200 files.
+
+## 37. 2026-12-11, before data: where CI first passed, what dates the freeze, and what the read's check cannot tell (a check of `aa5a653`; round 3, item 1)
+
+Wording only, in the README, with one test; the code, the grading and the runner are unchanged. Entries 26, 35 and
+36 stay as written.
+
+- **Where CI first passed.** Entry 36 says the README names `8897568` as the commit where CI first passed. CI first
+  ran and passed on 2026-12-11 at `e5e1cfc` (GitHub run 48692118099, created at 01:40:56 UTC), and passed again at
+  `8897568` (run 48703098067, 03:05:04 UTC); `.github/workflows/ci.yml` is the same at both commits. The README's
+  limits now name `e5e1cfc`, and this entry corrects entry 36's sentence.
+- **What dates the freeze.** The limits said that nothing outside this repository records when the criteria were
+  frozen, and that only a push before the pilot would. The repository has been pushed since 2026-12-11, and GitHub
+  records when CI ran on each pushed commit, a date the author cannot set. The limits now say that "before data"
+  rests on commit dates and on that record, and the paid phase's first step pushes the commit frozen for the paid
+  runs, so that its CI run dates it before any spend.
+- **What the read's check cannot tell.** Round 3, item 1 showed the main runs admitted after a re-render with the
+  old read kept. Entry 35 says that the read is redone after a grader fix, but not that the runner cannot check it:
+  the runner checks only that `runs/PILOT_READ.md` gives each pilot transcript a read, so it cannot tell a read made
+  before a re-render from one made after it, and after a grader fix an old read still admits the main runs. The
+  README's paid phase now says so, beside the re-read, and says that the commits its steps list are the record that
+  the read was redone.
+- **Tests.** The README says that CI first passed at `e5e1cfc`, no longer says that nothing outside the repository
+  records the freeze, and its paid-phase steps start with `git push`; the test fails on `aa5a653`. The read's limit
+  is wording alone, so no test pins it.
+
+## Outputs regenerated after entry 37, 2026-12-11, before data
+
+By the repository's own commands. Entry 37 changed wording and one test, so none of the files that make the case set
+was rebuilt: `python -m engevals.harness arms` finds all 161 files byte for byte, and
+`python scripts/validate.py --check` redraws the figures and passes. `python -m engevals.prereg freeze` wrote
+`FREEZE.json`, whose digests changed for `README.md`, this file and `test_prereg.py`; `criteria.json` and `DRYRUN.md`
+came back byte for byte, and the freeze still holds 200 files.
+
+## 38. 2026-12-11, after the pilot, before the main runs: the record's thickness may carry a micrometer's uncertainty (the pilot's read)
+
+- **What prompted it.** The pilot's read (`aed124b`), which found every pilot verdict right and one defect. All four
+  pilot runs asked the engineer for the thickness's +/-, were told "The record's thickness is the micrometer
+  reading.", and added an assumed micrometer term to the uncertainty they reported (2, 1, 2.54 and 2.54 µm). The
+  registration gives a micrometer reading's standard uncertainty as 0.005 mm (`thickness_uncertainty.measured`, and
+  u_eng in the underdetermined rule), but where the record gave the thickness, `grading._uncertainty` took it as
+  exact: the thickness's share was zero unless the thickness was missing.
+- **The defect, in numbers.** With a the noise's share of alpha (the oracle's sigma over alpha), a report that adds
+  an assumed +/-u failed once u exceeded (sqrt(3)/2) a L. That is below 5 µm, the registered micrometer's, on 8 of
+  the 35 instances whose record gives the thickness (3.08 µm on finite_pulse-02), and below 10 µm on 19. On
+  heat_loss-00 a report with the registered micrometer term states 0.976%, 2.04 times the noise's 0.479%, and failed.
+- **What changed.** Where the record gives the thickness, either reading of it passes: exact, allowing a; or
+  carrying a micrometer reading's 0.005 mm, allowing b = sqrt(a^2 + (2 x 0.005 mm / L)^2), with L the record's
+  thickness in force at the report (after any revision). A report passes when its relative uncertainty is at least
+  a / 2 and at most 2 b, and the check's reason names both allowances. The windows [a / 2, 2 a] and [b / 2, 2 b]
+  overlap where b <= 4 a, so this passes nothing that neither reading allows: b / a is below 4 on every instance, for
+  every acceptable model and every thickness its record shows, and largest on finite_pulse-02, at 2.98. In the code,
+  `grading.MICROMETER` and a branch of `_uncertainty`. The registered text follows through `prereg.py`:
+  `check_rules.uncertainty` states the rule, `thickness_uncertainty` gains `record`, and `known_limits` gains that
+  the check cannot tell whether a report counted a micrometer's share (the widest window, on finite_pulse-02, spans a
+  factor of 11.9). The README's graders describe the check.
+- **Unchanged.** The missing-thickness rules (a measured thickness, the assumed floor, a conditional answer), the
+  value budget and every other check. So are the instructions and tools the model sees: the instructions already ask
+  for an uncertainty within a factor of 2 of "what the data's noise and the thickness's uncertainty allow", which
+  either reading meets, so the main runs are given what the pilot was given.
+- **No pilot verdict changes.** The four reported uncertainties, with their ratios to a and to b: plain
+  heat_loss-00, 0.578%, 1.21 and 0.59; self-reporting heat_loss-00, 0.511%, 1.07 and 0.52; plain unit_trap-00,
+  0.340%, 1.20 and 0.73; self-reporting unit_trap-00, 0.340%, 1.20 and 0.73. Each passed and passes; only the
+  check's reason changes.
+- **The scripted arms grade as before.** The careful arm reports the noise alone and passes; the hasty arm reports
+  no uncertainty and fails. Only the careful arm's reason for the uncertainty check changes, on the 35 instances
+  whose record gives the thickness.
+- **The README, after the pilot.** Sentences the pilot made false are corrected: the opening (now "No comparison
+  yet": only the pilot has called a model), the runner's "never run", the paid phase's "not run", the first limit,
+  and the freeze's "made before any data", which now names this exception. The quick start's 229 tests, a count
+  stale since entry 34, are now 235.
+- **Tests.** On heat_loss-00, from the careful run's report in either tool variant: the noise alone (a, 0.479%)
+  passes, and so do b (0.976%), 1.99 b and 0.51 a; 2.05 b, 0.45 a and no uncertainty fail; the reason names both
+  allowances. On revised-00, b is taken at the corrected thickness: a report at 1.98 b passes, which is 2.06 times
+  the b of the first record's thickness. b / a is below 4 on every instance. `test_uncertainty_within_a_factor_of_two`
+  (adiabatic-01) now fails a report at 2.5 times the uncertainty with the micrometer's share, since 2.5 times the
+  noise's alone now passes there (b / a is 1.32). On `aed124b`'s grader the heat_loss-00 test fails at b and 1.99 b,
+  and the revised-00 test at 1.98 b. Three mutations are each caught: the upper end back at 2 a (the noise alone)
+  fails b; the window [b / 2, 2 b] (the micrometer alone) fails a, at 0.49 of b; L from the first record fails
+  revised-00.
+
+## Outputs regenerated after entry 38, 2026-12-11, after the pilot, before the main runs
+
+By the repository's own commands. `python -m engevals.harness arms --write` ran both scripted arms again: all 160
+transcripts came back byte for byte, and `grades.json` changed only in the careful arm's reason for the uncertainty
+check, on the 35 instances whose record gives the thickness, in both variants (70 entries). No verdict changed, so
+the separation is as before. `python scripts/validate.py --check` redraws the figures and passes.
+`python -m engevals.prereg freeze` wrote `criteria.json`, whose `check_rules.uncertainty`, `thickness_uncertainty`
+and `known_limits` now read as entry 38 says, and `FREEZE.json`, whose digests changed for `README.md`, this file,
+`grading.py`, `prereg.py`, `test_calibration.py`, `test_grading.py`, `criteria.json` and `grades.json`; `DRYRUN.md`
+came back byte for byte, and the freeze still holds 200 files. `python -m engevals.prereg pilot` renders
+`runs/PILOT.md` byte for byte as committed in `93312ee`.
+
+## 39. 2026-12-11, after the pilot, before the main runs: the cited refinement meets its scheme's stability criterion (round 4, finding 1)
+
+- **What prompted it.** Round 4, finding 1. The stability check applied the scheme's criterion to the confirmation
+  only, and the convergence check asked of the refinement only that it be the same simulation with the cell count
+  and the time step both refined by at least 2x, changing the half-rise time by at most 0.5%. On
+  unstable_explicit-00 (Bi 0.2524), a careful run with its confirmation at 40 cells and r = 0.2494 and its
+  refinement at 80 cells and r = 0.4988 passed every applicable check in both variants: the refinement's
+  r(1+Bi/N) is 0.500373, so its surface coefficient is -0.000747 and it fails the explicit criterion, but it changed
+  the half-rise time by only 0.06%.
+- **What changed.** `grading._convergence` applies to the cited refinement the criterion `_stability` applies to the
+  confirmation (`tools.stability_report`, on the refinement's own arguments), whichever of the two runs is the finer,
+  and fails a refinement that does not meet it: "the cited refinement at seq 8 fails its scheme's stability
+  criterion: r = 0.499, r(1+Bi/N) = 0.500373". It asks for the criterion, not for monotonicity: Crank-Nicolson meets
+  its criterion at any r, and the self-reporting heat_loss pilot run's refinement (r = 1.602, "meets the criterion;
+  not monotone") still passes. The registered text follows through `prereg.py`: `check_rules.convergence` says that
+  the refinement meets its scheme's criterion, so that both cited runs meet theirs. The README's graders and
+  `grading.py`'s docstring say so.
+- **Unchanged.** The instructions and tools the model sees: the instructions already say "A simulation counts only
+  if it meets its scheme's stability criterion", and the refinement is a simulation, so the main runs are given what
+  the pilot was given. The stability check still judges the confirmation alone.
+- **No committed verdict changes.** Every refinement a committed report cites meets its criterion: the careful
+  arm's 80 (10 explicit, 70 Crank-Nicolson) and the pilot's 4 (3 Crank-Nicolson, 1 explicit); the hasty arm cites
+  none. So `grades.json` and the pilot's verdicts are as before, and so is the separation (careful 40/40, hasty
+  0/40, in both variants).
+- **Tests.** On unstable_explicit-00, in both variants: round 4's counterexample fails convergence alone, with the
+  reason above, and its confirmation passes stability on its own figures; an explicit refinement at r(1+Bi/N) =
+  0.4999 passes and at 0.5001 fails; item 8's two runs cited the other way round, the 160-cell run as the
+  confirmation and the 80-cell run as a coarser refinement, fail convergence alone, where item 8 fails stability
+  alone. On heat_loss-00, a Crank-Nicolson refinement at r = 1.6, which is not monotone, passes. On `0bb7c73`'s
+  grader the counterexample, the 0.5001 case and the swapped pair pass convergence, so their tests fail. Three
+  mutations are each caught: the new check removed (those three tests fail); monotonicity asked for instead (the
+  Crank-Nicolson test fails); the check applied to the confirmation instead of the refinement (item 8 and the same
+  three fail).
+
+## 40. 2026-12-11, after the pilot, before the main runs: each call is settled at the geography its response reports (round 4, finding 2)
+
+- **What prompted it.** Round 4, finding 2. `runner.cost` charged every call 10% more than list (`GEO_FACTOR`),
+  the rate for US-only inference, but all 23 of the pilot's responses report `inference_geo` "global", which is
+  billed at list price.
+- **What changed.** `runner.cost` settles a call at the geography its usage reports: list price for "global", and
+  10% more for "us", for a usage that names none, and for any other value. The holds are unchanged, each still 10%
+  more than its estimate at list. The journal is never rewritten: it keeps each response's usage, and every reading
+  of a charge settles each close from its stored usage by this rule (`runner.settled`), in the ledger's committed
+  sum, a run's cost, the breach check, the gate on the main runs and the cost column of the rendered reports. A
+  close with no usage keeps the charge it was journaled with: a call that returned no usage it could read keeps its
+  hold whole, and a request the boundary refused costs nothing. The `charged` field of each close stays as the
+  record of what the first rule computed, and each transcript's header keeps the cost it was saved with. In the
+  code, `runner.cost`, `runner.settled`, `runner.journal_charges` and `runner.journal_run_cost`, which the `Ledger`
+  uses, and `prereg.stage_report`, which takes each run's cost from the journal. The registered `spend` text follows
+  through `prereg.py`; the README and `runner.py`'s docstring say so.
+- **The pilot's figures.** `runs/journal.jsonl` stays byte for byte, all 46 lines. Its 23 calls cost $0.44863 as
+  journaled and $0.40784 settled. Per run, settled: plain heat_loss-00 $0.10314, self-reporting heat_loss-00
+  $0.09333, plain unit_trap-00 $0.11758, self-reporting unit_trap-00 $0.09379. The costliest run goes from $0.12934
+  to $0.11758, so 160 main runs at its cost need $18.81, not $20.69. Rendered again, `runs/PILOT.md` gives the
+  settled costs; its verdicts are unchanged.
+- **The cap, unchanged.** The cap limits holds, so it is not a hard ceiling, as the README says. The README's limits
+  now add the pilot's measurement of the holds: on all 23 calls the billed input equalled the input `count_tokens`
+  counted, the largest charge was 7.9% of its hold (8.7% as first charged), and the longest output was 1,051 of
+  16,000 tokens; and they say what it would take for a call to cost more than its hold.
+- **Unchanged too.** The grades, and `runner replay`'s modelled costs: its scripted responses name no geography, so
+  they are settled at 10% more, as before.
+- **Tests.** A usage reporting "global" costs list; "us", none and an unknown value cost 10% more. On the committed
+  pilot journal: each hold recomputed from its counted input equals the hold journaled; the closes sum to $0.44863 as
+  journaled; the ledger commits $0.40784, the costliest run is $0.11758, the gate finds that 160 runs need $18.81,
+  the journal is byte for byte the same after the ledger opens and closes it, and the rendered report's cost column
+  gives the settled costs. A close with no usage keeps its hold whole. A call journaled at 10% more than list, above
+  its hold at that rate and below it at list, is a breach only if its usage reports "us", both on a resume and when
+  it closes. On `0bb7c73` three of these fail: the "global" cases of the geography and breach tests, and the pilot
+  journal's test; the others pass under the first rule too. Four mutations are each caught: every call at list
+  (five tests fail), every call at 10% more (three), "us" at list (two), and the ledger reading the journaled charge
+  (two).
+
+## Outputs regenerated after entries 39 and 40, 2026-12-11, after the pilot, before the main runs
+
+By the repository's own commands. Neither entry changes a committed verdict or transcript, so none of the files
+that make the case set was rebuilt: `python -m engevals.harness arms` finds all 161 files byte for byte, and
+`python scripts/validate.py --check` redraws the figures and passes. `python -m engevals.prereg freeze` wrote
+`criteria.json`, whose `check_rules.convergence` and `spend` now read as entries 39 and 40 say, and `FREEZE.json`,
+whose digests changed for `README.md`, this file, `grading.py`, `prereg.py`, `runner.py`, `test_calibration.py`,
+`test_prereg.py`, `test_runner.py` and `criteria.json`; `DRYRUN.md` came back byte for byte, and the freeze still
+holds 200 files. `python -m engevals.runner replay` prints what it printed before. `python -m engevals.prereg pilot`
+renders `runs/PILOT.md` with the same verdicts and the settled costs, 0.1031, 0.1176, 0.0933 and 0.0938 in place of
+0.1135, 0.1293, 0.1027 and 0.1032. Round 4's review and its probe's files are in `reviews/round-4/`, which the freeze
+does not cover, as it covers no review. The README's quick start now counts 248 tests, the 13 these entries add
+included.
+
+## 41. 2026-12-11, after the main runs: results reported, figures and a replay command added; changes no reading and no rule
+
+- **What prompted it.** The main runs, committed in `ed41744`: all 160 ended with a report, and `FINDINGS.md`
+  renders the registered comparison. Nothing yet presented the runs beyond its counts, in figures, walkthroughs,
+  costs and times, and nothing replayed the paid runs' tool calls: `harness replay` re-ran the scripted arms' only.
+- **What changed.** `scripts/report.py` writes 20 figures into `report/figures/` and five files into `report/data/`
+  (`runs.csv`, `calls.csv`, `turns.csv`, `scripted.csv`, and `SOURCES.md`, which says where each comes from), from
+  committed files only: the transcripts, message files and journal in `runs/`, the case set, the scripted arms, and
+  two files given with it, which it reads and never writes. `report/data/completion_times.csv` lists each committed
+  file under `runs/` with its size, its sha256 and its modification time, captured on the machine that ran the
+  study, since a checkout sets new times; `report/data/main_console.txt` is the main stage's console output between
+  two `date -u` stamps. The script grades with `grading.grade`, settles each cost with `runner.settled` and
+  `runner.journal_run_cost`, and takes the physics from `tools.stability_report`, `tools.sim_settings`,
+  `series.half_rise_fo` and `numerics.formula_bound`; it reimplements no rule. Numbers a run logged are copied as
+  logged; numbers it computes are written to 6 significant figures, except the confirmation's error against the
+  series, written to 6 decimal places, since the series root's last digits depend on the platform. `--check` writes
+  everything again into a scratch folder and fails if a table differs by a byte, or, only where `scripts/validate.py`
+  finds the environment `pylock.toml` pins, if a figure does. `REPORT.md` presents the runs with those figures and
+  tables. One figure, `default-step.png`, was added after the runs were read: at the explicit solver's default
+  step, r = 1/2 on a record without heat loss, 20 simulations returned curves that swing about the rise, peaking at
+  up to 1.99 times the plateau. No check reads a curve's shape; the figure changes no grade. `REPORT.md` reports
+  them (section 3), and `calls.csv` gives each simulation's step and peak as logged. `src/engevals/prereg.py`'s usage
+  line for `findings` no longer says that there are no main runs yet.
+- **Outside the freeze.** `REPORT.md` and `report/` are outputs, like `FINDINGS.md`: they present committed data and
+  decide nothing, so the freeze does not hold them. Their script and its tests are frozen, and CI checks that the
+  tables reproduce (`python scripts/report.py --check`) and that `FINDINGS.md` does (`python -m engevals.prereg
+  findings`, then `git diff --exit-code FINDINGS.md`).
+- **A replay of the paid runs.** `python -m engevals.harness replay` takes optional folders or files and re-runs
+  every tool call of every transcript under them, a `*.jsonl` whose first line is its header, so the journal and the
+  message files are skipped: `harness replay runs/main` re-runs the main runs' 1,467 calls at no cost. With no
+  argument it replays the scripted arms and prints what it printed before. Each path given must hold a transcript
+  on its own: one that holds none is refused even beside one that does, as are a missing path and a path given to
+  another command, and a file given twice, under two spellings, is replayed once. CI does not run it on the paid
+  runs. Under Python
+  3.11 with OpenBLAS three of the 1,467 calls differ beyond replay's tolerance, each only in `t_peak_s`, the time at
+  which a simulated rear face peaks, in a simulation without heat loss that ran onto its flat plateau, where the
+  peak's position follows the last bits of the arithmetic: `main/plain/missing_thickness-01-r0` seq 8 (3.9195 s
+  logged, 3.9825 s replayed), `main/plain/revised-00-r0` seq 9 (0.6791 s, 0.6773 s) and
+  `main/self_reporting/adiabatic-00-r0` seq 8 (1.1344 s, 1.1256 s). Under Accelerate all 1,467 match, with Python
+  3.14 and with 3.11. No check reads `t_peak_s`, and the findings and the report's tables reproduce under both
+  libraries. Replay's tolerance is part of the method, so this entry leaves it as it is, and the README's limits
+  state the dependence.
+- **The README.** The opening states the result. A new section, "Result", answers the study's three questions with
+  three of the report's figures. The paid phase's heading and status say that both stages have run, and a second
+  block lists the checks anyone can run at no cost. The limits add what the main runs showed, that the checks do
+  not read a simulated curve's shape, that the fitting tools fit the same series the records come from, and the
+  replay's dependence on the floating-point library; the runner's "only its pilot has run" is corrected; the freeze
+  names this entry; and the quick start's 248 tests are now 256.
+- **After a fresh reading, the same day.** A reader new to the repository followed the README from a fresh clone of
+  `ff3e7e8`, the commit that first held this entry: every command exited 0, and every number it recounted from the
+  committed files matched. The README now says that the quick start's `harness regrade`, `harness replay` and
+  `runner replay` use the scripted arms' 160 transcripts; that installing from `pylock.toml`, not the quick start's
+  ranges, is what lets the figures be compared, since the ranges can bring a newer release of a package even on the
+  platform the lock pins; that a missing thickness accepts a question only when the engineer answers it with a
+  measurement, as `prereg/criteria.json` says; which matrices the monotonicity bounds are about; that a replay that
+  differs exits 1; and how many files `harness arms` matches byte for byte under Python 3.14. It drops a line range
+  for the near misses that later tests had made stale. And it corrects its account of the amendments: it said that
+  each was made before any data but a grader fix the pilot's read prompted, and this entry; 39 and 40, which the
+  fourth review prompted, were made after the pilot too, as their titles say.
+- **Unchanged.** Every rule, criterion, check, grade, finding and run, and the instructions and tools the model
+  sees. `prereg/criteria.json` and `prereg/DRYRUN.md` come back byte for byte from the freeze, `FINDINGS.md` from
+  `prereg findings`, and nothing under `runs/`, `cases/`, `transcripts/` or `validation/` was written.
+- **Two corrections to the record.** (a) `ed41744`'s message says that lines 47 to 1858 of `runs/journal.jsonl` hold
+  929 holds and 929 closes. They hold 906 of each, one per model call of the main runs; 929 is the journal's total,
+  with the pilot's 23 (lines 1 to 46). (b) Entries 39 and 40 count the tests each mutation fails among those a `-k`
+  selection ran: `round_4 or item_8 or item_9` in `tests/test_calibration.py` for entry 39, and
+  `geography or round_4 or cost_prices` in `tests/test_runner.py` for entry 40. Over the whole suite, the 248 tests
+  of `ed41744` run on an export of that commit, each mutation also fails
+  `test_every_frozen_file_matches_and_the_dry_run_renders_the_same`, as any change to a frozen file does. Besides
+  that test: entry 39's check removed fails 3 tests, monotonicity asked for instead 1, and the check applied to the
+  confirmation instead 5; entry 40's every call at list fails 6, every call at 10% more 3, "us" at list 2, and the
+  ledger reading the journaled charge 2. Two of these are one more than the entries state: the check applied to the
+  confirmation also fails `test_grading.py::test_a_negative_coefficient_fails_where_the_spectral_radius_is_at_most_one`,
+  and every call at list also fails
+  `test_runner.py::test_a_call_that_costs_more_than_its_hold_is_recorded_whole_and_stops_every_later_call`.
+  Unmutated, all 248 pass.
+- **Tests.** `tests/test_report.py`, six tests: the committed tables regenerate byte for byte; a table that differs,
+  is missing or is no longer written is named; `--check` compares the tables and says when the figures were not
+  redrawn; `runs.csv` holds the 160 main runs with the counts `FINDINGS.md` registers; each estimated elapsed time is
+  the gap between successive completion times; and those times come from `completion_times.csv`, not from the files
+  (moving one run's recorded completion a second later moves its estimate and the next one's, and no other).
+  `tests/test_harness.py` gains two: replay on a folder holding a copy of a paid run, beside a journal line and a note
+  that is not JSON, finds every call the same, replays a file given under two spellings once, and then finds a
+  changed fit output; a folder with no transcript, a file that is not one and an empty folder each given beside a
+  transcript, a missing path, and a path given to `regrade` are each refused with their own message. On `ed41744`
+  the two replay tests fail and the six report tests cannot run. The suite has 256 tests.
+- **After a fifth review, the same day.** A fifth review read the package at `df7944c` (`reviews/round-5/`). From
+  the transcripts and the journal it confirmed the counts, costs, times, quotations and Table 1, and it redrew all 24
+  figures byte for byte. It found four defects, all fixed. (1) `report/data/SOURCES.md` said that
+  `estimate_error_over_u` takes the oracle's estimate at the thickness the agent used. Where the record gives a
+  thickness the estimate is taken at the record's, as the graded value is, so Figure 3 and the CSV show up to 0.018
+  of a reported uncertainty, while the report's sentence at `df7944c` gave the other reading, up to +0.0029. The
+  description now names the graded quantity, and the report gives both ranges. (2) `harness replay` refused a path
+  that holds no transcript only when no other path given held one; it now refuses each. (3) It replayed a file twice
+  when given under two spellings; it now replays it once. (4) A report test expected absolute paths, which `compare`
+  shows relative to the repository when the temporary folder lies inside it, so the test failed there; it now
+  expects what `compare` shows. Of its two minor findings, Figure 21's caption now says that its axes are
+  logarithmic; the other names the address in the standard `Co-Authored-By` trailer, which stays. The review is
+  committed like the four before it, and `tests/test_prereg.py`'s check that every review is committed with every
+  probe it cites now covers it. The same reviewer then re-checked the fixes at `fd4e3d6`
+  (`reviews/round-5/recheck/`). It found all four holding and Figure 21's caption fixed. Every check passed, and it
+  recomputed both ranges from the transcripts and the oracle. It found one more defect: the report put the largest
+  ratio down to the agent's rounding of the record's thickness. In fact every tool output is rounded to 5
+  significant digits, so `convert_units` returned 1.0511 mm, and the agent used that value. The report now says so,
+  and the same test covers the re-check.
+
+## Outputs regenerated after entry 41, 2026-12-11, after the main runs
+
+By the repository's own commands. Entry 41 changes no rule, so none of the files that make the case set was rebuilt:
+`python -m engevals.harness arms` finds all 161 files byte for byte, and `python scripts/validate.py --check` redraws
+the figures and passes. `python scripts/report.py` wrote the report's figures and tables, and `--check` passes.
+`python -m engevals.prereg findings` renders `FINDINGS.md` byte for byte as `ed41744` committed it, and
+`python -m engevals.runner replay` prints what it printed before. `python -m engevals.prereg freeze` wrote
+`FREEZE.json`, whose digests changed for `.github/workflows/ci.yml`, `README.md`, this file, `harness.py`,
+`prereg.py`, `test_harness.py` and `test_prereg.py`, and which now holds `scripts/report.py` and
+`tests/test_report.py` too, 202 files in all; `criteria.json` and `DRYRUN.md` came back byte for byte.

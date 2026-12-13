@@ -1,15 +1,79 @@
-# engineering-agent-evals
+# Engineering agent evaluations
 
-Can an LLM agent carry out an engineering measurement correctly, show its evidence, and recover when a tool or an
-assumption fails? This repository builds that test, and checks the test itself, before any model takes it.
+**Can an agent measure thermal diffusivity and recover when its evidence changes?** We gave it synthetic
+lab records, a set of tools and a physics-based grader. All 20 reports after a lab correction cited fresh
+work. All 20 after a simulated outage cited a later successful call to the failed tool.
 
-**The study has run.** Claude Opus 5.5, at medium effort, completed all 160 main runs, and each passed every check
-that applies to it; with both tool configurations passing everything, their comparison is at its ceiling. The
-result is below and in [REPORT.md](REPORT.md); the runs are in [runs/](runs), and every check here runs offline, at
-no cost.
+**What could still go wrong?** A reported heating time passed even though the simulated temperature
+oscillated. In a separate offline experiment, splitting one solver step cut the maximum error in this
+curve from **37.82% to 0.038%** of the final rise.
 
-The first investigation is the flash method (as in ASTM E1461): a short pulse heats the front face of a thin sample,
-and the sample's thermal diffusivity is estimated from how its rear face warms.
+[Run the example](#quick-start) · [Compare four solver policies](followup/README.md) · [Inspect the agent study](REPORT.md)
+
+![One additional solver step damps an oscillation. The original range surrounds the new rise.](followup/waveform.svg)
+
+The band spans the original high and low values in each time bin. The line connects the midpoints of
+the new ranges. [Call 10](runs/main/self_reporting/unit_trap-00-r1.jsonl) used 11,766 steps. The new
+solve took 11,767. We scored every internal sample, including the extra one.
+
+## Quick start
+
+From a clone, with Python 3.11 or newer. After installation, the demonstration runs locally without a key.
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e .
+python -m followup
+```
+
+Look for 37.8208% and 0.0376% in call 10. In call 9, halving every step would exceed the step budget.
+The split fits. [Try your own slab](followup/README.md#use-the-solver) or run `python -m followup --check`
+to reproduce both numerical comparisons, including their failures.
+
+## What the evidence supports
+
+| Question | Result |
+|---|---|
+| Did the model pass the registered checks? | 80/80 with plain tools and 80/80 with added diagnostics. All 40 cases tied. |
+| Did diagnostics improve the score? | The ceiling prevented a ranking. Diagnostics cost 6.6% more in the main runs. |
+| Did a general agent or a different model do better? | Neither comparison was run. Both arms used the same model and task tools. |
+| Did a solver change improve waveform accuracy? | In a later replay, 104 of 129 eligible calls met a 1% tolerance before the split and 129 after. On 96 additional inputs the split passed 94. Uniformly halving the step passed all 96 at about twice the step count. |
+
+The **agent study** used Claude Opus 5.5 at medium effort on December 11, 2026. Each of 40 synthetic
+samples ran twice per configuration. Recorded cost at the study's rates was $17.09 including the pilot.
+I set the question and acceptance checks and directed AI coding agents. [Build and review history](#how-it-was-built).
+
+The **solver follow-up** used no model calls. The original [report](REPORT.md) documented 20 large
+oscillations across ten runs. Nine reports avoided citing those curves. The tenth warned about one but
+used its half-rise time. The registered grader tested scalar convergence and scheme stability and left
+the waveform unchecked. The [new comparison](followup/README.md) asks how much a solver intervention
+helps. The historical grades are unchanged. Neither experiment establishes accuracy on physical specimens.
+
+## Replay the model's work
+
+```bash
+python -m engevals.harness replay runs/main
+```
+
+This re-executes 1,467 saved tool calls in 160 transcripts. The agent's decisions stay fixed.
+Apple Accelerate reproduced all 160 here. Under OpenBLAS three ungraded peak times have differed,
+which makes this command fail. For a portable check of the actual grades and tables, install
+`python -m pip install -e ".[dev,paid]"` and run the following from a clean checkout.
+
+```bash
+python -m engevals.prereg findings
+git diff --exit-code FINDINGS.md
+python scripts/report.py --check
+```
+
+The findings command rewrites the local generated file. No model is contacted. The bare `replay` and
+`regrade` commands exercise the scripted agents. The [registered result](FINDINGS.md) and the
+[original manifest](prereg/after-main/FREEZE.json) are available alongside the
+[dated amendments](prereg/AMENDMENTS.md).
+
+<details>
+<summary>Original study, installation details, full methods and limitations</summary>
 
 ## Result
 
@@ -42,7 +106,7 @@ runs, shows how the agent worked, and states the cost ($17.09 in all, the pilot 
 limits. `python scripts/report.py` draws its figures and tables in [report/](report) from the committed files, and
 `python scripts/report.py --check` checks that they reproduce.
 
-## Quick start
+## Developer setup and scripted checks
 
 Python 3.11 or later.
 
@@ -193,16 +257,19 @@ heat loss. The reference has N cells of width Δx = L/N and steps of Δt, Δτ =
   [prereg/DRYRUN.md](prereg/DRYRUN.md) renders every report from the scripted arms.
 - **The freeze** ([prereg/FREEZE.json](prereg/FREEZE.json); `python -m engevals.prereg check`) holds the sha256 of
   everything that can change a result or its acceptance: the criteria, the dry run and
-  [the amendments](prereg/AMENDMENTS.md); the case set; every module, `pyproject.toml` and `pylock.toml`; the tests,
+  [the amendments](prereg/AMENDMENTS.md); the case set; every study module, `pyproject.toml` and `pylock.toml`; the original tests,
   CI and scripts; this README, VALIDATION.md, its four figures and EQUATIONS.md; and the scripted arms' 160
   transcripts and their grades. Every change after the first freeze is a dated amendment, labelled with when it
   was made: 1 to 37 before any data; 38 to 40 after the pilot and before the main runs (38, the grader fix the
   pilot's read prompted; 39 and 40, the two defects the fourth review found, below); and 41 after the main runs,
   which adds the report's script, its tests and a replay of the paid runs, and changes no rule, criterion, grade or
   finding. `REPORT.md` and `report/`, like `FINDINGS.md`, are outputs outside the freeze; CI checks that the
-  findings and the report's tables reproduce.
+  findings and the report's tables reproduce. Amendment 42 tracks the README, CI wording and
+  separate solver checks. The follow-up files are outside the registered study.
 
-## The paid phase (the pilot and the 160 main runs have run)
+## The paid phase (archived procedure for the original pilot and main runs)
+
+The original experiment is complete. This historical procedure includes publishing and spending commands. All reproduction steps above run without either after installation.
 
 Both stages have run: the pilot's four runs, and then the main stage's 160, at `a55d982`, from 16:12:13Z to
 17:25:05Z on 2026-12-11 (`python -m engevals.runner main --cap 60`). Every main run ended with a report, with no
@@ -325,9 +392,15 @@ committed files, which `report/data/completion_times.csv` records, since a check
   ([REPORT.md](REPORT.md), section 3). Work that is right but never shown in a tool call, or cited by the wrong call
   number, is marked down.
 
+</details>
+
 ## How it was built
 
-The author set the question, the rules and the acceptance checks; an AI agent (Claude) wrote the code and the
+The following history covers the original study. The later waveform work and its tests were
+implemented with Codex after the results. [Dated follow-up](followup/README.md) ·
+[Historical source links for round five](reviews/CITATIONS.md).
+
+The author set the question, the rules and the acceptance checks. An AI agent (Claude) wrote the code and the
 tests under them. A second model reviewed the repository three times before any spend, each time `gpt-6.1-sol` at
 reasoning effort xhigh, run through Codex CLI 0.169.0: round 1 reviewed `2015973` on 2026-12-10, 16:48–17:12 UTC;
 round 2 reviewed `e5e1cfc` the same day, 23:24–23:43 UTC; and round 3 reviewed `8897568` on 2026-12-11,

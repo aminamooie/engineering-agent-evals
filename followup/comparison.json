@@ -1,0 +1,138 @@
+{
+  "additional": {
+    "half": {
+      "improved": 32,
+      "inputs": 96,
+      "lost": 0,
+      "steps": 846036,
+      "usable": 96,
+      "withheld": 0
+    },
+    "original": {
+      "improved": 0,
+      "inputs": 96,
+      "lost": 0,
+      "steps": 423038,
+      "usable": 64,
+      "withheld": 0
+    },
+    "retry": {
+      "improved": 30,
+      "inputs": 96,
+      "lost": 0,
+      "steps": 604297,
+      "usable": 94,
+      "withheld": 0
+    },
+    "split": {
+      "improved": 30,
+      "inputs": 96,
+      "lost": 0,
+      "steps": 423118,
+      "usable": 94,
+      "withheld": 0
+    }
+  },
+  "cited": {
+    "half": {
+      "improved": 2,
+      "inputs": 74,
+      "lost": 9,
+      "steps": 1257332,
+      "usable": 64,
+      "withheld": 10
+    },
+    "original": {
+      "improved": 0,
+      "inputs": 74,
+      "lost": 0,
+      "steps": 1061688,
+      "usable": 71,
+      "withheld": 0
+    },
+    "retry": {
+      "improved": 2,
+      "inputs": 74,
+      "lost": 0,
+      "steps": 1094432,
+      "usable": 73,
+      "withheld": 1
+    },
+    "split": {
+      "improved": 3,
+      "inputs": 74,
+      "lost": 0,
+      "steps": 1061741,
+      "usable": 74,
+      "withheld": 0
+    }
+  },
+  "saved": {
+    "half": {
+      "improved": 24,
+      "inputs": 129,
+      "lost": 9,
+      "steps": 1975388,
+      "usable": 119,
+      "withheld": 10
+    },
+    "original": {
+      "improved": 0,
+      "inputs": 129,
+      "lost": 0,
+      "steps": 1420728,
+      "usable": 104,
+      "withheld": 0
+    },
+    "retry": {
+      "improved": 24,
+      "inputs": 129,
+      "lost": 0,
+      "steps": 1672614,
+      "usable": 128,
+      "withheld": 1
+    },
+    "split": {
+      "improved": 25,
+      "inputs": 129,
+      "lost": 0,
+      "steps": 1420830,
+      "usable": 129,
+      "withheld": 0
+    }
+  },
+  "sweep": {
+    "half": {
+      "improved": 34,
+      "inputs": 128,
+      "lost": 0,
+      "steps": 1434840,
+      "usable": 128,
+      "withheld": 0
+    },
+    "original": {
+      "improved": 0,
+      "inputs": 128,
+      "lost": 0,
+      "steps": 717464,
+      "usable": 94,
+      "withheld": 0
+    },
+    "retry": {
+      "improved": 27,
+      "inputs": 128,
+      "lost": 0,
+      "steps": 929465,
+      "usable": 121,
+      "withheld": 0
+    },
+    "split": {
+      "improved": 32,
+      "inputs": 128,
+      "lost": 0,
+      "steps": 717560,
+      "usable": 126,
+      "withheld": 0
+    }
+  }
+}

@@ -921,3 +921,16 @@ the figures and passes. `python scripts/report.py` wrote the report's figures an
 `FREEZE.json`, whose digests changed for `.github/workflows/ci.yml`, `README.md`, this file, `harness.py`,
 `prereg.py`, `test_harness.py` and `test_prereg.py`, and which now holds `scripts/report.py` and
 `tests/test_report.py` too, 202 files in all; `criteria.json` and `DRYRUN.md` came back byte for byte.
+
+## 42. 2026-12-13 UTC, after the main results, separate solver follow-up
+
+- The opening now distinguishes a tool outage, a changed lab record and a defective waveform. It links
+  to a new offline comparison. The original study's criteria, grades, data and model transcripts stay fixed.
+  The follow-up has its own rules, code, results and tests in `followup/`, outside the registered experiment.
+- CI names the scripted-arm commands accurately and runs the follow-up separately. The full replay of paid
+  calls remains platform dependent. This entry, the root README and CI are the only prior manifest entries
+  changed. `prereg/after-main/` retains the exact preceding manifest from `fb4227f` and all three replaced
+  files. A separate test checks its SHA-256 and all 202 entries against the tree and those historical copies.
+  The three explanatory files use the extra extension `.txt` so the old links are treated as historical text.
+- The original `freeze` command retains the protocol date. This log dates this later refresh of its file
+  inventory. No later activity is evidence of registration before the original data.
