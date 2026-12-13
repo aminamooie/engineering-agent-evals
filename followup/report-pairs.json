@@ -1,0 +1,196 @@
+{
+  "by_arm": {
+    "plain": {
+      "agree": 80,
+      "by_outcome": {
+        "refinement": 1,
+        "within": 79
+      },
+      "confirmation_accurate": 80,
+      "methods": {
+        "original": 80
+      },
+      "numerical_checks": 79,
+      "old_time_matches": 80,
+      "reports": 80,
+      "sensitivity": {
+        "0.005": 77,
+        "0.01": 79,
+        "0.02": 80,
+        "0.05": 80
+      },
+      "separated": 80,
+      "updates": 1105654,
+      "within": 79
+    },
+    "self_reporting": {
+      "agree": 80,
+      "by_outcome": {
+        "both": 1,
+        "within": 79
+      },
+      "confirmation_accurate": 80,
+      "methods": {
+        "original": 80
+      },
+      "numerical_checks": 79,
+      "old_time_matches": 80,
+      "reports": 80,
+      "sensitivity": {
+        "0.005": 77,
+        "0.01": 79,
+        "0.02": 79,
+        "0.05": 79
+      },
+      "separated": 80,
+      "updates": 1099665,
+      "within": 79
+    }
+  },
+  "by_scheme": {
+    "crank_nicolson": {
+      "agree": 99,
+      "by_outcome": {
+        "within": 99
+      },
+      "confirmation_accurate": 99,
+      "methods": {
+        "original": 99
+      },
+      "numerical_checks": 99,
+      "old_time_matches": 99,
+      "reports": 99,
+      "sensitivity": {
+        "0.005": 99,
+        "0.01": 99,
+        "0.02": 99,
+        "0.05": 99
+      },
+      "separated": 99,
+      "updates": 770942,
+      "within": 99
+    },
+    "explicit": {
+      "agree": 61,
+      "by_outcome": {
+        "both": 1,
+        "refinement": 1,
+        "within": 59
+      },
+      "confirmation_accurate": 61,
+      "methods": {
+        "original": 61
+      },
+      "numerical_checks": 59,
+      "old_time_matches": 61,
+      "reports": 61,
+      "sensitivity": {
+        "0.005": 55,
+        "0.01": 59,
+        "0.02": 60,
+        "0.05": 60
+      },
+      "separated": 61,
+      "updates": 1434377,
+      "within": 59
+    }
+  },
+  "eligible": {
+    "joint": {
+      "agree": 37,
+      "by_outcome": {
+        "within": 37
+      },
+      "confirmation_accurate": 37,
+      "methods": {
+        "half": 7,
+        "original": 29,
+        "split": 1
+      },
+      "numerical_checks": 37,
+      "old_time_matches": 37,
+      "reports": 37,
+      "sensitivity": {
+        "0.005": 36,
+        "0.01": 37,
+        "0.02": 37,
+        "0.05": 37
+      },
+      "separated": 37,
+      "updates": 1269863,
+      "within": 37
+    },
+    "original": {
+      "agree": 37,
+      "by_outcome": {
+        "both": 1,
+        "refinement": 1,
+        "within": 35
+      },
+      "confirmation_accurate": 37,
+      "methods": {
+        "original": 37
+      },
+      "numerical_checks": 35,
+      "old_time_matches": 37,
+      "reports": 37,
+      "sensitivity": {
+        "0.005": 31,
+        "0.01": 35,
+        "0.02": 36,
+        "0.05": 36
+      },
+      "separated": 37,
+      "updates": 1061688,
+      "within": 35
+    },
+    "separate": {
+      "agree": 37,
+      "by_outcome": {
+        "within": 37
+      },
+      "confirmation_accurate": 37,
+      "methods": {
+        "original+half": 7,
+        "original+original": 29,
+        "split+half": 1
+      },
+      "numerical_checks": 37,
+      "old_time_matches": 37,
+      "reports": 37,
+      "sensitivity": {
+        "0.005": 36,
+        "0.01": 37,
+        "0.02": 37,
+        "0.05": 37
+      },
+      "separated": 37,
+      "updates": 1162152,
+      "within": 37
+    }
+  },
+  "original": {
+    "agree": 160,
+    "by_outcome": {
+      "both": 1,
+      "refinement": 1,
+      "within": 158
+    },
+    "confirmation_accurate": 160,
+    "methods": {
+      "original": 160
+    },
+    "numerical_checks": 158,
+    "old_time_matches": 160,
+    "reports": 160,
+    "sensitivity": {
+      "0.005": 154,
+      "0.01": 158,
+      "0.02": 159,
+      "0.05": 159
+    },
+    "separated": 160,
+    "updates": 2205319,
+    "within": 158
+  }
+}

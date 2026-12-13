@@ -2,8 +2,9 @@
 
 Imagine flashing a lamp at the front of a thin disk and timing how long it takes
 the back to warm up. A material that spreads heat quickly should give a shorter
-time. In a simulated experiment with a synthetic lab record, an AI agent reported a time of **0.22655 seconds**.
-When we corrected the calculation, we got **0.22657 seconds**.
+time. In a simulated experiment an agent reported 0.22659 seconds. To check that
+time, it cited a second calculation that took **0.22655 seconds** to reach halfway.
+When we corrected this second calculation, we got **0.22657 seconds**.
 
 Twenty millionths of a second hardly sounds worth investigating. Look at the
 temperature that gave us those two times.
@@ -36,6 +37,10 @@ In ten runs the agent encountered large swings like these. In nine it avoided us
 those curves in its final evidence. In the tenth it warned about the swings and
 used the times anyway. That report passed our test. The [original study](../REPORT.md)
 documented the exception. It also recorded a tie on the overall grades.
+
+We then [checked every simulation cited in the 160 reports](reports.md). Three of the
+320 curves missed our temperature limit. Two were in this report. The third came
+from a different sample and a different tool setup.
 
 We tried two changes, separately.
 

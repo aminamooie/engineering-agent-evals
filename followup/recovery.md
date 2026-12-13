@@ -49,7 +49,7 @@ These are deliberately broken copies made after the study. The model produced **
 of those errors. This test measures sensitivity to a specific mistake. It cannot tell
 us what the model would do with different tools. It also leaves the [oscillating
 temperature curve](measurement.md) undetected. A citation can be genuine and its
-calculation can still be poor.
+calculation can still be poor. [Check all 320 cited curves](reports.md).
 
 ## Reproduce from the checkout
 

@@ -12,6 +12,7 @@ from .citations import render_citations
 from .compare import EXAMPLE, HERE, compare, error, records, render
 from .exhibits import exhibits
 from .figure import figure
+from .pair_audit import render_pairs
 from .score_tool import render_tool
 from .trial import render_trials
 
@@ -78,6 +79,7 @@ def main(argv: list[str] | None = None) -> int:
                 **render_trials(),
                 **render_tool(),
                 **render_citations(),
+                **render_pairs(),
                 "waveform.svg": diagram(),
                 "exhibits.js": exhibits(),
             }

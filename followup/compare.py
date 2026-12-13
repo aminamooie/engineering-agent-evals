@@ -81,12 +81,12 @@ def records(folder: Path = MAIN) -> tuple[list[Case], Counter[str]]:
     return cases, inventory
 
 
-def error(reading: Reading) -> float:
+def error(reading: Reading, bi: float = 0.0) -> float:
     """Bound temporary storage. Use the actual terminal step even when it is shortened."""
     worst = 0.0
     for i in range(0, len(reading.run.fo), 2048):
         part = slice(i, i + 2048)
-        ref = series.rear_face(reading.run.fo[part], pulse_fo=reading.pulse_fo)
+        ref = series.rear_face(reading.run.fo[part], bi=bi, pulse_fo=reading.pulse_fo)
         maximum = float(np.max(np.abs(ref - reading.run.rear[part])))
         if not np.isfinite(maximum):
             raise ValueError("nonfinite reference error")

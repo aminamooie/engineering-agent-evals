@@ -1,0 +1,16 @@
+{
+  "confirmation": {
+    "alpha_m2_s": 4.501e-06,
+    "n_cells": 160,
+    "pulse_s": 0.000185,
+    "t_end_s": 1.5,
+    "thickness_m": 0.0027102
+  },
+  "refinement": {
+    "alpha_m2_s": 4.501e-06,
+    "n_cells": 80,
+    "pulse_s": 0.000185,
+    "t_end_s": 1.5,
+    "thickness_m": 0.0027102
+  }
+}

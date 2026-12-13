@@ -1,6 +1,6 @@
 # When a plausible time comes from the wrong curve
 
-[What the model recovered](recovery.md) · [Offline explorer](explorer.html) · [Agent tool](#try-the-agent-tool) · [First protocol](protocol.md) · [Second protocol](split-plan.md) · [Reproducible rows](#inspect-the-numbers)
+[What the model recovered](recovery.md) · [All 160 reports](reports.md) · [Offline explorer](explorer.html) · [Agent tool](#try-the-agent-tool) · [First protocol](protocol.md) · [Second protocol](split-plan.md) · [Reproducible rows](#inspect-the-numbers)
 
 In a flash experiment a brief pulse heats one side of a slab. The time it takes the far side
 to warm halfway helps estimate thermal diffusivity. A synthetic sample lets us compare the
@@ -18,6 +18,11 @@ The orange band uses the full internal history. Each bin shows the minimum throu
 The line connects the midranges of the new solution. The score uses all steps before binning.
 The illustration here uses call 10 in `unit_trap-00-r1`. Figure 8 of the [original report](../REPORT.md)
 shows a different example where the model did choose a smaller step.
+
+**How often did this matter in the final answer?** We checked all 320 simulations
+cited across 160 reports. Three exceeded 1% waveform error. A new tool brought the
+number of eligible reports with both curves within tolerance from 35/37 to 37/37.
+[See both exceptions and compare the cost of retrying each grid or both](reports.md).
 
 ## Two decisions at different points
 
@@ -166,7 +171,7 @@ returns the entire history. Both are installed. The experiments and their record
 * In the CSVs, `seq` is a tool call within a saved run. Synthetic cases have one request each.
   Error columns use a fraction of the plateau. A blank error indicates no answer.
   Decisions use unrounded errors. Counts include retries and exclude preflight refusals.
-* `--check` regenerates all eleven files in memory and compares their bytes. `--write` is
+* `--check` regenerates all sixteen files in memory and compares their bytes. `--write` is
   an explicit maintenance command that changes only those follow-up outputs. To test with
   developer dependencies installed, run `python -m pytest followup`. The tests check an
   independent grid update, energy conservation, limits, refusal paths and the historical snapshot.
