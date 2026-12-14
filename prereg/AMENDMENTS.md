@@ -975,3 +975,15 @@ The model study, solver used by the agent, historical logs, scores, grading rule
 and archived [after-main](after-main/) inventory remain unchanged. As in entries
 42–45, the working inventory reflects this note, the README and CI. The extra
 tool and separate studies remain outside the original registration.
+
+## 47. 2026-12-14 UTC, replaying individual requests
+
+The [new local reader](../followup/check_run.py) accepts an ordered list of requests
+for one existing case. It runs the original tools and grader, then reports the
+temperature comparison from entry 46 separately. Its altered example points to an
+earlier fit on an in-memory copy. It makes no new model calls.
+
+The reader, its tests and examples are later additions outside the registration.
+The current inventory changes only the README and this note. The earlier inventory
+remains at `8838939`. The historical [after-main](after-main/) inventory, cases, model
+records, rules and grades are untouched.

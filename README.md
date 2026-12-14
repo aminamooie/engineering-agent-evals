@@ -1,61 +1,113 @@
 # Engineering agent evaluations
 
-**Can an agent measure thermal diffusivity and recover when its evidence changes?** We gave it synthetic
-lab records, a set of tools and a physics-based grader. All 20 reports after a lab correction cited fresh
-work. All 20 after a simulated outage cited a later success with the same tool.
-[Change one citation in each report](followup/recovery.md) and the value still passes. The full grader rejects all 40 copies.
+A lab sends you a temperature trace. A flash of light heated the front of a thin
+sample, and a sensor recorded how the back warmed up. **Can an AI agent work out
+how quickly heat spreads through the material, show its calculations and recover
+if the lab corrects the sample thickness?**
 
-**Both tool configurations passed 80/80. What did that miss?** The grader accepted a
-heating time even though the temperature oscillated. In an offline follow-up, splitting
-one solver step cut the maximum error in that curve from **37.82% to 0.038%** of the final rise.
+This Python benchmark gives the agent simulated lab records and tools for fitting
+and checking a physical model. You can replay the agent’s decisions, submit your
+own sequence of tool calls, and check the answer against heat transfer theory.
+Everything in the quick start runs locally without an API key.
 
-Claude Opus 5.5 · Dec 11, 2026 · $17.09 including the pilot · [Study history](#how-it-was-built)
+## What the agent actually did
 
-[Run the tool](#quick-start) · [When smooth curves are wrong](followup/resolution.md) · [The physics](followup/measurement.md) · [Model study](REPORT.md)
+On these synthetic experiments, Claude Opus 5.5 recovered from both problems we
+introduced. In all 20 runs with a lab correction, the final report cited new
+calculations. In all 20 simulated outages it cited a successful retry of the
+failed tool. [Follow one correction from the lab note to the final answer](followup/recovery.md).
 
-![One additional solver step damps an oscillation. The original range surrounds the new rise.](followup/waveform.svg)
+**What did the benchmark catch?** We changed just one citation in copies of
+those 40 reports. The answers stayed numerically correct, but the agent now appeared
+to rely on an obsolete measurement or a failed calculation. The original grader
+rejected every altered copy. The agent itself never submitted those copies.
 
-The band spans the original high and low values in each time bin. The line connects the midpoints of
-the new ranges. [Call 10](runs/main/self_reporting/unit_trap-00-r1.jsonl) used 11,766 steps. The new
-solve took 11,767. We scored every internal sample, including the extra one.
+**What did it miss?** Both tool configurations passed all 80 runs. The grader
+checked the time to reach half the final temperature rise. It could accept that
+time even when the simulated temperature jumped up and down. In one report the
+agent explicitly warned about the oscillation and still used the time.
+
+![An oscillating simulation and a corrected simulation reach halfway at almost the same time.](followup/waveform.svg)
+
+The band shows the original temperature swings. The line shows a later calculation
+with one extra time step. The timing barely changed. The worst error in the
+temperature fell from 37.82% to 0.038% of the final rise.
+[Read the physical explanation](followup/measurement.md).
+
+We added an independent check of both temperature curves cited in each report.
+Replaying the 160 reports flagged [three calculations in two reports](followup/reports.md#find-the-two-exceptions).
+The new check and solver are follow-up work. The original agent never saw the
+replacements. We compared two tool configurations on the same model. There was
+no trial against a general agent or a cheaper model.
+
+[Run a check](#quick-start) · [Review the original study](REPORT.md) · [Use the solver in your project](followup/README.md#try-the-agent-tool) · [Study history](#how-it-was-built)
 
 ## Quick start
 
-From a clone, with Python 3.11 or newer. The demonstration runs locally without a key.
+From a clone with Python 3.11 or newer, install the package and replay one experiment.
 
 ```bash
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -e .
-python -m followup
+python -m followup.check_run
+```
+
+The lab changed the sample thickness from 1.437 to 1.356 mm. The agent recalculated
+and cited the new fit, call 5. Now run each of these examples separately. The second
+and third deliberately return exit code 1 to flag a result for review.
+
+| Command | What to look for |
+|---|---|
+| `python -m followup.check_run --example outage` | A fit fails. The report cites a later success. |
+| `python -m followup.check_run --example stale` | An altered copy cites the old fit. The value still passes, but the evidence and recovery checks fail. |
+| `python -m followup.check_run --example curve` | The original checks pass. The new check flags errors in both simulations. |
+| `python -m followup.check_run --example thickness` | With thickness missing, the data establish a ratio. An absolute diffusivity would depend on the assumed thickness. |
+
+### Check your own calls
+
+```bash
+python -m followup.check_run --export > actions.json
+python -m followup.check_run --input actions.json --json
+```
+
+Open `actions.json`. In the final report change `fit_call` from 5 to 2 and run the
+second command again. You can replace the calls with requests from your own agent
+using the same [tool definitions](src/engevals/tools.py) and one of the 40
+[synthetic records](cases/flash-v1/cases.json). The checker recalculates tool
+outputs locally. It accepts only the case ID, tool configuration and ordered
+requests. It cannot establish who made the calls or what a model saw.
+
+The reader accepts up to 128 calls and one MiB of JSON per run. These are local
+import limits. Exit 0 means both sets of checks passed on replay, 1 means review is
+needed, and 2 means it could not read or evaluate the request list. The JSON shows
+each original check, any outage or correction, and the separate maximum temperature
+error for each cited calculation. The additional limit is 1% of the final rise
+of an insulated sample. This command leaves all study records intact.
+
+### Try a tool that can correct or withhold a calculation
+
+```bash
 python -m checked_flash < followup/input.json
+python -m followup
 python -m followup.citations --check
 ```
 
-Look for 37.8208% and 0.0376% in call 10. In call 9, halving every step would exceed the step budget.
-The split fits.
+The first command catches an oscillation, retries with a smaller step and returns
+the checked result. The second compares ways to prevent it. The third checks the
+40 citation changes against the originals.
 
-**What would a tool now send the agent?** The tool command catches the oscillation, retries
-and returns only the checked curve. Its JSON starts with `"status": "recovered"`. This reactive
-tool pays for a second solve. The one-split solver above prevents that particular oscillation
-on the first solve. Open [the explorer](followup/explorer.html) from the clone to inspect real steps in both
-cited requests, a refusal, a missed error and a clean result. No installation is needed to view it. The tool itself installs with the package.
-[Call it from Python](followup/README.md#try-the-agent-tool) outside the checkout.
+The new tool brought all 129 eligible archived requests within the temperature
+limit, up from 104. On 87 additional stress cases, the tool could still miss six
+errors and withheld two results. Allowing it to use a finer grid corrected the
+six misses. The two refusals remained. We then tested a minimum grid size on
+120 further synthetic inputs. All 120 met the limit with that option, compared
+with 94 when checking curve shape alone. These are solver tests with fixed inputs.
 
-On 129 saved requests, the [new tool](followup/README.md#try-the-agent-tool) brought **104 to 129**
-within 1% of the reference. On 87 new stress cases it brought **44 to 79** within tolerance.
-It withheld two and missed six. Letting the tool increase the grid size [fixed all six](followup/resolution.md).
-The two refusals remained. On 120 further synthetic inputs, **62** calculations met the
-error limit as requested, **94** after checking shape, and **120** with a grid minimum.
-A second-grid agreement test withheld 25. [Inspect the tradeoff](followup/resolution.html)
-from a local clone. These solver tests did not rerun the agent or change its grades.
-Run `python -m followup --check` and `python -m followup.resolution_study --check` locally.
-
-**What counts as recovery?** A lab corrected a thickness from 1.437 to 1.356 mm. The model
-used fit 5 with the new value. Pointing a copy at fit 2 leaves the reported diffusivity
-unchanged but breaks its evidence. The last command regrades these pairs. Open
-[the citation viewer](followup/recovery.html) locally to switch between each report and its
-altered copy. The model never produced the altered versions.
+After downloading the repository, open the [temperature viewer](followup/explorer.html),
+[grid comparison](followup/resolution.html) or [citation viewer](followup/recovery.html)
+in a browser. To reproduce the calculations, run `python -m followup --check` and
+`python -m followup.resolution_study --check`.
 
 ## What the evidence supports
 
@@ -67,7 +119,7 @@ altered copy. The model never produced the altered versions.
 | Did a solver change improve waveform accuracy? | In a later replay, 104 of 129 eligible calls met a 1% tolerance before the split and 129 after. On 96 additional inputs the split passed 94. Uniformly halving the step passed all 96 at about twice the step count. |
 
 The **agent study** ran each of 40 synthetic samples twice per configuration at medium effort.
-The [cost breakdown](REPORT.md) uses the study’s recorded rates.
+The [cost breakdown](REPORT.md) records $17.09 including the pilot on December 11, 2026.
 
 The **solver follow-up** used no model calls. The original [report](REPORT.md) documented 20 large
 oscillations across ten runs. Nine reports avoided citing those curves. The tenth warned about one but
