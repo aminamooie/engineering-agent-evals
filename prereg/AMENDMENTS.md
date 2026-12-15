@@ -1077,3 +1077,20 @@ which keeps the protocol date 2026-12-10, moved only the digests of the README a
 note; `criteria.json` and `DRYRUN.md` came back byte for byte. The previous inventory
 remains at `533358a`. The historical [after-main](after-main/) inventory, cases, model
 records, rules and grades are untouched.
+
+## 50. 2026-12-15 UTC, the reader names a pulse correction
+
+The offline reader, [`followup/check_run.py`](../followup/check_run.py), described every
+lab correction as a change of thickness. Two of the five corrected records, `revised-03`
+and `revised-04`, correct the laser pulse's duration instead, and for them it printed an
+unchanged thickness: "The lab changed the thickness from 2.154 to 2.154 mm." It now
+names what changed, as the lab's notice does: "The lab changed the laser pulse's
+duration from 0.316 to 3.16 ms." The assert that entry 49 added is gone:
+the new line checks each value before printing it, and `pyright followup` still passes.
+A test pins the line for both pulse records. The offline viewer,
+[`followup/recovery.html`](../followup/recovery.html), now says that its cited numbers
+are calls ("The report cites the fit from call 5, …"), as the reader does since entry 49.
+Neither README example uses these records. No grade, rule, record or result changed.
+
+`python -m engevals.prereg freeze`, which keeps the protocol date 2026-12-10, moved only
+the digest of this note. The previous inventory remains at `94de4df`.

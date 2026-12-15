@@ -32,6 +32,24 @@ def test_corruption_changes_only_one_citation_and_retains_value():
     assert reader.example("correction") == actions
 
 
+@pytest.mark.parametrize(
+    ("run", "line"),
+    [
+        (
+            "plain/revised-03-r0",
+            "Call 2 (fit_adiabatic) brought a correction. The lab changed the laser pulse's duration from 0.316 to 3.16 ms.",
+        ),
+        ("plain/revised-04-r0", "The lab changed the laser pulse's duration from 10 to 100 ms."),
+    ],
+)
+def test_a_pulse_correction_names_the_pulse_not_the_thickness(run, line):
+    result = reader.inspect(reader.actions(MAIN / (run + ".jsonl")))
+    assert [e["event"] for e in result["events"]].count("correction") == 1
+    assert result["initial_thickness_m"] == result["final_thickness_m"]
+    assert line in reader.explain(result)
+    assert "thickness from" not in reader.explain(result)
+
+
 def test_actual_outage_credits_next_success():
     result = reader.inspect(reader.example("outage"))
     assert result["events"] == [{"call": 2, "event": "unavailable", "tool": "fit_heat_loss"}]

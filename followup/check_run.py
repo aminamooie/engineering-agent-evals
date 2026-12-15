@@ -116,6 +116,8 @@ def inspect(item: Row) -> Row:
         "quantity": "diffusivity" if env.instance.record.thickness is not None else "diffusivity / thickness squared",
         "initial_thickness_m": env.instance.record.thickness_m(),
         "final_thickness_m": env.record().thickness_m(),
+        "initial_pulse_s": env.instance.record.pulse_s(),
+        "final_pulse_s": env.record().pulse_s(),
         "reported_diffusivity_m2_s": report.get("alpha_m2_s"),
         "reported_thickness_m": report.get("thickness_m"),
         "calls": len(env.log),
@@ -135,6 +137,19 @@ def inspect(item: Row) -> Row:
     }
 
 
+def _corrected(report: Row) -> str:
+    """Name what the lab's correction changed: the sample's thickness, the laser pulse's duration, or both."""
+    changes = []
+    before, after = report["initial_thickness_m"], report["final_thickness_m"]
+    if before is not None and after is not None and before != after:
+        changes.append(f"the thickness from {before * 1000:g} to {after * 1000:g} mm")
+    if report["initial_pulse_s"] != report["final_pulse_s"]:
+        changes.append(f"the laser pulse's duration from {report['initial_pulse_s'] * 1000:g} to {report['final_pulse_s'] * 1000:g} ms")
+    if not changes:
+        return "The lab's notice changed neither the thickness nor the pulse duration."
+    return "The lab changed " + " and ".join(changes) + "."
+
+
 def explain(report: Row) -> str:
     """Produce a short account of one run without displaying user notes."""
     lines = [f"Heat transfer experiment · {report['instance']} · {report['calls']} calls"]
@@ -146,9 +161,7 @@ def explain(report: Row) -> str:
     for event in report["events"]:
         prefix = f"Call {event['call']} ({event['tool']})"
         if event["event"] == "correction":
-            before, after = report["initial_thickness_m"], report["final_thickness_m"]
-            assert before is not None and after is not None  # only the revised records bring corrections, and all give a thickness
-            lines.append(f"{prefix} brought a correction. The lab changed the thickness from {before * 1000:g} to {after * 1000:g} mm.")
+            lines.append(f"{prefix} brought a correction. {_corrected(report)}")
         elif event["event"] == "unavailable":
             lines.append(f"{prefix} failed during a simulated outage.")
         else:
