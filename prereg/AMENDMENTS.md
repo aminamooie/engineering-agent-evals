@@ -987,3 +987,36 @@ The reader, its tests and examples are later additions outside the registration.
 The current inventory changes only the README and this note. The earlier inventory
 remains at `8838939`. The historical [after-main](after-main/) inventory, cases, model
 records, rules and grades are untouched.
+
+## 48. 2026-12-15 UTC, a plain front page
+
+The README now opens with a front page in plain words: what the benchmark is and who it
+is for, a diagram of the setup, why it exists, what a reader can do with it, what is new,
+the results with two plots, a quick start, three limits and links. Its numbers restate
+`FINDINGS.md`, the report and the follow-up's [altered copies](../followup/recovery.md)
+and [solver counts](../followup/tool-results.json); none is new. It replaces the old
+opening and the first half of the old quick start. The example table and the two sections
+after it move under "More offline examples", below a "Full documentation" heading, with
+their first sentence reworded to follow the new quick start. Everything from "What the
+evidence supports" to the end is unchanged.
+
+[`followup/front_page.py`](../followup/front_page.py) draws the three figures, each in a
+light and a dark version (`setup`, `altered-copies` and `checked-solver`, as `.svg` and
+`-dark.svg` in `followup/`), from the tool and check names and the rise curve in
+`engevals`, `citation-totals.csv` and `tool-results.json`. They sit in `followup/` because
+the inventory lists every Python file in `src/engevals/`, `tests/` and `scripts/` and
+`followup/test_history.py` admits no new entry, while `scripts/report.py --check` rejects
+any extra file in `report/figures/` or `report/data/`. `python -m followup --check` now
+compares them as well, 22 files in all, and the follow-up README says so.
+
+These are later additions outside the registration. `python -m engevals.prereg freeze`,
+which keeps the protocol date 2026-12-10, moved only the digests of the README and this
+note; `criteria.json` and `DRYRUN.md` came back byte for byte. The earlier inventory
+remains at `87ebe27`. The historical [after-main](after-main/) inventory, cases, model
+records, rules and grades are untouched.
+
+Two earlier README edits, `050fc6d` and `54742cc` (both 2026-12-13 UTC), refreshed the
+inventory without an entry here. `f97c13c` (2026-12-13 UTC) rewrote entry 43, which
+`ce37604` had committed, by adding the sentence on the nominal-thickness runs to its
+second item instead of writing a new entry. Each should have had a dated entry of its
+own; this one records them.

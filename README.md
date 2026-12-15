@@ -1,61 +1,127 @@
 # Engineering agent evaluations
 
-A lab sends you a temperature trace. A flash of light heated the front of a thin
-sample, and a sensor recorded how the back warmed up. **Can an AI agent work out
-how quickly heat spreads through the material, show its calculations and recover
-if the lab corrects the sample thickness?**
+A Python benchmark, with a completed study, for people who build or evaluate AI agents for engineering and science
+work.
 
-This Python benchmark gives the agent simulated lab records and tools for fitting
-and checking a physical model. You can replay the agent’s decisions, submit your
-own sequence of tool calls, and check the answer against heat transfer theory.
-Everything in the quick start runs locally without an API key.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="followup/setup-dark.svg">
+  <img src="followup/setup.svg" alt="How a run works. A simulated lab gives the agent a laser-flash record and, in some runs, corrects the thickness or pulse mid-task or lets a tool fail once. The agent works with eight tools and files a report that cites its evidence. A grader written in code checks the tool log and the report against the physics with nine checks, so no model is the judge.">
+</picture>
 
-## What the agent actually did
+## Why it exists
 
-On these synthetic experiments, Claude Opus 5.5 recovered from both problems we
-introduced. In all 20 runs with a lab correction, the final report cited new
-calculations. In all 20 simulated outages it cited a successful retry of the
-failed tool. [Follow one correction from the lab note to the final answer](followup/recovery.md).
+An engineering agent must do more than produce a number. It has to run the tools, check the physics, show its
+evidence and recover when an input changes or a tool fails. This benchmark is a small public version of that loop,
+on a textbook measurement that anyone can check: thermal diffusivity from a laser-flash test, as in ASTM E1461. It
+grew out of my industry work on AI agents for reservoir simulation, rebuilt here on a public problem.
 
-**What did the benchmark catch?** We changed just one citation in copies of
-those 40 reports. The answers stayed numerically correct, but the agent now appeared
-to rely on an obsolete measurement or a failed calculation. The original grader
-rejected every altered copy. The agent itself never submitted those copies.
+## What you can do with it
 
-**What did it miss?** Both tool configurations passed all 80 runs. The grader
-checked the time to reach half the final temperature rise. It could accept that
-time even when the simulated temperature jumped up and down. In one report the
-agent explicitly warned about the oscillation and still used the time.
+- Replay a recorded run offline and see how the grader judged it.
+- Grade your own agent's tool calls on any of the 40 records.
+- Re-grade all 160 recorded runs from committed files.
+- Use the separate checked solver in your own agent.
 
-![An oscillating simulation and a corrected simulation reach halfway at almost the same time.](followup/waveform.svg)
+## What's new
 
-The band shows the original temperature swings. The line shows a later calculation
-with one extra time step. The timing barely changed. The worst error in the
-temperature fell from 37.82% to 0.038% of the final rise.
-[Read the physical explanation](followup/measurement.md).
+Code grades the work against the physics, and no model is the judge: nine checks read the agent's own tool calls and
+report, not only its final answer. The lab disrupts the task on purpose, and the checks were fixed before the main
+runs.
 
-We added an independent check of both temperature curves cited in each report.
-Replaying the 160 reports flagged [three calculations in two reports](followup/reports.md#find-the-two-exceptions).
-The new check and solver are follow-up work. The original agent never saw the
-replacements. We compared two tool configurations on the same model. There was
-no trial against a general agent or a cheaper model.
+## What we found
 
-[Run a check](#quick-start) · [Review the original study](REPORT.md) · [Use the solver in your project](followup/README.md#try-the-agent-tool) · [Study history](#how-it-was-built)
+**Main result.** Claude Opus 5.5 at medium effort passed every applicable check in all 160 runs, 80 with each of the
+two tool versions: plain, and self-reporting, which adds the tools' own diagnostics. The two versions tied, so for
+this model the benchmark did not separate them. The total cost was $17.09, including four trial runs beforehand.
+([findings](FINDINGS.md), [cost](REPORT.md#7-cost))
+
+**Recovery.** The recovery check passed in all 40 runs where it applied: 20 with a lab correction mid-task and 20
+with a one-time tool outage. ([an example](followup/recovery.md))
+
+**Altered copies.** After the study, 40 copies of passing reports were altered so that each had one citation pointed
+at the stale fit or the failed call; the model wrote none of them. The value check alone passed all 40. The evidence
+and recovery checks each failed all 40, so the full grader rejected all 40. Grading the work, not just the answer,
+catches what a numbers-only grader misses. ([counts](followup/citation-totals.csv), [method](followup/recovery.md))
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="followup/altered-copies-dark.svg">
+  <img src="followup/altered-copies.svg" alt="On the 40 original reports, the value check alone and the full grader both passed 40 of 40. On the 40 altered copies, the value check alone still passed 40 of 40, while the full grader passed 0 of 40.">
+</picture>
+
+**The solver at its limit.** At its stability limit, the explicit solver can return an oscillating curve whose
+half-rise time is nearly exact (0.006% to 0.55% off). Afterwards, a separate tool was built that screens the whole
+curve, retries once and otherwise withholds; the agent never saw it. On the 129 recorded explicit-solver requests
+without heat loss, it returned all 129 within 1% of the final rise at every step (104 before) and withheld none. On
+87 new stress cases it returned 79 within 1%, withheld 2 and returned 6 outside 1%.
+([report](REPORT.md#an-unstable-time-step), [solver work](followup/README.md), [counts](followup/tool-results.json))
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="followup/checked-solver-dark.svg">
+  <img src="followup/checked-solver.svg" alt="The checked tool brought all 129 recorded requests within 1% of the final rise, up from 104 with the original solver. On 87 new stress cases it brought 79 within 1%, up from 44; it withheld 2 and returned 6 outside 1%.">
+</picture>
 
 ## Quick start
 
-From a clone with Python 3.11 or newer, install the package and replay one experiment.
+After the install it runs offline, with no API key (Python 3.11 or newer):
 
 ```bash
-python3 -m venv .venv
-. .venv/bin/activate
+python3 -m venv .venv && . .venv/bin/activate
 python -m pip install -e .
 python -m followup.check_run
 ```
 
-The lab changed the sample thickness from 1.437 to 1.356 mm. The agent recalculated
-and cited the new fit, call 5. Now run each of these examples separately. The second
-and third deliberately return exit code 1 to flag a result for review.
+```text
+Local replay · saved requests
+Heat transfer experiment · revised-00 · 11 calls
+The task is to estimate how quickly heat spreads through the sample.
+Call 2 (fit_adiabatic) brought a correction. The lab changed the thickness from 1.437 to 1.356 mm.
+The report gives a diffusivity of 9.1622 mm²/s.
+It cites fit 5 and simulations 10 and 9.
+The report passed every applicable check in the original study.
+...
+Both sets of checks passed in this replay.
+```
+
+An altered copy that cites the stale fit fails, with exit code 1:
+
+```bash
+python -m followup.check_run --example stale
+```
+
+```text
+Local replay · altered example
+...
+It cites fit 2 and simulations 10 and 9.
+The number passed its test.
+Failed checks · evidence, recovery
+The cited fit predates the revision.
+...
+Review this result before use.
+```
+
+## Limits
+
+- One model at one effort passed every check, so the tool versions could not be ranked. Other models and a general
+  agent with just the data and a Python sandbox were not tested.
+- The 40 records are synthetic and one-dimensional, made from the same equations the tools fit.
+- The checks ignore a curve's shape: one run cited an oscillating curve and passed. The grader's own error rate was
+  not measured.
+
+## Go deeper
+
+[Full report](REPORT.md) · [findings](FINDINGS.md) · [equations](EQUATIONS.md) · [validation](VALIDATION.md) ·
+[records](cases/flash-v1/cases.json) · [transcripts](runs/main) · [solver work](followup/README.md) ·
+[dated amendments](prereg/AMENDMENTS.md) · [setup and methods](#full-documentation)
+
+## Full documentation
+
+The rest of this page is the detailed record: more offline examples, the original study's results, methods and
+limits, and how it was built.
+
+## More offline examples
+
+After the [quick start](#quick-start), run each of these examples separately. The second and third deliberately
+return exit code 1 to flag a result for review.
 
 | Command | What to look for |
 |---|---|

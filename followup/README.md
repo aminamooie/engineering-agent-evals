@@ -177,7 +177,8 @@ returns the entire history. Both are installed. The experiments and their record
 * In the CSVs, `seq` is a tool call within a saved run. Synthetic cases have one request each.
   Error columns use a fraction of the plateau. A blank error indicates no answer.
   Decisions use unrounded errors. Counts include retries and exclude preflight refusals.
-* `--check` regenerates all sixteen files in memory and compares their bytes. `--write` is
+* `--check` regenerates all twenty-two files in memory and compares their bytes, the six
+  [front-page figures](front_page.py) included. `--write` is
   an explicit maintenance command that changes only those follow-up outputs. To test with
   developer dependencies installed, run `python -m pytest followup`. The tests check an
   independent grid update, energy conservation, limits, refusal paths and the historical snapshot.

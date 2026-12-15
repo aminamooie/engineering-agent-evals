@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="326" viewBox="0 0 880 326" role="img" aria-labelledby="title desc">
+<title id="title">The value check alone passed all 40 altered copies; the full grader rejected all 40</title>
+<desc id="desc">Reports that passed, out of 40: 20 after a lab correction and 20 after a tool outage. The original reports: the value check alone passed 40 and the full grader 40. Copies with one citation pointed at the stale fit or the failed call: the value check alone passed 40 and the full grader 0.</desc>
+<rect x="0.5" y="0.5" width="879" height="325" rx="14" fill="#191919" stroke="#303030"/>
+<g font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#efefef">
+<text x="24" y="40" font-size="16" font-weight="bold">The value check alone passed all 40 altered copies; the full grader rejected all 40</text>
+<text x="24" y="64" font-size="13" fill="#9c9c9c">Reports that passed, out of 40: 20 after a lab correction and 20 after a tool outage</text>
+<text x="24" y="104" font-size="13" font-weight="bold">The original reports</text>
+<text x="40" y="134" font-size="13">Value check alone</text>
+<rect x="232" y="122" width="520" height="14" rx="4" fill="#0e3d7e"/>
+<rect x="232" y="122" width="520.0" height="14" rx="4" fill="#338ced"/>
+<text x="766" y="134" font-size="13">40 of 40</text>
+<text x="40" y="164" font-size="13">Full grader, all checks</text>
+<rect x="232" y="152" width="520" height="14" rx="4" fill="#0e3d7e"/>
+<rect x="232" y="152" width="520.0" height="14" rx="4" fill="#338ced"/>
+<text x="766" y="164" font-size="13">40 of 40</text>
+<text x="24" y="200" font-size="13" font-weight="bold">Altered copies: one citation points at the stale fit or the failed call</text>
+<text x="40" y="230" font-size="13">Value check alone</text>
+<rect x="232" y="218" width="520" height="14" rx="4" fill="#0e3d7e"/>
+<rect x="232" y="218" width="520.0" height="14" rx="4" fill="#338ced"/>
+<text x="766" y="230" font-size="13">40 of 40</text>
+<text x="40" y="260" font-size="13">Full grader, all checks</text>
+<rect x="232" y="248" width="520" height="14" rx="4" fill="#0e3d7e"/>
+<text x="766" y="260" font-size="13">0 of 40</text>
+<text x="24" y="304" font-size="11.5" fill="#9c9c9c">Data: followup/citation-totals.csv. The copies were made after the study; the model wrote none of them.</text>
+</g></svg>
