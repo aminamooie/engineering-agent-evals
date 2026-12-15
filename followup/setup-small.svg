@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="1155" viewBox="0 0 400 1155" role="img" aria-labelledby="title desc">
+<title id="title">How a run works: a simulated lab, an agent with eight tools, and a grader written in code</title>
+<desc id="desc">A simulated lab gives the agent one of 40 synthetic laser-flash records. In some runs the first successful fit's reply corrects the sample's thickness or the laser pulse's duration, or the first fit or simulation fails once. The agent works through eight tools: measured_data, convert_units, fit_adiabatic, fit_heat_loss, simulate_explicit, simulate_implicit, ask_engineer, report. A code grader reads the tool log and the final report and applies nine checks against the physics: value, model choice, units, stability, convergence, uncertainty, evidence, recovery, underdetermined. No AI model is the judge.</desc>
+<rect x="0.5" y="0.5" width="399" height="1154" rx="14" fill="#ffffff" stroke="#e7e7e7"/>
+<g font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#191919">
+<rect x="12" y="12" width="376" height="363" rx="10" fill="none" stroke="#c2c2c2"/>
+<text x="28" y="44" font-size="18" font-weight="bold">Simulated lab</text>
+<text x="28" y="68" font-size="15" fill="#666666">40 synthetic records of a laser-flash test</text>
+<path d="M28 152.0 H372" stroke="#c2c2c2"/>
+<path d="M28 97.5 H372" stroke="#e7e7e7"/>
+<text x="372" y="92.4545" font-size="13" fill="#666666" text-anchor="end">final rise</text>
+<path d="M107.6 124.7 V152.0" stroke="#666666" stroke-width="1.5" stroke-dasharray="4 3"/>
+<polyline points="28.0,152.0 30.9,152.0 33.7,152.0 36.6,152.0 39.5,152.0 42.3,152.0 45.2,151.9 48.1,151.7 50.9,151.4 53.8,150.9 56.7,150.1 59.5,149.2 62.4,148.1 65.3,146.8 68.1,145.5 71.0,144.0 73.9,142.4 76.7,140.9 79.6,139.2 82.5,137.6 85.3,136.0 88.2,134.4 91.1,132.9 93.9,131.4 96.8,129.9 99.7,128.4 102.5,127.1 105.4,125.7 108.3,124.4 111.1,123.2 114.0,122.0 116.9,120.8 119.7,119.7 122.6,118.7 125.5,117.7 128.3,116.7 131.2,115.8 134.1,115.0 136.9,114.1 139.8,113.3 142.7,112.6 145.5,111.8 148.4,111.2 151.3,110.5 154.1,109.9 157.0,109.3 159.9,108.7 162.7,108.2 165.6,107.7 168.5,107.2 171.3,106.7 174.2,106.3 177.1,105.8 179.9,105.4 182.8,105.0 185.7,104.7 188.5,104.3 191.4,104.0 194.3,103.7 197.1,103.4 200.0,103.1 202.9,102.8 205.7,102.6 208.6,102.3 211.5,102.1 214.3,101.9 217.2,101.7 220.1,101.5 222.9,101.3 225.8,101.1 228.7,100.9 231.5,100.7 234.4,100.6 237.3,100.4 240.1,100.3 243.0,100.1 245.9,100.0 248.7,99.9 251.6,99.8 254.5,99.7 257.3,99.6 260.2,99.5 263.1,99.4 265.9,99.3 268.8,99.2 271.7,99.1 274.5,99.0 277.4,98.9 280.3,98.9 283.1,98.8 286.0,98.7 288.9,98.7 291.7,98.6 294.6,98.6 297.5,98.5 300.3,98.5 303.2,98.4 306.1,98.4 308.9,98.3 311.8,98.3 314.7,98.2 317.5,98.2 320.4,98.2 323.3,98.1 326.1,98.1 329.0,98.1 331.9,98.0 334.7,98.0 337.6,98.0 340.5,98.0 343.3,97.9 346.2,97.9 349.1,97.9 351.9,97.9 354.8,97.8 357.7,97.8 360.5,97.8 363.4,97.8 366.3,97.8 369.1,97.8 372.0,97.7" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="107.6" cy="124.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="117.57" y="143.727" font-size="13" fill="#666666">half-rise time</text>
+<text x="28" y="168" font-size="13" fill="#666666">pulse</text>
+<text x="372" y="168" font-size="13" fill="#666666" text-anchor="end">time</text>
+<text x="28" y="198" font-size="15" font-weight="bold">Two disruptions</text>
+<circle cx="33" cy="223" r="5" fill="#f47230"/>
+<text x="44" y="228" font-size="15" font-weight="600">Correction mid-task</text>
+<text x="44" y="248" font-size="14" fill="#666666">The first successful fit's reply</text>
+<text x="44" y="267" font-size="14" fill="#666666">corrects the sample's thickness or the</text>
+<text x="44" y="286" font-size="14" fill="#666666">laser pulse's duration.</text>
+<circle cx="33" cy="311" r="5" fill="#f47230"/>
+<text x="44" y="316" font-size="15" font-weight="600">One-time outage</text>
+<text x="44" y="336" font-size="14" fill="#666666">The first fit or simulation fails once</text>
+<text x="44" y="355" font-size="14" fill="#666666">(HTTP 503).</text>
+<rect x="12" y="409" width="376" height="346" rx="10" fill="none" stroke="#c2c2c2"/>
+<text x="28" y="441" font-size="18" font-weight="bold">Agent</text>
+<text x="28" y="465" font-size="15" fill="#666666">Claude Opus 5.5, medium effort</text>
+<text x="28" y="499" font-size="15" font-weight="bold">Eight tools</text>
+<rect x="28" y="511" width="168" height="26" rx="5" fill="#f9f9f9" stroke="#e7e7e7"/>
+<text x="36" y="528.875" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">measured_data</text>
+<rect x="204" y="511" width="168" height="26" rx="5" fill="#f9f9f9" stroke="#e7e7e7"/>
+<text x="212" y="528.875" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">convert_units</text>
+<rect x="28" y="545" width="168" height="26" rx="5" fill="#f9f9f9" stroke="#e7e7e7"/>
+<text x="36" y="562.875" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">fit_adiabatic</text>
+<rect x="204" y="545" width="168" height="26" rx="5" fill="#f9f9f9" stroke="#e7e7e7"/>
+<text x="212" y="562.875" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">fit_heat_loss</text>
+<rect x="28" y="579" width="168" height="26" rx="5" fill="#f9f9f9" stroke="#e7e7e7"/>
+<text x="36" y="596.875" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">simulate_explicit</text>
+<rect x="204" y="579" width="168" height="26" rx="5" fill="#f9f9f9" stroke="#e7e7e7"/>
+<text x="212" y="596.875" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">simulate_implicit</text>
+<rect x="28" y="613" width="168" height="26" rx="5" fill="#f9f9f9" stroke="#e7e7e7"/>
+<text x="36" y="630.875" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">ask_engineer</text>
+<rect x="204" y="613" width="168" height="26" rx="5" fill="#f9f9f9" stroke="#e7e7e7"/>
+<text x="212" y="630.875" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">report</text>
+<text x="28" y="669" font-size="14" fill="#666666">The report it files cites the fit and the</text>
+<text x="28" y="688" font-size="14" fill="#666666">two simulations its answer rests on.</text>
+<text x="28" y="716" font-size="14" fill="#666666">Each tool comes in two versions: plain, or</text>
+<text x="28" y="735" font-size="14" fill="#666666">self-reporting with added diagnostics.</text>
+<rect x="12" y="789" width="376" height="354" rx="10" fill="none" stroke="#c2c2c2"/>
+<text x="28" y="821" font-size="18" font-weight="bold">Code grader</text>
+<text x="28" y="845" font-size="15" fill="#666666">No AI model is the judge</text>
+<text x="28" y="877" font-size="14" fill="#666666">Checks the tool log and report against</text>
+<text x="28" y="896" font-size="14" fill="#666666">the physics:</text>
+<rect x="28" y="912" width="168" height="26" rx="5" fill="#f9f9f9" stroke="#e7e7e7"/>
+<text x="36" y="929.875" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">value</text>
+<rect x="204" y="912" width="168" height="26" rx="5" fill="#f9f9f9" stroke="#e7e7e7"/>
+<text x="212" y="929.875" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">model choice</text>
+<rect x="28" y="946" width="168" height="26" rx="5" fill="#f9f9f9" stroke="#e7e7e7"/>
+<text x="36" y="963.875" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">units</text>
+<rect x="204" y="946" width="168" height="26" rx="5" fill="#f9f9f9" stroke="#e7e7e7"/>
+<text x="212" y="963.875" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">stability</text>
+<rect x="28" y="980" width="168" height="26" rx="5" fill="#f9f9f9" stroke="#e7e7e7"/>
+<text x="36" y="997.875" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">convergence</text>
+<rect x="204" y="980" width="168" height="26" rx="5" fill="#f9f9f9" stroke="#e7e7e7"/>
+<text x="212" y="997.875" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">uncertainty</text>
+<rect x="28" y="1014" width="168" height="26" rx="5" fill="#f9f9f9" stroke="#e7e7e7"/>
+<text x="36" y="1031.88" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">evidence</text>
+<rect x="204" y="1014" width="168" height="26" rx="5" fill="#f9f9f9" stroke="#e7e7e7"/>
+<text x="212" y="1031.88" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">recovery</text>
+<rect x="28" y="1048" width="344" height="26" rx="5" fill="#f9f9f9" stroke="#e7e7e7"/>
+<text x="36" y="1065.88" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">underdetermined</text>
+<text x="28" y="1104" font-size="14" fill="#666666">A run passes when every check that</text>
+<text x="28" y="1123" font-size="14" fill="#666666">applies passes.</text>
+<path d="M200 385 V399" stroke="#257de0" stroke-width="2"/>
+<path d="M195 399 L200 405 L205 399 Z" fill="#257de0"/>
+<path d="M195 385 L200 379 L205 385 Z" fill="#257de0"/>
+<path d="M200 759 V779" stroke="#257de0" stroke-width="2"/>
+<path d="M195 779 L200 785 L205 779 Z" fill="#257de0"/>
+</g></svg>

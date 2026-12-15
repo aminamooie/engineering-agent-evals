@@ -1024,3 +1024,56 @@ inventory without an entry here. `f97c13c` (2026-12-13 UTC) rewrote entry 43, wh
 `ce37604` had committed, by adding the sentence on the nominal-thickness runs to its
 second item instead of writing a new entry. Each should have had a dated entry of its
 own; this one records them.
+
+## 49. 2026-12-15 UTC, the front page reworded, with small-screen figures
+
+After a review and a cold read by a reader new to the project, the front page was
+reworded. "Why it exists" now explains the laser-flash test and thermal diffusivity, and
+its last sentence no longer says the benchmark was rebuilt here. Three of the uses link
+to the sections that show how. "What's new" says the checks were locked before the main
+runs and that code, not an AI model, grades the work. The main result says how the 40
+records make 160 runs and what the self-reporting tools add. The altered copies now say
+that a script made the changes and that the model made no such error, and their lesson is
+narrowed to planted errors. The solver paragraph says why the checks miss the problem and
+how the checked solver works. Among the limits, the sentence on a curve's shape moved into
+that finding and the one on the grader's error rate was narrowed. The link to this file
+reads "study-plan changes". Every number still restates `FINDINGS.md`, the report or the
+follow-up's files.
+
+The figures follow the new wording and are still drawn by
+[`followup/front_page.py`](../followup/front_page.py) from committed code and data. In the
+setup diagram the grader's subtitle reads "No AI model is the judge", and the check
+`model` appears as "model choice", for what it judges: whether the cited fit includes the
+physics the data show. The correction names the sample's thickness and the laser pulse's
+duration, as `src/engevals/instances.py` makes it. In both plots the unfilled part of a bar
+is now a thin track, so the altered copies' 0 of 40 no longer looks full. Their note says
+that a script made the copies and that the model made no such error in its 160 runs; the
+figure reads that count from `report/data/runs.csv` and refuses to draw if any run failed
+the evidence or recovery check. The solver figure uses the page's terms: the original
+simulator and the checked solver, 129 recorded calls for an insulated sample and 87 new,
+harder cases, with 1% defined as each curve's error against the full temperature rise at
+every time step.
+
+Each figure also has a small version for screens up to 600 px wide, light and dark
+(`setup-small`, `altered-copies-small` and `checked-solver-small`, as `.svg` and
+`-dark.svg`): the setup diagram stacked, each bar under its name and the text sized for a
+phone. The README's `<picture>` elements choose among each figure's four files, and their
+alt texts follow the new wording. `python -m followup --check` now compares 28 files, and
+the follow-up README says so.
+
+[`followup/check_run.py`](../followup/check_run.py), the offline reader, now says that
+its numbers are calls ("It cites the fit from call 5 and the simulations from calls 10
+and 9."), names both sets of checks in its last line ("The original study's checks and
+the additional temperature check both passed in this replay.") and calls the lab's
+correction by that name ("The cited fit predates the lab's correction."). The grader's
+own reason, "the cited fit predates the revision", and every grade are unchanged. An
+assert tells the type checker that a correction always comes with a thickness, as it does
+in all five corrected records; it changes no output, and `pyright followup` now passes.
+The tests pin the new lines, and the README's two output blocks show the new output,
+trimmed.
+
+These are later additions outside the registration. `python -m engevals.prereg freeze`,
+which keeps the protocol date 2026-12-10, moved only the digests of the README and this
+note; `criteria.json` and `DRYRUN.md` came back byte for byte. The previous inventory
+remains at `533358a`. The historical [after-main](after-main/) inventory, cases, model
+records, rules and grades are untouched.

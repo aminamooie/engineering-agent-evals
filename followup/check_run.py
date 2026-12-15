@@ -147,6 +147,7 @@ def explain(report: Row) -> str:
         prefix = f"Call {event['call']} ({event['tool']})"
         if event["event"] == "correction":
             before, after = report["initial_thickness_m"], report["final_thickness_m"]
+            assert before is not None and after is not None  # only the revised records bring corrections, and all give a thickness
             lines.append(f"{prefix} brought a correction. The lab changed the thickness from {before * 1000:g} to {after * 1000:g} mm.")
         elif event["event"] == "unavailable":
             lines.append(f"{prefix} failed during a simulated outage.")
@@ -157,7 +158,9 @@ def explain(report: Row) -> str:
         if report["reported_diffusivity_m2_s"] is not None and report["initial_thickness_m"] is not None:
             lines.append(f"The report gives a diffusivity of {report['reported_diffusivity_m2_s'] * 1e6:.7g} mm²/s.")
         if all(refs.values()):
-            lines.append(f"It cites fit {refs['fit']} and simulations {refs['confirmation']} and {refs['refinement']}.")
+            lines.append(
+                f"It cites the fit from call {refs['fit']} and the simulations from calls {refs['confirmation']} and {refs['refinement']}."
+            )
         else:
             lines.append("The report is missing one or more citations.")
     else:
@@ -170,14 +173,17 @@ def explain(report: Row) -> str:
             lines.append("The number passed its test.")
         lines.append("Failed checks · " + ", ".join(failed))
     if report["ended"] and report["marks"]["recovery"]["result"] != grading.NA:
-        lines.append(report["marks"]["recovery"]["why"].capitalize() + ".")
+        # The grader calls the lab's correction a revision; this reader names it as its other lines do.
+        why = report["marks"]["recovery"]["why"].replace("the revision", "the lab's correction")
+        lines.append(why.capitalize() + ".")
     lines.append(f"Additional check · maximum temperature error at most {report['curve_limit']:.0%} of the reference rise")
     for curve in report["curves"]:
         status = "within limit" if curve["within_limit"] else "outside limit"
         lines.append(f"  Call {curve['call']} ({curve['role']}) · {curve['max_error']:.4%} · {status}")
     if report["both_curves_within_limit"] is None:
         lines.append("  Two distinct successful simulations are needed to assess the pair.")
-    lines.append("Review this result before use." if report["review_required"] else "Both sets of checks passed in this replay.")
+    passed = "The original study's checks and the additional temperature check both passed in this replay."
+    lines.append("Review this result before use." if report["review_required"] else passed)
     return "\n".join(lines)
 
 

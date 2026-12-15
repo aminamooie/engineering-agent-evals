@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="524" viewBox="0 0 400 524" role="img" aria-labelledby="title desc">
+<title id="title">The value check alone passed all 40 altered copies; the full grader rejected all 40</title>
+<desc id="desc">Reports that passed, out of 40: 20 after a lab correction and 20 after a tool outage. The original reports: the value check alone passed 40 and the full grader 40. Copies that a script altered so that one citation points at the stale fit or the failed call: the value check alone passed 40 and the full grader 0. The model made no such error in its 160 runs.</desc>
+<rect x="0.5" y="0.5" width="399" height="523" rx="14" fill="#191919" stroke="#303030"/>
+<g font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#efefef">
+<text x="20" y="36" font-size="18" font-weight="bold">The value check alone passed all 40</text>
+<text x="20" y="59" font-size="18" font-weight="bold">altered copies; the full grader</text>
+<text x="20" y="82" font-size="18" font-weight="bold">rejected all 40</text>
+<text x="20" y="109" font-size="14" fill="#9c9c9c">Reports that passed, out of 40: 20 after a lab</text>
+<text x="20" y="128" font-size="14" fill="#9c9c9c">correction and 20 after a tool outage</text>
+<text x="20" y="173" font-size="15" font-weight="bold">The original reports</text>
+<text x="20" y="201" font-size="15">Value check alone</text>
+<text x="380" y="201" font-size="15" text-anchor="end">40 of 40</text>
+<rect x="20" y="214" width="360" height="4" rx="2" fill="#0e3d7e"/>
+<rect x="20" y="210" width="360.0" height="12" rx="4" fill="#338ced"/>
+<text x="20" y="252" font-size="15">Full grader, all checks</text>
+<text x="380" y="252" font-size="15" text-anchor="end">40 of 40</text>
+<rect x="20" y="265" width="360" height="4" rx="2" fill="#0e3d7e"/>
+<rect x="20" y="261" width="360.0" height="12" rx="4" fill="#338ced"/>
+<text x="20" y="309" font-size="15" font-weight="bold">Altered copies: one citation points at the</text>
+<text x="20" y="329" font-size="15" font-weight="bold">stale fit or the failed call</text>
+<text x="20" y="357" font-size="15">Value check alone</text>
+<text x="380" y="357" font-size="15" text-anchor="end">40 of 40</text>
+<rect x="20" y="370" width="360" height="4" rx="2" fill="#0e3d7e"/>
+<rect x="20" y="366" width="360.0" height="12" rx="4" fill="#338ced"/>
+<text x="20" y="408" font-size="15">Full grader, all checks</text>
+<text x="380" y="408" font-size="15" text-anchor="end">0 of 40</text>
+<rect x="20" y="421" width="360" height="4" rx="2" fill="#0e3d7e"/>
+<text x="20" y="465" font-size="12.5" fill="#9c9c9c">Data: followup/citation-totals.csv. A script made the</text>
+<text x="20" y="482" font-size="12.5" fill="#9c9c9c">copies after the study; the model made no such error in</text>
+<text x="20" y="499" font-size="12.5" fill="#9c9c9c">its 160 runs.</text>
+</g></svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="527" viewBox="0 0 400 527" role="img" aria-labelledby="title desc">
+<title id="title">The checked solver kept every recorded curve within 1%, but not every harder case</title>
+<desc id="desc">Each bar counts the curves whose error stayed within 1% of the full temperature rise at every time step. The checked solver was built after the study; the agent never used it. 129 recorded calls for an insulated sample: 104 from the original explicit simulator and 129 from the checked solver, which withheld 0. 87 new, harder cases: 44 from the original simulator and 79 from the checked solver, which withheld 2 and returned 6 outside 1%.</desc>
+<rect x="0.5" y="0.5" width="399" height="526" rx="14" fill="#191919" stroke="#303030"/>
+<g font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#efefef">
+<text x="20" y="36" font-size="18" font-weight="bold">The checked solver kept every</text>
+<text x="20" y="59" font-size="18" font-weight="bold">recorded curve within 1%, but not</text>
+<text x="20" y="82" font-size="18" font-weight="bold">every harder case</text>
+<text x="20" y="109" font-size="14" fill="#9c9c9c">Each bar counts the curves whose error stayed</text>
+<text x="20" y="128" font-size="14" fill="#9c9c9c">within 1% of the full temperature rise at every</text>
+<text x="20" y="147" font-size="14" fill="#9c9c9c">time step. The checked solver was built after the</text>
+<text x="20" y="166" font-size="14" fill="#9c9c9c">study; the agent never used it.</text>
+<text x="20" y="211" font-size="15" font-weight="bold">129 recorded calls for an insulated sample</text>
+<text x="20" y="239" font-size="15">Original simulator</text>
+<text x="380" y="239" font-size="15" text-anchor="end">104 of 129</text>
+<rect x="20" y="252" width="360" height="4" rx="2" fill="#0e3d7e"/>
+<rect x="20" y="248" width="290.2" height="12" rx="4" fill="#338ced"/>
+<text x="20" y="290" font-size="15">Checked solver</text>
+<text x="380" y="290" font-size="15" text-anchor="end">129 of 129</text>
+<rect x="20" y="303" width="360" height="4" rx="2" fill="#0e3d7e"/>
+<rect x="20" y="299" width="360.0" height="12" rx="4" fill="#338ced"/>
+<text x="20" y="347" font-size="15" font-weight="bold">87 new, harder cases</text>
+<text x="20" y="375" font-size="15">Original simulator</text>
+<text x="380" y="375" font-size="15" text-anchor="end">44 of 87</text>
+<rect x="20" y="388" width="360" height="4" rx="2" fill="#0e3d7e"/>
+<rect x="20" y="384" width="182.1" height="12" rx="4" fill="#338ced"/>
+<text x="20" y="426" font-size="15">Checked solver</text>
+<text x="380" y="426" font-size="15" text-anchor="end">79 of 87</text>
+<rect x="20" y="439" width="360" height="4" rx="2" fill="#0e3d7e"/>
+<rect x="20" y="435" width="326.9" height="12" rx="4" fill="#338ced"/>
+<text x="20" y="466" font-size="13" fill="#9c9c9c">The other 8: 2 withheld, 6 returned outside 1%</text>
+<text x="20" y="502" font-size="12.5" fill="#9c9c9c">Data: followup/tool-results.json.</text>
+</g></svg>

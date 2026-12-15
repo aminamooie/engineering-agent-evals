@@ -24,7 +24,11 @@ def test_corruption_changes_only_one_citation_and_retains_value():
     assert {k for k, v in after["marks"].items() if v["result"] == grading.FAIL} == {"recovery", "evidence"}
     assert before["events"] == [{"call": 2, "event": "correction", "tool": "fit_adiabatic"}]
     assert "1.437 to 1.356 mm" in reader.explain(before)
+    assert "It cites the fit from call 5 and the simulations from calls 10 and 9." in reader.explain(before)
+    assert reader.explain(before).endswith("The original study's checks and the additional temperature check both passed in this replay.")
     assert "number passed" in reader.explain(after)
+    assert "It cites the fit from call 2 and the simulations from calls 10 and 9." in reader.explain(after)
+    assert "The cited fit predates the lab's correction." in reader.explain(after)
     assert reader.example("correction") == actions
 
 
@@ -138,7 +142,7 @@ def test_request_import_and_json_output_use_actual_cli(tmp_path, capsys):
     assert result["curves"][1]["max_error"] == pytest.approx(0.378208, abs=1e-6)
     assert path.read_text() == stdout
     assert reader.main([]) == 0
-    assert "Both sets" in capsys.readouterr().out
+    assert "the additional temperature check both passed" in capsys.readouterr().out
 
 
 def test_reject_duplicate_keys_size_and_malformed_or_missing_file(tmp_path, capsys):

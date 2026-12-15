@@ -1,28 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="344" viewBox="0 0 880 344" role="img" aria-labelledby="title desc">
-<title id="title">The checked tool brought every recorded request within 1%, but not every stress case</title>
-<desc id="desc">Requests whose curve stayed within 1% of the final rise at every time step. The agent never used this tool. 129 explicit-solver requests from the recorded runs: 104 from the original solver, 129 from the checked tool, which withheld 0. 87 new stress cases: 44 from the original solver, 79 from the checked tool, which withheld 2 and returned 6 outside 1%.</desc>
-<rect x="0.5" y="0.5" width="879" height="343" rx="14" fill="#191919" stroke="#303030"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="362" viewBox="0 0 880 362" role="img" aria-labelledby="title desc">
+<title id="title">The checked solver kept every recorded curve within 1%, but not every harder case</title>
+<desc id="desc">Each bar counts the curves whose error stayed within 1% of the full temperature rise at every time step. The checked solver was built after the study; the agent never used it. 129 recorded calls for an insulated sample: 104 from the original explicit simulator and 129 from the checked solver, which withheld 0. 87 new, harder cases: 44 from the original simulator and 79 from the checked solver, which withheld 2 and returned 6 outside 1%.</desc>
+<rect x="0.5" y="0.5" width="879" height="361" rx="14" fill="#191919" stroke="#303030"/>
 <g font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#efefef">
-<text x="24" y="40" font-size="16" font-weight="bold">The checked tool brought every recorded request within 1%, but not every stress case</text>
-<text x="24" y="64" font-size="13" fill="#9c9c9c">Requests whose curve stayed within 1% of the final rise at every time step. The agent never used this tool.</text>
-<text x="24" y="104" font-size="13" font-weight="bold">129 explicit-solver requests from the recorded runs</text>
-<text x="40" y="134" font-size="13">Original solver</text>
-<rect x="232" y="122" width="520" height="14" rx="4" fill="#0e3d7e"/>
-<rect x="232" y="122" width="419.2" height="14" rx="4" fill="#338ced"/>
-<text x="766" y="134" font-size="13">104 of 129</text>
-<text x="40" y="164" font-size="13">Checked tool</text>
-<rect x="232" y="152" width="520" height="14" rx="4" fill="#0e3d7e"/>
-<rect x="232" y="152" width="520.0" height="14" rx="4" fill="#338ced"/>
-<text x="766" y="164" font-size="13">129 of 129</text>
-<text x="24" y="200" font-size="13" font-weight="bold">87 new stress cases</text>
-<text x="40" y="230" font-size="13">Original solver</text>
-<rect x="232" y="218" width="520" height="14" rx="4" fill="#0e3d7e"/>
-<rect x="232" y="218" width="263.0" height="14" rx="4" fill="#338ced"/>
-<text x="766" y="230" font-size="13">44 of 87</text>
-<text x="40" y="260" font-size="13">Checked tool</text>
-<rect x="232" y="248" width="520" height="14" rx="4" fill="#0e3d7e"/>
-<rect x="232" y="248" width="472.2" height="14" rx="4" fill="#338ced"/>
-<text x="766" y="260" font-size="13">79 of 87</text>
-<text x="232" y="281" font-size="12" fill="#9c9c9c">The other 8: 2 withheld, 6 returned outside 1%</text>
-<text x="24" y="322" font-size="11.5" fill="#9c9c9c">Data: followup/tool-results.json, sets saved and new_grid.</text>
+<text x="24" y="40" font-size="16" font-weight="bold">The checked solver kept every recorded curve within 1%, but not every harder case</text>
+<text x="24" y="64" font-size="13" fill="#9c9c9c">Each bar counts the curves whose error stayed within 1% of the full temperature rise at every time step.</text>
+<text x="24" y="82" font-size="13" fill="#9c9c9c">The checked solver was built after the study; the agent never used it.</text>
+<text x="24" y="122" font-size="13" font-weight="bold">129 recorded calls for an insulated sample</text>
+<text x="40" y="152" font-size="13">Original simulator</text>
+<rect x="232" y="145" width="520" height="4" rx="2" fill="#0e3d7e"/>
+<rect x="232" y="140" width="419.2" height="14" rx="4" fill="#338ced"/>
+<text x="766" y="152" font-size="13">104 of 129</text>
+<text x="40" y="182" font-size="13">Checked solver</text>
+<rect x="232" y="175" width="520" height="4" rx="2" fill="#0e3d7e"/>
+<rect x="232" y="170" width="520.0" height="14" rx="4" fill="#338ced"/>
+<text x="766" y="182" font-size="13">129 of 129</text>
+<text x="24" y="218" font-size="13" font-weight="bold">87 new, harder cases</text>
+<text x="40" y="248" font-size="13">Original simulator</text>
+<rect x="232" y="241" width="520" height="4" rx="2" fill="#0e3d7e"/>
+<rect x="232" y="236" width="263.0" height="14" rx="4" fill="#338ced"/>
+<text x="766" y="248" font-size="13">44 of 87</text>
+<text x="40" y="278" font-size="13">Checked solver</text>
+<rect x="232" y="271" width="520" height="4" rx="2" fill="#0e3d7e"/>
+<rect x="232" y="266" width="472.2" height="14" rx="4" fill="#338ced"/>
+<text x="766" y="278" font-size="13">79 of 87</text>
+<text x="232" y="299" font-size="12" fill="#9c9c9c">The other 8: 2 withheld, 6 returned outside 1%</text>
+<text x="24" y="340" font-size="11.5" fill="#9c9c9c">Data: followup/tool-results.json.</text>
 </g></svg>
