@@ -476,6 +476,7 @@ def document(opus: Runs, runs: dict[str, Runs], results: dict[str, dict[str, Any
 # --- the figure -----------------------------------------------------------------------------------------------
 
 X_LABEL, X_BAR, W_BAR, BAR = 40, 280, 440, 14
+WIDTH = 880  # the figure's width in px, which front_page._svg takes as its first argument
 HEADINGS = {
     OPUS: "Claude Opus 5.5, the study's record, medium effort",
     SONNET.id: "Claude Sonnet 5.5, high effort",
@@ -572,7 +573,7 @@ def figure(opus: Runs, runs: dict[str, Runs], results: dict[str, dict[str, Any]]
         counts = ", ".join(f"{TOOLS[v].lower()} {r.passed[v]} of {whole}" for v in VARIANTS)
         cost = f"; mean cost per main run ${means[model]:.4f}" if model in means else ""
         desc.append(f"{SHORT[model]}: runs that passed, {counts}{cost}.")
-    return _svg(y + 34, title, " ".join(desc), c, body)
+    return _svg(WIDTH, y + 34, title, " ".join(desc), c, body)
 
 
 # --- the command line -----------------------------------------------------------------------------------------

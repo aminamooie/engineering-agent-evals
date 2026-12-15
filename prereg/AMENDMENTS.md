@@ -1094,3 +1094,50 @@ Neither README example uses these records. No grade, rule, record or result chan
 
 `python -m engevals.prereg freeze`, which keeps the protocol date 2026-12-10, moved only
 the digest of this note. The previous inventory remains at `94de4df`.
+
+## 51. 2026-12-15 UTC, two cheaper models on the same runs, registered before any data
+
+[`followup/models.py`](../followup/models.py) repeats the study's 160 main runs on
+`claude-haiku-5-5` at effort `medium` and `claude-sonnet-5-5` at `high`, each model's
+default, sent explicitly as the study sent Opus 5.5's. Everything else is the study's:
+instructions, task and tools, adaptive thinking, `max_tokens` 16000, 30 turns, 3
+attempts, the count margin, the geography rule, no fallbacks, no `tool_choice`, the
+instances, both tool versions, two repeats and `runner.plan`'s order. The unchanged
+runner runs them with one model's id, effort and prices swapped in for a stage, and for
+Haiku a cost and a hold that choose the price tier per request. Each model's runs,
+journal, lock and cap are under `runs/models/<model id>/`; the study's `runs/` record is
+only read.
+
+List prices per million tokens, checked 2026-12-15 at
+<https://platform.claude.com/docs/en/about-claude/pricing> (input, 5-minute and 1-hour
+cache writes, cache reads, output): Sonnet 5.5 2.00, 2.50, 4.00, 0.10, 10.00; Haiku 5.5
+0.10, 0.125, 0.20, 0.01, 0.50 for a prompt (uncached input, cache writes and reads) of
+at most 100,000 tokens, and 0.50, 0.625, 1.00, 0.05, 2.50 above. A Haiku hold takes the
+higher rates when the counted input plus the margin exceeds 100,000. Each model's cap
+covers its pilot and main runs together: Haiku $5, Sonnet $25. Each model's four pilot
+runs come first; its main runs need the pilot's rendered report and must fit by
+`runner.fits`; Haiku's main runs finish before Sonnet's start.
+
+Primary, for each model: an instance's score is its passing runs out of 4, paired by
+instance with the Opus record (`prereg.compare`), by the exact two-sided sign test with
+Holm's adjustment across the two models; a difference is claimed only at an adjusted p
+of 0.05 or less. Opus passed all 160, so a model can only tie or fall short: the smaller
+p needs 7 instances short (p = 0.0156; 6 give 0.0313), the other 6 (p = 0.0313; 5 give
+0.0625). An instance with an unfinished run is left out, and the number left out is
+reported; a run stopped by the cap is unfinished, never a failure. A result short of
+these thresholds is reported as no difference claimed, never as the models being the
+same. Descriptive only: per-check splits, each model's plain against self-reporting
+tools, endings and cost per run.
+
+These runs sit outside the original registration. The Opus record, its rules and grades,
+and the [after-main](after-main/) inventory are untouched. The code was written in
+`ed8c5a6` and merged after entry 50. At the merge one call changed: the front page's
+figure helper, `_svg`, had come to take the figure's width as its first argument (entry
+49), so `followup/models.py` now passes its own width, 880 px, the width the helper drew
+before. At registration `followup/models.py` has sha256
+`b0d57307b9e33bc9068843185954319df6de3f9837f1d3a0332837225d0558a7` and
+`followup/test_models.py`
+`8fbd5ab345d231dc9ba13b02cfd1c1456361c466e4579b986f7b17479cf66afd`; both are committed
+with this entry. No paid call to either model had been made when this entry was frozen.
+`python -m engevals.prereg freeze`, which keeps the protocol date 2026-12-10, moved only
+the digest of this note. The previous inventory remains at `0c7958a`.
