@@ -995,7 +995,11 @@ is for, a diagram of the setup, why it exists, what a reader can do with it, wha
 the results with two plots, a quick start, three limits and links. Its numbers restate
 `FINDINGS.md`, the report and the follow-up's [altered copies](../followup/recovery.md)
 and [solver counts](../followup/tool-results.json); none is new. It replaces the old
-opening and the first half of the old quick start. The example table and the two sections
+introduction, the old section "What the agent actually did" and the first half of the old
+quick start. Nothing linked to that section. Its details, the oscillation figure among
+them, remain in the follow-up pages it linked ([recovery](../followup/recovery.md),
+[measurement](../followup/measurement.md), [reports](../followup/reports.md)) and in the
+[follow-up README](../followup/README.md). The example table and the two sections
 after it move under "More offline examples", below a "Full documentation" heading, with
 their first sentence reworded to follow the new quick start. Everything from "What the
 evidence supports" to the end is unchanged.
