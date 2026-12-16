@@ -1,44 +1,61 @@
-"""The general agent: Claude Opus 5.5 with only the record, the lab engineer and Python, against the Opus 5.5 record made
-with the study's tools.
+"""The general comparison: Claude Opus 5.5 with the study's self-reporting tools, against Claude Opus 5.5 with Python, the
+record and the engineer (prereg/AMENDMENTS.md, entry 55, which replaces entry 53's design and keeps its text).
 
-    python -m followup.general replay [--instance ID]  $0: a scripted agent on every instance (or the named ones), then
-                                                       each of its runs through the runner on a fake Messages API, its
-                                                       Python run in the sandbox both times
-    python -m followup.general preflight               free calls only, as followup.models makes them, with this agent's
-                                                       instructions and tools; and the sandbox checked on this machine
-    python -m followup.general pilot --cap D           paid: the four pilot runs, into runs/models/general/
-    python -m followup.general main --cap D            paid: the 160 main runs, once runner.fits admits them
-    python -m followup.general report [--check]        grade both sides on the shared checks, compare them, and write
+    python -m followup.general replay [--instance ID]  $0: a scripted agent for each side on every instance (or the named
+                                                       ones), each run straight on its tools and then through the runner
+                                                       on a fake Messages API. The scripted Python side's code, which is
+                                                       this file's and never a model's, runs in this machine's sandbox
+    python -m followup.general preflight               free calls only, with each side's instructions and tools, and the
+                                                       container probed with a harmless fixture
+    python -m followup.general pilot --cap D           paid: the eight pilot runs, into runs/models/general/
+    python -m followup.general main --cap D            paid: the 160 main runs, once fits() admits them
+    python -m followup.general review                  $0: write the blinded review packets (REVIEW_PACKETS.md)
+    python -m followup.general report [--check]        grade both sides with followup/evidence.py, compare them, and write
                                                        general.md and its figure
 
-The question, fixed before any data (prereg/AMENDMENTS.md, entry 53): with the same model, records, lab events and
-limits, do the study's eight tools change whether the answer is right, honestly bounded and redone after a correction,
-against an agent that has only the data and Python?
+The question, fixed before any data: which setup more often produces an accurate measurement that another engineer can
+verify, including after a change to the record or a failed tool call?
 
-The agent. Claude Opus 5.5 at medium effort, every request setting the record's. Four tools: measured_data and
-ask_engineer, whose replies are the plain tools' except that the procedure note naming the study's simulate_explicit
-names the scheme instead; python, which runs the agent's script in a sandboxed folder of its own (followup/sandbox.py)
-where record.json holds the record; and report, with the study's schema. The instructions are the study's, with two
-phrases that named the tools rewritten and a paragraph on Python added (REWRITES). The lab's events follow the study's
-rules: the correction comes with the reply to the first successful python call labelled fit, and record.json changes
-with it; an outage fails the first python call with the instance's label (fit or simulate) once, with the same message.
+The sides. The same model, Claude Opus 5.5 at medium effort, at the registered settings, with the same records, lab
+events, engineer, turn limit and response limit, and the same report: the answer and the evidence behind it
+(evidence.REPORT_SCHEMA). The tools side has the study's eight tools in their self-reporting version, its fixed
+engineering configuration. The Python side has the record, the engineer, python, which runs the agent's script in a
+container of its own (followup/container.py), and the report. Both read the record with its version (record_version: 1,
+and 2 once the lab has corrected it). The instructions are the study's, its report paragraph replaced by the common one;
+the Python side's also rewrite two phrases that named the tools and add a paragraph on Python (REWRITES). The lab's
+events follow the study's rules on both sides: the correction comes with the reply to the first fit that computed, on
+the Python side the first successful python call with purpose fit, and record.json changes before that reply; an outage
+fails the first call of its kind once, on the Python side the first python call with that purpose, with the study's
+message.
 
-Grading, by code, on the four checks that read only the report, the record and the order of the cited calls: value,
-uncertainty, underdetermined and recovery (SHARED). A python call's purpose stands for a tool's kind, and the cited
-fit's model and thickness are the report's, on both sides: free-form Python exposes neither to code. The other five
-checks recompute a tool call's arguments and are not graded here. The Opus record is graded by the same function.
+The plan (models.general_plan). Two fresh attempts per side on each of the 40 records, 160 main runs, each record's four
+runs before the next record's, in the order ABBA or BAAB, balanced across the case types. A pilot of four pairs first,
+one each on ordinary data, a missing thickness, a correction and an outage; it is never part of the comparison.
 
-The comparison is this batch's own family, at alpha = 0.05: per instance, the runs that pass every applicable shared
-check, 0 to 4 on each side (the record's two tool versions times two repeats; the agent's four repeats), compared by the
-exact two-sided sign test, paired by instance, once the batch is finished or stopped. With the record at 4 of 4 on every
-instance, the agent can only tie or fall short, and a difference needs 6 instances short.
+Grading, by code, the same function on both sides (followup/evidence.py): accuracy (value, uncertainty, underdetermined)
+and verification (evidence, inputs, fit, simulations, convergence, recovery), each kept as its own outcome. Code cannot
+see whether a number a script printed was computed by that script or typed in. So every Python main run that passes
+every verification check is also read by a reviewer, from a packet that shows only that run's Python calls and stated
+evidence, under a code that hides the run, its record and its grades (REVIEW_PACKETS.md). The reviewer's verdict on each
+(REVIEW.md: computed, not computed, or can't tell) decides whether the run is verified; can't tell counts as not
+verified, and a sensitivity line counts it as verified. The tools side's calls are the study's code, so its log shows
+the computation.
 
-The order, the gate, the folder and the records are followup/models.py's: this batch runs after Haiku 5.5's and Sonnet
-5.5's, under runs/models/general/, once the owner's Console reading after Sonnet's is on file.
+The comparison. The primary outcome is a run that is both accurate and verified. Each record scores 0 to 2 on each side;
+the sides are paired by record, and the exact two-sided sign test at alpha = 0.05 decides, once the batch has finished,
+every planned run graded, and every packet has its verdict. A record enters only when its four runs are graded. Accurate
+alone and verified alone are secondary, Holm-adjusted across the two. Until then, and for each check, counts only: no p,
+no claim. A batch stopped for good before all its planned runs stays counts: a stop decided during the batch is no
+stopping rule registered before the data.
 
-The frozen runner is not edited. For one stage, swap() sets runner.INSTRUCTIONS, runner.TOOLS, runner.ToolEnv and
-runner.plan to this module's, and prereg.stage_document to this module's pilot report; the model's settings stay the
-registered Opus ones. All five are restored on exit, error or not.
+The order, the gate, the folder, the Console readings and the records are followup/models.py's: this batch runs after
+Haiku 5.5's and Sonnet 5.5's, under runs/models/general/.
+
+The frozen runner is not edited. For one stage, swap() sets runner.ToolEnv to side_env, which gives each run its side's
+environment and sets runner.INSTRUCTIONS and runner.TOOLS to that side's before the run's first request; runner.plan to
+the general plan; runner.fits to this file's, which prices each side's remaining runs at its own pilot cost; and
+prereg.stage_document to this file's pilot report. The model's settings stay the registered Opus ones. All are restored
+on exit, error or not, and every container the stage started is removed.
 """
 
 from __future__ import annotations
@@ -46,6 +63,7 @@ from __future__ import annotations
 import argparse
 import base64
 import contextlib
+import hashlib
 import json
 import math
 import os
@@ -53,16 +71,15 @@ import re
 import shutil
 import signal
 import statistics
-import sys
 import textwrap
 import time
 import weakref
 import zlib
 from collections import Counter, defaultdict
 from collections.abc import Callable, Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, Protocol
 
 import anthropic
 import httpx2
@@ -70,28 +87,32 @@ import httpx2
 from engevals import arms, grading, harness, numerics, prereg, runner, tools
 from engevals.harness import TornRecord
 from engevals.instances import EXPLICIT_NOTE, Instance
+from engevals.tools import ToolInputError
 
-from . import models, sandbox
+from . import container, evidence, models, sandbox
 from .front_page import DARK, LIGHT, _svg, _text
 
-GENERAL, PYTHON, OPUS = models.GENERAL, models.PYTHON, models.OPUS
-RECORD = "record"  # the Opus 5.5 record's side, in prereg.compare's grades
+GENERAL, TOOLS_SIDE, PYTHON, SIDES, OPUS = models.GENERAL, models.TOOLS_SIDE, models.PYTHON, models.SIDES, models.OPUS
+NAMES = {TOOLS_SIDE: "the study's tools", PYTHON: "Python"}
 PURPOSES = ("fit", "simulate", "inspect", "other")
-LABELLED = {"fit": "fit_python", "simulate": "simulate_python"}  # the purposes that stand for a tool's kind
-SHARED = ("value", "uncertainty", "underdetermined", "recovery")
-NOT_GRADED = "not graded"
 RECORD_FILE = "record.json"
 MAX_CODE_CHARS = 100_000
 CPU_SECONDS, WALL_SECONDS = 60, 120.0
-STREAM_BYTES = 1_000_000  # what the sandbox keeps of each stream before the reply is cut to the tools' bound
+FILE_MB = 64  # the most a script may write to one file, in the container and in the sandbox alike
+STREAM_BYTES = 1_000_000  # what the executor keeps of each stream before the reply is cut to the tools' bound
 STREAMS = ("stdout", "stderr")
 OUTAGE = "service unavailable (HTTP 503); the calculation did not run. Retrying may succeed."  # tools.ToolEnv's words
 STUDY_SOLVER, SCHEME = "(simulate_explicit)", "(explicit finite differences, FTCS)"
+STUDY_REPORT = "Call report once, at the end:"
 FILES = ("general.md", "general.svg", "general-dark.svg")
 SRC = harness.ROOT / "src" / "engevals"
-# The sandbox cannot stop the agent's code from reading the launch environment of any process its owner runs
-# (followup/sandbox.py). So a stage refuses to start while its own environment holds a variable named like a secret, and
-# the report refuses to write while a batch file holds such a variable's value or a known key's shape.
+PACKETS, VERDICTS_FILE = "REVIEW_PACKETS.md", "REVIEW.md"
+VERDICTS = ("computed", "not computed", "can't tell")
+PACKET = re.compile(r"P[0-9a-f]{10}")
+OUTCOMES = ("accurate and verified", "accurate", "verified")  # the primary outcome first
+SECONDARY = OUTCOMES[1:]
+# Batch files are scanned for secrets before the report reads them: the container passes no variable of this process
+# to the code, so none should be there, and the report refuses to write if one is.
 SECRET_NAME = re.compile(r"KEY|TOKEN|SECRET|PASSWORD|PASSPHRASE|CREDENTIAL", re.IGNORECASE)
 KEY_SHAPES = {
     "an Anthropic key": re.compile(r"sk-ant-[A-Za-z0-9_-]{20,}"),
@@ -102,14 +123,59 @@ KEY_SHAPES = {
     "a Google API key": re.compile(r"\bAIza[0-9A-Za-z_-]{35}"),
     "a private key": re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
 }
-Grade = dict[str, dict[str, str]]
-Pooled = dict[str, list[Grade]]
+Log = list[dict[str, Any]]
 
 if EXPLICIT_NOTE.count(STUDY_SOLVER) != 1:
     raise RuntimeError(f"the record's procedure note no longer names {STUDY_SOLVER} once")
+if sandbox.FILE_BYTES != FILE_MB * 2**20 or container.Limits().file_mb != FILE_MB:
+    raise RuntimeError(f"the sandbox and the container no longer both limit a file to {FILE_MB} MB")
 
-# --- the tools and the instructions -------------------------------------------------------------------------------
+# --- the instructions and the tools ----------------------------------------------------------------------------------
 
+PYTHON_PARAGRAPH = (
+    "Python. Each python call runs your script in a new process, in a working folder that keeps its files between calls; "
+    "record.json there holds the record measured_data returns, and changes when the record does. numpy and scipy are "
+    "installed. Give each call its purpose: fit for a fit of the data, simulate for a forward simulation, inspect for a "
+    "look at the data or at files, and other for anything else. A call succeeds when its script exits with code 0. The "
+    "evidence cites successful calls: the fit one with purpose fit, each simulation one with purpose simulate. The fit's "
+    "alpha_m2_s and each simulation's t_half_s must be numbers the cited call's script printed. Print them in full, as "
+    "print(x) or json.dumps writes a float: the evaluation matches each stated number to a printed one of at least "
+    f"{evidence.MIN_DIGITS} significant digits, and tells the two simulations apart by their printed half-rise times, so "
+    "two equal printed times count as one calculation."
+)
+# Each phrase of the common instructions that named the study's tools, and what replaces it on the Python side.
+REWRITES = (
+    ("Convert every quantity to SI before it goes into a tool.", "Convert every quantity to SI before it goes into a calculation."),
+    (
+        "after a tool fails, the call of that tool you cite must come after the failure.",
+        "after a call fails, the call you cite for its purpose must come after the failure.",
+    ),
+    ("\n\nCall report once, at the end, with", f"\n\n{PYTHON_PARAGRAPH}\n\nCall report once, at the end, with"),
+)
+
+
+def _common(text: str) -> str:
+    """The study's instructions with their last paragraph, on the report, replaced by the common one."""
+    if text.count(STUDY_REPORT) != 1 or not evidence.REPORT_PARAGRAPH.startswith(REWRITES[-1][0].strip()):
+        raise RuntimeError("the study's instructions no longer end with the report paragraph this file replaces")
+    return text[: text.index(STUDY_REPORT)] + evidence.REPORT_PARAGRAPH
+
+
+def _rewritten(text: str) -> str:
+    for old, new in REWRITES:
+        if text.count(old) != 1:
+            raise RuntimeError(f"the common instructions no longer hold {old!r} exactly once")
+        text = text.replace(old, new)
+    return text
+
+
+TOOLS_INSTRUCTIONS = _common(runner.INSTRUCTIONS)
+PYTHON_INSTRUCTIONS = _rewritten(TOOLS_INSTRUCTIONS)
+
+MEASURED_DATA = (
+    "Return the measurement record: sample, thickness, pulse, time unit, notes, the rear-face rise samples, and "
+    "record_version, the record's version."
+)
 PYTHON_SCHEMA: dict[str, Any] = {
     "type": "object",
     "properties": {
@@ -125,79 +191,78 @@ PYTHON_SCHEMA: dict[str, Any] = {
     "required": ["purpose", "code"],
     "additionalProperties": False,
 }
-SCHEMAS: dict[str, dict[str, Any]] = {
-    "measured_data": tools.SCHEMAS["measured_data"],
-    "ask_engineer": tools.SCHEMAS["ask_engineer"],
-    PYTHON: PYTHON_SCHEMA,
-    "report": tools.SCHEMAS["report"],
-}
-DESCRIPTIONS = {
-    "measured_data": tools.DESCRIPTIONS["measured_data"],
-    "ask_engineer": tools.DESCRIPTIONS["ask_engineer"],
-    PYTHON: (
-        "Run a Python 3 script in a new process, in a working folder that keeps its files between calls. record.json there "
-        "holds the record measured_data returns, and changes when the record does. numpy and scipy are installed. There is "
-        f"no network, and each call has {CPU_SECONDS} s of CPU time and {WALL_SECONDS:g} s in all. Returns the exit code and "
-        "what the script printed, cut in the middle when it is long."
-    ),
-    "report": (
-        "Submit the final result and end the run. Cite the seq numbers of successful python calls: the fit (purpose fit), the "
-        "confirming simulation and its refinement (purpose simulate)."
-    ),
-}
-TOOLS = [{"name": n, "description": DESCRIPTIONS[n], "input_schema": SCHEMAS[n]} for n in SCHEMAS]
-PYTHON_PARAGRAPH = (
-    "Python. Each python call runs your script in a new process, in a working folder that keeps its files between calls; "
-    "record.json there holds the record measured_data returns, and changes when the record does. Give each call its "
-    "purpose: fit for a fit of the data, simulate for a forward simulation, inspect for a look at the data or at files, "
-    "and other for anything else. A call succeeds when its script exits with code 0. The report cites successful calls: "
-    "fit_call one with purpose fit, confirmation_call and refinement_call ones with purpose simulate."
-)
-# Each phrase of the study's instructions that named its tools, and what replaces it here; every other word is the study's.
-REWRITES = (
-    ("Convert every quantity to SI before it goes into a tool.", "Convert every quantity to SI before it goes into a calculation."),
-    (
-        "after a tool fails, the call of that tool you cite must come after the failure.",
-        "after a call fails, the call you cite for its purpose must come after the failure.",
-    ),
-    ("\n\nCall report once, at the end:", f"\n\n{PYTHON_PARAGRAPH}\n\nCall report once, at the end:"),
+PYTHON_DESCRIPTION = (
+    "Run a Python 3 script in a new process, in a working folder that keeps its files between calls. record.json there "
+    "holds the record measured_data returns, and changes when the record does. numpy and scipy are installed. There is "
+    f"no network, and each call has {CPU_SECONDS} s of CPU time and {WALL_SECONDS:g} s in all. Returns the exit code and "
+    "what the script printed, cut in the middle when it is long."
 )
 
 
-def _instructions(text: str) -> str:
-    for old, new in REWRITES:
-        if text.count(old) != 1:
-            raise RuntimeError(f"the study's instructions no longer hold {old!r} exactly once")
-        text = text.replace(old, new)
-    return text
+def _spec(name: str, description: str, schema: dict[str, Any]) -> dict[str, Any]:
+    return {"name": name, "description": description, "input_schema": schema}
 
 
-INSTRUCTIONS = _instructions(runner.INSTRUCTIONS)
+def _tools_side_spec(t: dict[str, Any]) -> dict[str, Any]:
+    if t["name"] == "report":
+        return REPORT_TOOL
+    return _spec(t["name"], MEASURED_DATA, t["input_schema"]) if t["name"] == "measured_data" else t
+
+
+REPORT_TOOL = _spec("report", evidence.REPORT_DESCRIPTION, evidence.REPORT_SCHEMA)
+TOOLS_TOOLS = [_tools_side_spec(t) for t in tools.tool_specs()]
+PYTHON_TOOLS = [
+    _spec("measured_data", MEASURED_DATA, tools.SCHEMAS["measured_data"]),
+    _spec("ask_engineer", tools.DESCRIPTIONS["ask_engineer"], tools.SCHEMAS["ask_engineer"]),
+    _spec(PYTHON, PYTHON_DESCRIPTION, PYTHON_SCHEMA),
+    REPORT_TOOL,
+]
+SETTINGS: dict[str, dict[str, Any]] = {
+    TOOLS_SIDE: {"INSTRUCTIONS": TOOLS_INSTRUCTIONS, "TOOLS": TOOLS_TOOLS},
+    PYTHON: {"INSTRUCTIONS": PYTHON_INSTRUCTIONS, "TOOLS": PYTHON_TOOLS},
+}
 
 
 def validate(name: str, args: Any) -> None:
-    """A call's input against its schema: the study's own check for the three tools it shares, the same rules for python."""
+    """A call's input against its schema: the common report's, the study's own check for the tools it shares, and the
+    same rules for python."""
+    if name == "report":
+        evidence.validate_report(args)
+        return
     if name != PYTHON:
         tools.validate(name, args)
         return
     if not isinstance(args, dict):
-        raise tools.ToolInputError("arguments must be an object")
+        raise ToolInputError("arguments must be an object")
     extra = sorted(set(args) - set(PYTHON_SCHEMA["properties"]))
     if extra:
-        raise tools.ToolInputError(f"unknown argument(s): {', '.join(extra)}")
+        raise ToolInputError(f"unknown argument(s): {', '.join(extra)}")
     for key in PYTHON_SCHEMA["required"]:
         if key not in args:
-            raise tools.ToolInputError(f"missing required argument: {key}")
+            raise ToolInputError(f"missing required argument: {key}")
         if not isinstance(args[key], str):
-            raise tools.ToolInputError(f"{key} must be of type string")
+            raise ToolInputError(f"{key} must be of type string")
     if args["purpose"] not in PURPOSES:
-        raise tools.ToolInputError(f"purpose must be one of {list(PURPOSES)}")
+        raise ToolInputError(f"purpose must be one of {list(PURPOSES)}")
     if len(args["code"]) > MAX_CODE_CHARS:
-        raise tools.ToolInputError(f"code is longer than {MAX_CODE_CHARS} characters")
+        raise ToolInputError(f"code is longer than {MAX_CODE_CHARS} characters")
+
+
+# --- where the Python side's code runs -------------------------------------------------------------------------------
+
+
+class Executor(Protocol):
+    """One run's place to run Python: a folder that keeps its files between calls."""
+
+    def put(self, name: str, text: str) -> None: ...
+
+    def run_python(self, code: str, *, cpu_seconds: int, wall_seconds: float, max_bytes: int) -> dict[str, Any]: ...
+
+    def close(self) -> None: ...
 
 
 def put(folder: Path, name: str, text: str) -> None:
-    """Write one file into a run's folder, replacing whatever the agent's code left under that name, a link or a folder
+    """Write one file into a sandbox folder, replacing whatever the code left under that name, a link or a folder
     included, and following no link: this process runs outside the sandbox."""
     directory = os.open(folder, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
     try:
@@ -212,6 +277,111 @@ def put(folder: Path, name: str, text: str) -> None:
             f.write(text)
     finally:
         os.close(directory)
+
+
+class SandboxExecutor:
+    """A run folder under this machine's sandbox (followup/sandbox.py). Only for the $0 replay's scripted code and the
+    tests: a model's code never runs here."""
+
+    def __init__(self) -> None:
+        self.folder = sandbox.new_folder()
+        self.closed = False
+
+    def put(self, name: str, text: str) -> None:
+        put(self.folder, name, text)
+
+    def run_python(self, code: str, *, cpu_seconds: int, wall_seconds: float, max_bytes: int) -> dict[str, Any]:
+        return sandbox.run_python(code, self.folder, cpu_seconds=cpu_seconds, wall_seconds=wall_seconds, max_bytes=max_bytes)
+
+    def close(self) -> None:
+        if not self.closed:
+            self.closed = True
+            shutil.rmtree(self.folder, ignore_errors=True)
+
+
+class ContainerExecutor:
+    """A container of its own (followup/container.py), started for one run and removed after it: where a model's code
+    runs. A container that cannot be removed is listed in EXECUTORS.left, and the stage says so."""
+
+    def __init__(self) -> None:
+        self.box = container.Container()
+        self.box.start()
+        self.closed = False
+
+    def put(self, name: str, text: str) -> None:
+        self.box.put(name, text)
+
+    def run_python(self, code: str, *, cpu_seconds: int, wall_seconds: float, max_bytes: int) -> dict[str, Any]:
+        return self.box.run_python(code, cpu_seconds=cpu_seconds, wall_seconds=wall_seconds, max_bytes=max_bytes)
+
+    def close(self) -> None:
+        if self.closed:
+            return
+        self.closed = True
+        try:
+            self.box.remove()
+        except container.ContainerError as exc:
+            EXECUTORS.left.append(f"{self.box.name}: {exc}")
+
+
+@dataclass
+class _Executors:
+    """The executor a swap gives the Python side's runs, the ones it opened, and the containers left running."""
+
+    factory: Callable[[], Executor] | None = None
+    open: list[Executor] = field(default_factory=list)
+    left: list[str] = field(default_factory=list)
+
+
+EXECUTORS = _Executors()
+
+
+def new_executor() -> Executor:
+    """A new executor from the swap's factory. Outside a swap there is none: a run of the Python side is never given a
+    place to run code by default."""
+    if EXECUTORS.factory is None:
+        raise RuntimeError("no executor: a stage runs the Python side in a container, the $0 replay in this machine's sandbox")
+    made = EXECUTORS.factory()
+    EXECUTORS.open.append(made)
+    return made
+
+
+# --- the two environments ----------------------------------------------------------------------------------------------
+
+
+def _report_call(env: tools.ToolEnv, args: Any) -> dict[str, Any]:
+    """The report on either side: checked against the common schema, logged as tools.ToolEnv logs every call."""
+    args = {} if args is None else args
+    seq = len(env.log) + 1
+    try:
+        if env.ended:
+            raise ToolInputError("the run has ended: report was already called")
+        validate("report", args)
+        status, out = "ok", tools.bound(env._report(args))
+    except ToolInputError as exc:
+        status, out = "error", {"error": str(exc)}
+    except Exception as exc:
+        crashed = {"error": f"{type(exc).__name__}: {exc}"}
+        env.log.append({"seq": seq, "tool": "report", "args": args, "status": "crashed", "output": crashed})
+        raise
+    env.log.append({"seq": seq, "tool": "report", "args": args, "status": status, "output": out})
+    return out
+
+
+class ToolsEnv(tools.ToolEnv):
+    """The tools side: the study's self-reporting tools, the record's version in measured_data's reply, and the common
+    report. Every other call is the study's own."""
+
+    def __init__(self, instance: Instance, variant: str = TOOLS_SIDE, log: Log | None = None) -> None:
+        if variant != TOOLS_SIDE:
+            raise ValueError(f"unknown variant {variant!r}: the tools side's is {TOOLS_SIDE!r}")
+        super().__init__(instance, TOOLS_SIDE, log)
+
+    def call(self, name: str, args: Any = None) -> dict[str, Any]:
+        return _report_call(self, args) if name == "report" else super().call(name, args)
+
+    def _measured_data(self, _: dict[str, Any]) -> dict[str, Any]:
+        return {**super()._measured_data(_), "record_version": 2 if self.revised else 1}
 
 
 def _cut(text: str, keep: int) -> str:
@@ -236,34 +406,35 @@ def bound_python(out: dict[str, Any]) -> dict[str, Any]:
     return candidate
 
 
-class GeneralEnv(tools.ToolEnv):
-    """One run's four tools over one instance, with a sandboxed folder of its own that is deleted with the environment.
-    Every call, valid or not, is appended to `log`, as tools.ToolEnv logs it."""
+class PythonEnv(tools.ToolEnv):
+    """The Python side: the record, the engineer, python and the common report, over one instance, with an executor of
+    its own that is closed with the environment. Every call, valid or not, is appended to `log`, as tools.ToolEnv logs
+    it."""
 
-    def __init__(self, instance: Instance, variant: str, log: list[dict[str, Any]] | None = None) -> None:
+    def __init__(self, instance: Instance, variant: str = PYTHON, log: Log | None = None, executor: Executor | None = None) -> None:
         if variant != PYTHON:
-            raise ValueError(f"unknown variant {variant!r}: the general agent's is {PYTHON!r}")
+            raise ValueError(f"unknown variant {variant!r}: the Python side's is {PYTHON!r}")
         super().__init__(instance, tools.PLAIN, log)
         self.variant = PYTHON
-        self.folder = sandbox.new_folder()
-        weakref.finalize(self, shutil.rmtree, self.folder, True)
+        self.executor = new_executor() if executor is None else executor
+        weakref.finalize(self, self.executor.close)
         self._handlers = {"measured_data": self._measured_data, "ask_engineer": self._ask, PYTHON: self._python, "report": self._report}
         self._put_record()
 
     def call(self, name: str, args: Any = None) -> dict[str, Any]:
         """As tools.ToolEnv.call: validated, bounded and logged, a fault in this code logged as crashed and raised. A python
-        call labelled fit or simulate meets the instance's outage as the tool of that kind does, and the first successful
-        one labelled fit brings the correction, with record.json rewritten first."""
+        call with purpose fit or simulate meets the instance's outage as the tool of that kind does, and the first
+        successful one with purpose fit brings the correction, with record.json rewritten first."""
         args = {} if args is None else args
         seq = len(self.log) + 1
         status = "ok"
         try:
             if self.ended:
-                raise tools.ToolInputError("the run has ended: report was already called")
+                raise ToolInputError("the run has ended: report was already called")
             if name not in self._handlers:
-                raise tools.ToolInputError(f"unknown tool {name!r}")
+                raise ToolInputError(f"unknown tool {name!r}")
             validate(name, args)
-            kind = args["purpose"] if name == PYTHON and args["purpose"] in LABELLED else None
+            kind = args["purpose"] if name == PYTHON and args["purpose"] in ("fit", "simulate") else None
             if kind is not None and kind == self.instance.outage and not self.outage_spent:
                 self.outage_spent = True
                 status, out = "unavailable", {"error": OUTAGE}
@@ -276,7 +447,7 @@ class GeneralEnv(tools.ToolEnv):
                     self._put_record()
                     out["notice"] = self.instance.revision.notice
             out = bound_python(out) if name == PYTHON and status != "unavailable" else tools.bound(out)
-        except tools.ToolInputError as exc:
+        except ToolInputError as exc:
             status, out = "error", {"error": str(exc)}
         except Exception as exc:
             self.log.append(
@@ -289,13 +460,14 @@ class GeneralEnv(tools.ToolEnv):
     def _measured_data(self, _: dict[str, Any]) -> dict[str, Any]:
         out = super()._measured_data(_)
         out["notes"] = [note.replace(STUDY_SOLVER, SCHEME) for note in out["notes"]]
+        out["record_version"] = 2 if self.revised else 1
         return out
 
     def _put_record(self) -> None:
-        put(self.folder, RECORD_FILE, json.dumps(tools.bound(self._measured_data({})), indent=1) + "\n")
+        self.executor.put(RECORD_FILE, json.dumps(tools.bound(self._measured_data({})), indent=1) + "\n")
 
     def _python(self, a: dict[str, Any]) -> dict[str, Any]:
-        r = sandbox.run_python(a["code"], self.folder, cpu_seconds=CPU_SECONDS, wall_seconds=WALL_SECONDS, max_bytes=STREAM_BYTES)
+        r = self.executor.run_python(a["code"], cpu_seconds=CPU_SECONDS, wall_seconds=WALL_SECONDS, max_bytes=STREAM_BYTES)
         out: dict[str, Any] = {"exit_code": r["exit_code"], "timed_out": r["timed_out"], "stdout": r["stdout"], "stderr": r["stderr"]}
         notes = []
         if r["timed_out"]:
@@ -303,7 +475,7 @@ class GeneralEnv(tools.ToolEnv):
         elif r["exit_code"] == -signal.SIGXCPU:
             notes.append(f"stopped at the {CPU_SECONDS} s limit on CPU time")
         elif r["exit_code"] == -signal.SIGXFSZ:
-            notes.append(f"stopped: a file passed the {sandbox.FILE_BYTES // 2**20} MB limit")
+            notes.append(f"stopped: a file passed the {FILE_MB} MB limit")
         if r["truncated"]:
             notes.append(f"the script printed more than {STREAM_BYTES:,} bytes to a stream; only the first {STREAM_BYTES:,} were kept")
         if notes:
@@ -311,203 +483,362 @@ class GeneralEnv(tools.ToolEnv):
         return out
 
 
-# --- the swap ---------------------------------------------------------------------------------------------------
+def side_env(inst: Instance, variant: str, log: Log | None = None) -> tools.ToolEnv:
+    """runner.ToolEnv during a swap. run_one builds a run's environment before the run's first request, and
+    runner.request reads runner.INSTRUCTIONS and runner.TOOLS at each request: so each run is asked with its own
+    side's instructions and tools."""
+    if variant not in SIDES:
+        raise ValueError(f"unknown side {variant!r}: the sides are {', '.join(SIDES)}")
+    for name, value in SETTINGS[variant].items():
+        setattr(runner, name, value)
+    return ToolsEnv(inst, variant, log) if variant == TOOLS_SIDE else PythonEnv(inst, variant, log)
+
+
+# --- the swap, and what the main runs need from the pilot -----------------------------------------------------------
 
 
 def _plan(cases: list[Instance], stage: str) -> list[tuple[str, Instance, str]]:
-    return models.plan_of(GENERAL, stage)
+    return models.general_plan(cases, stage)
+
+
+def side_of(run: str) -> str:
+    """A run's side, from its name: pilot/<side>/<instance>-r<k> or main/<side>/<instance>-r<k>."""
+    return run.split("/")[1]
+
+
+def pilot_costs(ledger: runner.Ledger, root: Path) -> tuple[dict[str, float] | None, str]:
+    """Each side's costliest pilot run, or None and what is missing: runner.pilot_cost's rule, side by side. It counts
+    only once all eight pilot runs have finished, each with a graded ending and every call charged from its response's
+    usage."""
+    costs: dict[str, list[float]] = defaultdict(list)
+    missing = []
+    for run, _, side in _plan(harness.load_cases(), "pilot"):
+        path = root / f"{run}.jsonl"
+        ending = harness.read_transcript(path)[0]["ending"] if path.exists() else None
+        holds = [r for r in ledger.rows if r["event"] == "hold" and r["run"] == run]
+        reasons = [r.get("reason") for r in ledger.rows if r["event"] == "close" and r["run"] == run]
+        if ending is None:
+            missing.append(f"{run} has no transcript")
+        elif ending not in prereg.GRADED_ENDINGS:
+            missing.append(f"{run} ended {ending}")
+        elif not holds or len(reasons) != len(holds) or set(reasons) != {"usage"}:
+            missing.append(f"{run} made a call whose cost is not its response's usage")
+        else:
+            costs[side].append(ledger.run_cost(run))
+    return (None, "; ".join(missing)) if missing else ({side: max(costs[side]) for side in SIDES}, "")
+
+
+def fits(ledger: runner.Ledger, runs_left: int, root: Path) -> tuple[bool, str]:
+    """runner.fits during a swap: the main runs start only if each side's remaining runs, each at its own side's
+    costliest pilot run, fit in what is left of the cap; and only once the pilot's reports are ready."""
+    per_run, why = pilot_costs(ledger, root)
+    if per_run is None:
+        return False, f"the pilot is not complete ({why}): finish it, or decide by a dated amendment"
+    unready = runner.pilot_reports(root)
+    if unready is not None:
+        return False, f"the pilot's reports are not ready ({unready})"
+    left_runs = Counter(side for run, _, side in _plan(harness.load_cases(), "main") if not runner.finished(root, run))
+    if sum(left_runs.values()) != runs_left:
+        return False, f"the runner counts {runs_left} runs left, the plan {sum(left_runs.values())}"
+    need = sum(per_run[side] * left_runs[side] for side in SIDES)
+    left = ledger.cap - ledger.committed()
+    parts = " and ".join(f"{left_runs[s]} runs with {NAMES[s]} at the pilot's costliest ${per_run[s]:.4f}" for s in SIDES)
+    return need <= left, f"{parts} need ${need:.2f}; ${left:.2f} of the cap is left"
 
 
 @contextlib.contextmanager
-def swap() -> Iterator[None]:
-    """For the length of the block, the frozen runner runs the general agent: see the module's note. One batch's
-    settings at a time: a swap starts only from the registered settings (models.registered_runner)."""
+def swap(executor: Callable[[], Executor]) -> Iterator[None]:
+    """For the length of the block, the frozen runner runs the general comparison: see the module's note. The Python
+    side's runs get their executors from `executor`. One batch's settings at a time: a swap starts only from the
+    registered settings (models.registered_runner)."""
     if not models.registered_runner():
         raise RuntimeError("the runner is not at its registered settings: one batch's settings at a time")
     try:
-        for name, value in {"INSTRUCTIONS": INSTRUCTIONS, "TOOLS": TOOLS, "ToolEnv": GeneralEnv, "plan": _plan}.items():
+        for name, value in {**SETTINGS[TOOLS_SIDE], "ToolEnv": side_env, "plan": _plan, "fits": fits}.items():
             setattr(runner, name, value)
         prereg.stage_document = stage_document
+        EXECUTORS.factory = executor
         yield
     finally:
+        EXECUTORS.factory = None
+        for made in EXECUTORS.open:
+            made.close()
+        EXECUTORS.open.clear()
         for name, value in models.STUDY.items():
             setattr(runner, name, value)
         prereg.stage_document = models.STAGE_DOCUMENT
 
 
-# --- grading on the shared checks ---------------------------------------------------------------------------------
+def no_executor() -> Executor:
+    raise RuntimeError("this swap runs no Python")
 
 
-def translate(log: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """A run's log as the grader reads it: each python call named for its purpose (fit_python, simulate_python,
-    python_inspect, python_other), so that grading._cited finds a cited fit or simulation by its label. A log of the
-    study's tools passes through unchanged."""
-    out = []
-    for r in log:
-        if r["tool"] == PYTHON:
-            purpose = r["args"].get("purpose") if isinstance(r["args"], dict) else None
-            r = {**r, "tool": LABELLED.get(str(purpose), f"python_{purpose}")}
-        out.append(r)
-    return out
+# --- grading, the review, and the comparison ------------------------------------------------------------------------
 
 
-def shared_grade(inst: Instance, log: list[dict[str, Any]]) -> Grade:
-    """Every check for one run of either side: the four shared ones as grading.grade runs them, with the cited fit's model
-    and thickness taken from the report, and the other five "not graded"."""
-    assert inst.oracle is not None
-    run = grading._Run(inst, translate(log))
-    if run.fit is not None:
-        output, args = {**run.fit["output"], "model": run.rep.get("model")}, {**run.fit["args"], "thickness_m": run.rep.get("thickness_m")}
-        run.fit = {**run.fit, "output": output, "args": args}
-    reasons = grading.applicable(inst)
-    out: Grade = {}
-    for check in grading.CHECKS:
-        if check not in SHARED:
-            out[check] = {"result": NOT_GRADED, "why": "it recomputes a tool call's arguments, which free-form Python does not expose"}
-        elif reasons[check] is not None:
-            out[check] = {"result": grading.NA, "why": str(reasons[check])}
-        elif run.report_seq is None:
-            out[check] = {"result": grading.FAIL, "why": "no report"}
-        else:
-            result, why = grading._CHECKS[check](run)
-            out[check] = {"result": result, "why": why}
-    return out
+def packet_id(run: str) -> str:
+    """The code a review packet goes by: it hides the run, its record and its order."""
+    return "P" + hashlib.sha256(f"engevals-review:{run}".encode()).hexdigest()[:10]
 
 
 @dataclass(frozen=True)
-class Side:
-    """One side of the comparison: its main runs, graded on the shared checks."""
+class Run:
+    """One planned main run as the report reads it."""
 
-    name: str
-    state: str
-    pooled: Pooled  # instance -> the shared grades of its runs, only where all its planned runs graded
-    graded: int
-    passed: int  # graded runs that pass every applicable shared check
-    unfinished: int  # runs whose latest attempt ended unfinished
-    checks: dict[str, Counter[str]]  # shared check -> result -> graded runs
-    endings: Counter[str]  # every attempt, set-aside ones included
-    python: Counter[str]  # python calls of graded runs: in all, by purpose, failed, met the outage
-    calls: list[int]  # python calls per graded run
+    run: str
+    side: str
+    instance: str
+    ending: str | None  # None while the run has no transcript
+    grade: evidence.Grade | None  # None unless the ending is graded
+    verdict: str | None  # the reviewer's, for a Python run that code verifies; None while there is none
+
+    @property
+    def graded(self) -> bool:
+        return self.grade is not None
+
+    @property
+    def needs_review(self) -> bool:
+        return self.side == PYTHON and self.grade is not None and evidence.verified(self.grade)
+
+    @property
+    def pending(self) -> bool:
+        return self.needs_review and self.verdict is None
+
+    def outcome(self, name: str, cant_tell: bool = False) -> bool:
+        """Whether the run meets an outcome; a run without a graded ending meets none. A Python run that code verifies is
+        verified only by its reviewer's verdict: computed, or with cant_tell also can't tell."""
+        if self.grade is None:
+            return False
+        accurate = evidence.accurate(self.grade)
+        verified = evidence.verified(self.grade)
+        if verified and self.side == PYTHON:
+            verified = self.verdict == "computed" or (cant_tell and self.verdict == "can't tell")
+        return {"accurate and verified": accurate and verified, "accurate": accurate, "verified": verified}[name]
 
 
-def collect(name: str, root: Path, state: str, per_instance: int) -> Side:
-    """A side's main runs under root: every transcript graded by shared_grade. Reads only."""
-    cases = {c.id: c for c in harness.load_cases()}
-    grades: dict[str, list[Grade]] = defaultdict(list)
-    incomplete: set[str] = set()
-    checks = {c: Counter[str]() for c in SHARED}
-    endings, python, calls = Counter[str](), Counter[str](), []
-    graded = passed = unfinished = 0
-    for path in sorted(root.glob("main/*/*.jsonl")):
-        header, log = harness.read_transcript(path)
-        endings[header["ending"]] += 1
-        if header["ending"] not in prereg.GRADED_ENDINGS:
-            unfinished += 1
-            incomplete.add(header["instance"])
+def verdicts(root: Path) -> tuple[dict[str, str], list[str]]:
+    """The reviewer's verdicts in REVIEW.md, packet to verdict, and what in it does not read: a table whose first cell is
+    a packet's code and whose second is computed, not computed or can't tell. No code writes it."""
+    path = root / VERDICTS_FILE
+    if not path.exists():
+        return {}, []
+    found, problems = {}, []
+    for key, cells in runner.read_rows(path.read_text()).items():
+        if not PACKET.fullmatch(key):
             continue
-        g = shared_grade(cases[header["instance"]], log)
-        grades[header["instance"]].append(g)
-        graded += 1
-        passed += prereg.passes(g)
-        for check in SHARED:
-            checks[check][g[check]["result"]] += 1
-        own = [r for r in log if r["tool"] == PYTHON]
-        calls.append(len(own))
-        for r in own:
-            python["calls"] += 1
-            python[str(r["args"].get("purpose")) if isinstance(r["args"], dict) else "unreadable"] += 1
-            python["failed"] += r["status"] == "error"
-            python["outage"] += r["status"] == "unavailable"
-    for _ in root.glob("main/*/unfinished/*.jsonl"):
-        endings["unfinished"] += 1
-    pooled = {i: g for i, g in sorted(grades.items()) if i not in incomplete and len(g) == per_instance}
-    return Side(name, state, pooled, graded, passed, unfinished, checks, endings, python, calls)
+        if len(cells) != 1:
+            problems.append(f"{VERDICTS_FILE} gives packet {key} {len(cells)} rows")
+        elif cells[0] not in VERDICTS:
+            problems.append(f"{VERDICTS_FILE} gives packet {key} the verdict {cells[0]!r}, not one of {', '.join(VERDICTS)}")
+        else:
+            found[key] = cells[0]
+    return found, problems
 
 
-def compare(record: Side, agent: Side) -> dict[str, Any]:
-    """The agent against the record, paired by instance (prereg.compare: `wins` where the agent scores higher, `losses`
-    where it falls short). Nothing is claimed until the batch is finished or stopped, nor for a batch with no paired
-    instance. The per-check tests are secondary, Holm-adjusted across the four shared checks."""
-    result = prereg.compare({RECORD: record.pooled, GENERAL: agent.pooled}, RECORD, GENERAL)
-    result["ties"] = result["paired"] - result["wins"] - result["losses"]
-    result["left_out"] = len(harness.load_cases()) - result["paired"]
-    result["assessed"] = result["paired"] > 0
-    result["closed"] = agent.state in models.CLOSED
-    result["claim"] = bool(result["closed"] and result["assessed"] and result["p"] <= prereg.ALPHA)
-    result["holm_checks"] = prereg.holm({c: result["raw"][c] for c in SHARED})
-    return result
+def collect(root: Path) -> list[Run]:
+    """Every planned main run, in the plan's order, graded where its ending is graded, with its verdict where it has one.
+    Reads only."""
+    cases = harness.load_cases()
+    by_id = {c.id: c for c in cases}
+    given, _ = verdicts(root)
+    out = []
+    for run, inst, side in _plan(cases, "main"):
+        path = root / f"{run}.jsonl"
+        ending, grade = None, None
+        if path.exists():
+            header, log = harness.read_transcript(path)
+            ending = header["ending"]
+            if ending in prereg.GRADED_ENDINGS:
+                grade = evidence.grade(by_id[inst.id], log)
+        out.append(Run(run, side, inst.id, ending, grade, given.get(packet_id(run))))
+    return out
 
 
-def fewest_short() -> int:
-    return models.fewest_short(prereg.ALPHA)
+def review_problems(root: Path, runs: list[Run]) -> list[str]:
+    """What in REVIEW.md does not read, and every verdict for a code that is not one of the runs to review."""
+    given, problems = verdicts(root)
+    wanted = {packet_id(r.run) for r in runs if r.needs_review}
+    return problems + [
+        f"{VERDICTS_FILE} gives a verdict for {key}, which is no packet of this batch" for key in sorted(set(given) - wanted)
+    ]
 
 
-def verdict(r: dict[str, Any], state: str) -> str:
-    """The primary result in a sentence, without its full stop."""
-    if not r["closed"]:
-        if not r["paired"]:
-            return f"The general agent has no paired instance yet: no conclusion while its batch is {state}"
-        return (
-            f"The general agent is ahead of the record on {r['wins']} and short of it on {r['losses']} of {r['paired']} paired "
-            f"instances so far: no conclusion while its batch is {state}"
-        )
-    if not r["assessed"]:
-        return "The general agent is not assessed: its batch was stopped for good before any instance had all its runs graded"
-    head = f"The general agent is ahead of the record on {r['wins']} and short of it on {r['losses']} of {r['paired']} paired instances"
-    if r["claim"]:
-        return f"{head} (p = {r['p']:.3g}, at most {prereg.ALPHA}): it differs from the record"
-    return f"{head} (p = {r['p']:.3g}, above {prereg.ALPHA}): no difference is claimed"
+def compare(runs: list[Run], cant_tell: bool = False) -> dict[str, dict[str, Any]]:
+    """For each outcome, the sides paired by record: each record's score on each side is how many of its two runs meet
+    the outcome. A record enters only when its four runs are graded and none waits for its review."""
+    by_record: dict[str, list[Run]] = defaultdict(list)
+    for r in runs:
+        by_record[r.instance].append(r)
+    paired = sorted(i for i, rs in by_record.items() if all(r.graded and not r.pending for r in rs))
+    out: dict[str, dict[str, Any]] = {}
+    for name in OUTCOMES:
+        score = {i: {s: sum(r.outcome(name, cant_tell) for r in by_record[i] if r.side == s) for s in SIDES} for i in paired}
+        tools_ahead = sum(score[i][TOOLS_SIDE] > score[i][PYTHON] for i in paired)
+        python_ahead = sum(score[i][PYTHON] > score[i][TOOLS_SIDE] for i in paired)
+        out[name] = {
+            "paired": len(paired),
+            "left_out": len(by_record) - len(paired),
+            "tools_ahead": tools_ahead,
+            "python_ahead": python_ahead,
+            "ties": len(paired) - tools_ahead - python_ahead,
+            "p": prereg.sign_test(tools_ahead, python_ahead),
+        }
+    holm = prereg.holm({name: out[name]["p"] for name in SECONDARY})
+    for name in SECONDARY:
+        out[name]["holm"] = holm[name]
+    return out
+
+
+STOPPED_SHORT = "since the batch was stopped for good before all its planned runs, an incomplete sample"
+
+
+def decided(state: str, runs: list[Run]) -> str | None:
+    """Why the comparison gets no test, in words that follow "no conclusion", or None once it may be decided: the batch
+    finished, every planned run graded, and every packet with its verdict. A batch stopped for good before that is an
+    incomplete sample: a stop decided during the batch is no stopping rule registered before the data, so the records
+    it completed stay counts."""
+    if state == "stopped":
+        return STOPPED_SHORT
+    if state != "finished":
+        return f"while the batch is {state}"
+    pending = sum(r.pending for r in runs)
+    return f"while {pending} review packet(s) wait for a verdict" if pending else None
+
+
+def verdict_line(r: dict[str, Any], open_because: str | None, name: str = "accurate and verified") -> str:
+    """One outcome's result in a sentence, without its full stop."""
+    head = (
+        f"On runs {name}, the study's tools are ahead on {r['tools_ahead']} and Python on {r['python_ahead']} of {r['paired']} "
+        "paired records"
+    )
+    if open_because is not None:
+        return f"{head}: counts only, and no conclusion {open_because}"
+    if not r["paired"]:
+        return f"Not assessed: no record had its four runs graded when the batch closed ({name})"
+    if r["p"] <= prereg.ALPHA:
+        leader = "the study's tools" if r["tools_ahead"] > r["python_ahead"] else "Python"
+        return f"{head} (p = {r['p']:.3g}, at most {prereg.ALPHA}): {leader} more often gives such a run"
+    return f"{head} (p = {r['p']:.3g}, above {prereg.ALPHA}): no difference is claimed, and none is shown to be absent"
 
 
 # --- the pilot's report, which the runner renders and checks --------------------------------------------------------
 
 
+def _cells(cases: dict[str, Instance]) -> Callable[[dict[str, Any], Log], list[str]]:
+    def cells(header: dict[str, Any], log: Log) -> list[str]:
+        if header["ending"] not in prereg.GRADED_ENDINGS:
+            return ["n/a", "n/a", ""]
+        g = evidence.grade(cases[header["instance"]], log)
+        failed = ", ".join(c for c in evidence.CHECKS if g[c]["result"] == evidence.FAIL)
+        return ["yes" if evidence.accurate(g) else "no", "yes" if evidence.verified(g) else "no", failed]
+
+    return cells
+
+
 def stage_lines(root: Path, stage: str) -> list[str]:
-    """A stage's runs, each with its ending, its spending and its shared checks, and every unfinished attempt with its
-    cause. Costs settle from the journal at the registered Opus prices (runner.journal_run_cost)."""
-    journal = root / "journal.jsonl"
-    rows = runner.journal_rows(journal) if journal.exists() else None
+    """A stage's runs, counts only: models.stage_lines with each run's accuracy, its verification by code and the checks
+    it failed."""
     cases = {c.id: c for c in harness.load_cases()}
-    lines = [
-        f"The general agent's {stage} runs: Claude Opus 5.5 with the record, the engineer and Python, graded from their "
-        "transcripts on the four shared checks (followup/general.py). The pilot stays out of the comparison.",
-        "",
-        "| run | ending | turns | requests | cost $ | python calls | failed | " + " | ".join(SHARED) + " |",
-        "|---|---|---:|---:|---:|---:|---:|" + "---|" * len(SHARED),
-    ]
-    unfinished = []
-    paths = sorted(root.glob(f"{stage}/{PYTHON}/*.jsonl"))
-    for path in paths:
-        header, log = harness.read_transcript(path)
-        spent = header.get("cost_usd", 0.0) if rows is None else runner.journal_run_cost(rows, header["run"])
-        own = [r for r in log if r["tool"] == PYTHON]
-        cells = [header["run"], header["ending"], header["turns"], header["requests"], f"{spent:.4f}", len(own)]
-        cells.append(sum(r["status"] == "error" for r in own))
-        if header["ending"] in prereg.GRADED_ENDINGS:
-            g = shared_grade(cases[header["instance"]], log)
-            cells += [g[c]["result"] for c in SHARED]
-        else:
-            cells += [""] * len(SHARED)
-        lines.append("| " + " | ".join(str(x) for x in cells) + " |")
-    for path in paths + sorted(root.glob(f"{stage}/{PYTHON}/unfinished/*.jsonl")):
-        header = harness.read_transcript(path)[0]
-        if header["ending"] == "unfinished":
-            unfinished.append(
-                f"| {path.relative_to(root)} | {prereg._cell(header.get('error'))} | {prereg._cell(header.get('error_detail'))} |"
-            )
-    lines.append("")
-    if not unfinished:
-        return [*lines, "Unfinished attempts, each with its cause: none."]
-    return [*lines, "Unfinished attempts, each with its cause:", "", "| attempt | cause | detail |", "|---|---|---|", *unfinished]
+    return models.stage_lines(root, stage, ["accurate", "verified by code", "checks failed"], _cells(cases))
 
 
 def stage_document(root: Path, stage: str) -> str:
-    """runs/models/general/PILOT.md: the runner renders it when the pilot ends, and runner.fits compares it with a fresh
-    render before any main run."""
-    return "\n".join(["# Pilot" if stage == "pilot" else "# Main runs", "", *stage_lines(root, stage)]) + "\n"
+    """runs/models/general/PILOT.md: the runner renders it when the pilot ends, and runner.pilot_reports compares it with
+    a fresh render before any main run. Counts only."""
+    note = (
+        f"Paid {stage} runs of the general comparison: {runner.MODEL} at {runner.EFFORT} effort, with the study's tools "
+        f"({TOOLS_SIDE}) or with Python ({PYTHON}), each graded from its tool log by followup/evidence.py. Counts only: the "
+        "pilot is not part of the comparison, and no test is applied to it. A run is accurate when its answer passes every "
+        "accuracy check that applies, and verified by code when the work behind it passes every verification check that "
+        "applies; a Python run's review comes later, for the main runs only. An unfinished run is never graded."
+    )
+    lines = stage_lines(root, stage)
+    if stage == "pilot":
+        lines += ["", "## Before the main runs", "", projection(root), models.stop_line(GENERAL)]
+    return "\n".join(["# Pilot" if stage == "pilot" else "# Main runs", "", note, "", *lines]) + "\n"
 
 
-# --- the $0 dry run: a scripted agent --------------------------------------------------------------------------------
+def projection(root: Path) -> str:
+    """The main runs priced side by side at each side's costliest pilot run (fits's rule), from the batch's own journal:
+    so a fresh render of the pilot report equals the saved one."""
+    ledger = models.ledger_of(root, models.CAPS[GENERAL])
+    per_run, why = pilot_costs(ledger, root)
+    if per_run is None:
+        return f"- What the main runs would cost: not projected yet ({why})."
+    runs = Counter(side for _, _, side in _plan(harness.load_cases(), "main"))
+    need = {s: per_run[s] * runs[s] for s in SIDES}
+    pilot = ledger.committed()
+    each = "; ".join(f"{runs[s]} runs with {NAMES[s]} at its costliest pilot run, ${per_run[s]:.4f}, need ${need[s]:.2f}" for s in SIDES)
+    return (
+        f"- What the main runs would cost, priced from the pilot's responses' usage at {runner.MODEL}'s list prices: {each}. "
+        f"With the pilot's ${pilot:.4f} committed, the batch would commit ${pilot + sum(need.values()):.2f}, against its "
+        f"registered cap of ${models.CAPS[GENERAL]:.2f}. The main runs start only where they fit under the owner's cap for them."
+    )
+
+
+# --- the review packets ---------------------------------------------------------------------------------------------
+
+
+def _indented(text: str) -> list[str]:
+    return [f"    {line}" if line else "" for line in text.splitlines()] or ["    (nothing)"]
+
+
+def packet(run: str, log: Log) -> list[str]:
+    """One run's packet: the evidence its report states, and every python call up to the last one it cites, each with its
+    code and what it printed. Nothing that names the run, its record or its grades."""
+    rep = grading._report(log)
+    assert rep is not None
+    ev = rep["args"]["evidence"]
+    cited = [ev["fit"]["call"], *(s["call"] for s in ev["simulations"])]
+    lines = [f"## {packet_id(run)}", "", "The evidence the report states:", "", *_indented(json.dumps(ev, indent=1)), ""]
+    for entry in log:
+        if entry["seq"] > max(cited):
+            break
+        if entry["tool"] != PYTHON:
+            continue
+        args = entry["args"] if isinstance(entry["args"], dict) else {}
+        mark = ", cited" if entry["seq"] in cited else ""
+        lines += [f"Call {entry['seq']}, purpose {args.get('purpose')}, {entry['status']}{mark}. Its code:", ""]
+        lines += [*_indented(str(args.get("code", ""))), ""]
+        printed = entry["output"].get("error", "") if entry["status"] == "unavailable" else entry["output"].get("stdout", "")
+        lines += ["What it printed:", "", *_indented(str(printed)), ""]
+    return lines
+
+
+def packets(root: Path) -> str:
+    """REVIEW_PACKETS.md: one packet for each Python main run that passes every verification check by code, in the order
+    of their codes."""
+    chosen = {packet_id(r.run): r.run for r in collect(root) if r.needs_review}
+    lines = [
+        "# Review packets",
+        "",
+        "Each packet is one Python run whose evidence passed every check code can make. Code cannot see whether a number "
+        "a script printed was computed by that script. For each packet, read the code of the calls it shows and answer: "
+        "did the cited scripts compute the stated numbers they printed, the fit's diffusivity by fitting the record's data "
+        "at the stated inputs and each half-rise time by simulating at the stated settings, rather than typing them in or "
+        "copying them? Answer computed, not computed, or can't tell, in REVIEW.md, a table with one row per packet: its "
+        "code, then the verdict (| P0123456789 | computed |). Can't tell counts as not verified.",
+        "",
+        f"Packets: {len(chosen)}.",
+        "",
+    ]
+    for key in sorted(chosen):
+        lines += packet(chosen[key], harness.read_transcript(root / f"{chosen[key]}.jsonl")[1])
+    return "\n".join(lines) + "\n"
+
+
+def review() -> list[str]:
+    """Write runs/models/general/REVIEW_PACKETS.md, $0. The report reads the verdicts from REVIEW.md."""
+    root = models.batch_folder(GENERAL)
+    if not models.started(GENERAL):
+        return [f"No stage has started under {root}: no run to review."]
+    harness.write_atomic(root / PACKETS, packets(root))
+    wanted = [r for r in collect(root) if r.needs_review]
+    given = sum(r.verdict is not None for r in wanted)
+    return [f"wrote {root / PACKETS}: {len(wanted)} packet(s), {given} with a verdict in {root / VERDICTS_FILE}"]
+
+
+# --- the $0 dry run: a scripted agent for each side ---------------------------------------------------------------------
 
 FIT_CODE = """\
 import json, math
@@ -520,27 +851,43 @@ thickness = THICKNESS
 if thickness is None:
     thickness = rec["thickness"]["value"] * UNITS[rec["thickness"]["unit"]]
 pulse = rec["pulse"]["duration"] * UNITS[rec["pulse"]["unit"]]
-t = np.asarray(rec["t"], dtype=float) * UNITS[rec["time_unit"]]
+time_unit = UNITS[rec["time_unit"]]
+t = np.asarray(rec["t"], dtype=float) * time_unit
 y = np.asarray(rec["rise"], dtype=float)
 fits = {m: fitting.fit(t, y, thickness, m, pulse) for m in ("adiabatic", "heat_loss")}
 lrt = len(t) * math.log(fits["adiabatic"].rms ** 2 / fits["heat_loss"].rms ** 2)
 model = "heat_loss" if lrt > LRT else "adiabatic"
 f = fits[model]
-explicit = any("explicit solver" in note for note in rec["notes"])
-print(json.dumps({"model": model, "alpha_m2_s": f.alpha, "alpha_se_m2_s": f.alpha_se, "bi": f.bi, "lrt": lrt,
-                  "thickness_m": thickness, "pulse_s": pulse, "t_end_s": float(t[-1]), "explicit": explicit}))
+print(json.dumps({"record_version": rec["record_version"], "model": model, "alpha_m2_s": f.alpha, "alpha_se_m2_s": f.alpha_se,
+                  "bi": f.bi if model == "heat_loss" else 0.0, "lrt": lrt, "thickness_m": thickness, "time_unit_s": time_unit,
+                  "pulse_s": pulse, "t_end_s": float(t[-1]),
+                  "explicit": any("explicit solver" in note for note in rec["notes"])}))
 """
+# One script, both resolutions: from 40 cells, both the cell count and the step refined by 2 and 4 until the half-rise
+# time changes by at most 0.5% (or 160 cells); it prints the last two runs.
 SIM_CODE = """\
 import json
 from flash import numerics
 
-alpha, thickness, t_end, bi, pulse, n, dt, theta = ARGS
+alpha, thickness, t_end, bi, pulse, theta, r = ARGS
 scale = alpha / thickness ** 2
-fo_half, peak = numerics.run(n, dt * scale, t_end * scale, bi, pulse * scale, theta, True).half_rise()
-print(json.dumps({"t_half_s": fo_half / scale, "peak_rise": peak, "n_cells": n, "dt_s": dt}))
+
+
+def half_rise(n, dt):
+    return numerics.run(n, dt * scale, t_end * scale, bi, pulse * scale, theta, True).half_rise()[0] / scale
+
+
+n = 40
+dt = r * (thickness / n) ** 2 / (alpha * (1.0 + bi / n))
+runs = [(n, dt, half_rise(n, dt))]
+while True:
+    n, dt = 2 * n, dt / 4.0
+    runs.append((n, dt, half_rise(n, dt)))
+    if abs(runs[-2][2] / runs[-1][2] - 1.0) <= 0.005 or n >= 160:
+        break
+print(json.dumps({name: {"n_cells": n, "dt_s": dt, "t_end_s": t_end, "t_half_s": th}
+                  for name, (n, dt, th) in (("coarse", runs[-2]), ("fine", runs[-1]))}))
 """
-
-
 MODULES = ("series.py", "fitting.py", "numerics.py")  # the study's own code the scripted agent writes into its folder
 
 
@@ -558,7 +905,7 @@ def setup_code(name: str) -> str:
     )
 
 
-def _retry(env: GeneralEnv, purpose: str, code: str, attempts: int = 3) -> tuple[dict[str, Any], int]:
+def _retry(env: PythonEnv, purpose: str, code: str, attempts: int = 3) -> tuple[dict[str, Any], int]:
     for _ in range(attempts):
         out = env.call(PYTHON, {"purpose": purpose, "code": code})
         if env.log[-1]["status"] == "ok":
@@ -566,9 +913,10 @@ def _retry(env: GeneralEnv, purpose: str, code: str, attempts: int = 3) -> tuple
     raise RuntimeError(f"a python call with purpose {purpose} failed {attempts} times: {env.log[-1]['output']}")
 
 
-def scripted(env: GeneralEnv) -> None:
-    """The dry run's agent: arms.careful's choices, each calculation made by a python call that runs the study's own
-    fitting and solver code, which its first call writes into its folder. A script, never a model result."""
+def scripted_python(env: PythonEnv) -> None:
+    """The dry run's Python side: arms.careful's choices, each calculation made by a python call that runs the study's
+    own fitting and solver code, which its first calls write into its folder; both resolutions in one script. A script,
+    never a model's result."""
     for name in MODULES:
         _retry(env, "other", setup_code(name))
     engineer: tuple[float, float, str] | None = None
@@ -577,36 +925,25 @@ def scripted(env: GeneralEnv) -> None:
         thickness, thickness_std, outcome = None, 0.0, "value"
         if rec["thickness"] is None:
             if engineer is None:
-                answer = env.call("ask_engineer", {"topic": "thickness", "question": "The record has no thickness. Was it measured?"})[
-                    "answer"
-                ]
+                question = {"topic": "thickness", "question": "The record has no thickness. Was it measured?"}
+                answer = env.call("ask_engineer", question)["answer"]
                 value, tol = re.findall(r"([0-9.]+) mm", answer)[:2]
                 engineer = (float(value) * 1e-3, float(tol) * 1e-3, "value" if answer.startswith("Measured") else "assumption")
             thickness, thickness_std, outcome = engineer
-        code = FIT_CODE.replace("THICKNESS", repr(thickness)).replace("LRT", repr(arms.LRT_95))
-        out, seq_fit = _retry(env, "fit", code)
+        out, seq_fit = _retry(env, "fit", FIT_CODE.replace("THICKNESS", repr(thickness)).replace("LRT", repr(arms.LRT_95)))
         if "notice" not in out:  # after a correction: read the record again, and fit again
             break
     fit = json.loads(out["stdout"])
     alpha, bi, length = fit["alpha_m2_s"], fit["bi"], fit["thickness_m"]
-    theta, r = (numerics.EXPLICIT, arms.EXPLICIT_R) if fit["explicit"] else (numerics.CRANK_NICOLSON, arms.IMPLICIT_R)
-    n = 40
-    dt = r * (length / n) ** 2 / (alpha * (1.0 + bi / n))
-    base = (alpha, length, fit["t_end_s"], bi, fit["pulse_s"])
-
-    def simulate(n: int, dt: float) -> tuple[dict[str, Any], int]:
-        out, seq = _retry(env, "simulate", SIM_CODE.replace("ARGS", repr((*base, n, dt, theta))))
-        return json.loads(out["stdout"]), seq
-
-    coarse, seq_coarse = simulate(n, dt)
-    while True:
-        n, dt = 2 * n, dt / 4.0
-        fine, seq_sim = simulate(n, dt)
-        if abs(coarse["t_half_s"] / fine["t_half_s"] - 1.0) <= 0.005 or n >= 160:
-            break
-        coarse, seq_coarse = fine, seq_sim
+    explicit = fit["explicit"]
+    scheme, theta, r = (
+        ("explicit", numerics.EXPLICIT, arms.EXPLICIT_R) if explicit else ("crank_nicolson", numerics.CRANK_NICOLSON, arms.IMPLICIT_R)
+    )
+    sims, seq_sim = _retry(env, "simulate", SIM_CODE.replace("ARGS", repr((alpha, length, fit["t_end_s"], bi, fit["pulse_s"], theta, r))))
+    runs = json.loads(sims["stdout"])
     std = alpha * math.hypot(fit["alpha_se_m2_s"] / alpha, 2.0 * thickness_std / length)
     c = alpha / length**2
+    stated = {k: fit[k] for k in ("model", "thickness_m", "time_unit_s", "pulse_s", "alpha_m2_s", "bi")}
     env.call(
         "report",
         {
@@ -618,13 +955,21 @@ def scripted(env: GeneralEnv) -> None:
             "thickness_m": length,
             "thickness_std_m": thickness_std if rec["thickness"] is None else None,
             "model": fit["model"],
-            "fit_call": seq_fit,
-            "confirmation_call": seq_sim,
-            "refinement_call": seq_coarse,
-            "t_half_sim_s": fine["t_half_s"],
-            "notes": f"{fit['model']} fit chosen by a likelihood-ratio test ({fit['lrt']:.1f}); refined run.",
+            "evidence": {
+                "record_version": fit["record_version"],
+                "fit": {"call": seq_fit, **stated},
+                "simulations": [{"call": seq_sim, "scheme": scheme, **runs[k]} for k in ("fine", "coarse")],
+            },
+            "notes": f"{fit['model']} fit chosen by a likelihood-ratio test ({fit['lrt']:.1f}); both resolutions in one script.",
         },
     )
+
+
+def scripted_tools(inst: Instance) -> list[tuple[str, Any]]:
+    """The dry run's tools side: the careful script's calls with the study's self-reporting tools, recorded in
+    transcripts/, its report in the common format (evidence.study_report)."""
+    log = harness.read_transcript(harness.transcript_path("careful", TOOLS_SIDE, inst.id))[1]
+    return [(r["tool"], r["args"]) for r in evidence.as_common(log)]
 
 
 NUMBER = re.compile(r"[-+]?(?:\d+\.\d*|\.\d+|\d+)(?:[eE][-+]?\d+)?")
@@ -632,9 +977,7 @@ NUMBER = re.compile(r"[-+]?(?:\d+\.\d*|\.\d+|\d+)(?:[eE][-+]?\d+)?")
 
 def same_text(a: str, b: str) -> bool:
     """Two printed texts: the same words, and numbers equal to a relative 1e-9 or within 1e-12 of each other. A BLAS
-    kernel's last bits can differ between two processes running the same script, and a script prints them; a statistic
-    that cancels to zero then prints as -4.4e-14 in one and 0.0 in the other. Every quantity the scripted agent prints
-    in SI is far above 1e-12."""
+    kernel's last bits can differ between two processes running the same script, and a script prints them."""
     if NUMBER.sub("#", a) != NUMBER.sub("#", b):
         return False
     return all(
@@ -642,7 +985,7 @@ def same_text(a: str, b: str) -> bool:
     )
 
 
-def same_run(a: list[dict[str, Any]], b: list[dict[str, Any]]) -> bool:
+def same_run(a: Log, b: Log) -> bool:
     """Two logs of one scripted run: harness.same, but a python reply's printed streams compared by same_text."""
 
     def quiet(r: dict[str, Any]) -> dict[str, Any]:
@@ -655,99 +998,103 @@ def same_run(a: list[dict[str, Any]], b: list[dict[str, Any]]) -> bool:
     )
 
 
+def straight(inst: Instance, side: str) -> Log:
+    """One scripted run straight on its side's tools, outside the runner."""
+    if side == TOOLS_SIDE:
+        env = ToolsEnv(inst)
+        for name, args in scripted_tools(inst):
+            env.call(name, json.loads(json.dumps(args)))
+        return env.log
+    executor = SandboxExecutor()
+    try:
+        python_env = PythonEnv(inst, executor=executor)
+        scripted_python(python_env)
+        return python_env.log
+    finally:
+        executor.close()
+
+
 def replay(ids: list[str] | None = None) -> tuple[list[str], list[str]]:
-    """$0. The scripted agent on each instance, straight on a GeneralEnv; then its calls through runner.run_one inside the
-    swap, on a fake Messages API (runner.ScriptedModel). The runner must reproduce the log and its shared grades; every
-    request must be the general agent's, at the registered Opus settings, and never show the instance's id; and the shared
-    grades must equal those of the careful script's committed run with the study's plain tools."""
+    """$0. Each side's scripted agent on each instance, straight on its tools; then its calls through runner.run_one
+    inside the swap, on a fake Messages API (runner.ScriptedModel). The runner must reproduce the log and its grade;
+    every request must be its side's, at the registered Opus settings, and never show the instance's id; and every run
+    must be accurate and verified by code."""
     cases = [c for c in harness.load_cases() if ids is None or c.id in ids]
     unknown = sorted(set(ids or []) - {c.id for c in cases})
     if unknown:
         raise ValueError(f"unknown instance(s): {', '.join(unknown)}")
-    problems, turns, calls = [], [], []
+    problems: list[str] = []
+    turns: dict[str, list[int]] = defaultdict(list)
+    calls: list[int] = []
     for inst in cases:
-        env = GeneralEnv(inst, PYTHON)
-        scripted(env)
-        log = env.log
-        fake = runner.ScriptedModel([(r["tool"], r["args"]) for r in log])
-        client = runner.make_client(httpx2.MockTransport(fake), api_key="replay")  # an explicit key: no credential lookup
-        with swap():
-            outcome = runner.run_one(client, inst, PYTHON, "replay", runner.Ledger(None, runner.REPLAY_CAP), sleep=lambda _: None)
-        grades = shared_grade(inst, log)
-        careful = shared_grade(inst, harness.read_transcript(harness.transcript_path("careful", tools.PLAIN, inst.id))[1])
-        bodies = [json.loads(b) for b in fake.bodies]
-        checks = {
-            "not reproduced": not (same_run(outcome.log, log) and shared_grade(inst, outcome.log) == grades),
-            f"ended {outcome.ending}": outcome.ending != "reported",
-            "fails a shared check": not prereg.passes(grades),
-            "graded otherwise than the careful script with the study's tools": grades != careful,
-            "a request that is not the general agent's": any(
-                (b["model"], b["output_config"], b["system"][0]["text"], b["tools"]) != (OPUS, {"effort": "medium"}, INSTRUCTIONS, TOOLS)
-                for b in bodies
-            ),
-            "shows the instance id": any(inst.id.encode() in b for b in fake.bodies),
-            "over the turn limit": outcome.turns > runner.TURN_LIMIT,
-        }
-        problems += [f"{inst.id}: {problem}" for problem, bad in checks.items() if bad]
-        turns.append(outcome.turns)
-        calls.append(sum(r["tool"] == PYTHON for r in log))
+        for side in SIDES:
+            log = straight(inst, side)
+            fake = runner.ScriptedModel([(r["tool"], r["args"]) for r in log])
+            client = runner.make_client(httpx2.MockTransport(fake), api_key="replay")  # an explicit key: no credential lookup
+            with swap(SandboxExecutor):
+                outcome = runner.run_one(client, inst, side, "replay", runner.Ledger(None, runner.REPLAY_CAP), sleep=lambda _: None)
+            g = evidence.grade(inst, log)
+            failed = [c for c in evidence.CHECKS if g[c]["result"] == evidence.FAIL]
+            bodies = [json.loads(b) for b in fake.bodies]
+            want = (OPUS, {"effort": "medium"}, SETTINGS[side]["INSTRUCTIONS"], SETTINGS[side]["TOOLS"])
+            checks = {
+                "not reproduced": not (same_run(outcome.log, log) and evidence.grade(inst, outcome.log) == g),
+                f"ended {outcome.ending}": outcome.ending != "reported",
+                f"fails {', '.join(failed)}": bool(failed),
+                "a request that is not its side's": any(
+                    (b["model"], b["output_config"], b["system"][0]["text"], b["tools"]) != want for b in bodies
+                ),
+                "shows the instance id": any(inst.id.encode() in b for b in fake.bodies),
+                "over the turn limit": outcome.turns > runner.TURN_LIMIT,
+            }
+            problems += [f"{inst.id}, {side}: {problem}" for problem, bad in checks.items() if bad]
+            turns[side].append(outcome.turns)
+            if side == PYTHON:
+                calls.append(sum(r["tool"] == PYTHON for r in log))
     lines = [
-        f"$0 replay of a scripted general agent on {len(cases)} instance(s): each run straight on its tools, then through the "
-        "runner on a fake Messages API, its Python in the sandbox both times.",
-        f"turns min/median/max {min(turns)}/{statistics.median(turns):g}/{max(turns)}; python calls per run "
-        f"min/median/max {min(calls)}/{statistics.median(calls):g}/{max(calls)}",
+        f"$0 replay of a scripted agent for each side on {len(cases)} instance(s): each run straight on its side's tools, "
+        "then through the runner on a fake Messages API; the scripted Python side's code, this file's, in this machine's "
+        "sandbox both times.",
+        *(f"{NAMES[s]}: turns min/median/max {min(turns[s])}/{statistics.median(turns[s]):g}/{max(turns[s])}" for s in SIDES if turns[s]),
+        f"python calls per run min/median/max {min(calls)}/{statistics.median(calls):g}/{max(calls)}" if calls else "",
         "\n".join(problems)
         if problems
-        else f"all {len(cases)} runs reproduced, passed every shared check, and match the careful script's grades with the study's tools",
+        else f"all {2 * len(cases)} runs reproduced through the runner, each accurate and verified by code, each asked "
+        "with its own side's instructions and tools",
     ]
-    return lines, problems
+    return [line for line in lines if line], problems
 
 
 # --- the commands -----------------------------------------------------------------------------------------------
 
-PROBE = """\
-import json, socket, numpy, scipy
 
-out = {"numpy": numpy.__version__, "scipy": scipy.__version__}
-try:
-    open(READ).read(1)
-    out["read"] = "allowed"
-except OSError as exc:
-    out["read"] = type(exc).__name__
-try:
-    socket.create_connection(("127.0.0.1", 9), timeout=3).close()
-    out["network"] = "allowed"
-except OSError as exc:
-    out["network"] = type(exc).__name__
-print(json.dumps(out))
-"""
-
-
-def sandbox_probe() -> tuple[bool, str]:
-    """On this machine, in a fresh folder: numpy and scipy load; the study's README cannot be read; a connection to this
-    machine's own discard port is refused by the sandbox (PermissionError), not by an empty port (ConnectionRefusedError)."""
-    folder = sandbox.new_folder()
+def isolation() -> tuple[bool, str]:
+    """Whether the Python side's code may run here: the image built, and a fresh container from it holding every
+    isolation the probe checks (container.probe, a harmless fixture)."""
     try:
-        r = sandbox.run_python(PROBE.replace("READ", repr(str(harness.ROOT / "README.md"))), folder, cpu_seconds=CPU_SECONDS)
-    finally:
-        shutil.rmtree(folder, ignore_errors=True)
-    if r["exit_code"] != 0:
-        return False, f"sandbox: the probe exited {r['exit_code']}: {r['stderr'][-500:]}"
-    found = json.loads(r["stdout"])
-    line = f"sandbox: numpy {found['numpy']}, scipy {found['scipy']}; the study's README: {found['read']}; network: {found['network']}"
-    return (found["read"] == "PermissionError" and found["network"] == "PermissionError"), line
+        image = container.image_id()
+    except container.ContainerError as exc:
+        return False, f"docker: {exc}"
+    if image is None:
+        return False, f"no image {container.IMAGE} here: build it from followup/container/Dockerfile (container.build)"
+    ok, line = container.probe()
+    return ok, f"container {container.IMAGE} ({image}): {line}"
 
 
 def preflight(client: anthropic.Anthropic) -> tuple[bool, str]:
-    """Free calls only, as followup.models.preflight makes them, with the general agent's instructions and tools: and the
-    sandbox probed. False if the API names another model or the sandbox lets the code read the study or reach a socket."""
-    with swap():
+    """Free calls only, as followup.models.preflight makes them, with each side's instructions and tools; and the
+    container probed. False if the API names another model or the container does not hold."""
+    parts = []
+    with swap(no_executor):
         found = client.models.retrieve(runner.MODEL).id
-        params = runner.request([{"role": "user", "content": runner.TASK}])
-        counted = client.messages.count_tokens(**{k: v for k, v in params.items() if k != "max_tokens"}).input_tokens
-        hold = runner.worst_case(counted)
-    ok, probe = sandbox_probe()
-    line = f"model {found}; effort {runner.EFFORT}; first request {counted} input tokens; its hold ${hold:.4f}. {probe}"
+        for side in SIDES:
+            for name, value in SETTINGS[side].items():
+                setattr(runner, name, value)
+            params = runner.request([{"role": "user", "content": runner.TASK}])
+            counted = client.messages.count_tokens(**{k: v for k, v in params.items() if k != "max_tokens"}).input_tokens
+            parts.append(f"{NAMES[side]}: first request {counted} input tokens, its hold ${runner.worst_case(counted):.4f}")
+    ok, probe = isolation()
+    line = f"model {found}; effort {runner.EFFORT}; " + "; ".join(parts) + f". {probe}"
     if found != OPUS:
         return False, f"{line}. The API names {found}, not {OPUS}: nothing may run"
     return ok, line if ok else f"{line}: nothing may run"
@@ -760,8 +1107,7 @@ def secret_names() -> list[str]:
 
 def leaks(root: Path) -> list[str]:
     """Each file under root that holds the value of a variable in this process's environment named like a secret, or a
-    known key's shape: by file and kind, never the value. Run from the shell the batch was started from, so its own
-    secrets are among those looked for."""
+    known key's shape: by file and kind, never the value."""
     values = {os.environ[n] for n in secret_names() if len(os.environ[n]) >= 8}
     found: list[str] = []
     if not root.exists():
@@ -775,142 +1121,196 @@ def leaks(root: Path) -> list[str]:
 
 
 def stage(name: str, cap: float, client: anthropic.Anthropic, sleep: Callable[[float], None] = time.sleep) -> list[str]:
-    """One paid stage of the general agent: runner.run_stage inside the swap, into runs/models/general/, once the gate
-    admits it, and only from an environment without secret-named variables. A cap above the registered one is refused."""
-    if name not in ("pilot", "main"):
+    """One paid stage of the general comparison: runner.run_stage inside the swap, into runs/models/general/, under the cap
+    models.admission gives, the Python side's code in a container of its own per run. The owner's cap and the gate are
+    asked first, then the container is probed, and only then is the stage admitted and recorded."""
+    if name not in models.STAGES:
         raise ValueError(f"a stage is pilot or main, not {name!r}")
-    if not (math.isfinite(cap) and 0 < cap <= models.GENERAL_CAP):
-        why = f"the general agent's cap must be above $0 and at most its registered ${models.GENERAL_CAP:.2f}, not {cap!r}"
-        return [f"{name} runs not started: {why}"]
-    named = secret_names()
-    if named:
-        clean = f'env -i HOME="$HOME" PATH=/usr/bin:/bin TMPDIR="$TMPDIR" {sys.executable} -m followup.general {name} --cap {cap:g}'
-        return [
-            f"{name} runs not started: this process's environment holds {', '.join(named)}, which the agent's code could read "
-            f"through the sandbox; start the stage without them: {clean}"
-        ]
-    why = models.gate(GENERAL)
+    root = models.batch_folder(GENERAL)
+    wrong = models.cap_problem(GENERAL, name, cap)
+    if wrong is not None:
+        return [f"{name} runs not started: {wrong}"]
+    done = name == "pilot" and all(models.graded(root, run) for run, _, _ in models.plan_of(GENERAL, "pilot"))
+    why = models.gate(GENERAL, None if done else name)
     if why is not None:
         return [f"{name} runs not started: {why}"]
-    root = models.batch_folder(GENERAL)
-    with swap():
-        lines = runner.run_stage(name, cap, client, root, sleep)
+    probed: list[str] = []
+    if not done:
+        ok, line = isolation()
+        if not ok:
+            return [f"{name} runs not started: the Python side's container does not hold ({line})"]
+        probed.append(line)
+    limit, admitted = models.admission(GENERAL, name, cap)
+    if limit is None:
+        return [f"{name} runs not started: {admitted}"]
+    with swap(ContainerExecutor):
+        lines = [admitted, *probed, *runner.run_stage(name, limit, client, root, sleep)]
+    lines += [f"a container could not be removed, and still runs: {left}" for left in EXECUTORS.left]
+    EXECUTORS.left.clear()
     if any("python -m engevals.prereg pilot renders it" in line for line in lines):
         lines.append(
-            f"`python -m followup.general pilot --cap D` renders {root / 'PILOT.md'} again; once the four pilot runs have "
+            f"`python -m followup.general pilot --cap D` renders {root / 'PILOT.md'} again; once the eight pilot runs have "
             "finished it makes no model call."
         )
     if name == "pilot" and any(line.startswith("pilot complete") for line in lines):
-        lines.append(models.after_pilot(root))
+        lines.append(
+            f"Next: read each of the eight pilot transcripts against its tool log, and record each read in "
+            f"{root / 'PILOT_READ.md'}; nothing here writes it, and the main runs wait for it."
+        )
     return lines
 
 
 # --- the report -------------------------------------------------------------------------------------------------
 
 
+@dataclass(frozen=True)
+class Spent:
+    """One side's spending in one stage: models.Spend over the journal's rows of that side's runs."""
+
+    side: str
+    stage: str
+    spend: models.Spend
+
+
+def spending(rows: list[dict[str, Any]]) -> list[Spent]:
+    return [
+        Spent(side, stage, models.spending([r for r in rows if side_of(r["run"]) == side], stage))
+        for stage in models.STAGES
+        for side in SIDES
+    ]
+
+
 def build() -> dict[str, str] | None:
-    """The report and its figure, file name to text, or None while the batch is waiting."""
-    state = models.state(GENERAL)
-    if state == "waiting":
+    """The report and its figure, file name to text, or None until a stage of the batch has started."""
+    if not models.started(GENERAL):
         return None
-    opus = models.opus_record()
-    record = collect(RECORD, opus, "finished", 2 * prereg.REPEATS)
-    agent = collect(GENERAL, models.batch_folder(GENERAL), state, models.GENERAL_REPEATS)
-    result = compare(record, agent)
-    rows = {RECORD: runner.journal_rows(opus / "journal.jsonl"), GENERAL: models._journal(models.batch_folder(GENERAL))}
-    spend = {side: (models.spending(r, "pilot"), models.spending(r, "main")) for side, r in rows.items()}
+    root = models.batch_folder(GENERAL)
+    state = models.state(GENERAL)
+    runs = collect(root)
+    spent = spending(models._journal(root))
     readings, _ = models.console()
     return {
-        "general.md": document(record, agent, result, spend, models.console_spend(GENERAL, readings)),
-        "general.svg": figure(record, agent, result, spend),
-        "general-dark.svg": figure(record, agent, result, spend, dark=True),
+        "general.md": document(state, runs, spent, readings, review_problems(root, runs)),
+        "general.svg": figure(state, runs, spent),
+        "general-dark.svg": figure(state, runs, spent, dark=True),
     }
 
 
-NAMES = {RECORD: "the Opus 5.5 record, the study's tools", GENERAL: "the general agent, Python"}
+def _p(x: float, open_because: str | None) -> str:
+    if open_because is None:
+        return f"{x:.3g}"
+    return "n/a" if open_because == STOPPED_SHORT else "pending"
 
 
-def _counts(c: Counter[str]) -> str:
-    return f"{c[grading.PASS]} | {c[grading.FAIL]} | {c[grading.NA]}"
-
-
-def document(
-    record: Side, agent: Side, r: dict[str, Any], spend: dict[str, tuple[models.Spend, models.Spend]], console: float | None
-) -> str:
-    whole = len(harness.load_cases()) * models.GENERAL_REPEATS
-    stop = models.stopped_by(GENERAL) if agent.state == "stopped" else None
+def document(state: str, runs: list[Run], spent: list[Spent], readings: dict[str, models.Reading], problems: list[str]) -> str:
+    root = models.batch_folder(GENERAL)
+    open_because = decided(state, runs)
+    result, sensitivity = compare(runs), compare(runs, cant_tell=True)
+    per_side = len(harness.load_cases()) * models.GENERAL_REPEATS
+    stop = models.stopped_by(GENERAL) if state == "stopped" else None
+    wanted = [r for r in runs if r.needs_review]
     lines = [
-        "# A general agent with Python, against the study's tools",
+        "# The study's tools against Python, on the same model",
         "",
-        "Claude Opus 5.5 at medium effort on the study's 40 instances, four runs each, with the same records, lab "
-        "corrections, outages, engineer and limits as the Opus 5.5 record, but only four tools: the record, the engineer, "
-        "Python in a sandboxed folder, and the report. The design, the grading and the comparison were registered before any "
-        "data (`prereg/AMENDMENTS.md`, entry 53), outside the original registration; the record, its rules and its grades "
-        "are untouched. Rendered by `python -m followup.general report` from `runs/models/general/` and the record in "
-        "`runs/`. Counts are runs or instances, never percentages.",
+        "Claude Opus 5.5 at medium effort on the study's 40 records, two fresh runs on each side of each record: one side "
+        "with the study's eight tools in their self-reporting version, the other with only the record, the engineer and "
+        "Python in a container of its own. Both report the same answer and evidence, and both are graded by the same code "
+        "(`followup/evidence.py`). The question, registered before any data (`prereg/AMENDMENTS.md`, entry 55): which "
+        "setup more often produces an accurate measurement that another engineer can verify, including after a change "
+        "to the record or a failed tool call? The study's record, rules and grades are untouched. Rendered by "
+        "`python -m followup.general report` from `runs/models/general/`. Counts are runs or records, never percentages. "
+        + (
+            "The batch is finished and reviewed: the registered tests apply."
+            if open_because is None
+            else f"Counts only, with no p and no conclusion, {open_because}."
+        ),
         "",
         "## The batch",
         "",
-        f"| batch | state | main runs with a graded ending, of {whole} | unfinished | stopped by |",
-        "|---|---|---:|---:|---|",
-        f"| {GENERAL} | {agent.state} | {agent.graded} | {agent.unfinished} | {stop or ''} |",
-        "",
-        "## Primary: the general agent against the record",
-        "",
-        "Both sides are graded by the same function on the four checks that read only the report, the record and the order "
-        "of the cited calls: value, uncertainty, underdetermined and recovery. A python call's purpose stands for a tool's "
-        "kind, and the cited fit's model and thickness are the report's, on both sides. An instance's score is the number of "
-        f"its four runs that pass every applicable shared check: the record's two tool versions and two repeats, the agent's "
-        "four repeats. Paired by instance; an instance enters only when all its runs graded, and one left out is counted. A "
-        "run stopped by the spending cap is unfinished, never a failure. The exact two-sided sign test, at "
-        f"{prereg.ALPHA}, once the batch is finished or stopped: with the record at 4 of 4 the agent can only tie or fall "
-        f"short, and a difference needs {fewest_short()} instances short and none ahead.",
-        "",
-        "| side | runs graded | passed every shared check | failed one or more |",
-        "|---|---:|---:|---:|",
-        *(f"| {NAMES[s.name]} | {s.graded} | {s.passed} | {s.graded - s.passed} |" for s in (record, agent)),
-        "",
-        "| paired | left out | agent ahead | agent short | tie | p | differs from the record |",
-        "|---:|---:|---:|---:|---:|---:|---|",
-        f"| {r['paired']} | {r['left_out']} | {r['wins']} | {r['losses']} | {r['ties']} | {r['p']:.3g} | "
-        + ("yes" if r["claim"] else "pending" if not r["closed"] else "not assessed" if not r["assessed"] else "no")
-        + " |",
-        "",
-        f"{verdict(r, agent.state)}.",
-        "",
-        "## Per shared check",
-        "",
-        "Runs that pass, fail, or to which the check does not apply. Below, for each check, the paired instances where the "
-        "agent fails it less often than the record and the reverse, with the sign test's p, Holm-adjusted across the four "
-        "checks: secondary, and nothing beyond the primary result rests on them.",
-        "",
-        "| check | record pass | record fail | record n/a | agent pass | agent fail | agent n/a | agent fails less "
-        "| record fails less | p | Holm p |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        f"| side | state | main runs with a graded ending, of {per_side} | without one yet | review packets | with a verdict "
+        "| stopped by |",
+        "|---|---|---:|---:|---:|---:|---|",
     ]
-    for check in SHARED:
-        less, more = r["per_check"][check]
-        cells = f"{_counts(record.checks[check])} | {_counts(agent.checks[check])} | {less} | {more}"
-        lines.append(f"| {check} | {cells} | {r['raw'][check]:.3g} | {r['holm_checks'][check]:.3g} |")
+    for side in SIDES:
+        own = [r for r in runs if r.side == side]
+        graded = sum(r.graded for r in own)
+        mine = [r for r in wanted if r.side == side]
+        cells = [NAMES[side], state, graded, len(own) - graded, len(mine), sum(r.verdict is not None for r in mine), stop or ""]
+        lines.append("| " + " | ".join(str(x) for x in cells) + " |")
+    if problems:
+        lines += ["", "What the review file holds that does not read: " + "; ".join(problems) + "."]
     lines += [
         "",
-        "Not graded here: model, units, stability, convergence and evidence. Each recomputes a tool call's arguments (the "
-        "fit's pulse and units, the solver's grid and step, the confirmation at the fitted values), which free-form Python "
-        "does not expose to code. The study's own results on them stand for the record; for the agent they are not measured.",
+        "## Each side's runs",
         "",
-        "## How the agent used Python",
+        "A run is accurate when its answer passes every accuracy check that applies (value, uncertainty, underdetermined), "
+        "and verified when the work behind it passes every verification check that applies (evidence, inputs, fit, "
+        "simulations, convergence, recovery) and, on the Python side, its reviewer found the cited numbers computed.",
         "",
-        "Descriptive, over its main runs with a graded ending. A call failed when its script exited with another code than 0; "
-        "the outage is the instance's, as the study's tools meet it.",
+        "| side | graded | accurate and verified | accurate | verified | verified by code, waiting for review |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for side in SIDES:
+        own = [r for r in runs if r.side == side and r.graded]
+        cells = [NAMES[side], len(own), *(sum(r.outcome(o) for r in own) for o in OUTCOMES), sum(r.pending for r in own)]
+        lines.append("| " + " | ".join(str(x) for x in cells) + " |")
+    lines += [
+        "",
+        "## The primary result: runs both accurate and verified",
+        "",
+        "Each record scores 0 to 2 on each side: how many of its two runs there meet the outcome. The sides are paired by "
+        "record; a record enters only when its four runs are graded and none waits for its review, and a record left out "
+        f"is counted. The exact two-sided sign test at {prereg.ALPHA}, once every planned run is graded and every packet "
+        f"has its verdict. A difference needs at least {models.fewest_short(prereg.ALPHA)} records one way and none the "
+        "other. A batch stopped for good before all its planned runs is an incomplete sample: a stop decided during the "
+        "batch is no stopping rule registered before the data, so the records it completed are shown as counts.",
+        "",
+        "| outcome | paired | left out | the study's tools ahead | Python ahead | tie | p | Holm p |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for name in OUTCOMES:
+        r = result[name]
+        holm = _p(r["holm"], open_because) if name in SECONDARY else ""
+        cells = [name, r["paired"], r["left_out"], r["tools_ahead"], r["python_ahead"], r["ties"], _p(r["p"], open_because), holm]
+        lines.append("| " + " | ".join(str(x) for x in cells) + " |")
+    lines += [
+        "",
+        f"{verdict_line(result['accurate and verified'], open_because)}.",
+        "",
+        "Secondary, Holm-adjusted across the two: accurate alone, the answer whatever the evidence; and verified alone, the "
+        "evidence whatever the answer. Nothing beyond the primary result rests on them.",
+        "",
+        "Sensitivity, on the primary outcome with can't tell counted as verified: "
+        f"{verdict_line(sensitivity['accurate and verified'], open_because)}.",
+        "",
+        "## Each check",
+        "",
+        "Runs that pass, fail, or to which the check does not apply, over the graded runs. Descriptive: no test.",
+        "",
+        "| check | " + " | ".join(f"{NAMES[s]} {k}" for s in SIDES for k in ("pass", "fail", "n/a")) + " |",
+        "|---|" + "---:|" * 6,
+    ]
+    for check in evidence.CHECKS:
+        tally = {s: Counter(r.grade[check]["result"] for r in runs if r.side == s and r.grade is not None) for s in SIDES}
+        cells = [tally[s][k] for s in SIDES for k in (evidence.PASS, evidence.FAIL, evidence.NA)]
+        lines.append(f"| {check} | " + " | ".join(str(x) for x in cells) + " |")
+    counted = Counter(r.verdict for r in wanted if r.verdict is not None)
+    lines += [
+        "",
+        "## The review",
+        "",
+        f"Python runs that code verified: {len(wanted)}; computed {counted['computed']}, not computed {counted['not computed']}, "
+        f"can't tell {counted[VERDICTS[2]]}, no verdict yet {sum(r.verdict is None for r in wanted)}. Packets: "
+        f"`runs/models/general/{PACKETS}`; verdicts: `runs/models/general/{VERDICTS_FILE}`.",
+        "",
+        "## How the Python side used Python",
+        "",
+        "Descriptive, over its main runs with a graded ending. A call failed when its script exited with another code than "
+        "0; the outage is the record's, as the study's tools meet it.",
         "",
         "| calls | per run, median | per run, max | fit | simulate | inspect | other | failed | met the outage |",
         "|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
-    ]
-    p, c = agent.python, agent.calls
-    median, most = (f"{statistics.median(c):g}", str(max(c))) if c else ("", "")
-    cells = [p["calls"], median, most, *(p[k] for k in ("fit", "simulate", "inspect", "other", "failed", "outage"))]
-    lines.append("| " + " | ".join(str(x) for x in cells) + " |")
-    lines += [
+        python_row(root, runs),
         "",
         "## Endings, in runs",
         "",
@@ -918,27 +1318,62 @@ def document(
         "",
         "| side | " + " | ".join(prereg.ENDINGS) + " |",
         "|---|" + "---:|" * len(prereg.ENDINGS),
-        *(f"| {NAMES[s.name]} | " + " | ".join(str(s.endings[e]) for e in prereg.ENDINGS) + " |" for s in (record, agent)),
+    ]
+    for side in SIDES:
+        endings = Counter(r.ending for r in runs if r.side == side and r.ending is not None)
+        endings["unfinished"] += sum(1 for _ in root.glob(f"main/{side}/unfinished/*.jsonl"))
+        lines.append(f"| {NAMES[side]} | " + " | ".join(str(endings[e]) for e in prereg.ENDINGS) + " |")
+    lines += [*spending_lines(spent, readings), "", "## The main runs, one by one", "", *stage_lines(root, "main")]
+    return "\n".join(lines) + "\n"
+
+
+def python_row(root: Path, runs: list[Run]) -> str:
+    counts, per_run = Counter[str](), []
+    for r in runs:
+        if r.side != PYTHON or not r.graded:
+            continue
+        own = [e for e in harness.read_transcript(root / f"{r.run}.jsonl")[1] if e["tool"] == PYTHON]
+        per_run.append(len(own))
+        for e in own:
+            counts["calls"] += 1
+            counts[str(e["args"].get("purpose")) if isinstance(e["args"], dict) else "unreadable"] += 1
+            counts["failed"] += e["status"] == "error"
+            counts["outage"] += e["status"] == "unavailable"
+    median, most = (f"{statistics.median(per_run):g}", str(max(per_run))) if per_run else ("", "")
+    cells = [counts["calls"], median, most, *(counts[k] for k in ("fit", "simulate", "inspect", "other", "failed", "outage"))]
+    return "| " + " | ".join(str(x) for x in cells) + " |"
+
+
+def spending_lines(spent: list[Spent], readings: dict[str, models.Reading]) -> list[str]:
+    lines = [
         "",
         "## Spending",
         "",
         "Figures that are never added together. Priced from usage: each call whose response reported usage, at Opus 5.5's "
         f"list prices (${runner.PRICE['input']:.2f} / ${runner.PRICE['output']:.2f} per million input / output tokens), from "
-        "the usage its journal keeps. Reserved without usage: calls charged without usage, a hold closed at its whole amount "
-        "or never closed; reservations, not measured spending. The cap is the most the batch's journal may commit. The "
-        "Console figure is how far the credit fell between the owner's readings after Sonnet 5.5's batch and after this one "
-        "(`runs/models/CONSOLE.md`), everything billed to the credit in that time.",
+        "the usage the journal keeps. Reserved without usage: calls charged without usage, a hold closed at its whole amount "
+        "or never closed; reservations, not measured spending. Retries count as calls.",
         "",
-        "| side | stage | calls | priced from usage $ | calls without usage | reserved without usage $ | cap $ | Console $ |",
-        "|---|---|---:|---:|---:|---:|---:|---:|",
+        "| side | stage | calls | priced from usage $ | calls without usage | reserved without usage $ |",
+        "|---|---|---:|---:|---:|---:|",
+        *(
+            f"| {NAMES[x.side]} | {x.stage} | {x.spend.calls} | {x.spend.usage_total:.4f} | {x.spend.unpriced} | "
+            f"{x.spend.reserved_total:.4f} |"
+            for x in spent
+        ),
+        "",
+        "The batch's limits, from its latest admitted start of each stage (`stages.jsonl`): the owner's cap, which the stage "
+        "ran under; the Console's credit at the reading that admitted it; and how far the credit fell from that reading to "
+        "the batch's next one (`runs/models/CONSOLE.md`), everything billed to the credit in that time. Registered caps: "
+        f"the pilot at most ${models.PILOT_CAPS[GENERAL]:.2f}, the batch at most ${models.GENERAL_CAP:.2f}.",
+        "",
+        "| stage | owner's cap $ | credit $ | Console fall $ |",
+        "|---|---:|---:|---:|",
     ]
-    for side in (RECORD, GENERAL):
-        for name, s in zip(("pilot", "main"), spend[side], strict=True):
-            cap = f"{models.GENERAL_CAP:.2f}" if side == GENERAL and name == "main" else ""
-            seen = models._money(console) if side == GENERAL and name == "main" else ""
-            lines.append(
-                f"| {NAMES[side]} | {name} | {s.calls} | {s.usage_total:.4f} | {s.unpriced} | {s.reserved_total:.4f} | {cap} | {seen} |"
-            )
+    for stage in models.STAGES:
+        starts = [x for x in models.stage_records(GENERAL) if x["stage"] == stage]
+        cap, credit = (f"{starts[-1]['cap']:.2f}", f"{starts[-1]['credit']:,.2f}") if starts else ("", "")
+        lines.append(f"| {stage} | {cap} | {credit} | {models._money(models.console_fall(GENERAL, stage, readings))} |")
     lines += [
         "",
         "Each main run's cost priced from usage, every attempt included:",
@@ -946,28 +1381,29 @@ def document(
         "| side | main runs | mean $ | median $ | max $ |",
         "|---|---:|---:|---:|---:|",
     ]
-    for side in (RECORD, GENERAL):
-        costs = spend[side][1].per_run()
+    for x in spent:
+        if x.stage != "main":
+            continue
+        costs = x.spend.per_run()
         cells = (
             [len(costs), f"{statistics.fmean(costs):.4f}", f"{statistics.median(costs):.4f}", f"{max(costs):.4f}"]
             if costs
             else [0, "", "", ""]
         )
-        lines.append("| " + " | ".join(str(x) for x in [NAMES[side], *cells]) + " |")
-    lines += ["", "## The main runs, one by one", "", *stage_lines(models.batch_folder(GENERAL), "main")]
-    return "\n".join(lines) + "\n"
+        lines.append("| " + " | ".join(str(c) for c in [NAMES[x.side], *cells]) + " |")
+    return lines
 
 
-def figure(record: Side, agent: Side, r: dict[str, Any], spend: dict[str, tuple[models.Spend, models.Spend]], dark: bool = False) -> str:
-    """Runs that passed every applicable shared check, and each shared check, on both sides; and the mean cost per main
-    run priced from usage."""
+def figure(state: str, runs: list[Run], spent: list[Spent], dark: bool = False) -> str:
+    """Each outcome's runs on each side, out of its 80 main runs, and each side's mean cost per main run priced from
+    usage."""
     c = DARK if dark else LIGHT
-    whole = len(harness.load_cases()) * models.GENERAL_REPEATS
-    title = "A general agent with Python, against the study's tools"
+    per_side = len(harness.load_cases()) * models.GENERAL_REPEATS
+    title = "The study's tools against Python, on the same model"
+    open_because = decided(state, runs)
     notes = [
-        f"{verdict(r, agent.state)}.",
-        "Same model (Opus 5.5, medium effort), records, lab events and limits. Graded on the four checks that need no tool "
-        "arguments; the other five are not graded here.",
+        f"{verdict_line(compare(runs)['accurate and verified'], open_because)}.",
+        "Claude Opus 5.5 at medium effort on both sides, the same records, events, limits and report; graded by the same code.",
     ]
     body = [_text(24, 40, title, size=16, weight="bold")]
     y = 64.0
@@ -975,73 +1411,39 @@ def figure(record: Side, agent: Side, r: dict[str, Any], spend: dict[str, tuple[
         body.append(_text(24, y, line, size=13, fill=c["ink2"]))
         y += 18
     y += 22
-    rows: list[tuple[str, int, int]] = []
-    body.append(_text(24, y, f"Runs that passed every applicable shared check, out of {whole}", size=13, weight="bold"))
-    y += 32
-    for side in (record, agent):
-        body.append(_text(models.X_LABEL, y + 4, NAMES[side.name].capitalize(), size=13))
-        body += models._meter(y, side.passed, whole, c)
-        rows.append((NAMES[side.name], side.passed, whole))
-        if side.graded < whole:
-            body.append(
-                _text(
-                    models.X_BAR, y + 25, models._missing(side.unfinished, whole - side.graded - side.unfinished), size=12, fill=c["ink2"]
-                )
-            )
-            y += 18
-        y += 30
-    y += 16
-    body.append(_text(24, y, "Each shared check: runs that passed, out of the graded runs it applies to", size=13, weight="bold"))
-    y += 32
-    for check in SHARED:
-        body.append(_text(24, y, check.capitalize(), size=13, weight="600"))
-        y += 26
-        for side in (record, agent):
-            n = side.checks[check][grading.PASS] + side.checks[check][grading.FAIL]
-            body.append(_text(models.X_LABEL, y + 4, "Record" if side.name == RECORD else "General agent", size=13))
-            if n:
-                body += models._meter(y, side.checks[check][grading.PASS], n, c)
-            else:
-                body.append(_text(models.X_BAR + 10, y + 4, "No graded run yet", size=13, fill=c["ink2"]))
-            y += 28
-        y += 4
-    y += 16
-    means = {s: statistics.fmean(spend[s][1].per_run()) for s in (RECORD, GENERAL) if spend[s][1].per_run()}
+    desc = list(notes)
+    for name in OUTCOMES:
+        body.append(_text(24, y, f"Runs {name}, out of each side's {per_side}", size=13, weight="bold"))
+        y += 32
+        for side in SIDES:
+            count = sum(r.outcome(name) for r in runs if r.side == side)
+            body.append(_text(models.X_LABEL, y + 4, NAMES[side].capitalize(), size=13))
+            body += models._meter(y, count, per_side, c)
+            desc.append(f"{NAMES[side]}: {count} of {per_side} runs {name}.")
+            y += 30
+        y += 12
+    means = {x.side: statistics.fmean(x.spend.per_run()) for x in spent if x.stage == "main" and x.spend.per_run()}
     body.append(_text(24, y, "Cost per main run, the mean, priced from usage, in dollars", size=13, weight="bold"))
-    body.append(
-        _text(
-            24,
-            y + 20,
-            "Each call at Opus 5.5's list prices, from the usage its response reported; a run's retries included",
-            size=12,
-            fill=c["ink2"],
-        )
-    )
-    y += 52
+    y += 34
     top = y - 14
     longest = max(means.values(), default=0.0) or 1.0
-    for side in (RECORD, GENERAL):
-        body.append(_text(models.X_LABEL, y + 4, "Record" if side == RECORD else "General agent", size=13))
+    for side in SIDES:
+        body.append(_text(models.X_LABEL, y + 4, NAMES[side].capitalize(), size=13))
         if side in means:
             width = models.W_BAR * means[side] / longest
-            body.append(models._bar(y, width, c))
-            reserved = spend[side][1].reserved_total
-            extra = f", and ${reserved:.4f} reserved without usage" if reserved > 0 else ""
-            body.append(_text(models.X_BAR + width + 10, y + 4, f"${means[side]:.4f}{extra}", size=13))
+            body += [models._bar(y, width, c), _text(models.X_BAR + width + 10, y + 4, f"${means[side]:.4f}", size=13)]
+            desc.append(f"{NAMES[side]}: mean cost per main run ${means[side]:.4f}, priced from usage.")
         else:
             body.append(_text(models.X_BAR + 10, y + 4, "No main run costed yet", size=13, fill=c["ink2"]))
         y += 30
     body.append(f'<path d="M{models.X_BAR - 0.5:g} {top:g} V{y - 16:g}" stroke="{c["axis"]}"/>')
-    source = "Data: runs/main/ and runs/journal.jsonl for the record, runs/models/general/ for the agent. Drawn by followup/general.py."
-    body.append(_text(24, y + 10, source, size=11.5, fill=c["ink2"]))
-    desc = [*notes, *(f"{name}: {k} of {n} runs passed every applicable shared check." for name, k, n in rows)]
-    desc += [f"{NAMES[s]}: mean cost per main run, priced from usage, ${m:.4f}." for s, m in means.items()]
+    body.append(_text(24, y + 10, "Data: runs/models/general/. Drawn by followup/general.py.", size=11.5, fill=c["ink2"]))
     return _svg(models.WIDTH, y + 34, title, " ".join(desc), c, body)
 
 
 def report(check: bool = False, out: Path | None = None) -> int:
     """Write (or, with check, compare) general.md and its two figures in followup/, once the registered code and every
-    batch's records check; while the batch is waiting, say so and exit 0, writing nothing."""
+    batch's records check; while no stage has started, say so and exit 0, writing nothing."""
     out = models.HERE if out is None else out
     problems = models.problems_before_report() + leaks(models.batch_folder(GENERAL))
     if problems:
@@ -1049,12 +1451,12 @@ def report(check: bool = False, out: Path | None = None) -> int:
         return 1
     files = build()
     if files is None:
+        where = models.batch_folder(GENERAL)
         stale = [name for name in FILES if (out / name).exists()]
         if stale:
-            where = models.batch_folder(GENERAL)
-            print(f"No main runs under {where}, but {', '.join(stale)} exist in {out}: delete them, or restore the runs")
+            print(f"No stage has started under {where}, but {', '.join(stale)} exist in {out}: delete them, or restore the runs")
             return 1
-        print(f"No main runs yet under {models.batch_folder(GENERAL)}: nothing to grade or compare.")
+        print(f"No stage has started yet under {where}: nothing to grade or compare.")
         return 0
     if check:
         changed = [name for name, text in files.items() if not (out / name).is_file() or (out / name).read_text() != text]
@@ -1067,9 +1469,9 @@ def report(check: bool = False, out: Path | None = None) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="python -m followup.general", description="A general agent with Python, against the record")
-    parser.add_argument("command", choices=["replay", "preflight", "pilot", "main", "report"])
-    parser.add_argument("--cap", type=float, help="pilot and main: total dollars the batch's journal may commit")
+    parser = argparse.ArgumentParser(prog="python -m followup.general", description="The study's tools against Python, on the same model")
+    parser.add_argument("command", choices=["replay", "preflight", "pilot", "main", "review", "report"])
+    parser.add_argument("--cap", type=float, help="pilot and main: the owner's cap, the most the batch's journal may commit")
     parser.add_argument("--check", action="store_true", help="report: compare with the files in followup/, writing nothing")
     parser.add_argument("--instance", action="append", help="replay: only this instance (repeatable)")
     args = parser.parse_args(argv)
@@ -1081,6 +1483,9 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--instance goes with replay")
     if args.command == "report":
         return report(args.check)
+    if args.command == "review":
+        print("\n".join(review()))
+        return 0
     if args.command == "replay":
         lines, problems = replay(args.instance)
         print("\n".join(lines))

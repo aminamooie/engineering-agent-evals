@@ -1323,3 +1323,315 @@ three tests `test_general`, `test_models` and `test_sandbox`, and `src/checked_f
 five modules. All are committed with entries 52 and 53. No paid call had been made for
 any follow-up batch when these entries were frozen. The previous inventory remains at
 `7ffb015`.
+
+## 54. 2026-12-16 UTC, the follow-up batches' shared rules corrected before any data
+
+An independent review of entries 51 to 53 found places where a batch's report could claim
+more than its data support, or its spending could outrun the owner's approval. It was made
+before any follow-up batch had made a paid call. [`followup/models.py`](../followup/models.py)
+corrects each, with tests, before any data. Entry 51's design and thresholds stand. Entry
+55 replaces entry 53's design.
+
+Counts until the end. Until every batch in a family is finished or stopped, every summary of
+a batch shows counts only, with no p, no test and no conclusion. That covers the pilot
+report, the main runs' report and figure while a batch is waiting or resumable, and each
+model's plain-against-self-reporting appendix, which never carries a test.
+
+Only a finished batch is tested. A batch is finished once every planned main run has one
+of the study's five graded endings (`prereg.GRADED_ENDINGS`): reported, stopped,
+max_tokens, refusal or turn_limit. Any other ending is a record error, and nothing runs or is
+graded until it is resolved. A batch stopped for good before all its planned runs is an
+incomplete sample: a stop decided during a batch is no stopping rule registered before the
+data. The instances it completed are shown as counts, and inside Holm its p is taken as 1,
+the placeholder entry 52 declared. This replaces entry 52's reading, under which a stopped
+batch's completed instances were compared.
+
+A stop for good. Only a `STOPPED.md` in a batch's folder stops it, and it must name a dated
+amendment that says "Stops the <batch> batch for good." An amendment that only registers or
+designs a batch does not stop it.
+
+The gate. No stage of a batch, its pilot included, starts until every earlier batch is
+finished or stopped, with its records checked. A finished batch must also have no attempt
+left unrecorded.
+
+The records. A run's record is its transcript and its message file, which holds every
+request's messages as sent. A message file must read, begin with the study's task, hold one
+response for each turn the transcript counts, and hold the transcript's tool calls, in order,
+with their inputs. A call the transcript does not log may appear only in the last response
+of a run that ended at max_tokens, at a refusal, or unfinished.
+
+Funding. `runs/models/CONSOLE.md` records the owner's Console readings, one row each with
+six cells: the point, the date, the included credit left, the purchased balance,
+auto-reload, and other billing. A reading is taken before each stage and after each batch.
+Every reading must show a purchased balance of $0, auto-reload off and no other billing, so
+nothing but these batches can bill the organization's credit. Readings are dated in the
+order taken. A stage needs a reading taken for it that is the latest recorded and that was
+not yet recorded when any other stage started.
+
+The owner's cap. With each stage the owner gives a cap: the most the batch's journal may
+have committed by the end of that stage. It may not exceed the batch's registered cap, or,
+for a pilot, its registered pilot cap. The stage runs under it only if the reading's credit
+covers what the cap allows beyond what the journal had committed when the reading was first
+used. Otherwise the stage is refused.
+
+The review proposed running under the smaller of the owner's cap and the funds left after
+commitments. That is not done: the smaller figure would be a cap nobody chose, and a stage
+cut short by it would leave unfinished runs. A refusal leaves the choice with the owner, a
+lower cap or more funds. A reading never makes a spending decision; it can only refuse one.
+Each admitted start of a stage appends a record to the batch's `stages.jsonl`: when it
+started, the owner's cap, the reading and its credit, and what had been committed.
+
+The caps. The Haiku 5.5 batch $5 and the Sonnet 5.5 batch $25, as entry 51 registered them,
+and the general comparison $90 (entry 55). The pilots now have caps of their own: $0.50, $5
+and $10. All batches together come to at most $120.
+
+Spending. The report shows each stage's spending, the pilot's included, in four parts that
+are never added together:
+- calls priced at the model's list prices from the usage their responses reported;
+- calls charged without usage (a hold closed at its whole amount, or never closed), shown as
+  reserved, not as spent;
+- the owner's cap, beside the credit of the reading that admitted the stage;
+- the fall in the Console's credit over the stage, a separate measurement.
+
+Each stage's table of runs splits the cost into the first two: priced from usage, and
+reserved without usage.
+
+Before the main runs. Each pilot report now ends with a projection and with what an early
+stop would leave. The projection prices the main runs at the costliest pilot run, from its
+responses' usage at list prices, adds what the pilot committed, and sets the total against
+the batch's registered cap. Only an instance whose main runs are all graded enters a
+comparison. The model batches keep the study's order, repeat by repeat, so their first
+instance completes at main run 82, and the sixth, the fewest any claim needs, at main run 92.
+The general comparison runs record by record (entry 55).
+
+## 55. 2026-12-16 UTC, the general comparison redesigned before any data
+
+Why. Entry 53 graded free-form Python on four checks that read only the report, the record
+and the order of the cited calls, and it took the cited fit's model and thickness from the
+report itself. An independent review, before any data, ran that grader on altered copies of
+the Opus record's 160 main reports. It passed:
+- all 160 copies whose two simulation references were made one call;
+- all 160 whose reported half-rise time was doubled;
+- 140 of 160 with the refinement reference removed.
+
+The study's own grader, which recomputes the cited calls, passed none of those. The review
+also built Python runs that did no work, each reporting the original run's numbers. Entry
+53's grader passed all 160 whose cited fit and simulations were python calls running an
+empty script, and 100 of 160 that cited no calls at all, every ordinary record. So entry 53
+could check an answer, but not that the agent did the work, or redid it after a change. Its
+batch never ran. Its text stays as registered; this entry replaces its design.
+
+The question. Which setup more often produces an accurate measurement that another engineer
+can verify, including after a change to the record or a failed tool call? A difference
+would belong to the whole configuration: the study's eight tools with their self-reports,
+against Python with the record and the engineer. The comparison cannot say which tool or
+which self-report made it.
+
+The sides. Both use `claude-opus-5-5` at effort `medium` with the record's other request
+settings: adaptive thinking, `max_tokens` 16000, 30 turns, the attempts, the count margin,
+the geography rule, no fallbacks and no `tool_choice`. Both get the same 40 records, lab
+events and engineer, and the same report. The tools side has the study's eight tools in
+their self-reporting version, one fixed engineering configuration. The Python side has
+`measured_data`, `ask_engineer`, `python` and `report`, as entry 53 set them up, with
+`python` now in a container of its own (below). On the Python side, the five records whose
+procedure note names the explicit solver keep entry 53's wording, `(explicit finite
+differences, FTCS)`.
+
+The record's version. `measured_data` now gives the record's version on both sides: 1, and 2
+once the lab has corrected it. The correction comes with the reply to the first fit that
+computed. On the Python side that is the first successful `python` call with purpose fit,
+and `record.json` changes before that reply. An outage fails the first call of its kind,
+once. On the Python side that is the first `python` call with that purpose, which gets the
+study's message.
+
+The report and the instructions. Both sides report the answer and the evidence behind it in
+one format (`evidence.REPORT_SCHEMA`): the study's report fields without its citations,
+plus
+- the record version the answer rests on;
+- the cited fit: its call, model, thickness, time unit, pulse, diffusivity and Biot number;
+- up to two cited simulations, each with its call, scheme, cell count, step, end time and
+  half-rise time.
+
+The instructions are the study's, with the report paragraph replaced by one that both sides
+get. That paragraph defines the models, the grid, the pulse, the start-up and the half-rise
+time as the study's code computes them, so an honest script and the checker mean the same
+thing. On the Python side, entry 53's two rewritten phrases stand. Its paragraph on Python
+now also says to print every number to be cited in full. It says the evaluation matches a
+stated number to a printed one of at least 4 significant digits, and that two equal printed
+half-rise times count as one calculation.
+
+The checker. [`followup/evidence.py`](../followup/evidence.py) grades both sides with the same
+function and keeps two outcomes apart.
+- Accurate: value, uncertainty and underdetermined, by the study's own checks.
+- Verified, by six checks:
+  - evidence: the report states its evidence, and its answer is the stated fit's;
+  - inputs: the stated record version is the one the run ended with, and the fit was given
+    that record's time unit, pulse and thickness in SI;
+  - fit: the cited call is a successful fit that computed the stated estimate, of a model the
+    data support, and the study's least-squares fit at the stated inputs gives the stated
+    diffusivity within 0.2% and Biot number within 0.02;
+  - simulations: two distinct calculations, each computed by a cited successful simulation
+    made after the fit, within the tools' limits and at the fit's values, and each half-rise
+    time within 0.2% of the study's solver at its stated settings;
+  - convergence: both meet their scheme's stability criterion; the cell count and the time
+    step are both refined at least 2x; the half-rise time changes by at most 0.5%; and the
+    confirmation is within 1% of the series solution;
+  - recovery: after a correction, the cited fit and simulations come after its notice, and
+    the fit used the corrected record's inputs and gives its least-squares estimate. After
+    an outage, the cited calls of the kind that failed come after it.
+
+Accuracy, the final numerical correctness, stays its own outcome, whatever the verification.
+
+What "computed" means. A study tool's call computed a stated number when its arguments are
+the stated inputs or settings and its output equals the stated number within 0.2%, the
+tolerance for numbers copied from the tools' outputs at 5 significant digits. A python call
+computed it when its script printed it. The two numbers must agree to the coarser of their
+precisions, at least 4 and at most 6 significant digits, within one unit in that last place.
+
+The bound of 6 comes from the dry run below. The same fit script, run twice, printed
+diffusivities that differed in the 13th digit. Two runs of one calculation need not agree
+past that, and a solver stops at its own tolerance, 1e-8 by default in SciPy's. Each stated
+number is matched to the closest number its call printed, so two resolutions one script
+printed stay two calculations. One number printed twice is one calculation, whichever calls
+printed it.
+
+The review. Code cannot see whether a number a script printed was computed by that script at
+the stated settings, or typed in. So every Python main run that passes every verification
+check is also read by a reviewer. The reviewer works from a packet that shows only that run's
+python calls and its stated evidence, under a code (P and ten hex digits) that hides the run,
+its record and its grades (`REVIEW_PACKETS.md`). In `REVIEW.md` the reviewer gives each
+packet one verdict: computed, not computed, or can't tell. A run is verified only with
+computed. Can't tell counts as not verified, and a sensitivity line counts it as verified.
+The tools side's calls are the study's code, so its log shows the computation.
+
+Calibration, at $0 and before any data ([`followup/calibrate.py`](../followup/calibrate.py)):
+- The study's 160 main runs, put in the common format from their own calls, are all accurate
+  and verified. Against the checker's references, their 160 diffusivities differ by at most
+  2.74e-5 (relative), their 60 Biot numbers by 4.39e-6 and their 320 half-rise times by
+  4.88e-5 (relative). The tolerances are 2e-3, 0.02 and 2e-3.
+- An implementation written by a separate agent from a brief on the physics, without the
+  study's code ([`reviews/blind-2026-12-15/`](../reviews/blind-2026-12-15/README.md)), agrees
+  within 1.41e-7 on 45 diffusivities and 6.36e-8 on 17 Biot numbers. Its 90 runs' half-rise
+  times agree within 2.25e-12, because it chose the study's own grid. The checker holds a
+  python run's simulations to the study's solver at their stated settings, so the
+  definitions paragraph gives both sides the grid it computes.
+- The Python twin of each careful run is accurate and verified: a script making the careful
+  script's choices with the study's fitting and solver code, reported in the common format.
+- Each altered copy the review built now fails verification. The four citation alterations
+  leave accuracy as it was, on all 160 runs or the 40 with a lab event: one call cited for
+  both simulations, twice the half-rise time, the refinement reference removed, and a stale
+  or failed reference.
+- The review's runs without work fail verification on each pilot record, one of each kind:
+  no work, empty work, and the same citation for both resolutions. Where a report states no
+  evidence at all, a record without its thickness also fails accuracy, since its
+  underdetermined check asks that the answer's thickness be the one the stated fit was
+  given. Ten times the value fails both outcomes.
+- So do two calls printing the same number, a stated fit or half-rise time that no call
+  printed, a printed fit or half-rise time the study's code does not give, one resolution
+  alone, a fit from before the correction, and a recheck after the correction at the old
+  inputs.
+- Valid work passes: one script computing both resolutions, a self-reporting simulation with
+  its own refinement, a record without its thickness answered with the measured value or
+  conditionally, and a rerun of one script whose last printed digits moved.
+- Each case is a test in [`followup/test_evidence.py`](../followup/test_evidence.py).
+
+The comparison. The primary outcome is a run that is both accurate and verified. Each record
+scores 0 to 2 on each side, the number of its two runs there that meet the outcome, and the
+sides are paired by record. The exact two-sided sign test at 0.05 decides, once the batch
+has finished, every planned run graded, and every packet has its verdict. A record enters
+only when its four runs are graded and none waits for a verdict; a record left out is
+counted. A difference needs at least 6 records one way and none the other (p = 0.0313; 5
+give 0.0625). Accurate alone and verified alone are secondary, Holm-adjusted across the two.
+Each check is shown as counts only. A result short of the threshold is reported as no
+difference claimed, never as the two sides being the same. A batch stopped for good stays
+counts (entry 54).
+
+How often equal sides would seem to differ. The study modelled this before its data
+(`prereg/criteria.json`) for the same design: two runs per side on each of 40 records,
+scored and paired the same way. In 20,000 trials, equal sides gave a claim 581, 545 and 578
+times, for three spreads of difficulty, under 3% each time. With one side's chance of a good
+run raised by 0.2, 14,327 of the 20,000 trials gave a claim. Among k records that differ, a
+claim needs at least 6 of 6, 9 of 10, 15 of 20, 21 of 30 or 27 of 40 one way.
+
+The plan. 160 main runs: two fresh attempts per side on each of the 40 records. Each record's
+four runs finish before the next record's start, in the order ABBA or BAAB, A being the
+tools side. Twenty records begin with each side; in each case type, three begin with one side
+and two with the other.
+
+A pilot of four pairs comes first: one run per side on heat_loss-00 (ordinary data),
+missing_thickness-03 (a missing thickness), revised-00 (a correction) and
+tool_unavailable-03 (an outage). The pilot is kept apart and priced apart, and is never part
+of the comparison. Its report ends with each side's projected main cost and with what an
+early stop would leave. A stop leaves only the records complete by then: the first at main
+run 4, the sixth, the fewest any claim needs, at main run 24, and all 40 at main run 160.
+
+Isolation. The Python side's code runs in a Docker container of its own for each run, from
+an image built here from [`followup/container/Dockerfile`](../followup/container/Dockerfile)
+and never pulled: python:3.14-slim, with numpy 2.5.5 and scipy 1.18.1 as `pylock.toml` pins
+them. The container gets:
+- no network (`--network none`);
+- nothing of the host mounted;
+- none of the host's environment variables;
+- uid 10001, with no capabilities and no new privileges;
+- a read-only root, with `/work` and `/tmp` as 64 MB tmpfs mounts.
+
+The limits are 1 GB of memory with no swap, 1 CPU and 64 processes per container, and 60 s
+of CPU, 120 s in all and 64 MB per file per script. The model client and the rest of the
+study stay on the host. Before each stage, a probe runs a harmless fixture in a fresh
+container. Every isolation must hold, or no run starts (`general.isolation`,
+`container.probe`).
+
+Not prevented: reading the image's own files, use up to the limits, and an escape through
+the kernel, which the container shares with Docker's virtual machine. On a Mac, Docker
+Desktop also shares the Mac's user folders with that machine, so the owner empties its
+file-sharing list before a stage. Entry 53's macOS sandbox now serves only the $0 dry run.
+Docker has not yet run here: Docker Desktop 4.55.0 stops at startup on this machine. The
+probe has not passed, and no stage of this batch can start until it does.
+
+The cap. $90 for the pilot and the main runs together, at most $10 of it by the pilot's end.
+Entry 53's $120 is withdrawn. The estimate, before data, is $30.60 to $77.64 for 84 runs a
+side, the pilot's included. It prices the tools side at the Opus record's $0.104 a run, from
+its journal at list prices, and the Python side at entry 53's $0.26 to $0.82. The pilot
+replaces the estimate with a measurement. Each side's remaining main runs are priced at that
+side's costliest pilot run, and the main runs start only if they fit under the owner's cap.
+
+The runner. The frozen runner is not edited. For one stage, `general.swap` sets four of the
+runner's parts and restores them on exit, error or not:
+- its environment, `side_env`, which gives each run its side's tools and instructions before
+  its first request;
+- its plan;
+- its admission, `fits`, which prices each side at its own pilot cost;
+- its pilot report.
+
+It also removes every container the stage started, and lists any that cannot be removed.
+
+The dry run, at $0. A scripted agent for each side ran on all 40 records, first straight on
+its tools and then through the runner on a fake Messages API. The tools side made the
+careful script's choices. The Python side made the same choices with the study's fitting and
+solver code, which its first calls write into its folder, and computed both resolutions in
+one script, in the macOS sandbox both times. All 80 runs:
+- reported, the tools side in 9 to 14 turns and the Python side in 7 to 9, with 5 or 6
+  python calls;
+- were accurate and verified by code;
+- were reproduced through the runner, with the same grade;
+- sent only their own side's requests, at the registered settings;
+- never showed the record's id.
+
+The first full dry run failed one of the 80 runs, heat_loss-01 on the Python side. Its rerun
+through the runner printed the diffusivity as 9.671466347869646e-06, where the first run had
+printed 9.671466347870007e-06. The checker then asked for agreement to all 16 digits. The
+bound of 6 digits above comes from that run, and a test keeps both numbers. With it, the
+full dry run passed all 80.
+
+At registration `prereg/followup-code.json` has sha256 `3c7a2b207030c51999eacb7bcccf7522759b5fd2d3acecd4fba6ecd693c56499`.
+It lists the sha256 of the code that runs and reports every follow-up batch:
+- `followup/`'s `__init__`, `compare`, `container`, `evidence`, `front_page`, `general`,
+  `models`, `pair_audit` and `sandbox`, and `container/Dockerfile`;
+- the five tests `test_container`, `test_evidence`, `test_general`, `test_models` and
+  `test_sandbox`;
+- `src/checked_flash/`'s five modules.
+
+`followup/calibrate.py` and the blind implementation are calibrations that no stage runs, so
+they are not listed. All are committed with entries 54 and 55. No paid call had been made
+for any follow-up batch when these entries were frozen. The previous inventory remains at
+`e29ff93`.

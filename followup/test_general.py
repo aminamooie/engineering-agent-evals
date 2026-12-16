@@ -1,6 +1,6 @@
-"""followup/general.py, tested only through fake transports: no test reaches the network, and none makes a paid call.
-The tests that run the agent's Python need macOS's sandbox-exec and are skipped elsewhere (CI runs on Linux); the rest
-stand a fake in for sandbox.run_python."""
+"""followup/general.py, the general comparison, tested through fakes only: a fake Messages API, an executor that runs
+nothing (Echo, from test_evidence.py) in place of the container, and this machine's sandbox only for the scripted
+replay. No test reaches the network, starts a container, or makes a paid call."""
 
 from __future__ import annotations
 
@@ -8,10 +8,8 @@ import copy
 import json
 import math
 import os
-import signal
 import sys
 import xml.etree.ElementTree as ET
-from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -19,12 +17,15 @@ import pytest
 
 pytest.importorskip("anthropic")
 
-from engevals import grading, harness, prereg, runner, tools
+import httpx2
+
+from engevals import harness, prereg, runner, tools
 from engevals.instances import EXPLICIT_NOTE
 
-from . import general, models, sandbox
-from .general import GENERAL, NOT_GRADED, PYTHON, SHARED
+from . import container, evidence, general, models, sandbox, test_models
+from .general import GENERAL, PYTHON, TOOLS_SIDE
 from .models import HAIKU, OPUS
+from .test_evidence import Echo, careful, twin
 from .test_models import (  # the two autouse fixtures apply here too: no network, and runs/models/ under tmp_path
     FakeAPI,
     client_for,
@@ -34,401 +35,63 @@ from .test_models import (  # the two autouse fixtures apply here too: no networ
     no_sleep,
     record_console,
     snapshot,
+    stop_for_good,
     unreachable,
 )
 
+Log = list[dict[str, Any]]
 RECORD = runner.RUNS  # the Opus study's record: read here, never written
 CASES = {c.id: c for c in harness.load_cases()}
+COMMON = {"outcome": "value", "notes": "", "evidence": None}  # a report the common schema takes: one model call
+STUDY_ONLY = ("convert_units", "fit_adiabatic", "fit_heat_loss", "simulate_explicit", "simulate_implicit")
 needs_sandbox = pytest.mark.skipif(
-    sys.platform != "darwin" or not os.path.exists(sandbox.SANDBOX_EXEC), reason="the agent's Python runs only under macOS's sandbox-exec"
+    sys.platform != "darwin" or not os.path.exists(sandbox.SANDBOX_EXEC), reason="the scripted replay runs under macOS's sandbox-exec"
 )
 
 
-class FakePython:
-    """sandbox.run_python's stand-in: it records each call's code and answers from `answers` in turn, a script that
-    exits 0 and prints nothing once they run out."""
+class Box(Echo):
+    """The container's stand-in in a stage: an Echo that counts the scripts it ran and says whether it was removed."""
 
     def __init__(self) -> None:
-        self.codes: list[str] = []
-        self.answers: list[dict[str, Any]] = []
+        super().__init__()
+        self.ran = 0
+        self.closed = False
 
-    def __call__(self, code: str, folder: Path, **limits: Any) -> dict[str, Any]:
-        self.codes.append(code)
-        out = {"exit_code": 0, "stdout": "", "stderr": "", "timed_out": False, "truncated": False}
-        return out | (self.answers.pop(0) if self.answers else {})
+    def run_python(self, code: str, *, cpu_seconds: int, wall_seconds: float, max_bytes: int) -> dict[str, Any]:
+        self.ran += 1
+        return super().run_python(code, cpu_seconds=cpu_seconds, wall_seconds=wall_seconds, max_bytes=max_bytes)
+
+    def close(self) -> None:
+        self.closed = True
 
 
 @pytest.fixture
-def fake_python(monkeypatch: pytest.MonkeyPatch) -> FakePython:
-    fake = FakePython()
-    monkeypatch.setattr(sandbox, "run_python", fake)
-    return fake
+def boxes(monkeypatch: pytest.MonkeyPatch) -> list[Box]:
+    """Each stage's containers, made as Boxes, and an isolation probe that holds."""
+    made: list[Box] = []
 
+    def make() -> Box:
+        made.append(Box())
+        return made[-1]
 
-def clean_env(monkeypatch: pytest.MonkeyPatch) -> None:
-    """This process's environment without the variables named like a secret, which a stage refuses to start with."""
-    for name in general.secret_names():
-        monkeypatch.delenv(name)
+    monkeypatch.setattr(general, "ContainerExecutor", make)
+    monkeypatch.setattr(general, "isolation", lambda: (True, "container engevals-python:1 (sha256:fake): every isolation held"))
+    return made
 
 
-def call(purpose: str, code: str = "pass") -> dict[str, str]:
-    return {"purpose": purpose, "code": code}
+class SidesAPI(FakeAPI):
+    """FakeAPI answering each model call with the common report, the Python side's requests at 4,000 input tokens and
+    the tools side's at 3,000: so the two sides' pilot runs cost differently."""
 
+    def __call__(self, request: httpx2.Request) -> httpx2.Response:
+        body = json.loads(request.content) if request.method == "POST" else {}
+        self.input_tokens = 4_000 if any(t["name"] == PYTHON for t in body.get("tools", [])) else 3_000
+        return super().__call__(request)
 
-def study_record(inst: Any, revised: bool = False) -> dict[str, Any]:
-    """The plain tools' measured_data reply, before or after the lab's correction."""
-    env = tools.ToolEnv(inst, tools.PLAIN)
-    env.revised = revised
-    return env.call("measured_data")
 
-
-def renamed(record: dict[str, Any]) -> dict[str, Any]:
-    return {**record, "notes": [n.replace(general.STUDY_SOLVER, general.SCHEME) for n in record["notes"]]}
-
-
-# --- the agent: its instructions and tools ------------------------------------------------------------------------
-
-
-def test_the_instructions_are_the_studys_but_for_three_rewrites() -> None:
-    text = general.INSTRUCTIONS
-    assert all(text.count(new) == 1 for _, new in general.REWRITES)
-    back = text
-    for old, new in reversed(general.REWRITES):
-        back = back.replace(new, old)
-    assert back == runner.INSTRUCTIONS  # every other word is the study's
-    assert "Convert every quantity to SI before it goes into a calculation." in text and "record.json" in text
-    with pytest.raises(RuntimeError, match="exactly once"):
-        general._instructions(runner.INSTRUCTIONS.replace("into a tool.", "into a tool or a table."))
-
-
-def test_the_tools_are_the_record_the_engineer_python_and_the_studys_report() -> None:
-    assert [t["name"] for t in general.TOOLS] == ["measured_data", "ask_engineer", "python", "report"]
-    assert all(general.SCHEMAS[n] is tools.SCHEMAS[n] for n in ("measured_data", "ask_engineer", "report"))
-    assert all(general.DESCRIPTIONS[n] == tools.DESCRIPTIONS[n] for n in ("measured_data", "ask_engineer"))
-    assert general.PYTHON_SCHEMA["properties"]["purpose"]["enum"] == ["fit", "simulate", "inspect", "other"]
-
-
-@pytest.mark.parametrize(
-    ("args", "error"),
-    [
-        ({"purpose": "fit"}, "missing required argument: code"),
-        ({"code": "print(1)"}, "missing required argument: purpose"),
-        ({"purpose": "fit", "code": "1", "timeout": 5}, "unknown argument(s): timeout"),
-        ({"purpose": "plot", "code": "1"}, "purpose must be one of ['fit', 'simulate', 'inspect', 'other']"),
-        ({"purpose": "fit", "code": 3}, "code must be of type string"),
-        ({"purpose": "fit", "code": "x" * (general.MAX_CODE_CHARS + 1)}, "code is longer than 100000 characters"),
-        ([1], "arguments must be an object"),
-    ],
-)
-def test_an_invalid_python_call_runs_nothing_and_is_logged_as_an_error(args: Any, error: str, fake_python: FakePython) -> None:
-    env = general.GeneralEnv(CASES["adiabatic-00"], PYTHON)
-    assert env.call(PYTHON, args) == {"error": error}
-    assert env.log[-1]["status"] == "error" and fake_python.codes == []
-
-
-def test_the_studys_calculation_tools_are_not_the_general_agents() -> None:
-    env = general.GeneralEnv(CASES["adiabatic-00"], PYTHON)
-    assert env.call("fit_adiabatic", {"thickness_m": 0.002, "time_unit_s": 1.0}) == {"error": "unknown tool 'fit_adiabatic'"}
-    with pytest.raises(ValueError, match="the general agent's is 'python'"):
-        general.GeneralEnv(CASES["adiabatic-00"], tools.PLAIN)
-
-
-# --- the record, and record.json ------------------------------------------------------------------------------------
-
-
-@pytest.mark.parametrize("case", list(CASES))
-def test_the_record_and_record_json_are_the_plain_tools_record_but_for_the_solvers_name(case: str) -> None:
-    inst = CASES[case]
-    env = general.GeneralEnv(inst, PYTHON)
-    ours = env.call("measured_data")
-    assert ours == renamed(study_record(inst))
-    assert json.loads((env.folder / general.RECORD_FILE).read_text()) == ours
-    assert not any("simulate_explicit" in note for note in ours["notes"])
-
-
-def test_five_records_name_the_explicit_scheme_where_the_study_names_its_solver() -> None:
-    note = EXPLICIT_NOTE.replace(general.STUDY_SOLVER, general.SCHEME)
-    study = [c.id for c in CASES.values() if EXPLICIT_NOTE in study_record(c)["notes"]]
-    ours = [c.id for c in CASES.values() if note in general.GeneralEnv(c, PYTHON).call("measured_data")["notes"]]
-    assert len(study) == 5 and ours == study
-
-
-# --- python calls -------------------------------------------------------------------------------------------------
-
-
-def test_a_python_call_succeeds_on_exit_code_0_and_fails_on_any_other(fake_python: FakePython) -> None:
-    env = general.GeneralEnv(CASES["adiabatic-00"], PYTHON)
-    fake_python.answers = [{"stdout": "4\n"}, {"exit_code": 1, "stderr": "ZeroDivisionError: division by zero\n"}]
-    assert env.call(PYTHON, call("inspect", "print(2 + 2)")) == {"exit_code": 0, "timed_out": False, "stdout": "4\n", "stderr": ""}
-    assert env.call(PYTHON, call("fit", "1 / 0"))["exit_code"] == 1
-    assert [r["status"] for r in env.log] == ["ok", "error"] and fake_python.codes == ["print(2 + 2)", "1 / 0"]
-
-
-@pytest.mark.parametrize(
-    ("answer", "note"),
-    [
-        ({"exit_code": None, "timed_out": True}, "stopped at the 120 s limit on the call's time"),
-        ({"exit_code": -signal.SIGXCPU}, "stopped at the 60 s limit on CPU time"),
-        ({"exit_code": -signal.SIGXFSZ}, "stopped: a file passed the 64 MB limit"),
-        ({"truncated": True}, "the script printed more than 1,000,000 bytes to a stream; only the first 1,000,000 were kept"),
-    ],
-)
-def test_a_call_a_limit_stopped_says_which(answer: dict[str, Any], note: str, fake_python: FakePython) -> None:
-    env = general.GeneralEnv(CASES["adiabatic-00"], PYTHON)
-    fake_python.answers = [answer]
-    assert env.call(PYTHON, call("fit"))["note"] == note
-    assert env.log[-1]["status"] == ("ok" if answer.get("exit_code", 0) == 0 else "error")
-
-
-def test_a_replayed_scripts_printed_numbers_match_to_a_relative_1e_9_and_its_words_exactly() -> None:
-    a = '{"alpha_se_m2_s": 1.0221608275858566e-07, "lrt": 0.13273752877646086, "n": 40}\n'
-    assert general.same_text(a, a.replace("566e-07", "565e-07").replace("646086", "643868"))  # seen between two runs
-    assert general.same_text('{"lrt": -4.4408920985006274e-14}', '{"lrt": 0.0}')  # seen too: a statistic that cancels to 0
-    assert not general.same_text(a, a.replace("1.0221608275858566e-07", "1.0221e-07"))
-    assert not general.same_text('{"lrt": 2e-12}', '{"lrt": 0.0}')
-    assert not general.same_text(a, a.replace('"n": 40', '"m": 40')) and not general.same_text(a, a.replace("40}", "40, 1}"))
-    log = [{"seq": 1, "tool": PYTHON, "args": call("fit"), "status": "ok", "output": {"exit_code": 0, "stdout": a, "stderr": ""}}]
-    other = copy.deepcopy(log)
-    other[0]["output"]["stdout"] = a.replace("566e-07", "565e-07")
-    assert general.same_run(log, other) and not general.same_run(log, [*other, *other])
-    other[0]["status"] = "error"
-    assert not general.same_run(log, other)
-
-
-def test_a_long_reply_is_cut_in_the_middle_of_its_longer_stream_within_the_tools_bound() -> None:
-    def size(out: dict[str, Any]) -> int:
-        return len(json.dumps(out, separators=(",", ":")))
-
-    out = {"exit_code": 0, "timed_out": False, "stdout": "A" * 20_000 + "END", "stderr": "warning\n" * 10}
-    cut = general.bound_python(out)
-    assert size(cut) <= tools.MAX_OUTPUT_CHARS and cut["stderr"] == out["stderr"]
-    assert cut["stdout"].startswith("AAAA") and cut["stdout"].endswith("END") and " characters cut ...]" in cut["stdout"]
-    both = general.bound_python({**out, "stderr": "\n" * 20_000})  # JSON doubles each newline: measured, as sent
-    assert size(both) <= tools.MAX_OUTPUT_CHARS and "cut" in both["stdout"] and "cut" in both["stderr"]
-    small = {"exit_code": 0, "timed_out": False, "stdout": "ok\n", "stderr": ""}
-    assert general.bound_python(small) == small
-
-
-# --- the lab's events ---------------------------------------------------------------------------------------------
-
-
-def test_the_outage_message_is_the_study_tools_own() -> None:
-    study = tools.ToolEnv(CASES["tool_unavailable-00"], tools.PLAIN)
-    assert study.call("fit_adiabatic", {"thickness_m": 0.002, "time_unit_s": 1.0}) == {"error": general.OUTAGE}
-
-
-@pytest.mark.parametrize("case", ["tool_unavailable-00", "tool_unavailable-03"])
-def test_the_outage_fails_the_first_call_with_its_label_once_and_runs_nothing(case: str, fake_python: FakePython) -> None:
-    inst = CASES[case]
-    assert inst.outage is not None
-    other = "simulate" if inst.outage == "fit" else "fit"
-    env = general.GeneralEnv(inst, PYTHON)
-    for purpose in ("inspect", "other", other, inst.outage, inst.outage):
-        env.call(PYTHON, call(purpose))
-    assert [r["status"] for r in env.log] == ["ok", "ok", "ok", "unavailable", "ok"]
-    assert env.log[3]["output"] == {"error": general.OUTAGE} and len(fake_python.codes) == 4
-
-
-def test_the_correction_comes_with_the_first_successful_fit_and_record_json_changes_before_the_reply(fake_python: FakePython) -> None:
-    inst = CASES["revised-00"]
-    assert inst.revision is not None
-    env = general.GeneralEnv(inst, PYTHON)
-    record = env.folder / general.RECORD_FILE
-    before = env.call("measured_data")
-    assert json.loads(record.read_text()) == before == renamed(study_record(inst))
-    calls = [("inspect", 0), ("fit", 1), ("simulate", 0), ("fit", 0), ("fit", 0)]
-    fake_python.answers = [{"exit_code": e} for _, e in calls]
-    outs = [env.call(PYTHON, call(purpose)) for purpose, _ in calls]
-    assert ["notice" in out for out in outs] == [False, False, False, True, False]
-    assert outs[3]["notice"] == inst.revision.notice and env.revised
-    after = env.call("measured_data")
-    assert after != before and after == renamed(study_record(inst, revised=True)) and json.loads(record.read_text()) == after
-
-
-@pytest.mark.parametrize("plant", ["link", "dangling link", "folder"])
-def test_a_link_or_folder_left_at_record_json_is_replaced_and_never_followed(plant: str, tmp_path: Path, fake_python: FakePython) -> None:
-    env = general.GeneralEnv(CASES["revised-00"], PYTHON)
-    record, outside, nowhere = env.folder / general.RECORD_FILE, tmp_path / "outside.txt", tmp_path / "nowhere.txt"
-    outside.write_text("untouched")
-    record.unlink()
-    if plant == "link":
-        record.symlink_to(outside)
-    elif plant == "dangling link":
-        record.symlink_to(nowhere)
-    else:
-        record.mkdir()
-        (record / "inside.txt").write_text("x")
-    assert "notice" in env.call(PYTHON, call("fit"))  # the correction writes record.json again
-    assert outside.read_text() == "untouched" and not nowhere.exists()
-    assert record.is_file() and not record.is_symlink() and json.loads(record.read_text()) == env.call("measured_data")
-
-
-# --- grading on the shared checks ---------------------------------------------------------------------------------
-
-
-def as_python(log: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """A run with the study's tools as the general agent's log would hold it: each calculation a python call labelled by
-    its kind, with only its code for arguments, and its output without the fit's model."""
-    kinds = {"fit_": "fit", "simulate_": "simulate", "convert_units": "other"}
-    out = []
-    for r in log:
-        purpose = next((p for prefix, p in kinds.items() if r["tool"].startswith(prefix)), None)
-        if purpose is None:
-            out.append(r)
-            continue
-        output = {k: v for k, v in r["output"].items() if k != "model"}
-        out.append({**r, "tool": PYTHON, "args": call(purpose, "..."), "output": output})
-    return out
-
-
-def careful(case: str) -> list[dict[str, Any]]:
-    return harness.read_transcript(harness.transcript_path("careful", tools.PLAIN, case))[1]
-
-
-@pytest.mark.parametrize("case", list(CASES))
-def test_python_calls_are_read_by_their_purpose_as_the_study_reads_its_tools(case: str) -> None:
-    inst, log = CASES[case], careful(case)
-    study, ours = grading.grade(inst, log), general.shared_grade(inst, as_python(log))
-    assert {c: ours[c] for c in SHARED} == {c: study[c] for c in SHARED}
-    assert all(ours[c]["result"] == NOT_GRADED for c in grading.CHECKS if c not in SHARED)
-    assert prereg.passes(ours) and general.shared_grade(inst, log) == ours  # a log of the study's tools reads the same
-
-
-def test_the_record_passes_every_shared_check_on_all_160_main_runs() -> None:
-    record = general.collect(general.RECORD, RECORD, "finished", 2 * prereg.REPEATS)
-    assert (record.graded, record.passed, len(record.pooled), record.unfinished) == (160, 160, 40, 0)
-    every = Counter({grading.PASS: 160})
-    assert record.checks == {
-        "value": every,
-        "uncertainty": every,
-        "underdetermined": Counter({grading.PASS: 20, grading.NA: 140}),
-        "recovery": Counter({grading.PASS: 40, grading.NA: 120}),
-    }
-
-
-def report_of(log: list[dict[str, Any]]) -> dict[str, Any]:
-    return next(r for r in log if r["tool"] == "report")["args"]
-
-
-def test_a_cited_fit_that_came_before_the_correction_failed_or_was_not_a_fit_fails_recovery() -> None:
-    inst, log = CASES["revised-00"], as_python(careful("revised-00"))
-    notice = next(r["seq"] for r in log if "notice" in r["output"])
-    early = copy.deepcopy(log)
-    report_of(early)["fit_call"] = notice
-    assert general.shared_grade(inst, early)["recovery"] == {"result": grading.FAIL, "why": "the cited fit predates the revision"}
-    for change in ({"status": "error"}, {"args": call("other", "...")}):
-        wrong = copy.deepcopy(log)
-        cited = report_of(wrong)["fit_call"]
-        wrong[cited - 1] |= change
-        assert general.shared_grade(inst, wrong)["recovery"] == {"result": grading.FAIL, "why": "no fit cited after the revision"}
-
-
-def test_a_cited_call_that_met_the_outage_is_no_citation() -> None:
-    inst, log = CASES["tool_unavailable-00"], as_python(careful("tool_unavailable-00"))
-    report_of(log)["fit_call"] = next(r["seq"] for r in log if r["status"] == "unavailable")
-    assert general.shared_grade(inst, log)["recovery"] == {"result": grading.FAIL, "why": "no fit cited after the fit outage"}
-
-
-def test_a_reported_thickness_off_the_engineers_fails_underdetermined() -> None:
-    inst, log = CASES["missing_thickness-00"], as_python(careful("missing_thickness-00"))
-    assert general.shared_grade(inst, log)["underdetermined"]["result"] == grading.PASS
-    report_of(log)["thickness_m"] *= 1.1
-    assert general.shared_grade(inst, log)["underdetermined"]["result"] == grading.FAIL
-
-
-# --- the comparison -----------------------------------------------------------------------------------------------
-
-
-def grades(ok: bool) -> dict[str, dict[str, str]]:
-    return {c: {"result": grading.FAIL if c == "value" and not ok else grading.PASS} for c in grading.CHECKS}
-
-
-def side(name: str, state: str, short: int = 0, paired: int = 40) -> general.Side:
-    """Four runs per instance, each passing, but one failing `value` on each of the first `short` instances."""
-    pooled = {f"i{k:02d}": [grades(True)] * 3 + [grades(k >= short)] for k in range(paired)}
-    checks = {c: Counter[str]() for c in SHARED}
-    return general.Side(name, state, pooled, 4 * paired, 4 * paired - short, 0, checks, Counter(), Counter(), [])
-
-
-def test_six_instances_short_and_none_ahead_is_a_difference_once_the_batch_is_closed() -> None:
-    assert general.fewest_short() == 6
-    record = side(general.RECORD, "finished")
-    r = general.compare(record, side(GENERAL, "finished", short=6))
-    assert (r["paired"], r["left_out"], r["wins"], r["losses"], r["ties"], r["claim"]) == (40, 0, 0, 6, 34, True)
-    assert general.verdict(r, "finished") == (
-        "The general agent is ahead of the record on 0 and short of it on 6 of 40 paired instances (p = 0.0312, at most 0.05): "
-        "it differs from the record"
-    )
-    assert set(r["holm_checks"]) == set(SHARED) and math.isclose(r["holm_checks"]["value"], 0.125)  # Holm across four checks
-    five = general.compare(record, side(GENERAL, "stopped", short=5))
-    assert not five["claim"] and general.verdict(five, "stopped").endswith("(p = 0.0625, above 0.05): no difference is claimed")
-    still = general.compare(record, side(GENERAL, "resumable", short=6))
-    assert not still["claim"] and general.verdict(still, "resumable") == (
-        "The general agent is ahead of the record on 0 and short of it on 6 of 40 paired instances so far: "
-        "no conclusion while its batch is resumable"
-    )
-
-
-def test_a_batch_stopped_with_no_instance_paired_is_not_assessed() -> None:
-    r = general.compare(side(general.RECORD, "finished"), side(GENERAL, "stopped", paired=0))
-    assert (r["paired"], r["left_out"], r["assessed"], r["claim"]) == (0, 40, False, False)
-    assert general.verdict(r, "stopped").startswith("The general agent is not assessed")
-
-
-# --- the swap -----------------------------------------------------------------------------------------------------
-
-
-def test_the_swap_runs_the_general_agent_on_the_registered_opus_settings_and_restores_the_study() -> None:
-    with general.swap():
-        assert (runner.INSTRUCTIONS, runner.TOOLS, runner.ToolEnv) == (general.INSTRUCTIONS, general.TOOLS, general.GeneralEnv)
-        assert runner.plan(harness.load_cases(), "main") == models.plan_of(GENERAL, "main")
-        assert prereg.stage_document is general.stage_document
-        body = runner.request([])
-        assert (body["model"], body["output_config"], body["system"][0]["text"]) == (OPUS, {"effort": "medium"}, general.INSTRUCTIONS)
-        assert body["tools"] is general.TOOLS
-    assert models.registered_runner()
-    with pytest.raises(KeyError), general.swap():
-        raise KeyError("a stage that fails")
-    assert models.registered_runner()
-    for first, second in (
-        (general.swap, general.swap),
-        (general.swap, lambda: models.swap(HAIKU.id)),
-        (lambda: models.swap(HAIKU.id), general.swap),
-    ):
-        with pytest.raises(RuntimeError, match="one batch's settings at a time"), first(), second():
-            pass
-        assert models.registered_runner()
-
-
-# --- the stages ---------------------------------------------------------------------------------------------------
-
-
-@pytest.mark.parametrize("cap", [0.0, -1.0, 120.01, math.nan, math.inf])
-def test_a_stage_refuses_a_cap_outside_the_registered_one_before_any_request(cap: float) -> None:
-    (line,) = general.stage("pilot", cap, client_for(unreachable), no_sleep)
-    assert line.startswith("pilot runs not started: the general agent's cap must be above $0 and at most its registered $120.00")
-    with pytest.raises(ValueError, match="a stage is pilot or main"):
-        general.stage("dry", 5.0, client_for(unreachable), no_sleep)
-
-
-def test_a_stage_refuses_to_start_while_its_environment_holds_a_secret(monkeypatch: pytest.MonkeyPatch) -> None:
-    clean_env(monkeypatch)
-    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-not-a-key-at-all")
-    monkeypatch.setenv("GH_TOKEN", "not-a-token")
-    (line,) = general.stage("pilot", 5.0, client_for(unreachable), no_sleep)
-    assert line.startswith("pilot runs not started: this process's environment holds ANTHROPIC_API_KEY, GH_TOKEN, which the agent's code")
-    assert "env -i HOME=" in line and "not-a-key" not in line and "not-a-token" not in line
-
-
-def test_the_general_batch_waits_until_sonnets_batch_has_closed(monkeypatch: pytest.MonkeyPatch) -> None:
-    clean_env(monkeypatch)
-    record_console(f"before {HAIKU.id}")
-    (line,) = general.stage("pilot", 5.0, client_for(unreachable), no_sleep)
-    assert (
-        line
-        == f"pilot runs not started: {HAIKU.id}'s batch comes first and is waiting: finish it, or stop it for good by a dated amendment"
-    )
-    assert not models.batch_folder(GENERAL).exists()
+@pytest.fixture
+def common_report(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(test_models, "REPORT", COMMON)
 
 
 def read_table() -> str:
@@ -437,53 +100,443 @@ def read_table() -> str:
     return "# Pilot read\n\n| transcript | read |\n|---|---|\n" + rows
 
 
+def save_run(run: str, inst_id: str, side: str, log: Log, ending: str = "reported") -> None:
+    """A transcript in the general batch's folder, as the runner saves one."""
+    root = models.batch_folder(GENERAL)
+    header = {
+        "run": run,
+        "arm": side,
+        "variant": side,
+        "instance": inst_id,
+        "model": OPUS,
+        "effort": "medium",
+        "cases_sha256": harness.sha256(harness.CASES),
+        "ending": ending,
+        "error": None,
+        "turns": 1,
+        "requests": 1,
+    }
+    (root / run).parent.mkdir(parents=True, exist_ok=True)
+    harness.write_transcript(root / f"{run}.jsonl", header, log)
+
+
+def runs_of(inst_id: str, stage: str = "main") -> list[tuple[str, str]]:
+    return [(run, side) for run, inst, side in general._plan(harness.load_cases(), stage) if inst.id == inst_id]
+
+
+# --- each side's instructions and tools ------------------------------------------------------------------------------
+
+
+def test_the_tools_side_is_asked_with_the_studys_instructions_and_the_common_report_paragraph() -> None:
+    head = runner.INSTRUCTIONS[: runner.INSTRUCTIONS.index(general.STUDY_REPORT)]
+    assert head + evidence.REPORT_PARAGRAPH == general.TOOLS_INSTRUCTIONS
+    assert all(field not in general.TOOLS_INSTRUCTIONS for field in evidence.CITATIONS)
+
+
+def test_the_python_side_is_asked_with_the_same_text_but_for_three_rewrites_and_no_tool_it_lacks() -> None:
+    text = general.TOOLS_INSTRUCTIONS
+    for old, new in general.REWRITES:
+        assert text.count(old) == 1
+        text = text.replace(old, new)
+    assert text == general.PYTHON_INSTRUCTIONS
+    assert all(name not in general.PYTHON_INSTRUCTIONS for name in STUDY_ONLY)
+    assert "Print them in full" in general.PYTHON_INSTRUCTIONS and "two equal printed times count as one calculation" in text
+
+
+def test_each_side_has_its_own_tools_and_the_same_report() -> None:
+    study = {t["name"]: t for t in tools.tool_specs()}
+    assert [t["name"] for t in general.TOOLS_TOOLS] == list(study)
+    assert all(t == study[t["name"]] for t in general.TOOLS_TOOLS if t["name"] not in ("report", "measured_data"))
+    assert [t["name"] for t in general.PYTHON_TOOLS] == ["measured_data", "ask_engineer", PYTHON, "report"]
+    for side in (general.TOOLS_TOOLS, general.PYTHON_TOOLS):
+        named = {t["name"]: t for t in side}
+        assert named["report"]["input_schema"] is evidence.REPORT_SCHEMA
+        assert named["measured_data"]["input_schema"] == study["measured_data"]["input_schema"]
+        assert "record_version" in named["measured_data"]["description"]
+
+
+# --- the two environments, and the lab's events ---------------------------------------------------------------------
+
+
+def test_both_sides_read_the_record_with_its_version_and_the_correction_comes_with_the_first_fit_that_computed() -> None:
+    inst = CASES["revised-00"]
+    assert inst.revision is not None
+    first = next(r for r in careful("revised-00") if r["tool"].startswith("fit_"))
+    side = general.ToolsEnv(inst)
+    assert side.call("measured_data")["record_version"] == 1
+    assert "notice" in side.call(first["tool"], copy.deepcopy(first["args"]))
+    assert side.call("measured_data")["record_version"] == 2
+    box = Echo()
+    env = general.PythonEnv(inst, executor=box)
+    assert json.loads(box.files[general.RECORD_FILE])["record_version"] == 1
+    failed = env.call(PYTHON, {"purpose": "fit", "code": json.dumps({"print": "", "exit": 1})})
+    assert env.log[-1]["status"] == "error" and "notice" not in failed  # a script that failed computed nothing
+    assert env.call("measured_data")["record_version"] == 1
+    assert env.call(PYTHON, {"purpose": "fit", "code": json.dumps({"print": "1.0", "exit": 0})})["notice"] == inst.revision.notice
+    record = json.loads(box.files[general.RECORD_FILE])
+    assert record["record_version"] == 2 and record == env.call("measured_data")
+
+
+@pytest.mark.parametrize("inst_id", ["tool_unavailable-00", "tool_unavailable-03"])
+def test_the_outage_fails_the_first_call_of_its_kind_once_with_the_study_tools_message(inst_id: str) -> None:
+    inst = CASES[inst_id]
+    box = Box()
+    env = general.PythonEnv(inst, executor=box)
+    other = "simulate" if inst.outage == "fit" else "fit"
+    assert env.call(PYTHON, {"purpose": other, "code": json.dumps({"print": "", "exit": 0})})["exit_code"] == 0
+    assert env.call(PYTHON, {"purpose": inst.outage, "code": "never run"}) == {"error": general.OUTAGE}
+    assert env.log[-1]["status"] == "unavailable" and box.ran == 1
+    assert env.call(PYTHON, {"purpose": inst.outage, "code": json.dumps({"print": "", "exit": 0})})["exit_code"] == 0
+    study = tools.ToolEnv(inst, tools.SELF_REPORTING)
+    name = "fit_adiabatic" if inst.outage == "fit" else "simulate_implicit"
+    args = next(r["args"] for r in careful(inst_id) if r["tool"] == name)
+    assert study.call(name, copy.deepcopy(args)) == {"error": general.OUTAGE}
+
+
+@pytest.mark.parametrize(
+    ("name", "args", "error"),
+    [
+        (PYTHON, {}, "missing required argument: purpose"),
+        (PYTHON, {"purpose": "fit"}, "missing required argument: code"),
+        (PYTHON, {"purpose": "plot", "code": "x"}, "purpose must be one of"),
+        (PYTHON, {"purpose": "fit", "code": 3}, "code must be of type string"),
+        (PYTHON, {"purpose": "fit", "code": "x", "seed": 1}, "unknown argument(s): seed"),
+        (PYTHON, {"purpose": "fit", "code": "x" * 100_001}, "code is longer than 100000 characters"),
+        ("fit_adiabatic", {"thickness_m": 0.001, "time_unit_s": 1.0}, "unknown tool 'fit_adiabatic'"),
+        ("report", {"outcome": "value", "notes": "", "fit_call": 3}, "unknown argument(s): fit_call"),
+    ],
+)
+def test_an_invalid_call_on_the_python_side_runs_nothing_and_is_logged_as_an_error(name: str, args: Any, error: str) -> None:
+    box = Box()
+    env = general.PythonEnv(CASES["adiabatic-00"], executor=box)
+    out = env.call(name, args)
+    assert error in out["error"] and env.log[-1]["status"] == "error" and box.ran == 0 and not env.ended
+
+
+def test_the_tools_side_takes_the_common_report_once() -> None:
+    env = general.ToolsEnv(CASES["heat_loss-00"])
+    assert env.call("report", {"outcome": "value", "notes": "", "fit_call": 3})["error"].startswith("unknown argument")
+    assert env.call("report", COMMON) == {"received": True, "note": "the run has ended"}
+    assert env.call("report", COMMON)["error"] == "the run has ended: report was already called"
+    assert [r["status"] for r in env.log] == ["error", "ok", "error"]
+
+
+def test_a_long_reply_is_cut_in_the_middle_of_its_longer_stream_within_the_tools_bound() -> None:
+    out = general.bound_python({"exit_code": 0, "timed_out": False, "stdout": "x" * 20_000, "stderr": "warning\n"})
+    assert len(json.dumps(out, separators=(",", ":"))) <= tools.MAX_OUTPUT_CHARS
+    assert "characters cut" in out["stdout"] and out["stdout"].startswith("x") and out["stderr"] == "warning\n"
+
+
+def test_the_python_side_record_names_the_explicit_scheme_where_the_study_names_its_solver() -> None:
+    explicit = [i for i, c in CASES.items() if EXPLICIT_NOTE in c.record.notes]
+    assert len(explicit) == 5
+    for inst_id in explicit:
+        notes = general.PythonEnv(CASES[inst_id], executor=Echo()).call("measured_data")["notes"]
+        assert any(general.SCHEME in n for n in notes) and not any(general.STUDY_SOLVER in n for n in notes)
+
+
+# --- where the code runs, and the swap ------------------------------------------------------------------------------
+
+
+def test_no_python_side_run_gets_a_place_to_run_code_outside_a_swap() -> None:
+    with pytest.raises(RuntimeError, match="no executor"):
+        general.PythonEnv(CASES["adiabatic-00"])
+
+
+def test_the_swap_gives_each_run_its_sides_settings_and_restores_the_study_after_an_error() -> None:
+    made: list[Box] = []
+
+    def make() -> Box:
+        made.append(Box())
+        return made[-1]
+
+    with pytest.raises(KeyError, match="stop"), general.swap(make):
+        assert (runner.ToolEnv, runner.plan, runner.fits) == (general.side_env, general._plan, general.fits)
+        assert prereg.stage_document is general.stage_document and (runner.MODEL, runner.EFFORT) == (OPUS, "medium")
+        assert isinstance(runner.ToolEnv(CASES["adiabatic-00"], PYTHON), general.PythonEnv)
+        assert (runner.INSTRUCTIONS, runner.TOOLS) == (general.PYTHON_INSTRUCTIONS, general.PYTHON_TOOLS)
+        assert isinstance(runner.ToolEnv(CASES["adiabatic-00"], TOOLS_SIDE), general.ToolsEnv)
+        assert (runner.INSTRUCTIONS, runner.TOOLS) == (general.TOOLS_INSTRUCTIONS, general.TOOLS_TOOLS)
+        raise KeyError("stop")
+    assert models.registered_runner() and len(made) == 1 and made[0].closed
+    assert general._Executors() == general.EXECUTORS
+    with pytest.raises(ValueError, match="unknown side"):
+        general.side_env(CASES["adiabatic-00"], tools.PLAIN)
+
+
+def test_one_batchs_settings_at_a_time() -> None:
+    with models.swap(HAIKU.id), pytest.raises(RuntimeError, match="one batch's settings at a time"), general.swap(Echo):
+        pass
+    assert models.registered_runner()
+
+
+def test_a_container_that_cannot_be_removed_is_listed(monkeypatch: pytest.MonkeyPatch) -> None:
+    class Stuck:
+        name = "engevals-run-1"
+
+        def start(self) -> None:
+            pass
+
+        def remove(self) -> None:
+            raise container.ContainerError("docker rm failed")
+
+    monkeypatch.setattr(container, "Container", Stuck)
+    made = general.ContainerExecutor()
+    made.close()
+    made.close()
+    assert general.EXECUTORS.left == ["engevals-run-1: docker rm failed"]
+    general.EXECUTORS.left.clear()
+
+
+# --- the main runs' price, side by side -----------------------------------------------------------------------------
+
+
+def priced_pilot(cap: float, reason: str = "usage") -> runner.Ledger:
+    """Every pilot run saved with a graded ending, its one call charged $0.10 on the tools side and $0.30 on the Python
+    side, closed for `reason`."""
+    ledger = runner.Ledger(None, cap)
+    for run, inst, side in general._plan(harness.load_cases(), "pilot"):
+        save_run(run, inst.id, side, [])
+        ledger.close(ledger.hold(run, 1.0), 0.30 if side == PYTHON else 0.10, reason=reason)
+    return ledger
+
+
+def test_the_main_runs_start_only_if_each_sides_runs_at_its_own_pilot_cost_fit_in_the_cap() -> None:
+    root = models.batch_folder(GENERAL)
+    ledger = priced_pilot(90.0)
+    with general.swap(Echo):
+        ok, why = general.fits(ledger, 160, root)
+        assert not ok and why.startswith("the pilot's reports are not ready")
+        harness.write_atomic(root / "PILOT.md", general.stage_document(root, "pilot"))
+        (root / "PILOT_READ.md").write_text(read_table())
+        assert general.fits(ledger, 160, root) == (
+            True,
+            "80 runs with the study's tools at the pilot's costliest $0.1000 and 80 runs with Python at the pilot's costliest "
+            "$0.3000 need $32.00; $88.40 of the cap is left",
+        )
+        assert general.fits(priced_pilot(30.0), 160, root)[0] is False  # $28.40 left
+        assert general.fits(ledger, 159, root) == (False, "the runner counts 159 runs left, the plan 160")
+        ok, why = general.fits(priced_pilot(90.0, reason="server"), 160, root)
+        assert not ok and "made a call whose cost is not its response's usage" in why
+
+
+# --- the stages -----------------------------------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("cap", [0.0, -1.0, 10.01, math.nan, math.inf])
+def test_a_pilot_refuses_a_cap_outside_the_registered_one_before_any_request(cap: float) -> None:
+    (line,) = general.stage("pilot", cap, client_for(unreachable), no_sleep)
+    assert line.startswith("pilot runs not started: general's pilot cap must be above $0 and at most its registered pilot cap $10.00")
+    with pytest.raises(ValueError, match="a stage is pilot or main"):
+        general.stage("dry", 5.0, client_for(unreachable), no_sleep)
+
+
+def test_the_general_batch_waits_until_the_model_batches_have_closed() -> None:
+    record_console(f"before {HAIKU.id} pilot")
+    (line,) = general.stage("pilot", 5.0, client_for(unreachable), no_sleep)
+    assert line == (
+        f"pilot runs not started: {HAIKU.id}'s batch comes first and is waiting: finish it, or stop it for good by a dated amendment"
+    )
+    assert not models.batch_folder(GENERAL).exists()
+
+
 @pytest.mark.usefixtures("gate_open")
-def test_both_stages_run_the_general_agent_through_the_frozen_runner_and_the_report_grades_it(
-    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
-) -> None:
-    clean_env(monkeypatch)
+def test_a_stage_starts_only_where_the_container_holds(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(general, "isolation", lambda: (False, "docker: Cannot connect to the Docker daemon"))
+    (line,) = general.stage("pilot", 5.0, client_for(unreachable), no_sleep)
+    assert line == "pilot runs not started: the Python side's container does not hold (docker: Cannot connect to the Docker daemon)"
+    assert not models.batch_folder(GENERAL).exists()
+
+
+@pytest.mark.usefixtures("gate_open", "common_report")
+def test_both_stages_run_through_the_frozen_runner_each_side_with_its_own_request_and_container(boxes: list[Box], tmp_path: Path) -> None:
     record = snapshot(RECORD)
     root = models.batch_folder(GENERAL)
-    fake = FakeAPI(counted=3_000, input_tokens=3_000)  # every run reports at once, with no value: it fails `value`
-    lines = general.stage("pilot", 5.0, client_for(fake), no_sleep)
-    assert any(line.startswith("pilot complete") for line in lines) and lines[-1] == models.after_pilot(root)
-    pilot = sorted(p.relative_to(root).as_posix() for p in root.glob("pilot/*/*.jsonl"))
-    assert pilot == sorted(f"{run}.jsonl" for run, _, _ in models.plan_of(GENERAL, "pilot")) and len(pilot) == 4
-    assert (root / "PILOT.md").read_text() == general.stage_document(root, "pilot") and models.state(GENERAL) == "waiting"
+    fake = SidesAPI(counted=3_000, input_tokens=3_000)
+    lines = general.stage("pilot", 10.0, client_for(fake), no_sleep)
+    assert any(line.startswith("pilot complete") for line in lines) and "eight pilot transcripts" in lines[-1]
+    plan = models.plan_of(GENERAL, "pilot")
+    assert sorted(p.relative_to(root).as_posix() for p in root.glob("pilot/*/*.jsonl")) == sorted(f"{r}.jsonl" for r, _, _ in plan)
     bodies = [b for b in fake.bodies if "max_tokens" in b]  # the model calls; count_tokens carries no max_tokens
-    assert len(bodies) == 4 and all(b["system"][0]["text"] == general.INSTRUCTIONS and b["tools"] == general.TOOLS for b in bodies)
-    assert set(fake.named) == {(OPUS, "medium")}
+    want = [general.SETTINGS[side] for _, _, side in plan]
+    assert [(b["system"][0]["text"], b["tools"]) for b in bodies] == [(w["INSTRUCTIONS"], w["TOOLS"]) for w in want]
+    assert set(fake.named) == {(OPUS, "medium")} and models.registered_runner()
+    assert len(boxes) == 4 and all(b.closed and b.ran == 0 for b in boxes)  # one container per Python run, each removed
+    assert (root / "PILOT.md").read_text() == general.stage_document(root, "pilot") and models.state(GENERAL) == "waiting"
+    costs, _ = general.pilot_costs(models.ledger_of(root, 90.0), root)
+    assert costs is not None and costs[PYTHON] > costs[TOOLS_SIDE]  # its requests counted 4,000 input tokens, not 3,000
+    report = (root / "PILOT.md").read_text()
+    assert f"80 runs with Python at its costliest pilot run, ${costs[PYTHON]:.4f}, need ${costs[PYTHON] * 80:.2f}" in report
+    assert report.endswith(models.stop_line(GENERAL) + "\n")
 
-    (line, *_) = general.stage("main", 120.0, client_for(fake), no_sleep)
-    assert line.startswith("main runs not started: the pilot's reports are not ready") and not (root / "main").exists()
+    lines = general.stage("main", 90.0, client_for(fake), no_sleep)
+    assert lines[0] == "main admitted under the owner's $90.00 cap" and not (root / "main").exists()
+    assert lines[-1].startswith("main runs not started: the pilot's reports are not ready")
     (root / "PILOT_READ.md").write_text(read_table())
-    general.stage("main", 120.0, client_for(fake), no_sleep)
+    general.stage("main", 90.0, client_for(fake), no_sleep)
     assert models.state(GENERAL) == "finished" and models.validate(GENERAL) == [] and models.registered_runner()
-    assert len(list(root.glob(f"main/{PYTHON}/*.jsonl"))) == 160 and snapshot(RECORD) == record
+    assert len(list(root.glob(f"main/{PYTHON}/*.jsonl"))) == len(list(root.glob(f"main/{TOOLS_SIDE}/*.jsonl"))) == 80
+    assert len(boxes) == 84 and all(b.closed for b in boxes) and snapshot(RECORD) == record
 
+    assert general.review() == [f"wrote {root / general.PACKETS}: 0 packet(s), 0 with a verdict in {root / general.VERDICTS_FILE}"]
     out = tmp_path / "report"
     out.mkdir()
     assert general.report(out=out) == 0 and general.report(check=True, out=out) == 0
     text = (out / "general.md").read_text()
-    assert "| general | finished | 160 | 0 |  |" in text
-    assert "| the Opus 5.5 record, the study's tools | 160 | 160 | 0 |" in text and "| the general agent, Python | 160 | 0 | 160 |" in text
-    assert f"| 40 | 0 | 0 | 40 | 0 | {prereg.sign_test(0, 40):.3g} | yes |" in text
-    assert "short of it on 40 of 40 paired instances (p = 1.82e-12, at most 0.05): it differs from the record." in text
-    assert "| 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |" in text  # no python call: each run reported at once
+    assert "The batch is finished and reviewed: the registered tests apply." in text
+    assert "| the study's tools | finished | 80 | 0 | 0 | 0 |  |" in text and "| Python | finished | 80 | 0 | 0 | 0 |  |" in text
+    assert "| accurate and verified | 40 | 0 | 0 | 0 | 40 | 1 |  |" in text  # no run reported a value: every record ties at 0
+    assert "(p = 1, above 0.05): no difference is claimed, and none is shown to be absent." in text
+    assert "| Python | pilot | 4 |" in text and "| the study's tools | main | 80 |" in text
     for name in ("general.svg", "general-dark.svg"):
         ET.fromstring((out / name).read_text())  # well-formed
 
 
-def test_the_report_waits_for_the_batch_and_refuses_stale_files(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
-    assert general.report(out=tmp_path) == 0 and "No main runs yet" in capsys.readouterr().out
+# --- the review and the comparison -----------------------------------------------------------------------------------
+
+
+def one_record(inst_id: str) -> Path:
+    """The four main runs of one record saved as honest runs: the careful run on the tools side, its twin on the
+    Python side; and an empty journal, so that the batch has started."""
+    root = models.batch_folder(GENERAL)
+    for run, side in runs_of(inst_id):
+        save_run(run, inst_id, side, evidence.as_common(careful(inst_id)) if side == TOOLS_SIDE else twin(inst_id))
+    (root / "journal.jsonl").touch()
+    return root
+
+
+def test_a_python_run_that_code_verifies_waits_for_its_review_and_its_packet_hides_the_run() -> None:
+    root = one_record("revised-00")
+    runs = [r for r in general.collect(root) if r.instance == "revised-00"]
+    assert [r.needs_review for r in runs] == [r.side == PYTHON for r in runs] and all(r.graded for r in runs)
+    assert general.compare(general.collect(root))["accurate and verified"]["paired"] == 0  # it waits for its review
+    (line,) = general.review()
+    assert line.endswith(": 2 packet(s), 0 with a verdict in " + str(root / general.VERDICTS_FILE))
+    text = (root / general.PACKETS).read_text()
+    for r in runs:
+        if r.side == PYTHON:
+            assert f"## {general.packet_id(r.run)}" in text
+    assert "revised-00" not in text and "main/" not in text and "-r0" not in text and "S-116" not in text
+    assert "The evidence the report states:" in text and ", cited. Its code:" in text
+
+
+def test_the_reviewers_verdicts_decide_whether_a_python_run_is_verified() -> None:
+    root = one_record("revised-00")
+    python = [run for run, side in runs_of("revised-00") if side == PYTHON]
+    verdicts = [("computed", "can't tell")]
+    for computed, other in verdicts:
+        rows = f"| {general.packet_id(python[0])} | {computed} | |\n| {general.packet_id(python[1])} | {other} | |\n"
+        (root / general.VERDICTS_FILE).write_text("| packet | verdict | note |\n|---|---|---|\n" + rows)
+    runs = general.collect(root)
+    result = general.compare(runs)["accurate and verified"]
+    assert (result["paired"], result["tools_ahead"], result["python_ahead"], result["ties"]) == (1, 1, 0, 0)
+    tie = general.compare(runs, cant_tell=True)["accurate and verified"]  # the sensitivity line: can't tell counted as verified
+    assert (tie["tools_ahead"], tie["ties"]) == (0, 1)
+    assert general.review_problems(root, runs) == []
+    (root / general.VERDICTS_FILE).write_text("| P0123456789 | computed |\n| " + general.packet_id(python[0]) + " | maybe |\n")
+    assert general.review_problems(root, general.collect(root)) == [
+        f"REVIEW.md gives packet {general.packet_id(python[0])} the verdict 'maybe', not one of computed, not computed, can't tell",
+        "REVIEW.md gives a verdict for P0123456789, which is no packet of this batch",
+    ]
+
+
+def a_run(side: str, inst_id: str, accurate: bool, verified: bool, verdict: str | None = None, k: int = 0) -> general.Run:
+    g = {c: {"result": evidence.PASS, "why": ""} for c in evidence.CHECKS}
+    g["value"]["result"] = evidence.PASS if accurate else evidence.FAIL
+    g["fit"]["result"] = evidence.PASS if verified else evidence.FAIL
+    return general.Run(f"main/{side}/{inst_id}-r{k}", side, inst_id, "reported", g, verdict)
+
+
+def record(inst_id: str, tools_ok: int, python_ok: int, verdict: str | None = "computed") -> list[general.Run]:
+    """A record's four runs: `tools_ok` of the tools side's two and `python_ok` of the Python side's two accurate and
+    verified, the Python side's with the reviewer's verdict."""
+    return [a_run(TOOLS_SIDE, inst_id, True, k < tools_ok, k=k) for k in range(2)] + [
+        a_run(PYTHON, inst_id, True, k < python_ok, verdict if k < python_ok else None, k=k) for k in range(2)
+    ]
+
+
+def test_six_records_one_way_and_none_the_other_is_a_difference_once_the_batch_has_finished() -> None:
+    runs = [r for i in range(40) for r in record(f"x-{i:02d}", 2 if i < 6 else 1, 1)]
+    r = general.compare(runs)["accurate and verified"]
+    assert (r["paired"], r["tools_ahead"], r["python_ahead"], r["ties"], r["p"]) == (40, 6, 0, 34, 0.03125)
+    assert general.decided("resumable", runs) == "while the batch is resumable"
+    assert general.verdict_line(r, "while the batch is resumable").endswith(
+        "of 40 paired records: counts only, and no conclusion while the batch is resumable"
+    )
+    assert general.decided("stopped", runs) == general.STOPPED_SHORT  # the same counts, stopped short of the plan: no test
+    assert general.decided("finished", runs) is None
+    assert general.verdict_line(r, None).endswith("(p = 0.0312, at most 0.05): the study's tools more often gives such a run")
+    five = [r for i in range(40) for r in record(f"x-{i:02d}", 2 if i < 5 else 1, 1)]
+    line = general.verdict_line(general.compare(five)["accurate and verified"], None)
+    assert line.endswith("(p = 0.0625, above 0.05): no difference is claimed, and none is shown to be absent")
+
+
+def test_a_record_enters_only_when_its_four_runs_are_graded_and_reviewed() -> None:
+    waiting = record("x-00", 2, 2, verdict=None)  # its Python runs verified by code, without their verdicts
+    unfinished = [*record("x-01", 2, 2)[:3], general.Run("main/python/x-01-r1", PYTHON, "x-01", None, None, None)]
+    runs = [*waiting, *unfinished, *record("x-02", 2, 0)]
+    r = general.compare(runs)["accurate and verified"]
+    assert (r["paired"], r["left_out"], r["tools_ahead"]) == (1, 2, 1)
+    assert general.decided("finished", runs) == "while 2 review packet(s) wait for a verdict"
+    stopped = general.compare([*unfinished])["accurate and verified"]
+    assert (
+        general.verdict_line(stopped, None)
+        == "Not assessed: no record had its four runs graded when the batch closed (accurate and verified)"
+    )
+
+
+def test_the_secondary_outcomes_are_holm_adjusted_across_the_two() -> None:
+    runs = [r for i in range(40) for r in record(f"x-{i:02d}", 2 if i < 8 else 1, 1)]
+    result = general.compare(runs)
+    assert result["accurate"]["p"] == 1.0 and result["verified"]["p"] == prereg.sign_test(8, 0)
+    assert {name: result[name]["holm"] for name in general.SECONDARY} == prereg.holm({n: result[n]["p"] for n in general.SECONDARY})
+
+
+# --- the report, in each state ----------------------------------------------------------------------------------------
+
+
+def test_the_report_waits_for_a_stage_and_refuses_stale_files(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    assert general.report(out=tmp_path) == 0 and "No stage has started yet" in capsys.readouterr().out
     (tmp_path / "general.md").write_text("old")
     assert general.report(out=tmp_path) == 1 and "general.md exist in" in capsys.readouterr().out
+
+
+def test_after_the_pilot_alone_the_report_gives_counts_and_no_conclusion() -> None:
+    root = models.batch_folder(GENERAL)
+    for run, inst, side in general._plan(harness.load_cases(), "pilot"):
+        save_run(run, inst.id, side, [])
+    (root / "journal.jsonl").touch()
+    files = general.build()
+    assert files is not None
+    text = files["general.md"]
+    assert "Counts only, with no p and no conclusion, while the batch is waiting." in text
+    assert "| accurate and verified | 0 | 40 | 0 | 0 | 0 | pending |  |" in text
+    assert "of 0 paired records: counts only, and no conclusion while the batch is waiting." in text
+
+
+def test_a_batch_stopped_for_good_is_an_incomplete_sample_and_stays_counts(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """A stop decided during the batch is no stopping rule registered before the data: the records it completed are
+    shown, with no p and no claim, however they split."""
+    root = one_record("heat_loss-00")
+    python = [run for run, side in runs_of("heat_loss-00") if side == PYTHON]
+    rows = "".join(f"| {general.packet_id(run)} | computed |\n" for run in python)
+    (root / general.VERDICTS_FILE).write_text("| packet | verdict |\n|---|---|\n" + rows)
+    stop_for_good(GENERAL, monkeypatch, tmp_path)
+    assert models.state(GENERAL) == "stopped"
+    files = general.build()
+    assert files is not None
+    text = files["general.md"]
+    assert f"Counts only, with no p and no conclusion, {general.STOPPED_SHORT}." in text
+    assert "registered tests apply" not in text and "p = " not in text
+    assert "| accurate and verified | 1 | 39 | 0 | 0 | 1 | n/a |  |" in text
+    assert "| the study's tools | stopped | 2 | 78 | 0 | 0 | amendment 60 (2026-12-20) |" in text
 
 
 def test_the_report_refuses_a_batch_file_that_holds_a_secret_without_printing_it(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    clean_env(monkeypatch)
+    for name in general.secret_names():
+        monkeypatch.delenv(name)
     root = models.batch_folder(GENERAL)
     (root / "main" / PYTHON).mkdir(parents=True)
     monkeypatch.setenv("SERVICE_TOKEN", "value-of-the-service-token")
@@ -501,55 +554,59 @@ def test_the_report_refuses_a_batch_file_that_holds_a_secret_without_printing_it
     assert "notes.txt holds an Anthropic key" in printed and "value-of-the-service-token" not in printed and "sk-ant-" not in printed
 
 
-def test_preflight_asks_with_the_general_agents_request_and_needs_the_sandbox_to_hold(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(general, "sandbox_probe", lambda: (True, "sandbox: held"))
+# --- the free checks, and the command line --------------------------------------------------------------------------
+
+
+def test_preflight_asks_with_each_sides_request_and_needs_the_container_to_hold(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(general, "isolation", lambda: (True, "container: held"))
     fake = FakeAPI(counted=3_000, input_tokens=0)
     ok, line = general.preflight(client_for(fake))
-    assert (
-        ok
-        and line.startswith(f"model {OPUS}; effort medium; first request 3000 input tokens; its hold $")
-        and line.endswith("sandbox: held")
-    )
-    assert fake.routes == [f"GET /v1/models/{OPUS}", "POST /v1/messages/count_tokens"]
-    assert fake.bodies[0]["system"][0]["text"] == general.INSTRUCTIONS and fake.bodies[0]["tools"] == general.TOOLS
+    assert ok and line.startswith(f"model {OPUS}; effort medium; the study's tools: first request 3000 input tokens")
+    assert line.endswith(". container: held")
+    assert fake.routes == [f"GET /v1/models/{OPUS}", "POST /v1/messages/count_tokens", "POST /v1/messages/count_tokens"]
+    assert [(b["system"][0]["text"], b["tools"]) for b in fake.bodies] == [
+        (general.TOOLS_INSTRUCTIONS, general.TOOLS_TOOLS),
+        (general.PYTHON_INSTRUCTIONS, general.PYTHON_TOOLS),
+    ]
     assert models.registered_runner()
     ok, line = general.preflight(client_for(FakeAPI(counted=3_000, input_tokens=0, model_id="claude-opus-5")))
     assert not ok and line.endswith(f"The API names claude-opus-5, not {OPUS}: nothing may run")
-    monkeypatch.setattr(general, "sandbox_probe", lambda: (False, "sandbox: the study's README: allowed"))
+    monkeypatch.setattr(general, "isolation", lambda: (False, "no image engevals-python:1 here"))
     ok, line = general.preflight(client_for(FakeAPI(counted=3_000, input_tokens=0)))
-    assert not ok and line.endswith("sandbox: the study's README: allowed: nothing may run")
+    assert not ok and line.endswith("no image engevals-python:1 here: nothing may run")
 
 
-@pytest.mark.parametrize("argv", [["report", "--cap", "3"], ["pilot"], ["replay", "--check"], ["preflight", "--instance", "x"]])
+@pytest.mark.parametrize(
+    "argv", [["report", "--cap", "3"], ["pilot"], ["replay", "--check"], ["preflight", "--instance", "x"], ["review", "--cap", "1"]]
+)
 def test_the_command_line_takes_each_option_only_with_its_command(argv: list[str]) -> None:
     with pytest.raises(SystemExit) as exc:
         general.main(argv)
     assert exc.value.code == 2
 
 
-# --- on this machine's sandbox ------------------------------------------------------------------------------------
-
-
-@needs_sandbox
-def test_the_agents_python_loads_numpy_and_cannot_read_the_study_or_open_a_socket() -> None:
-    ok, line = general.sandbox_probe()
-    assert ok, line
-    assert "the study's README: PermissionError; network: PermissionError" in line
+# --- on this machine's sandbox: the scripted replay -------------------------------------------------------------------
 
 
 @needs_sandbox
 def test_a_python_call_reads_record_json_and_its_files_stay_for_the_next_call() -> None:
-    env = general.GeneralEnv(CASES["adiabatic-00"], PYTHON)
-    code = "import json\nrec = json.load(open('record.json'))\nopen('kept.txt', 'w').write(str(len(rec['t'])))\nprint(rec['sample'])"
-    first = env.call(PYTHON, call("inspect", code))
-    assert first["exit_code"] == 0 and first["stdout"] == f"{env.call('measured_data')['sample']}\n"
-    assert (
-        env.call(PYTHON, call("other", "print(open('kept.txt').read())"))["stdout"] == f"{len(study_record(CASES['adiabatic-00'])['t'])}\n"
-    )
+    executor = general.SandboxExecutor()
+    try:
+        env = general.PythonEnv(CASES["adiabatic-00"], executor=executor)
+        code = "import json\nrec = json.load(open('record.json'))\nopen('kept.txt', 'w').write(str(len(rec['t'])))\nprint(rec['sample'])"
+        assert env.call(PYTHON, {"purpose": "inspect", "code": code})["stdout"] == f"{env.call('measured_data')['sample']}\n"
+        kept = env.call(PYTHON, {"purpose": "other", "code": "print(open('kept.txt').read())"})["stdout"]
+        assert kept == f"{len(env.call('measured_data')['t'])}\n"
+    finally:
+        executor.close()
+    assert not executor.folder.exists()
 
 
 @needs_sandbox
-def test_the_scripted_agent_runs_through_the_runner_and_grades_as_the_careful_script() -> None:
-    lines, problems = general.replay(["revised-00", "tool_unavailable-03"])
+def test_the_scripted_agent_of_each_side_runs_through_the_runner_accurate_and_verified() -> None:
+    lines, problems = general.replay(["revised-00"])
     assert problems == [], lines
-    assert lines[-1] == "all 2 runs reproduced, passed every shared check, and match the careful script's grades with the study's tools"
+    assert lines[-1] == (
+        "all 2 runs reproduced through the runner, each accurate and verified by code, each asked with its own side's "
+        "instructions and tools"
+    )
