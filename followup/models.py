@@ -37,8 +37,11 @@ covers what it allows beyond what the journal had committed when the reading was
 commitments); otherwise the stage is refused, never run under a smaller cap. A reading is never a spending decision:
 the owner's cap is the only one, and a reading can only refuse it (admit). Each admitted start of a stage appends a
 stage record to the batch's stages.jsonl: when it started, the owner's cap, the reading and its credit, and what was
-committed. A pilot whose runs have all ended can make no call, and is admitted with no reading, to render its report
-again (admission).
+committed. The batch's first admitted start begins its journal, empty, just before that record, so a stage stopped
+before its first hold (a count_tokens that fails, or an owner's cap below the hold) leaves records that check and can
+resume. A journal missing once a stage has started is never begun again, empty or from the transcripts: the batch
+takes no further stage (amendment 56). A pilot whose runs have all ended can make no call, and is admitted with no
+reading, to render its report again (admission).
 A main stage also needs runner.fits: the pilot's runs finished, PILOT.md rendered from them, each pilot transcript
 read against its tool log in PILOT_READ.md (nothing here writes it), and the main runs' projected cost within what is
 left of the cap.
@@ -600,11 +603,11 @@ def validate(key: str) -> list[str]:
     effort and case set, and one of the endings the study names; a set-aside one must have ended unfinished. Each
     transcript has its message file beside it (messages_problem), but one recorded as interrupted. A message file with no
     transcript beside it is an attempt still to be recorded (interrupted() lists it) or, set aside, one whose move under
-    unfinished/ is under way, and it must read. Transcripts need the journal; its lines are numbered from 1; each hold
-    is for a planned run at the batch's model and effort, and each close ends one open hold of its run. A run's transcript
-    counts every call the journal holds for it, and a set-aside one no more. An attempt that made calls and saved no
-    transcript is not a fault here: its stage, run again, records it (runner.reconcile), and interrupted() lists it
-    meanwhile."""
+    unfinished/ is under way, and it must read. Transcripts and stage records need the journal, which the batch's first
+    admitted start begins (admit); its lines are numbered from 1; each hold is for a planned run at the batch's model
+    and effort, and each close ends one open hold of its run. A run's transcript counts every call the journal holds for
+    it, and a set-aside one no more. An attempt that made calls and saved no transcript is not a fault here: its stage,
+    run again, records it (runner.reconcile), and interrupted() lists it meanwhile."""
     root = batch_folder(key)
     if not root.exists():
         return []
@@ -683,6 +686,8 @@ def validate(key: str) -> list[str]:
     if not journal.exists():
         if finals or asides:
             problems.append(f"{journal} is missing, but the batch has transcripts")
+        elif (root / "stages.jsonl").exists():
+            problems.append(f"{journal} is missing, but a stage of the batch has started")
         return problems
     try:
         rows = runner.journal_rows(journal)
@@ -809,7 +814,10 @@ def admit(key: str, stage: str, cap: float) -> tuple[float | None, str]:
     caller's. The stage's Console reading must be the latest recorded, and no other stage may have started while it was
     recorded. Its credit must cover what the owner's cap allows beyond what the journal had committed when the reading
     was first used: the funds left after commitments. Where it does not, the stage is refused, never run under a smaller
-    cap: a smaller cap would be a spending decision the owner did not make, and a reading never makes one."""
+    cap: a smaller cap would be a spending decision the owner did not make, and a reading never makes one. The batch's
+    first admitted start begins its journal, empty and never truncated, before its stage record: a stage stopped before
+    its first hold then leaves records that check, and a stop between the two leaves an empty journal and no record,
+    which check too. Once a stage record exists, a missing journal refuses the stage: its calls could not be counted."""
     wrong = cap_problem(key, stage, cap)
     if wrong is not None:
         return None, wrong
@@ -831,6 +839,9 @@ def admit(key: str, stage: str, cap: float) -> tuple[float | None, str]:
             f"the reading {point} was already recorded when {used['batch']}'s {used['stage']} stage started on {used['started']}: "
             "read the Console again, after it"
         )
+    journal = batch_folder(key) / "journal.jsonl"
+    if not journal.exists() and (journal.parent / "stages.jsonl").exists():  # its calls cannot be counted
+        return None, f"{journal} is missing, but a stage of the batch has started"
     now = committed(key)
     first = next((r for r in stage_records(key) if (r["stage"], r["reading"]) == (stage, point)), None)
     at_reading = now if first is None else first["committed_at_reading"]
@@ -842,6 +853,10 @@ def admit(key: str, stage: str, cap: float) -> tuple[float | None, str]:
         )
     if cap <= now:
         return None, f"nothing is left under the owner's ${cap:.2f} cap: ${now:.4f} is committed"
+    if not journal.exists():  # the batch's first start: its journal is begun, empty, before its stage record
+        journal.parent.mkdir(parents=True, exist_ok=True)
+        with journal.open("a") as f:
+            os.fsync(f.fileno())
     record = {
         "batch": key,
         "stage": stage,

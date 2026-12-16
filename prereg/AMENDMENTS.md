@@ -1635,3 +1635,50 @@ It lists the sha256 of the code that runs and reports every follow-up batch:
 they are not listed. All are committed with entries 54 and 55. No paid call had been made
 for any follow-up batch when these entries were frozen. The previous inventory remains at
 `e29ff93`.
+
+## 56. 2026-12-16 UTC, a stage stopped before its first hold can resume, corrected before any data
+
+An independent offline review of the Haiku pilot at `7a9a643`, on fake transports only,
+found that a stage stopped before its first hold left its batch unable to start again. It
+was made before any follow-up batch had made a paid call.
+
+What happened. The frozen runner begins its journal only with its first hold, and it asks
+for a free token count before each hold. When the batch's first count failed, with a 503 or
+a timeout, or the owner's cap was below the first hold, the first run was saved as
+unfinished with no request, and no journal existed. The gate then refused every later
+start, because a transcript without a journal is a record error. No money was at risk:
+nothing had been reserved.
+
+The correction. `admit` in [`followup/models.py`](../followup/models.py), which both kinds
+of batch go through, now begins the batch's journal, empty, at its first admitted start,
+just before the stage record. It opens the file for appending, so an existing journal is
+never truncated. A stage stopped before its first hold then leaves records that check, and
+the same command resumes it, through the same gate. The stopped attempt stays on record,
+set aside under `unfinished/`. A stop between the journal and the stage record leaves an
+empty journal and no record, and those check too. The frozen runner is not edited.
+
+What stays. A journal missing after a transcript was saved still stops the batch. So does a
+journal missing once a stage record exists: `validate` names it, and `admit` refuses the
+stage, whoever calls it. A missing journal is never begun again, empty or from the
+transcripts, since its calls could not be counted. Nothing else changes: the design, the
+caps, the gate, the Console readings and the order of the batches all stand. A pilot stage
+still runs only the pilot's runs, and the main runs still need their own reading and
+`PILOT_READ.md`.
+
+The tests. Four new tests in `followup/test_models.py`:
+- a stage stopped by a 503 or a timeout on the first count, or by a cap below the first
+  hold, leaves an empty journal and records that check, and resumes to a complete pilot
+  with no main run;
+- a call refused after its hold keeps its reservation when the stage resumes;
+- a journal lost once a stage has started is never begun again;
+- a populated journal lost after the pilot shuts the batch, with no call.
+
+The review's own offline check of the stop and the restart was run again after the
+correction, against the real registration. Every case resumed: 8 of 8, where the review had
+found 5 of 8 at `7a9a643`. In each case, a populated journal removed afterwards still shut
+the batch. The review's four-run rehearsal of the pilot, with its refusals, still passes.
+
+At registration `prereg/followup-code.json` has sha256 `b0c46602964eaff5953cd643d33ad77965b1bc93b0ee09abced2399a85bd8b0d`.
+It lists the same 20 files as entry 55. Only `followup/models.py` and
+`followup/test_models.py` changed. No paid call had been made for any follow-up batch when
+this entry was frozen. The previous inventory remains at `7a9a643`.

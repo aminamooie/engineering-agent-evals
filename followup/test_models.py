@@ -830,6 +830,96 @@ def test_a_resumed_stage_counts_the_credit_from_the_commitment_when_its_reading_
     assert models.admission(HAIKU.id, "pilot", 0.5)[1].startswith("the Console's credit, $0.40")
 
 
+@pytest.mark.parametrize(("answer", "cap", "error"), [("503", 0.5, "server"), ("timeout", 0.5, "timeout"), ("1000", 0.001, "cap")])
+def test_a_stage_stopped_before_its_first_hold_leaves_records_that_check_and_resumes(answer: str, cap: float, error: str) -> None:
+    """Codex's control: a 503 or a timeout on the first count_tokens, or an owner's cap below the first hold, left an
+    unfinished transcript and no journal, and the batch's next start was refused. The journal is begun, empty, at the
+    batch's first admitted start, so the stopped attempt's records check and the stage resumes."""
+    record_console(f"before {HAIKU.id} pilot", credit="$0.50")
+    folder = models.folder(HAIKU.id)
+    routes: list[str] = []
+
+    def first_count(request: httpx2.Request) -> httpx2.Response:
+        routes.append(f"{request.method} {request.url.path}")
+        if answer == "503":
+            return httpx2.Response(503, json={"type": "error", "error": {"type": "api_error", "message": "unavailable"}})
+        if answer == "timeout":
+            raise httpx2.ReadTimeout("no answer", request=request)
+        return httpx2.Response(200, json={"input_tokens": int(answer)})
+
+    lines = models.stage("pilot", HAIKU.id, cap, client_for(first_count), no_sleep)
+    run = "pilot/plain/heat_loss-00-r0"
+    assert lines[1:3] == [
+        f"{run}: unfinished ({error}), 0 turns",
+        "pilot stopped at its first unfinished run: look at the cause, then run the stage again to resume",
+    ]
+    assert routes == ["POST /v1/messages/count_tokens"]  # one free count, and no model call
+    header = harness.read_transcript(folder / f"{run}.jsonl")[0]
+    assert (header["ending"], header["error"], header["requests"]) == ("unfinished", error, 0)
+    assert (folder / "journal.jsonl").read_text() == "" and models.committed(HAIKU.id) == 0
+    assert models.validate(HAIKU.id) == [] and models.interrupted(HAIKU.id) == []
+
+    fake = FakeAPI(counted=1_000, input_tokens=1_000)
+    lines = models.stage("pilot", HAIKU.id, 0.5, client_for(fake), no_sleep)
+    assert any(line.startswith("pilot complete") for line in lines) and len(fake.routes) == 8  # four runs: a count and a call each
+    aside = harness.read_transcript(folder / "pilot/plain/unfinished/heat_loss-00-r0-1.jsonl")[0]
+    assert (aside["ending"], aside["error"], aside["requests"]) == ("unfinished", error, 0)  # the stopped attempt stays on record
+    assert models.validate(HAIKU.id) == [] and 0 < models.committed(HAIKU.id) < 0.5
+    assert [r["stage"] for r in models.stage_records(HAIKU.id)] == ["pilot", "pilot"] and not (folder / "main").exists()
+
+
+def test_a_call_that_failed_after_its_hold_keeps_its_reservation_when_the_stage_resumes() -> None:
+    """Codex's control, kept: a model call refused after its hold is closed at the whole hold, and the stage resumed
+    under the same reading keeps that reservation in its journal."""
+    record_console(f"before {HAIKU.id} pilot", credit="$0.50")
+    root = models.folder(HAIKU.id)
+
+    def refused(request: httpx2.Request) -> httpx2.Response:
+        if request.url.path.endswith("/count_tokens"):
+            return httpx2.Response(200, json={"input_tokens": 1_000})
+        return httpx2.Response(400, json={"type": "error", "error": {"type": "invalid_request_error", "message": "refused"}})
+
+    lines = models.stage("pilot", HAIKU.id, 0.5, client_for(refused), no_sleep)
+    assert lines[1] == "pilot/plain/heat_loss-00-r0: unfinished (bad_request), 0 turns"
+    reserved = models.spending(models._journal(root), "pilot").reserved_total
+    assert reserved > 0 and models.validate(HAIKU.id) == []
+    lines = models.stage("pilot", HAIKU.id, 0.5, client_for(FakeAPI(counted=1_000, input_tokens=1_000)), no_sleep)
+    assert any(line.startswith("pilot complete") for line in lines)
+    assert models.spending(models._journal(root), "pilot").reserved_total == reserved and models.validate(HAIKU.id) == []
+
+
+def test_a_journal_lost_once_a_stage_has_started_is_never_begun_again() -> None:
+    """Codex's control: a journal lost after a stage has started must stop the batch. It is never begun again, empty or
+    from the transcripts: neither the gate nor admit, whoever calls it, admits a stage without it."""
+    record_console(f"before {HAIKU.id} pilot")
+    journal = models.folder(HAIKU.id) / "journal.jsonl"
+    assert models.admission(HAIKU.id, "pilot", 0.5)[0] == 0.5 and journal.read_text() == ""  # begun at the first start
+    journal.unlink()  # lost before any call
+    started = f"{journal} is missing, but a stage of the batch has started"
+    assert models.validate(HAIKU.id) == [started]
+    assert models.admit(HAIKU.id, "pilot", 0.5) == (None, started)
+    assert models.stage("pilot", HAIKU.id, 0.5, client_for(unreachable), no_sleep) == [
+        f"pilot runs not started: its records do not check ({started})"
+    ]
+    assert not journal.exists() and len(models.stage_records(HAIKU.id)) == 1
+
+
+def test_a_populated_journal_lost_after_the_pilot_shuts_the_batch_with_no_call() -> None:
+    record_console(f"before {HAIKU.id} pilot")
+    fake = FakeAPI(counted=1_000, input_tokens=1_000)
+    assert models.stage("pilot", HAIKU.id, 0.5, client_for(fake), no_sleep)[-1].startswith("Next:")
+    journal = models.folder(HAIKU.id) / "journal.jsonl"
+    assert len(runner.journal_rows(journal)) == 8  # a hold and a close for each of the four runs
+    journal.unlink()
+    lost = f"{journal} is missing, but the batch has transcripts"
+    assert models.validate(HAIKU.id) == [lost]
+    calls = len(fake.routes)
+    assert models.stage("pilot", HAIKU.id, 0.5, client_for(fake), no_sleep) == [
+        f"pilot runs not started: its records do not check ({lost})"
+    ]
+    assert len(fake.routes) == calls and not journal.exists()
+
+
 @pytest.mark.usefixtures("gate_open")
 def test_validate_refuses_records_that_are_not_the_batchs_own(tmp_path: Path) -> None:
     folder = models.folder(HAIKU.id)
