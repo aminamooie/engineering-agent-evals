@@ -1141,3 +1141,185 @@ before. At registration `followup/models.py` has sha256
 with this entry. No paid call to either model had been made when this entry was frozen.
 `python -m engevals.prereg freeze`, which keeps the protocol date 2026-12-10, moved only
 the digest of this note. The previous inventory remains at `0c7958a`.
+
+## 52. 2026-12-15 UTC, the cheaper-model runs corrected before any data
+
+An audit of entry 51's code, before any paid call, found five ways its batches could
+end in a reading the data would not support. [`followup/models.py`](../followup/models.py)
+corrects each, with tests, before any data. It now also holds the order, gates and
+records that every follow-up batch shares, including the general agent's (entry 53).
+
+When a result is drawn. A batch is waiting until one of its main runs is attempted, and
+resumable from then on. It is finished once every planned main run has a graded ending.
+It is stopped only by a `STOPPED.md` in its folder that names the dated amendment
+stopping it for good. Haiku 5.5's and Sonnet 5.5's results stay pending until both
+batches are finished or stopped; only then is Holm's adjustment applied and a difference
+claimed. A stopped batch with no instance whose runs all graded is reported as not
+assessed. Inside Holm its p is taken as 1, a placeholder declared here. The thresholds of
+entry 51 stand.
+
+The order and the pauses. The batches run in one order: Haiku 5.5, Sonnet 5.5, then the
+general agent. No stage of a batch, its pilot included, starts until three things hold.
+Every earlier batch is finished or stopped. `runs/models/CONSOLE.md` records the owner's
+Console readings: one before the first batch and one after each earlier batch, each with
+a purchased balance of $0 and auto-reload off. The batch's own records check. A main
+stage also needs the four pilot transcripts read against their tool logs, each read
+recorded in the batch's `PILOT_READ.md`, which no code writes.
+
+Spending. The report shows four figures apart and never adds them:
+- calls priced from the usage their responses reported, at the model's list prices;
+- calls charged without usage (a hold closed at its whole amount, or never closed), shown
+  as reserved, not as spent;
+- the cap;
+- how far the Console's credit fell between the owner's readings around the batch, which
+  covers everything billed to the credit in that time.
+
+Pilots are shown too.
+
+The records. Before any stage and before the report, every file in a batch's folder must
+be the batch's own or a planned run's. Each transcript names its run, tool version,
+instance, model, effort and case set. Set-aside attempts are numbered from 1 and ended
+unfinished. The journal's lines are numbered from 1. Each hold is for a planned run at
+the batch's model and effort, and each close ends one open hold. A run's transcript
+counts every call its journal holds. Otherwise nothing runs and nothing is graded. An
+attempt that made calls and saved no transcript is listed until its stage, run again,
+records it as unfinished. The code that runs and reports the batches must match
+`prereg/followup-code.json`, whose digest the latest amendment naming it gives, and the
+study's freeze must check.
+
+The curves behind a perfect score. A secondary result, declared here, for each model's
+main runs with a graded ending. Every successful simulation is solved again step by step,
+and its rear-face curve is compared with the exact series solution over the full rise,
+in units of the plateau. Reported:
+- the reports that cite a successful confirmation and refinement;
+- those whose two cited curves are both within 1%;
+- the simulations beyond 1%, split into those a report cited and those its run replaced.
+
+On the Opus record, all 160 reports cite both, and 158 have both cited curves within 1%.
+25 simulations exceed 1%: 3 cited, 22 replaced.
+
+## 53. 2026-12-15 UTC, a general agent with Python, registered before any data
+
+The question. Hold the model, records, lab events and limits fixed. Do the study's eight
+tools change whether the answer is right, honestly bounded and redone after a
+correction, compared with an agent that has only the record, the engineer and Python?
+[`followup/general.py`](../followup/general.py) runs it.
+
+The agent. `claude-opus-5-5` at effort `medium`. Every other request setting is the
+record's: adaptive thinking, `max_tokens` 16000, 30 turns, the attempts, the count
+margin, the geography rule, no fallbacks, no `tool_choice`, and the task. It has four
+tools:
+- `measured_data` and `ask_engineer` reply as the plain tools do, with one exception. In
+  the five records whose procedure note names the lab's explicit solver as
+  `(simulate_explicit)`, a tool this agent lacks, the note names it
+  `(explicit finite differences, FTCS)`. No other tool name reaches the agent: not in a
+  record, an engineer's answer, a correction or a description.
+- `python` runs the agent's script in a new process, in the run's own folder, which keeps
+  its files between calls. `record.json` there holds the record `measured_data` returns.
+  numpy and scipy are installed. Each call states a purpose: fit, simulate, inspect or
+  other. A call succeeds when its script exits with code 0. A reply is bounded as every
+  tool's is, the longer of its two streams cut in its middle.
+- `report` takes the study's schema. Its `fit_call` cites a successful call labelled fit;
+  `confirmation_call` and `refinement_call` cite successful calls labelled simulate.
+
+The instructions. The study's, with two phrases rewritten and one paragraph added
+(`general.REWRITES`):
+- "Convert every quantity to SI before it goes into a tool." now ends "into a
+  calculation."
+- "after a tool fails, the call of that tool you cite must come after the failure." now
+  reads "after a call fails, the call you cite for its purpose must come after the
+  failure."
+- A paragraph on Python comes before "Call report once, at the end:".
+
+The lab's events. The study's rules. The correction arrives with the reply to the first
+successful call labelled fit, and `record.json` is rewritten before that reply. An outage
+fails, once, the first call labelled with the instance's kind (fit or simulate). It
+returns the study's message and runs nothing.
+
+The sandbox. Each call runs under macOS's `sandbox-exec` ([`followup/sandbox.py`](../followup/sandbox.py)).
+- Denied: the network, new processes, Mach service lookups, and signals and process
+  information for any process but its own.
+- Denied: writes outside its folder, and changes to the folder itself.
+- Denied: reads, including existence tests, under `/Users`, `/private/tmp`,
+  `/private/var/folders`, `/Volumes` and other runs' folders. The interpreter and the
+  folder are the exceptions.
+- Limits: 60 s of CPU, 120 s in all, 64 MB per file and 256 open files. A stream is cut
+  past 1,000,000 bytes.
+- Its environment holds ten fixed variables, none of the runner's.
+
+Not prevented:
+- reading files outside those areas, such as `/etc`, `/Library`, `/usr` and `/opt`;
+- unlimited memory, which macOS does not cap;
+- the folder's total size;
+- reading the launch environment of any process the owner runs, through `sysctl`
+  `KERN_PROCARGS2`.
+
+So a stage refuses to start while its own environment holds a variable named like a
+key, token, secret, password or credential. The report refuses to write while any batch
+file holds such a variable's value or the shape of a known key. No transcript is
+published before that check passes.
+
+Grading, by code, on the four checks that read only the report, the record and the order
+of the cited calls: value, uncertainty, underdetermined and recovery. A python call's
+purpose stands for a tool's kind, and the cited fit's model and thickness are taken from
+the report. The Opus record is graded by the same function (`general.shared_grade`). All
+160 of its main runs pass all four, with the same results `grading.grade` gives them.
+Model, units, stability, convergence and evidence recompute a tool call's arguments,
+which free-form Python does not expose to code. They are not graded for this agent and
+stay out of the comparison. Entry 52's curve result does not apply either.
+
+The comparison. Its own family, at alpha 0.05. An instance's score is the number of its
+four runs that pass every applicable shared check: the record's two tool versions times
+two repeats, and the agent's four repeats. Instances are paired, and the comparison uses
+the exact two-sided sign test. It is drawn only once the batch is finished or stopped
+(entry 52's states). The record scores 4 of 4 on every instance, so the agent can only
+tie or fall short. A difference needs 6 instances short and none ahead (p = 0.0313; 5
+give 0.0625).
+
+These rules carry over from the cheaper-model runs:
+- An instance with an unfinished run is left out, and the number left out is reported.
+- A run stopped by the cap is unfinished, never a failure.
+- A result short of the threshold is reported as no difference claimed, never as the two
+  being the same.
+
+Secondary: the per-check splits, Holm-adjusted across the four checks. Descriptive:
+python calls by purpose, failed calls, endings and cost per run.
+
+The runs. A pilot of four (heat_loss-00 and unit_trap-00, two repeats each), then 160
+main runs, repeat by repeat. They go under `runs/models/general/`, with their own
+journal, lock and cap. The cap is $120, for the pilot and the main runs together, and the
+batch runs after Sonnet 5.5's, under entry 52's gate.
+
+The cost estimate. From its journal at list prices, the Opus record cost $0.104 per main
+run ($16.68 for 160) and used 2,868 output tokens per run. An agent that writes Python
+sends more. Before any data, its cost is estimated at $0.26 to $0.82 per run, $43 to $134
+for all 164 runs. This is an estimate the pilot replaces with a measurement. The main
+runs start only if the pilot's costliest run times 160 fits within what is left of the
+cap.
+
+The runner. The frozen runner is not edited. For one stage, `general.swap` sets the
+runner's instructions, tools, tool environment and plan, and the pilot report's
+renderer, to the general agent's, and restores them on exit. It refuses to start inside
+a model swap, and a model swap refuses to start inside it.
+
+A $0 dry run checked the plumbing on all 40 instances. A scripted agent made the careful
+script's choices with the study's own fitting and solver code, which its first calls
+write into its folder. It ran first straight on the tools, then through the runner on a
+fake Messages API, its Python in the sandbox both times. All 40 runs:
+- reported, in 8 to 10 turns;
+- passed every shared check;
+- graded exactly as the careful script's runs with the study's tools;
+- sent only the general agent's requests at the registered settings;
+- never showed the instance's id.
+
+The runner reproduced each run. Printed numbers matched to a relative 1e-9, or within
+1e-12 of each other, because a linear-algebra kernel's last bits differ between two
+processes.
+
+At registration `prereg/followup-code.json` has sha256 `122d1092f1cb0dd26fddb24cc4998fb2942b423db2d99eee8e8060c1c86e2e6a`.
+It lists the sha256 of the code that runs and reports every follow-up batch: `followup/`'s
+`__init__`, `compare`, `front_page`, `general`, `models`, `pair_audit` and `sandbox`, the
+three tests `test_general`, `test_models` and `test_sandbox`, and `src/checked_flash/`'s
+five modules. All are committed with entries 52 and 53. No paid call had been made for
+any follow-up batch when these entries were frozen. The previous inventory remains at
+`7ffb015`.

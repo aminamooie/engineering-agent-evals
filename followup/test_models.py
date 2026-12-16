@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import ast
 import contextlib
 import hashlib
 import json
 import math
+import re
 import shutil
 import socket
 import xml.etree.ElementTree as ET
@@ -27,6 +29,7 @@ from . import models
 from .models import HAIKU, MODELS, OPUS, SONNET
 
 RECORD = runner.RUNS  # the Opus study's record: read here, never written
+FINISHED = {HAIKU.id: "finished", SONNET.id: "finished"}
 DEFAULT_ROOT = models.MODELS_ROOT
 MAKE_CLIENT = runner.make_client  # kept before any test replaces it
 REPORT = {"outcome": "value", "notes": ""}  # a run that reports at once: one model call
@@ -63,16 +66,38 @@ def no_network(monkeypatch: pytest.MonkeyPatch) -> None:
 @pytest.fixture(autouse=True)
 def model_folders(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Iterator[None]:
     """Each test's runs/models/ under its tmp_path. The oracle's validation passes here, as in tests/test_runner.py; the
-    real check is scripts/validate.py's. Every test leaves the runner at the registered Opus settings."""
+    real check is scripts/validate.py's. So does the registration, whose own tests are below and whose real check is
+    test_the_code_that_runs_the_batches_is_the_registered_code. Every test leaves the runner at the registered Opus
+    settings."""
     monkeypatch.setattr(runner, "oracle_problems", lambda: ())
     monkeypatch.setattr(models, "MODELS_ROOT", tmp_path / "runs" / "models")
+    monkeypatch.setattr(models, "registered", lambda: [])
     yield
     assert opus_settings()
 
 
+@pytest.fixture
+def gate_open(monkeypatch: pytest.MonkeyPatch) -> None:
+    """For tests of what a stage does once admitted: the gate's own tests are below."""
+    monkeypatch.setattr(models, "gate", lambda key: None)
+
+
+REAL_REGISTERED = models.registered  # kept before the fixture replaces it
+
+
+def record_console(*points: str, credit: str = "$150.00", purchased: str = "$0", reload: str = "off") -> Path:
+    """runs/models/CONSOLE.md with the owner's readings at these points."""
+    path = models.console_file()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    rows = "".join(f"| {p} | 2026-12-16 | {credit} | {purchased} | {reload} |\n" for p in points)
+    head = "# Console readings\n\n| point | read on | credit left | purchased balance | auto-reload |\n|---|---|---|---|---|\n"
+    path.write_text(head + rows)
+    return path
+
+
 def opus_settings() -> bool:
     restored = all(getattr(runner, name) is models.FROZEN[name] for name in models.SWAPPED)
-    return restored and (OPUS, "medium") == (runner.MODEL, runner.EFFORT)
+    return restored and models.registered_runner() and (OPUS, "medium") == (runner.MODEL, runner.EFFORT)
 
 
 def client_for(handler: Any) -> anthropic.Anthropic:
@@ -161,13 +186,14 @@ def test_the_swap_restores_after_an_error_and_takes_one_model_at_a_time() -> Non
     with pytest.raises(KeyError), models.swap(HAIKU.id):
         raise KeyError("a stage that fails")
     assert opus_settings()
-    with pytest.raises(RuntimeError, match="one model's settings at a time"), models.swap(HAIKU.id), models.swap(SONNET.id):
+    with pytest.raises(RuntimeError, match="one batch's settings at a time"), models.swap(HAIKU.id), models.swap(SONNET.id):
         pass
     assert opus_settings()
     with pytest.raises(ValueError, match="unknown model"), models.swap(OPUS):
         pass
 
 
+@pytest.mark.usefixtures("gate_open")
 @pytest.mark.parametrize("model", list(MODELS))
 def test_a_stage_that_raises_leaves_the_runner_at_the_opus_settings(model: str, monkeypatch: pytest.MonkeyPatch) -> None:
     fake = FakeAPI(counted=1_000, input_tokens=1_000)
@@ -175,23 +201,29 @@ def test_a_stage_that_raises_leaves_the_runner_at_the_opus_settings(model: str, 
         models.stage("pilot", model, 1.0, client_for(fake), no_sleep)
     assert opus_settings() and fake.routes == []
 
-    def broken(root: Path, stage: str) -> str:  # the pilot's report, written after its four runs
+    real = harness.write_atomic
+
+    def broken(path: Path, text: str) -> None:  # the pilot's report, written after its four runs
+        if path.name != "PILOT.md":
+            return real(path, text)
         assert (model, MODELS[model].effort) == (runner.MODEL, runner.EFFORT)
         raise OSError("disk full")
 
-    monkeypatch.setattr(prereg, "stage_document", broken)
+    monkeypatch.setattr(harness, "write_atomic", broken)
     with pytest.raises(OSError, match="disk full"):
         models.stage("pilot", model, 1.0, client_for(fake), no_sleep)
     assert opus_settings()
     assert fake.named == [(model, MODELS[model].effort)] * 8  # four runs, a count and a model call each
 
 
+@pytest.mark.usefixtures("gate_open")
 @pytest.mark.parametrize("model", list(MODELS))
 def test_a_stage_writes_only_under_runs_models_m_and_never_touches_the_record(model: str, tmp_path: Path) -> None:
     before = snapshot(RECORD)
     fake = FakeAPI(counted=1_000, input_tokens=1_000)
     lines = models.stage("pilot", model, 1.0, client_for(fake), no_sleep)
-    assert lines[-2] == f"pilot complete: every report rendered from its transcripts in {models.folder(model) / 'PILOT.md'}"
+    assert lines[-3] == f"pilot complete: every report rendered from its transcripts in {models.folder(model) / 'PILOT.md'}"
+    assert lines[-1] == models.after_pilot(models.folder(model)) and "PILOT_READ.md" in lines[-1]
     written = [p.relative_to(tmp_path).parts for p in tmp_path.rglob("*") if p.is_file()]
     assert written and {parts[:3] for parts in written} == {("runs", "models", model)}
     folder = models.folder(model)
@@ -341,7 +373,7 @@ def test_the_fewest_instances_short_that_reach_each_holm_threshold() -> None:
 def test_the_comparison_on_synthetic_grades(
     haiku: int, sonnet: int, p: tuple[float, float], holm: tuple[float, float], claims: tuple[bool, bool]
 ) -> None:
-    out = models.compare(pooled(0), {HAIKU.id: pooled(haiku), SONNET.id: pooled(sonnet)}, 40)
+    out = models.compare(pooled(0), {HAIKU.id: pooled(haiku), SONNET.id: pooled(sonnet)}, 40, FINISHED)
     for model, short, pm, hm, claim in zip((HAIKU.id, SONNET.id), (haiku, sonnet), p, holm, claims, strict=True):
         r = out[model]
         assert (r["paired"], r["left_out"], r["wins"], r["losses"], r["ties"]) == (40, 0, 0, short, 40 - short)
@@ -350,16 +382,52 @@ def test_the_comparison_on_synthetic_grades(
         assert all(r["per_check"][c] == (0, 0) and r["raw"][c] == 1.0 for c in grading.CHECKS if c != "units")
 
 
-def test_an_instance_left_out_is_counted_and_holm_waits_for_both_models() -> None:
+@pytest.mark.parametrize("sonnet", ["waiting", "resumable"])
+def test_an_instance_left_out_is_counted_and_nothing_is_concluded_while_a_batch_is_open(sonnet: str) -> None:
     haiku = pooled(7)
     for i in INSTANCES[-3:]:  # an unfinished run takes its instance out, as prereg.paid_grades does
         del haiku[i]
-    r = models.compare(pooled(0), {HAIKU.id: haiku}, 40)[HAIKU.id]
+    states = {HAIKU.id: "resumable", SONNET.id: sonnet}
+    out = models.compare(pooled(0), {HAIKU.id: haiku, SONNET.id: pooled(40)}, 40, states)
+    r = out[HAIKU.id]
     assert (r["paired"], r["left_out"], r["losses"], r["p"]) == (37, 3, 7, 0.015625)
-    assert r["holm"] is None and r["claim"] is False
-    assert models._verdict(HAIKU.id, r) == (
-        "Haiku 5.5 falls short on 7 of 37 paired instances (p = 0.0156): Holm across both models waits for the other model's runs"
+    assert all(x["holm"] is None and x["claim"] is False for x in out.values())  # Sonnet's 40 short claim nothing either
+    waiting_on = models.blocking(states)
+    assert waiting_on == "Haiku 5.5's batch is resumable"
+    assert models._verdict(HAIKU.id, r, waiting_on) == (
+        "Haiku 5.5 falls short on 7 of 37 paired instances so far: no conclusion while Haiku 5.5's batch is resumable"
     )
+    # Haiku finished, Sonnet still open: Haiku's own result is not released either.
+    states = {HAIKU.id: "finished", SONNET.id: sonnet}
+    out = models.compare(pooled(0), {HAIKU.id: pooled(7), SONNET.id: {}}, 40, states)
+    assert out[HAIKU.id]["holm"] is None and not out[HAIKU.id]["claim"]
+    assert models.blocking(states) == f"Sonnet 5.5's batch is {sonnet}"
+    assert models._verdict(SONNET.id, out[SONNET.id], models.blocking(states)) == (
+        f"Sonnet 5.5 has no paired instance yet: no conclusion while Sonnet 5.5's batch is {sonnet}"
+    )
+
+
+@pytest.mark.parametrize(("short", "holm", "claim"), [(7, 0.03125, True), (6, 0.0625, False)])
+def test_a_batch_stopped_for_good_with_nothing_paired_is_not_assessed_and_enters_holm_at_p_1(short: int, holm: float, claim: bool) -> None:
+    """The rule amendment 52 declares: with Sonnet stopped before any instance had all its runs graded, Haiku needs 7
+    instances short, as Holm's first step asks of the smaller of two p values."""
+    states = {HAIKU.id: "finished", SONNET.id: "stopped"}
+    out = models.compare(pooled(0), {HAIKU.id: pooled(short), SONNET.id: {}}, 40, states)
+    h, s = out[HAIKU.id], out[SONNET.id]
+    assert (h["holm"], h["claim"]) == (holm, claim)
+    assert (s["assessed"], s["paired"], s["p"], s["holm"], s["claim"]) == (False, 0, 1.0, 1.0, False)
+    assert models._verdict(SONNET.id, s, None) == (
+        "Sonnet 5.5 is not assessed: its batch was stopped for good before any instance had all its runs graded"
+    )
+    verdict = "it differs from Opus 5.5" if claim else "no difference is claimed"
+    assert models._verdict(HAIKU.id, h, None).endswith(verdict)
+
+
+def test_a_stopped_batch_with_paired_instances_is_compared_on_them() -> None:
+    finished = pooled(7, INSTANCES[:20])  # twenty instances had all four runs graded before the stop
+    out = models.compare(pooled(0), {HAIKU.id: pooled(0), SONNET.id: finished}, 40, {HAIKU.id: "finished", SONNET.id: "stopped"})
+    s = out[SONNET.id]
+    assert (s["assessed"], s["paired"], s["left_out"], s["losses"], s["claim"]) == (True, 20, 20, 7, True)
 
 
 # --- the paid stages end to end, on a fake API --------------------------------------------------------------------
@@ -374,7 +442,12 @@ def test_a_run_stopped_by_the_cap_is_unfinished_and_the_report_leaves_its_instan
     fake = FakeAPI(counted=20_000, input_tokens=1_000)
     monkeypatch.setattr(runner, "make_client", lambda: client_for(fake))
 
+    assert models.main(["pilot", "--model", HAIKU.id, "--cap", "5"]) == 1  # the gate: no Console reading yet
+    assert capsys.readouterr().out.startswith(f"pilot runs not started: the owner's Console reading before {HAIKU.id} is not in")
+    assert fake.routes == [] and not folder.exists()
+    record_console(f"before {HAIKU.id}")
     assert models.main(["pilot", "--model", HAIKU.id, "--cap", "5"]) == 0
+    assert models.validate(HAIKU.id) == [] and models.state(HAIKU.id) == "waiting"
     pilot_calls = len(fake.routes)
     (folder / "PILOT.md").unlink()  # the runner's own hint names the command that writes runs/PILOT.md; ours is added
     lines = models.stage("main", HAIKU.id, 5.0, client_for(fake), no_sleep)
@@ -399,13 +472,17 @@ def test_a_run_stopped_by_the_cap_is_unfinished_and_the_report_leaves_its_instan
     ]
     header = harness.read_transcript(folder / f"{stopped}.jsonl")[0]
     assert (header["ending"], header["error"], header["requests"], header["model"]) == ("unfinished", "cap", 0, HAIKU.id)
+    assert models.validate(HAIKU.id) == [] and models.state(HAIKU.id) == "resumable" and models.interrupted(HAIKU.id) == []
 
     with models.swap(HAIKU.id):
-        runs = models.collect(HAIKU.id, folder)
+        runs = models.collect(HAIKU.id, folder, models.state(HAIKU.id))
     assert (runs.graded, runs.unfinished) == (Counter(plain=43, self_reporting=43), Counter(plain=1))
     assert (runs.endings["plain"], runs.endings["self_reporting"]) == (Counter(reported=43, unfinished=1), Counter(reported=43))
     assert sorted(runs.pooled) == sorted(c.id for c in cases[:3])  # the stopped run's instance is left out, as are 36 unrun
-    assert len(runs.costs) == 86 and math.isclose(sum(runs.costs), 86 * call, rel_tol=1e-9)
+    assert len(runs.main.per_run()) == 86 and math.isclose(runs.main.usage_total, 86 * call, rel_tol=1e-9)
+    assert (runs.main.calls, runs.main.unpriced, runs.main.reserved_total) == (86, 0, 0.0)  # the refused hold was never made
+    assert (runs.pilot.calls, runs.pilot.unpriced) == (4, 0) and math.isclose(runs.pilot.usage_total, pilot, rel_tol=1e-12)
+    assert runs.curves == Counter(reports=0, within=0, inaccurate=0, cited=0, replaced=0)  # the fake runs simulate nothing
 
     # The report, against a copy of the Opus record's first three instances, the ones Haiku finished.
     opus = tmp_path / "opus"
@@ -413,16 +490,24 @@ def test_a_run_stopped_by_the_cap_is_unfinished_and_the_report_leaves_its_instan
         if path.stem.rsplit("-r", 1)[0] in {c.id for c in cases[:3]}:
             (opus / path.relative_to(RECORD)).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(path, opus / path.relative_to(RECORD))
-    monkeypatch.setattr(runner, "RUNS", opus)
+    shutil.copy(RECORD / "journal.jsonl", opus / "journal.jsonl")
+    monkeypatch.setattr(models, "opus_record", lambda: opus)
     out = tmp_path / "report"
     out.mkdir()
     assert models.report(out=out) == 0
     text = (out / "models.md").read_text()
     short = sum(sum(map(prereg.passes, grades)) < 4 for grades in runs.pooled.values())
-    assert f"| claude-haiku-5-5 | 3 | 37 | 0 | {short} | {3 - short} |" in text
+    p = prereg.sign_test(0, short)
+    assert f"| claude-haiku-5-5 | 3 | 37 | 0 | {short} | {3 - short} | {p:.3g} | pending | pending |" in text
     assert f"| claude-haiku-5-5 | medium | plain | {runs.passed['plain']} | {43 - runs.passed['plain']} | 1 | 36 |" in text
-    assert "A run stopped by the spending cap is unfinished, never a failure." in text and "No main runs yet: claude-sonnet-5-5." in text
+    assert "A run stopped by the spending cap is unfinished, never a failure." in text
+    assert "| claude-haiku-5-5 | resumable | 86 |  |" in text and "| claude-sonnet-5-5 | waiting | 0 |  |" in text
+    assert "no conclusion while Haiku 5.5's batch is resumable." in text
     assert "| claude-haiku-5-5 | plain | 43 | 0 | 0 | 0 | 0 | 1 |" in text
+    assert f"| claude-haiku-5-5 | main | 86 | {86 * call:.4f} | 0 | 0.0000 | 5.00 |  |" in text  # no reading after Haiku yet
+    assert f"| claude-haiku-5-5 | pilot | 4 | {pilot:.4f} | 0 | 0.0000 |  |  |" in text
+    # The record's first three instances: every cited curve within 1%; four inaccurate simulations, all replaced later.
+    assert "| claude-opus-5-5 | 12 | 12 | 4 | 0 | 4 |" in text
     for name, surface in (("models.svg", models.LIGHT["surface"]), ("models-dark.svg", models.DARK["surface"])):
         svg = (out / name).read_text()
         title = ET.fromstring(svg).findtext("{http://www.w3.org/2000/svg}title")
@@ -459,12 +544,246 @@ def test_a_cap_above_the_registered_one_is_refused_before_any_request(monkeypatc
     assert not models.MODELS_ROOT.exists()
 
 
-def test_sonnets_main_runs_wait_until_all_of_haikus_have_finished() -> None:
-    assert models.stage("main", SONNET.id, 25.0, client_for(unreachable), no_sleep) == [
-        "main runs not started: claude-haiku-5-5's main runs come first, and 0 of its 160 have finished: finish them, or decide "
-        "by a dated amendment"
+# --- the batches: their order, states, Console readings, records and registration ----------------------------------
+
+
+@pytest.mark.parametrize("name", ["pilot", "main"])
+def test_no_stage_of_sonnet_starts_before_haikus_batch_closes_and_the_console_is_read_after_it(
+    name: str, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    record_console(f"before {HAIKU.id}")
+    why = "claude-haiku-5-5's batch comes first and is waiting: finish it, or stop it for good by a dated amendment"
+    refused = f"{name} runs not started: {why}"
+    assert models.stage(name, SONNET.id, 25.0, client_for(unreachable), no_sleep) == [refused]
+    stop_for_good(HAIKU.id, monkeypatch, tmp_path)
+    assert models.state(HAIKU.id) == "stopped"
+    assert models.stage(name, SONNET.id, 25.0, client_for(unreachable), no_sleep) == [
+        f"{name} runs not started: the owner's Console reading after {HAIKU.id} is not in {models.console_file()}"
     ]
-    assert not models.MODELS_ROOT.exists()
+    assert not models.folder(SONNET.id).exists()
+    record_console(f"before {HAIKU.id}", f"after {HAIKU.id}")
+    assert models.gate(SONNET.id) is None
+    assert models.gate(models.GENERAL) == (
+        "claude-sonnet-5-5's batch comes first and is waiting: finish it, or stop it for good by a dated amendment"
+    )
+    monkeypatch.setattr(runner, "finished", lambda root, run: True)  # every planned run graded
+    assert [models.state(k) for k in models.ORDER] == ["finished"] * 3
+
+
+def stop_for_good(key: str, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, number: int = 60) -> None:
+    """A dated amendment stopping the batch, in a copy of prereg/AMENDMENTS.md, and the batch's STOPPED.md naming it."""
+    amendments = tmp_path / "AMENDMENTS.md"
+    if not amendments.exists():
+        amendments.write_text(prereg.AMENDMENTS.read_text())
+        monkeypatch.setattr(prereg, "AMENDMENTS", amendments)
+    with amendments.open("a") as f:
+        f.write(f"\n## {number}. 2026-12-20 UTC, {key} stopped\n\nThe batch {key} is stopped for good.\n")
+    models.batch_folder(key).mkdir(parents=True, exist_ok=True)
+    (models.batch_folder(key) / "STOPPED.md").write_text(f"Stopped for good by amendment {number} (2026-12-20).\n")
+
+
+def test_the_first_batch_needs_the_console_reading_before_it_and_a_stopped_batch_takes_no_stage(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    assert models.gate(HAIKU.id) == f"the owner's Console reading before {HAIKU.id} is not in {models.console_file()}"
+    record_console(f"before {HAIKU.id}")
+    assert models.gate(HAIKU.id) is None
+    stop_for_good(HAIKU.id, monkeypatch, tmp_path)
+    assert models.gate(HAIKU.id) == f"{HAIKU.id}'s batch was stopped for good by amendment 60 (2026-12-20)"
+    monkeypatch.setattr(models, "registered", lambda: ["followup/models.py changed since its registration"])
+    assert models.gate(HAIKU.id) == "the code is not the registered code (followup/models.py changed since its registration)"
+    assert models.stage("pilot", HAIKU.id, 5.0, client_for(unreachable), no_sleep) == [
+        "pilot runs not started: the code is not the registered code (followup/models.py changed since its registration)"
+    ]
+
+
+@pytest.mark.parametrize(
+    ("text", "why"),
+    [
+        ("Stopped by the owner.\n", "must begin 'Stopped for good by amendment N (YYYY-MM-DD).'"),
+        ("Stopped for good by amendment 99 (2026-12-20).\n", "names amendment 99 of 2026-12-20, but AMENDMENTS.md has no such entry"),
+        ("Stopped for good by amendment 60 (2026-12-21).\n", "names amendment 60 of 2026-12-21, but AMENDMENTS.md has no such entry"),
+    ],
+)
+def test_stopped_md_must_name_a_dated_amendment_that_names_the_batch(
+    text: str, why: str, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    stop_for_good(HAIKU.id, monkeypatch, tmp_path)
+    (models.batch_folder(HAIKU.id) / "STOPPED.md").write_text(text)
+    with pytest.raises(ValueError, match=re.escape(why)):
+        models.state(HAIKU.id)
+    record_console(f"before {HAIKU.id}")
+    assert why in str(models.gate(HAIKU.id))
+    stop_for_good(SONNET.id, monkeypatch, tmp_path, number=61)  # an amendment that names another batch only
+    (models.batch_folder(HAIKU.id) / "STOPPED.md").write_text("Stopped for good by amendment 61 (2026-12-20).\n")
+    with pytest.raises(ValueError, match="no such entry naming claude-haiku-5-5"):
+        models.stopped_by(HAIKU.id)
+
+
+@pytest.mark.parametrize(
+    ("row", "why"),
+    [
+        ("| before claude-haiku-5-5 | 2026-12-16 | $150.00 | $12.50 | off |", "the purchased balance must be $0, not '$12.50'"),
+        ("| before claude-haiku-5-5 | 2026-12-16 | $150.00 | $0 | on |", "auto-reload must be off, not 'on'"),
+        ("| before claude-haiku-5-5 | 16/12/2026 | $150.00 | $0 | off |", "'16/12/2026' is not a date (YYYY-MM-DD)"),
+        ("| before claude-haiku-5-5 | 2026-12-16 | about 150 | $0 | off |", "the credit left, 'about 150', is not a dollar amount"),
+        ("| before claude-haiku-5-5 | 2026-12-16 | $150.00 | $0 |", "a reading has five cells, not 4"),
+        ("| before general | 2026-12-16 | $150.00 | $0 | off |", "'before general' is not a reading point"),
+    ],
+)
+def test_a_console_row_that_does_not_read_keeps_every_stage_shut(row: str, why: str) -> None:
+    path = record_console()
+    path.write_text(path.read_text() + row + "\n")
+    readings, problems = models.console()
+    assert readings == {} and len(problems) == 1 and why in problems[0]
+    assert why in str(models.gate(HAIKU.id))
+
+
+def test_console_readings_and_the_fall_between_them() -> None:
+    path = record_console(f"before {HAIKU.id}", credit="$1,187.25")
+    path.write_text(path.read_text() + f"| after {HAIKU.id} | 2026-12-17 | $1,183.00 | $0.00 | Off |\n")
+    readings, problems = models.console()
+    assert problems == [] and [r.credit for r in readings.values()] == [1187.25, 1183.0]
+    assert models.console_spend(HAIKU.id, readings) == pytest.approx(4.25)
+    assert models.console_spend(SONNET.id, readings) is None  # no reading after Sonnet yet
+    path.write_text(path.read_text() + f"| after {HAIKU.id} | 2026-12-18 | $1,180.00 | $0 | off |\n")
+    assert models.console()[1] == [f"after {HAIKU.id} is recorded twice"]
+
+
+@pytest.mark.usefixtures("gate_open")
+def test_validate_refuses_records_that_are_not_the_batchs_own(tmp_path: Path) -> None:
+    folder = models.folder(HAIKU.id)
+    assert models.stage("pilot", HAIKU.id, 5.0, client_for(FakeAPI(counted=1_000, input_tokens=1_000)), no_sleep)[-1].startswith("Next:")
+    assert models.validate(HAIKU.id) == []
+    run = "pilot/plain/heat_loss-00-r0"
+    copy = folder / "pilot/plain/heat_loss-00-r1.jsonl"  # a copy under another repeat's name: not a planned pilot run
+    shutil.copy(folder / f"{run}.jsonl", copy)
+    assert models.validate(HAIKU.id) == ["pilot/plain/heat_loss-00-r1.jsonl is not a file of this batch's planned runs"]
+    copy.unlink()
+    header, log = harness.read_transcript(folder / f"{run}.jsonl")
+    harness.write_transcript(folder / f"{run}.jsonl", {**header, "effort": "high"}, log)
+    assert models.validate(HAIKU.id) == [f"{run}.jsonl records effort 'high': not this batch's {run}"]
+    harness.write_transcript(folder / f"{run}.jsonl", {**header, "requests": 2}, log)
+    assert models.validate(HAIKU.id) == [f"{run}'s transcript counts 2 calls; the journal holds 1"]
+    harness.write_transcript(folder / f"{run}.jsonl", header, log)
+    aside = folder / "pilot/plain/unfinished"
+    aside.mkdir()
+    harness.write_transcript(aside / "heat_loss-00-r0-2.jsonl", {**header, "ending": "unfinished", "requests": 0}, [])
+    assert models.validate(HAIKU.id) == [f"{run}'s set-aside attempts are not numbered 1..1"]
+    shutil.rmtree(aside)
+    journal = folder / "journal.jsonl"
+    rows = runner.journal_rows(journal)
+    journal.write_text("".join(json.dumps({**r, "model": OPUS} if r["line"] == 1 else r, sort_keys=True) + "\n" for r in rows))
+    assert models.validate(HAIKU.id) == ["journal line 1 is a call to claude-opus-5-5 at medium effort, not this batch's"]
+    journal.unlink()
+    assert models.validate(HAIKU.id) == [f"{journal} is missing, but the batch has transcripts"]
+
+
+def test_an_attempt_with_calls_and_no_transcript_is_listed_and_does_not_shut_the_gate() -> None:
+    record_console(f"before {HAIKU.id}")
+    with runner.Ledger(models.folder(HAIKU.id) / "journal.jsonl", 5.0) as ledger:
+        ledger.hold("main/plain/adiabatic-00-r0", 0.01, turn=1, attempt=1, counted_input_tokens=10, model=HAIKU.id, effort="medium")
+    assert models.interrupted(HAIKU.id) == ["an attempt of main/plain/adiabatic-00-r0 made 1 call(s) and saved no transcript"]
+    assert models.validate(HAIKU.id) == [] and models.gate(HAIKU.id) is None and models.state(HAIKU.id) == "resumable"
+    line = "an attempt of main/plain/adiabatic-00-r0 made 1 call(s) and saved no transcript: its stage, run again, records it as unfinished"
+    assert f"  {line}" in models.status()
+
+
+def test_spending_keeps_calls_priced_from_usage_apart_from_reservations() -> None:
+    rows: list[dict[str, Any]] = []
+
+    def hold(run: str, amount: float) -> int:
+        rows.append({"line": len(rows) + 1, "event": "hold", "run": run, "amount": amount})
+        return len(rows)
+
+    def close(of: int, charged: float, reason: str, **info: Any) -> None:
+        row = {"line": len(rows) + 1, "event": "close", "of": of, "run": rows[of - 1]["run"], "charged": charged, "reason": reason}
+        rows.append({**row, **info})
+
+    close(hold("main/plain/a-00-r0", 0.05), 0.0, "usage", usage=USAGE)  # priced from its usage, whatever `charged` says
+    close(hold("main/plain/a-00-r0", 0.05), 0.05, "server")  # a transport failure: its whole hold, reserved
+    hold("main/plain/a-00-r1", 0.07)  # never closed: its whole hold, reserved
+    close(hold("main/plain/a-00-r1", 0.02), 0.0, "boundary")  # refused before it left the machine: nothing
+    close(hold("pilot/plain/a-00-r0", 0.05), 0.05, "usage_unreadable", usage={})
+    with models.swap(HAIKU.id):
+        main, pilot = models.spending(rows, "main"), models.spending(rows, "pilot")
+    assert (main.calls, main.unpriced) == (4, 2) and main.usage == {"main/plain/a-00-r0": pytest.approx(0.00895)}
+    assert main.reserved == {"main/plain/a-00-r0": 0.05, "main/plain/a-00-r1": pytest.approx(0.07)}
+    assert main.per_run() == [pytest.approx(0.00895), 0.0] and main.reserved_total == pytest.approx(0.12)
+    assert (pilot.calls, pilot.unpriced, pilot.usage_total, pilot.reserved_total) == (1, 1, 0.0, 0.05)
+
+
+def test_the_cited_curves_on_three_runs_of_the_record(tmp_path: Path) -> None:
+    """One report cites a refinement beyond 1%, one cites two curves beyond it and replaced three more, one replaced
+    two; the full record gives 158 of 160 reports within, 25 inaccurate simulations, 3 cited and 22 replaced."""
+    for name in ("main/plain/finite_pulse-03-r1", "main/self_reporting/unit_trap-00-r1", "main/plain/adiabatic-04-r0"):
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(RECORD / f"{name}.jsonl", tmp_path / f"{name}.jsonl")
+    assert models.curves(tmp_path) == Counter(reports=3, within=1, inaccurate=8, cited=3, replaced=5)
+
+
+def test_registration_names_the_registry_and_every_registered_file(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    root = tmp_path / "repo"
+    for name in models.REGISTERED:
+        (root / name).parent.mkdir(parents=True, exist_ok=True)
+        (root / name).write_text(f"# {name}\n")
+    (root / "prereg").mkdir()
+    amendments = root / "prereg" / "AMENDMENTS.md"
+    amendments.write_text("## 52. 2026-12-15 UTC\n")
+    monkeypatch.setattr(harness, "ROOT", root)
+    monkeypatch.setattr(models, "REGISTRY", root / "prereg" / "followup-code.json")
+    monkeypatch.setattr(prereg, "AMENDMENTS", amendments)
+    monkeypatch.setattr(prereg, "check", lambda: [])
+    assert REAL_REGISTERED() == ["no amendment in AMENDMENTS.md registers prereg/followup-code.json"]
+    sentence = models.register()
+    assert REAL_REGISTERED() == ["no amendment in AMENDMENTS.md registers prereg/followup-code.json"]  # written, not yet named
+    broken = sentence.replace(" has ", "\nhas ")  # the sentence across a line break
+    amendments.write_text(f"## 52. 2026-12-15 UTC\n\nAt registration\n{broken}.\n")
+    assert REAL_REGISTERED() == []
+    (root / "followup/general.py").write_text("# edited\n")
+    assert REAL_REGISTERED() == ["followup/general.py changed since its registration"]
+    models.register()  # registered again, but no amendment names the new registry
+    assert REAL_REGISTERED() == ["followup-code.json is not the file the latest amendment naming it registers"]
+    data = json.loads(models.REGISTRY.read_text())
+    del data["sha256"]["followup/general.py"]
+    models.REGISTRY.write_text(json.dumps(data))
+    named = f"`prereg/followup-code.json` has sha256 `{harness.sha256(models.REGISTRY)}`."
+    amendments.write_text(amendments.read_text() + f"\n## 53. 2026-12-16 UTC\n\n{named}\n")
+    assert REAL_REGISTERED() == ["followup-code.json lists other files than the ones that run and report the batches"]
+    monkeypatch.setattr(prereg, "check", lambda: ["AMENDMENTS.md changed since the freeze"])
+    assert REAL_REGISTERED() == ["the study's freeze does not check: AMENDMENTS.md changed since the freeze"]
+
+
+def local_imports(name: str) -> set[str]:
+    """The repository files a module imports from its own package or from checked_flash, by path from the root."""
+    package = "followup" if name.startswith("followup/") else "src/checked_flash"
+    found = set()
+    for node in ast.walk(ast.parse((harness.ROOT / name).read_text())):
+        if not isinstance(node, ast.ImportFrom):
+            continue
+        if node.level == 1:  # from .x import y, or from . import x
+            modules = [node.module] if node.module else [a.name for a in node.names]
+            found |= {f"{package}/{m.split('.')[0]}.py" for m in modules}
+        elif node.module and node.module.split(".")[0] == "checked_flash":
+            found.add("src/checked_flash/__init__.py")  # importing a submodule runs the package's own imports
+            if "." in node.module:
+                found.add(f"src/checked_flash/{node.module.split('.')[1]}.py")
+    return found
+
+
+def test_the_registered_files_are_every_local_module_the_batches_import() -> None:
+    todo, seen = ["followup/__init__.py", "followup/models.py", "followup/general.py", "followup/sandbox.py"], set[str]()
+    while todo:
+        name = todo.pop()
+        if name not in seen:
+            seen.add(name)
+            todo += sorted(local_imports(name) - seen)
+    tests = {"followup/test_general.py", "followup/test_models.py", "followup/test_sandbox.py"}
+    assert sorted(seen | tests) == sorted(models.REGISTERED)
+
+
+def test_the_code_that_runs_the_batches_is_the_registered_code() -> None:
+    assert REAL_REGISTERED() == []
 
 
 @pytest.mark.parametrize(
