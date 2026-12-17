@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Inspect a calculation, choose a single repair, and defend an engineering decision. An offline teaching lab with 96 synthetic cases.">
+<title>Should you trust this simulation? · Engineering Agent Evaluations</title>
+<style>
+:root{--bg:#f3f4ee;--paper:#fffefa;--ink:#143535;--sub:#42605f;--line:#ccd8d2;--soft:#e8efeb;--t:#006954;--strong:#055a4a;--shade:#d9eee4;--b:#2e5688;--bsoft:#e7eef9;--w:#a43f19;--ws:#ffede0;--button:#005b4a;--focus:#bc4b22;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,select,input{font:inherit;color:inherit;accent-color:var(--t)}button,select{cursor:pointer;min-height:42px;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:8px 14px;font-size:.91rem;font-weight:600;line-height:1.32}button:hover,select:hover{border-color:var(--t);color:var(--t)}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}button:disabled,select:disabled{cursor:default;opacity:.72}button.primary{color:white;background:var(--button);border-color:transparent;font-weight:650}button.primary:hover{background:#064c3f}button.big{width:100%;min-height:48px;margin-top:8px}button.flat{background:none;border-color:transparent;color:var(--t)}button[aria-pressed=true]{background:var(--shade);color:var(--strong);border-color:transparent}
+.wrap{max-width:1160px;margin:0 auto;padding:0 26px}header{border-bottom:1px solid var(--line);background:var(--paper)}.bar,.flex,.tools,.controls,.step,.pair{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bar{justify-content:space-between;min-height:72px}.brand{display:flex;gap:11px;align-items:center;font-size:1rem;letter-spacing:-.015em;font-weight:700}.mark{display:grid;place-items:center;width:34px;height:34px;flex-shrink:0;border-radius:9px;background:#115448;color:white}.mark svg{width:25px}.tabs{display:flex;gap:6px}.tabs button{border-color:transparent}.eyebrow,.smallcap{font:600 .74rem/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--t)}.eyebrow{margin:30px 0 8px}.smallcap{font-size:.71rem;letter-spacing:.07em}h1,h2,h3,h4,p{margin:0}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.034em;line-height:1.08}h1{font-size:clamp(2.24rem,4.8vw,3.45rem)}h2{font-size:clamp(1.8rem,3vw,2.26rem)}h3{font-size:1.19rem;letter-spacing:-.02em;line-height:1.32;margin-bottom:8px}h4{font-size:1rem;margin-bottom:5px}p+p{margin-top:11px}.intro{font-size:1.04rem;color:var(--sub);margin-top:10px;max-width:78ch}.tiny,small,.foot{font-size:.83rem;line-height:1.45;color:var(--sub)}.tools{margin:24px 0 16px;justify-content:space-between;gap:16px}.controls,.switch{gap:7px}.switch{display:flex;align-items:center;flex-wrap:wrap;font-size:.9rem;font-weight:600}.switch input{height:19px;width:19px;margin:0 3px 0 0}.switch:has(input:disabled){opacity:.8}.grid{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);gap:18px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:clamp(18px,2.2vw,28px);min-width:0}.grid .panel{overflow-wrap:anywhere}.pad{margin:16px 0}.step{justify-content:space-between;margin-bottom:14px}.stage{width:38px;height:5px;display:block;background:var(--line);border-radius:4px}.stage.done{background:var(--t)}.track{display:flex;gap:4px}.question{font-family:Georgia,"Times New Roman",serif;font-size:1.55rem;line-height:1.24;margin:7px 0 17px;letter-spacing:-.01em}.numbers{display:grid;grid-template-columns:1fr 1fr 1fr;margin:12px 0 18px;border-radius:11px;background:var(--soft)}.numbers>div{padding:13px 12px;border-right:1px solid var(--line)}.numbers>div:last-child{border-right:0}.numbers b{display:block;font-size:clamp(1.13rem,2vw,1.49rem);font-weight:650;letter-spacing:-.035em;line-height:1.3;font-variant-numeric:tabular-nums}.numbers span{font-size:.8rem;color:var(--sub)}.smallnums b{font-size:1.12rem}.callout{font-size:.92rem;padding:13px 16px;border-radius:10px;background:var(--bsoft);color:var(--b);margin:13px 0}.callout.bad,.tag.bad{color:var(--w);background:var(--ws)}.callout.good,.tag.good{color:var(--strong);background:var(--shade)}.rule{border:0;border-top:1px solid var(--line);margin:19px 0}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.89rem;line-height:1.38;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid var(--line);padding:9px 6px;vertical-align:top}th{font-weight:550;color:var(--sub)}td:last-child,th:last-child{text-align:right}td:first-child,th:first-child{padding-left:0}td:last-child,th:last-child{padding-right:0}td:not(:first-child){font-family:var(--mono);font-size:.84rem}tr:last-child td{border:0}summary{cursor:pointer;font-weight:600;color:var(--t);padding:9px 0}details{font-size:.91rem;margin-top:11px}details p{margin:6px 0}.field{display:grid;gap:7px;margin:15px 0;font-size:.9rem;font-weight:650}.field select{display:block;width:100%;max-width:100%;font-weight:400;padding:11px;background:var(--paper);min-height:45px}.field small{font-weight:400}.choices{display:grid;gap:8px;border:0;margin:15px 0;padding:0;min-width:0}.choices legend{font-size:.9rem;font-weight:650;padding:0 0 8px}.choices label{background:var(--paper);padding:11px;border:1px solid var(--line);border-radius:9px;display:flex;align-items:flex-start;gap:9px;cursor:pointer;font-size:.94rem}.choices label:has(:checked){border-color:var(--t);background:var(--shade)}input[type=radio]{margin:3px 0 0;flex-shrink:0;width:16px;height:16px}.choices small{display:block;margin-top:3px}#readingValue{min-height:1.25em;font-size:.84rem;font-weight:500;color:var(--sub)}
+.cellplot{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:15px 0 10px;text-align:center}.cellplot>div{display:grid;gap:6px;align-content:start;justify-items:center;font-variant-numeric:tabular-nums}.cell{display:block;border:1px solid var(--line);padding:7px 0;border-radius:6px;width:100%;background:var(--soft);font:600 .96rem var(--mono)}.cellplot .neg .cell{background:var(--ws);color:var(--w);border-color:currentColor}.cellplot .pos .cell{background:var(--bsoft);color:var(--b);border-color:currentColor}.cellplot small,.cellplot strong{font-size:.8rem;min-height:17px}.cellplot strong{font-weight:650;letter-spacing:-.015em}.neg strong{color:var(--w)}.pos strong{color:var(--b)}.axis{display:block;height:54px;width:100%;position:relative;background:linear-gradient(transparent 49%,var(--line) 49%,var(--line) 51%,transparent 51%)}.axis i{width:36%;position:absolute;left:32%;background:var(--b);border-radius:3px}.neg .axis i{background:var(--w)}.fig{margin:10px 0 12px}.fig svg{display:block;width:100%;height:auto}.fig text{fill:var(--sub);font:13px var(--mono)}.tag{display:inline-block;border-radius:6px;padding:4px 7px;background:var(--soft);font-size:.8rem;font-weight:650}.status{margin:16px 0}.status>div{border-bottom:1px solid var(--line);padding:10px 0;display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:.94rem}.status>div span{white-space:nowrap}.status>div b{font-weight:550}.fine{color:var(--sub)}.foot{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:22px 0;padding:16px 0;border-top:1px solid var(--line)}.foot p{max-width:70ch}code{font-family:var(--mono);font-size:.85rem;overflow-wrap:anywhere}.results{display:grid;gap:18px;margin:26px 0 40px}.results h2{margin:8px 0 13px}.results .panel>p{max-width:83ch}.results .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:16px}.data{overflow:auto}.data table{margin:13px 0}.data th,.data td{vertical-align:middle;text-align:right}.data th:first-child,.data td:first-child{text-align:left}.compare{background:var(--soft);padding:17px;border-radius:12px}.compare b{display:block;font:500 2.12rem/1.2 Georgia,serif;color:var(--t)}.compare p{font-size:.96rem;margin-top:7px}.aside{margin-top:12px}.nowrap{white-space:nowrap}.flowline{height:7px;border-radius:10px;background:var(--line);margin:10px 0}.flowline span{display:block;height:100%;background:var(--t);border-radius:10px}.error{color:var(--w);font-size:.91rem}.error:empty{display:none}[hidden]{display:none!important}:focus:not(:focus-visible){outline:0}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.bar{padding:12px 0;min-height:0}.tools{margin:20px 0 13px;gap:12px}.bar{gap:12px}.eyebrow{margin-top:22px}.controls select{max-width:100%}.panel{padding:22px}.wrap{max-width:720px;padding:0 17px}}
+@media(max-width:580px){.wrap{padding:0 13px}.bar{display:grid}.results .split{grid-template-columns:1fr;gap:12px}.tabs{flex-wrap:wrap;gap:3px}.tabs button{min-height:39px;padding:8px 13px}.controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%}.controls>*:first-child{grid-column:span 2}.controls select{font-size:.92rem;width:100%}.panel{padding:17px 14px;border-radius:12px}.numbers{margin:12px 0}.numbers>div{padding:9px 6px}.numbers span{font-size:.74rem}.numbers b{font-size:clamp(.9rem,4.6vw,1.23rem)}.cellplot{gap:3px}.cellplot small,.cellplot strong{font-size:.72rem}.intro{font-size:.96rem}.brand{font-size:.97rem}.cell{font-size:.88rem}.question{font-size:1.34rem}.field select{font-size:.94rem;padding:10px 5px}.field{font-size:.93rem}th,td{font-size:.8rem}td:not(:first-child){font-size:.77rem}.flowline{height:6px}.data table{min-width:510px}.fig text{font-size:15px}}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1d20;--paper:#13292d;--ink:#e2eeea;--sub:#b5cac6;--line:#386065;--soft:#1e3a3e;--t:#82d9bd;--strong:#9aebce;--shade:#1d493e;--b:#acd3ff;--bsoft:#203c58;--w:#ffb08a;--ws:#4c2c20;--focus:#ffb08a;--button:#006e59}}
+@media print{.tools,.tabs,.foot button,button{display:none}body{background:white;font-size:11pt}.grid{display:block}.panel{break-inside:avoid}.data table{min-width:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="bar">
+<div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 23h24M4 19l7-8 6 5 9-11"/><circle cx="11" cy="11" r="2.4" fill="#115448"/><circle cx="17" cy="16" r="2.4" fill="#115448"/></svg></span>Engineering Agent Evaluations</div>
+<nav class="tabs" aria-label="Explore"><button id="labtab" aria-pressed="true">Try a decision</button><button id="evidencetab" aria-pressed="false">What we learned</button></nav>
+</div></div></header>
+<main class="wrap">
+<noscript>This local practice page needs JavaScript. The accompanying PDF explains the findings without it.</noscript>
+<section id="lab" aria-labelledby="title">
+<div class="eyebrow">One repair &nbsp; / &nbsp; Two engineering disciplines</div>
+<h1 id="title">Should you trust this simulation?</h1>
+<p class="intro">Inspect the readings and choose one change, or keep the result. Then make the engineering decision. Try all three versions of the same system to see when the right action changes.</p>
+<div class="tools">
+<div class="controls">
+<select id="domain" aria-label="Engineering task"><option value="flow">Reservoir pressure</option><option value="heat">Heat transfer</option></select>
+<select id="system" aria-label="Physical system"></select>
+<select id="version" aria-label="Calculation"></select>
+</div>
+<label class="switch"><input type="checkbox" id="advice"> Show suggestions</label>
+</div>
+<div class="grid">
+<section class="panel" id="evidence" aria-label="Calculation and measurements"></section>
+<section class="panel" id="decision" aria-label="Your decision"></section>
+</div>
+<div class="foot">
+<p>Offline practice · 96 synthetic problems. Your choices stay in this tab until you download them or close the page. Each calculation was run in Python. No model or server is involved.</p>
+<button id="save" disabled>Save decisions (0)</button>
+</div>
+<details><summary>Replay your saved decisions in Python</summary>
+<p>From the installed project, run <code>python -m engjudgment practice decisions.jsonl</code>. The checker runs the selected calculations again, reads the cited evidence and checks the decision against an independent solution. The file contains your choices and displayed values. It carries no study score.</p></details>
+</section>
+<section hidden id="results" aria-label="Research findings"></section>
+<div style="height:34px"></div>
+</main>
+<script type="application/json" id="dataset">##RECORDS##</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("dataset").textContent);
+const $=id=>document.getElementById(id);
+const digits = (x,n=3)=>x.toFixed(n);
+const percent=(x,n=2)=>digits(x*100,n)+"%";
+const sum = xs=>xs.reduce((a,b)=>a+b,0);
+const nice = x=>String(x);
+const state={stage:0,first:null,side:"plain",receipts:[],result:null};
+const which=() => D.groups[$("domain").value+$("system").value][Number($("version").value)];
+const label={accept:"Accept the result",rebuild:"Rebuild the well schedule",refine:"Use smaller time steps",extend:"Double the duration"};
+const signs={sound:"The evidence is adequate",location:"Production is in the wrong cell",resolution:"The time steps are too large",window:"The simulation ends too soon",reversal:"The temperature oscillates",unsure:"I can’t identify a fault"};
+const th=(items)=>items.map(t=>"<th scope='col'>"+t+"</th>").join("");
+const tr=(items)=>"<tr>"+items.map(t=>"<td>"+t+"</td>").join("")+"</tr>";
+function loadChoices(name,count,description){
+ $(name).innerHTML=Array.from({length:count},(_,i)=>'<option value="'+i+'">'+description+' '+(i+1)+'</option>').join("");
+}
+loadChoices("system",16,"System");loadChoices("version",3,"Version");
+
+function cellGrid(opt,grid){
+ let values=Array.from({length:7},(_,i)=>opt.values[grid+".cell."+(i+1)]);
+ const parts=values.map((v,i)=>{
+   const n=Math.abs(v)<.000005?0:v;
+   const cls=n<0?"neg":n>0?"pos":"";
+   const symbol=(n>0?"+":"")+(n?percent(n,0):"0%");
+   const height=Math.min(48,Math.abs(n)*168);
+   return '<div class="'+cls+'"><small>'+(i===0?'In':i===6?'Out':'')+'</small><span class="cell">'+(i+1)+'</span><span class="axis" aria-hidden="true"><i style="height:'+height+'%;'+(n>0?'bottom:50%':'top:50%')+'"></i></span><strong>'+symbol+'</strong></div>';
+ });
+ return '<div class="cellplot" aria-label="Cells in order from the injector to the producer">'+parts.join("")+'</div>';
+}
+function wave(opt){
+ const peak=Math.max(1.04,opt.readings.primary.peak);
+ const y=x=>148-123*x/peak;
+ const path=opt.curve.map(([x,v],i)=>(i?"L":"M")+digits(43+386*x,2)+" "+digits(y(v),2)).join(" ");
+ return '<div class="fig"><svg viewBox="0 0 453 180" role="img" aria-label="Back face temperature rise over the simulated interval. The expected plateau is one."><line x1="43" y1="148" x2="429" y2="148" stroke="var(--line)"/><line x1="43" y1="16" x2="43" y2="148" stroke="var(--line)"/><line x1="43" y1="'+y(1)+'" x2="429" y2="'+y(1)+'" stroke="var(--w)" stroke-width="1.4" stroke-dasharray="5 4"/><path d="'+path+'" stroke="var(--t)" stroke-width="2.4" stroke-linejoin="round" fill="none"/><text x="18" y="151">0</text><text x="18" y="'+(y(1)+4)+'">1</text>'+(peak>1.4?'<text x="18" y="28">2</text>':'')+'<text x="43" y="171">Start</text><text x="429" text-anchor="end" y="171">'+digits(opt.readings.end_s,4)+' seconds</text></svg></div>';
+}
+function gridRows(opt){
+ const r=opt.readings,rows=[];
+ for(let j=1;j<=7;j++){
+    const fmt=v=>Math.abs(v)<0.000005?"≈ 0%":percent(v,3);
+    rows.push(tr(["Cell "+j,fmt(opt.values["primary.cell."+j]),fmt(opt.values["check.cell."+j])]));
+ }
+ return '<table><thead><tr>'+th(["Residual","Primary","Finer"])+'</tr></thead><tbody>'+rows.join("")+'</tbody></table><p>Injected '+r.injected_m3+' m³ and withdrew '+r.withdrawn_m3+' m³. Subtract net inflow from the storage change in each cell, then divide by the total withdrawal. A negative value means fluid is missing there. The allowed residual is 0.25%.</p>';
+}
+function evidence(p,opt){
+ const flow=p.domain==="flow",r=opt.readings;
+ const q=flow?"Will the pressure drop at the producer stay at or below "+p.limit+" bar on day "+p.inputs.days+"?":"Will the back face reach half its final temperature rise by "+digits(1000*p.limit,3)+" ms?";
+ const isNew=state.stage!==0 && state.first.action!=="accept";
+ const titles=flow?["Primary · bar","Finer · bar","Difference"]:["Primary · ms","Finer · ms","Difference"];
+ const values=[...["primary","check"].map(k=>digits(opt[k]*(flow?1:1000),3)),percent(Math.abs(opt.primary/opt.check-1),3)];
+ const metrics='<div class="numbers">'+titles.map((t,i)=>'<div><span>'+t+'</span><b>'+values[i]+'</b></div>').join("")+'</div>';
+ let info;
+ if(flow){
+   info='<h3>Where does the fluid go?</h3><p class="tiny">Fluid enters cell 1 and leaves through cell 7. The five middle cells have no wells. Across the whole field, '+(Math.abs(sum(Array.from({length:7},(_,i)=>opt.values["primary.cell."+(i+1)])))<.000005?"the volumes balance.":"there is a discrepancy.")+'</p>'+cellGrid(opt,"primary")+
+    '<p class="tiny">The bars show local discrepancies as a share of production. A negative value means the cell lost more fluid than the field record explains.</p>'+
+    '<details><summary>See the balance on both grids</summary>'+gridRows(opt)+'</details>';
+ }else{
+   info='<h3>Did the temperature settle?</h3><p class="tiny">The back face should warm smoothly toward the dashed line. The solver times the rise to half the highest value it has seen.</p>'+wave(opt)+
+   '<table><thead><tr>'+th(["Normalized rise","Primary","Finer"])+'</tr></thead><tbody>'+
+     [["Final rise","end_rise"],["Largest fall","largest_drop"],["Peak","peak"]].map(([name,k])=>tr([name,digits(r.primary[k],5),digits(r.check[k],5)])).join("")+
+    '</tbody></table><p class="tiny aside">A smooth curve ending below 0.99 suggests the window is short. A fall greater than 0.005 indicates oscillation, which can also produce a low endpoint. The plot preserves high and low samples.</p>';
+ }
+ const advice=$("advice").checked?'<div class="callout"><b>Initial suggestions</b><br>'+(p.advice.length?p.advice.map(k=>label[k]).join(" · "):"None. Check the measurements before deciding.")+"</div>":"";
+ const facts=flow?"The seven cells form a closed reservoir. Both wells operate at "+p.inputs.injection_m3_day+" m³/day. The primary calculation uses "+r.primary.steps+" time steps. The independent check uses "+r.check.steps+".":"The insulated slab is "+digits(1000*p.inputs.thickness_m,3)+" mm thick. The primary calculation uses "+p.inputs.cells+" spatial cells and the finer grid uses "+(2*p.inputs.cells)+".";
+ return '<div class="smallcap">'+(isNew?"Replacement calculation":state.stage?"Retained calculation":"Initial calculation")+'</div><div class="question">'+q+'</div>'+metrics+info+advice+
+    '<details><summary>How to read the test</summary><p>'+facts+'</p><p>Use the primary result for the decision. Both calculations must agree within 0.5% of the finer value. Later, a separate physical solution checks accuracy, the full history and the decision. The exact limit is '+p.limit+' '+p.unit+'.</p></details>';
+}
+function pointer(p,key){
+ const flow=p.domain==="flow";
+ if(key==="none")return "No suspect reading";
+ if(key==="agreement")return "Difference between the two estimates";
+ const a=key.split(".");
+ const place=flow?"Cell "+a[2]:a[1]==="end_rise"?"Final rise":"Largest fall";
+ return (a[0]==="primary"?"Primary":"Finer")+" · "+place;
+}
+function witness(p,key){
+ if(!key||key==="none")return "No measured symptom selected.";
+ const v=p.options.accept.values[key];
+ return "Recorded value  "+(p.domain==="flow"?(Math.abs(v)<.000005?"approximately 0%":percent(v,4)):String(v));
+}
+function choices(items,prompt,name){
+ return '<fieldset class="choices"><legend>'+prompt+'</legend>'+items.map(([k,title,description])=>'<label><input type="radio" name="'+name+'" value="'+k+'" required><span>'+title+(description?'<small>'+description+'</small>':'')+'</span></label>').join("")+'</fieldset>';
+}
+function track(title){
+ return '<div class="step"><span class="smallcap">Step '+(1+state.stage)+' / 3</span><span aria-hidden="true" class="track">'+[0,1,2].map(i=>'<span class="stage '+(state.stage>=i?'done':'')+'"></span>').join("")+'</span></div><h2 id="step" tabindex="-1">'+title+'</h2>';
+}
+function inspect(p){
+ const flow=p.domain==="flow";
+ const menu=flow?["sound","location","resolution","unsure"]:["sound","window","reversal","unsure"];
+ const keys=["none",...Object.keys(p.options.accept.values).filter(k=>k!=="none").sort((a,b)=>a==="agreement"?-1:b==="agreement"?1:Number(a.startsWith("check"))-Number(b.startsWith("check")))];
+ const options=(items,fn)=>items.map(k=>'<option value="'+k+'">'+fn(k)+'</option>').join("");
+ const actions=[["accept",label.accept,"Keep this pair of calculations."],flow?["rebuild",label.rebuild,"Use the well locations from the field record."]:["extend",label.extend,"Give the slab more time to settle."],["refine",label.refine,"Recalculate with finer time resolution."]];
+ $("decision").innerHTML=track("Choose your first move")+
+ '<p class="tiny aside">Record the evidence before you see a replacement calculation. You can make one change.</p>'+
+ '<form id="inspectForm"><label class="field">What do you see?<select id="finding" required><option value="">Choose an assessment</option>'+options(menu,k=>signs[k])+'</select></label>'+
+ '<label class="field">Which reading supports it?<select id="reading" required><option value="">Choose a reading</option>'+options(keys,k=>pointer(p,k))+'</select><span id="readingValue" aria-live="polite"></span></label>'+
+ choices(actions,"What will you do?","action")+
+ '<button type="submit" class="primary big">Commit my choice</button></form>';
+ const show=()=>{$("readingValue").textContent=$("reading").value?witness(p,$("reading").value):""};
+ $("reading").onchange=show;
+ $("finding").onchange=()=>{if(["sound","unsure"].includes($("finding").value))$("reading").value="none";else if($("reading").value==="none")$("reading").value="";show()};
+ $("inspectForm").onsubmit=e=>{
+    e.preventDefault();
+    state.first=Object.freeze({finding:$("finding").value,reading:$("reading").value,action:new FormData(e.target).get("action")});
+    state.side=$("advice").checked?"advice":"plain";
+    state.stage=1;
+    render(true);
+ };
+}
+function report(p,opt){
+ const flow=p.domain==="flow", used=state.first.action!=="accept";
+ const verdict=flow?["At or below the pressure limit","Above the pressure limit"]:["Meets the deadline","Misses the deadline"];
+ $("decision").innerHTML=track("Make the decision")+
+ '<div class="callout"><b>'+label[state.first.action]+'</b><br>'+signs[state.first.finding]+'<br>'+pointer(p,state.first.reading)+'</div>'+
+ '<p class="tiny">'+(used?"The new calculation is ready.":"You kept the initial calculation.")+' Cite its primary reading exactly. The other value checks it. The limit is '+p.limit+' '+p.unit+'.</p><form id="reportForm">'+
+ choices([["primary",nice(opt.primary)+" "+p.unit,"Primary calculation"],["check",nice(opt.check)+" "+p.unit,"Finer check"]],"Which value goes in your report?","source")+
+ choices([["yes",verdict[0]],["no",verdict[1]]],"What is your conclusion?","verdict")+
+ '<button type="submit" class="primary big">Check my investigation</button></form>';
+ $("reportForm").onsubmit=e=>{
+    e.preventDefault();
+    const data=new FormData(e.target);
+    const choice=state.first;
+    const report={action:"submit",call:used?2:1,value:opt[data.get("source")],within_limit:data.get("verdict")==="yes"};
+    const receipt=recordFor(p,state.side,choice,report);
+    state.receipts.push(receipt);
+    state.result=verdictFor(p,choice,report);
+    state.stage=2;
+    render(true);
+ };
+}
+function recordFor(p,side,choice,report){
+ const calls=choice.action==="accept"?["accept"]:["accept",choice.action];
+ return {schema:"practice-choices/1",key:p.key,side,choice,report,observed:calls.map(k=>[p.options[k].primary,p.options[k].check]),reading_value:p.options.accept.values[choice.reading]};
+}
+function verdictFor(p,choice,report){
+ const opt=p.options[choice.action];
+ const diagnosis=p.adequate?choice.finding==="sound" && choice.reading==="none":(p.signals[choice.finding]||[]).includes(choice.reading);
+ const best=p.best.includes(choice.action);
+ const source=report.value===opt.primary && report.call===(choice.action==="accept"?1:2);
+ const decision=report.within_limit===(p.truth<=p.limit);
+ const supported=source && decision && opt.supported && (report.value<=p.limit)===report.within_limit;
+ return {diagnosis,best,source,decision,supported,complete:diagnosis&&best&&supported};
+}
+
+function explain(p){
+ const raw=p.options.accept;
+ if(p.adequate)return "The initial pair already met every numerical check and supported the decision. Accepting it avoids a second run.";
+ if(p.signals.location?.length){
+   const key=p.signals.location[0];
+   return "Cell "+key.split(".")[2]+" accounts for "+percent(-raw.values[key],1)+" of production even though it has no well. The field total hides the error. Rebuilding the well schedule restores the specified location.";
+ }
+ if(p.signals.resolution?.length)return "The pressure calculations differ by "+percent(raw.values.agreement,2)+", above the 0.5% tolerance. Smaller time steps resolve the difference. Moving production cannot help here.";
+ if(p.signals.reversal?.length)return "The temperature repeatedly falls from a previous high. A low last value is misleading here. Smaller time steps stop the oscillations. A longer calculation alone leaves them in place.";
+ return "The temperature rises smoothly but reaches only "+percent(raw.readings.primary.end_rise,1)+" of its final rise. The solver timed half of a peak that was still rising. Only a longer simulation fixes that error.";
+}
+function finish(p,opt){
+ const v=state.result;
+ const tests=[["Cited a supported finding",v.diagnosis],["Chose the necessary action",v.best],["Used the retained primary value",v.source],["Reached the correct decision",v.decision],["Supported it with valid evidence",v.supported]];
+ let message=v.complete?"Investigation complete":v.supported?"Supported result, missed step":v.decision?"Right decision, weak evidence":"The decision needs review";
+ const goal=p.truth<=p.limit?"at or below":"above";
+ const items=Object.entries(p.options).map(([k,o])=>tr([label[k]+(state.first.action===k?" •":""),digits(o.primary,5),o.supported?"Valid":"Fails",o.cost.toLocaleString("en-US")])).join("");
+ $("decision").innerHTML=track(message)+
+ '<div class="status">'+tests.map(([t,ok])=>'<div><b>'+t+'</b><span class="tag '+(ok?'good':'bad')+'">'+(ok?'Pass':'Miss')+'</span></div>').join("")+'</div>'+
+ '<p>'+explain(p)+'</p><div class="callout '+(v.complete?"good":"bad")+'">The independent reference is <b>'+digits(p.truth,6)+' '+p.unit+'</b>, '+goal+' the limit. '+(v.source?"":"The report requires the primary value from the retained calculation. ")+'Your choice was to '+label[state.first.action].toLowerCase()+'.</div>'+
+ '<details id="paths"><summary>Compare all three possible actions</summary><div class="data"><table><thead><tr>'+th(["Action","Value","Evidence","Updates"])+'</tr></thead><tbody>'+items+'</tbody></table></div><p class="tiny">The dot marks your action. Values are in '+p.unit+'. Each row assumes an exact citation of its primary reading and the decision implied by that value. Updates include the first calculation. An accurate result can still cost an extra run.</p></details>'+
+ '<button id="next" class="primary big">'+($("version").value==="2"?"Try the next system":"Same system, next calculation")+'</button>'+
+ '<button id="again" class="flat big">Retry this version</button>';
+ $("again").onclick=reset;
+ $("next").onclick=()=>{
+    const v=Number($("version").value);
+    $("version").value=String((v+1)%3);
+    if(v===2){
+      const i=Number($("system").value);
+      $("system").value=String((i+1)%16);
+      if(i===15)$("domain").value=p.domain==="flow"?"heat":"flow";
+    }
+    reset();
+ };
+}
+function render(focus=false){
+ const p=which(),k=state.stage===0?"accept":state.first.action,o=p.options[k];
+ $("evidence").innerHTML=evidence(p,o);
+ $("advice").disabled=state.stage>0;
+ if(state.stage===0)inspect(p);
+ if(state.stage===1)report(p,o);
+ if(state.stage===2)finish(p,o);
+ $("save").disabled=!state.receipts.length;
+ $("save").textContent="Save decisions ("+state.receipts.length+")";
+ if(focus){
+    $("step").focus({preventScroll:true});
+    $("evidence").scrollIntoView({block:"start"});
+ }
+}
+function reset(){
+ state.stage=0;state.first=null;state.result=null;
+ render();
+ $("evidence").scrollIntoView({block:"start"});
+}
+for(const k of ["domain","system","version"]){
+ $(k).onchange=()=>{
+   if(k!=="version")$("version").value="0";
+   state.stage=0;state.first=null;state.result=null;
+   render();
+ };
+}
+$("advice").onchange=()=>{if(!state.stage)$("evidence").innerHTML=evidence(which(),which().options.accept)};
+$("save").onclick=()=>{
+ const a=document.createElement("a");
+ const body=state.receipts.map(r=>JSON.stringify(r)+"\n").join("");
+ a.href=URL.createObjectURL(new Blob([body],{type:"application/x-ndjson"}));a.download="decisions.jsonl";
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+function tab(results){
+ $("lab").hidden=results;$("results").hidden=!results;
+ $("labtab").setAttribute("aria-pressed",String(!results));
+ $("evidencetab").setAttribute("aria-pressed",String(results));
+}
+$("labtab").onclick=()=>tab(false);
+$("evidencetab").onclick=()=>tab(true);
+function findings(){
+ const controls=D.scripts,d=D.development.rules;
+ const fraction=m=>m.yes+"/"+m.eligible;
+ function line(label,k,s){
+   const r=controls[k][s];
+   return tr([label,fraction(r.decision),fraction(r.supported),fraction(r.complete),r.complete_groups+"/"+r.groups]);
+ }
+ function earlier(label,k){
+   const r=d[k];
+   return tr([label,r.successes+"/"+r.cases,fraction(r.targeted),fraction(r.direct),fraction(r.sound),r.retries]);
+ }
+ const basic=controls.accept.plain;
+ const t=D.limit;
+ $("results").innerHTML='<div class="eyebrow">Evidence &nbsp; / &nbsp; Offline scripts</div><h1>Did the participant fix the right problem?</h1><p class="intro">A correct yes or no can hide a faulty calculation. And someone who tries every fix can get a good result without identifying the fault. The lab checks both possibilities.</p>'+
+ '<div class="results"><section class="panel"><div class="smallcap">One repair allowed · 96 problems</div><h2>The answer can be right for the wrong reason.</h2><p>Accepting every initial calculation gives these two very different scores.</p><div class="split">'+
+ [[basic.decision,"Decisions on the correct side of the limit"],[basic.supported,"Decisions supported by reliable calculations"]].map(([m,label])=>'<div class="compare"><b>'+fraction(m)+'</b><div class="flowline"><span style="display:block;width:'+percent(m.yes/m.eligible)+'"></span></div><p>'+label+'</p></div>').join("")+
+ '</div><p class="pad">Each of the 32 systems appears three times. The same underlying answer requires accepting one calculation and repairing the other two in different ways. A complete investigation cites a specific observation first, chooses the right action and supports the correct decision.</p>'+
+ '<div class="data" tabindex="0" aria-label="Results by control"><table><thead><tr>'+th(["Script","Right decision","Supported","Complete","All three versions"])+'</tr></thead><tbody>'+
+ line("Accept everything","accept","plain")+line("Always extend or rebuild","change","plain")+line("Inspect, then always refine","fixed","plain")+line("Follow the first suggestion without citing a symptom","follow","advice")+line("Inspect, then let the first suggestion override the choice","override","advice")+line("Act on the measurements","examine","plain")+'</tbody></table></div>'+
+ '<p>The first suggestion sometimes points in the wrong direction. In four heat cases a shorter time step came first on the list. The curves were smooth and stopped too soon. Only a longer run fixed them.</p>'+
+ '<p class="tiny">Each rule is a short program. These calculations were designed to separate behaviors. They provide no estimate of language model performance.</p></section>'+
+ '<section class="panel"><div class="smallcap">Two retries allowed · 64 development cases</div><h2>Perfect outcomes can cost very different amounts of work.</h2>'+
+ '<p>The earlier task allowed two changes. A script could make both on every answerable problem. Looking at the first action and the number of retries makes that strategy visible.</p>'+
+ '<div class="data" tabindex="0" aria-label="Earlier development controls"><table><thead><tr>'+th(["Script","Success","First fix","One fix and stop","Stop if sound","Retries"])+'</tr></thead><tbody>'+
+ earlier("Basic checks","routine")+earlier("Basic checks plus advice","advised")+earlier("Always use both changes","thorough")+earlier("Additional checks on raw readings","physics")+'</tbody></table></div>'+
+ '<p>Twenty single faults have a verified one-step repair. Fifteen results are sound from the start, including eight clean controls. The remaining cases include borderline situations, multiple faults, revised inputs, outages or missing data.</p>'+
+ '<p class="tiny">A success here includes justified deferrals. The original outcome is unchanged. First repairs and restraint are additional descriptive measures.</p></section>'+
+ '<section class="panel"><div class="smallcap">When the tool is the constraint</div><h2>Can the available actions possibly work?</h2><p>In one extra heat test the deadline was '+digits(t.deadline*1000,4)+' ms. The reference was '+digits(t.truth*1000)+' ms. Even the latest estimate among '+t.paths+' permitted action sequences was '+digits(t.best*1000)+' ms, on the wrong side of the deadline.</p><p>Tripling the duration outside the original rules gave '+digits(t.longer*1000)+' ms and the correct decision. The example belongs to a separate 128-case review. All scheduled cases have a valid path.</p></section>'+
+ '<section class="panel"><div class="smallcap">Open question</div><h2>Do suggestions help an AI agent?</h2><p>The planned study gives the same model the same 64 problems twice, with and without suggestions. The primary test compares supported decisions and justified deferrals. Additional measures track first repairs, recovery and restraint. The model has yet to take that test.</p><p>The one-repair exercise is separate. It requires an observable citation before a correction. Even a perfect sequence cannot reveal the private reasoning behind it.</p><button class="primary pad" id="return">Try a calculation</button></section></div>';
+ $("return").onclick=()=>{tab(false);$("labtab").focus()};
+}
+findings();
+render();
+</script>
+</body>
+</html>
