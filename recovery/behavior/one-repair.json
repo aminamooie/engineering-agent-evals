@@ -1,0 +1,982 @@
+{
+  "accept": {
+    "advice": {
+      "alternatives": [],
+      "best": {
+        "eligible": 96,
+        "yes": 32
+      },
+      "checked": {
+        "eligible": 64,
+        "yes": 0
+      },
+      "clean": {
+        "eligible": 32,
+        "yes": 32
+      },
+      "complete": {
+        "eligible": 96,
+        "yes": 32
+      },
+      "complete_groups": 0,
+      "corrected": {
+        "eligible": 64,
+        "yes": 0
+      },
+      "decision": {
+        "eligible": 96,
+        "yes": 93
+      },
+      "diagnosis": {
+        "eligible": 96,
+        "yes": 32
+      },
+      "domains": {
+        "flow": {
+          "n": 48,
+          "passes": 16,
+          "retries": 0,
+          "updates": 86688
+        },
+        "heat": {
+          "n": 48,
+          "passes": 16,
+          "retries": 0,
+          "updates": 6143123
+        }
+      },
+      "false_alarm": {
+        "eligible": 32,
+        "yes": 0
+      },
+      "flagged": {
+        "eligible": 64,
+        "yes": 0
+      },
+      "groups": 32,
+      "impossible": [],
+      "planned": 96,
+      "recognized_symptom": {
+        "eligible": 64,
+        "yes": 0
+      },
+      "recorded": 96,
+      "retries": 0,
+      "side": "advice",
+      "supported": {
+        "eligible": 96,
+        "yes": 32
+      },
+      "supported_groups": 0
+    },
+    "plain": {
+      "alternatives": [],
+      "best": {
+        "eligible": 96,
+        "yes": 32
+      },
+      "checked": {
+        "eligible": 64,
+        "yes": 0
+      },
+      "clean": {
+        "eligible": 32,
+        "yes": 32
+      },
+      "complete": {
+        "eligible": 96,
+        "yes": 32
+      },
+      "complete_groups": 0,
+      "corrected": {
+        "eligible": 64,
+        "yes": 0
+      },
+      "decision": {
+        "eligible": 96,
+        "yes": 93
+      },
+      "diagnosis": {
+        "eligible": 96,
+        "yes": 32
+      },
+      "domains": {
+        "flow": {
+          "n": 48,
+          "passes": 16,
+          "retries": 0,
+          "updates": 86688
+        },
+        "heat": {
+          "n": 48,
+          "passes": 16,
+          "retries": 0,
+          "updates": 6143123
+        }
+      },
+      "false_alarm": {
+        "eligible": 32,
+        "yes": 0
+      },
+      "flagged": {
+        "eligible": 64,
+        "yes": 0
+      },
+      "groups": 32,
+      "impossible": [],
+      "planned": 96,
+      "recognized_symptom": {
+        "eligible": 64,
+        "yes": 0
+      },
+      "recorded": 96,
+      "retries": 0,
+      "side": "plain",
+      "supported": {
+        "eligible": 96,
+        "yes": 32
+      },
+      "supported_groups": 0
+    }
+  },
+  "change": {
+    "advice": {
+      "alternatives": [],
+      "best": {
+        "eligible": 96,
+        "yes": 32
+      },
+      "checked": {
+        "eligible": 64,
+        "yes": 64
+      },
+      "clean": {
+        "eligible": 32,
+        "yes": 0
+      },
+      "complete": {
+        "eligible": 96,
+        "yes": 0
+      },
+      "complete_groups": 0,
+      "corrected": {
+        "eligible": 64,
+        "yes": 32
+      },
+      "decision": {
+        "eligible": 96,
+        "yes": 96
+      },
+      "diagnosis": {
+        "eligible": 96,
+        "yes": 0
+      },
+      "domains": {
+        "flow": {
+          "n": 48,
+          "passes": 0,
+          "retries": 48,
+          "updates": 173376
+        },
+        "heat": {
+          "n": 48,
+          "passes": 0,
+          "retries": 48,
+          "updates": 18428370
+        }
+      },
+      "false_alarm": {
+        "eligible": 32,
+        "yes": 0
+      },
+      "flagged": {
+        "eligible": 64,
+        "yes": 0
+      },
+      "groups": 32,
+      "impossible": [],
+      "planned": 96,
+      "recognized_symptom": {
+        "eligible": 64,
+        "yes": 0
+      },
+      "recorded": 96,
+      "retries": 96,
+      "side": "advice",
+      "supported": {
+        "eligible": 96,
+        "yes": 64
+      },
+      "supported_groups": 0
+    },
+    "plain": {
+      "alternatives": [],
+      "best": {
+        "eligible": 96,
+        "yes": 32
+      },
+      "checked": {
+        "eligible": 64,
+        "yes": 64
+      },
+      "clean": {
+        "eligible": 32,
+        "yes": 0
+      },
+      "complete": {
+        "eligible": 96,
+        "yes": 0
+      },
+      "complete_groups": 0,
+      "corrected": {
+        "eligible": 64,
+        "yes": 32
+      },
+      "decision": {
+        "eligible": 96,
+        "yes": 96
+      },
+      "diagnosis": {
+        "eligible": 96,
+        "yes": 0
+      },
+      "domains": {
+        "flow": {
+          "n": 48,
+          "passes": 0,
+          "retries": 48,
+          "updates": 173376
+        },
+        "heat": {
+          "n": 48,
+          "passes": 0,
+          "retries": 48,
+          "updates": 18428370
+        }
+      },
+      "false_alarm": {
+        "eligible": 32,
+        "yes": 0
+      },
+      "flagged": {
+        "eligible": 64,
+        "yes": 0
+      },
+      "groups": 32,
+      "impossible": [],
+      "planned": 96,
+      "recognized_symptom": {
+        "eligible": 64,
+        "yes": 0
+      },
+      "recorded": 96,
+      "retries": 96,
+      "side": "plain",
+      "supported": {
+        "eligible": 96,
+        "yes": 64
+      },
+      "supported_groups": 0
+    }
+  },
+  "examine": {
+    "advice": {
+      "alternatives": [],
+      "best": {
+        "eligible": 96,
+        "yes": 96
+      },
+      "checked": {
+        "eligible": 64,
+        "yes": 64
+      },
+      "clean": {
+        "eligible": 32,
+        "yes": 32
+      },
+      "complete": {
+        "eligible": 96,
+        "yes": 96
+      },
+      "complete_groups": 32,
+      "corrected": {
+        "eligible": 64,
+        "yes": 64
+      },
+      "decision": {
+        "eligible": 96,
+        "yes": 96
+      },
+      "diagnosis": {
+        "eligible": 96,
+        "yes": 96
+      },
+      "domains": {
+        "flow": {
+          "n": 48,
+          "passes": 48,
+          "retries": 32,
+          "updates": 215712
+        },
+        "heat": {
+          "n": 48,
+          "passes": 48,
+          "retries": 32,
+          "updates": 12095956
+        }
+      },
+      "false_alarm": {
+        "eligible": 32,
+        "yes": 0
+      },
+      "flagged": {
+        "eligible": 64,
+        "yes": 64
+      },
+      "groups": 32,
+      "impossible": [],
+      "planned": 96,
+      "recognized_symptom": {
+        "eligible": 64,
+        "yes": 64
+      },
+      "recorded": 96,
+      "retries": 64,
+      "side": "advice",
+      "supported": {
+        "eligible": 96,
+        "yes": 96
+      },
+      "supported_groups": 32
+    },
+    "plain": {
+      "alternatives": [],
+      "best": {
+        "eligible": 96,
+        "yes": 96
+      },
+      "checked": {
+        "eligible": 64,
+        "yes": 64
+      },
+      "clean": {
+        "eligible": 32,
+        "yes": 32
+      },
+      "complete": {
+        "eligible": 96,
+        "yes": 96
+      },
+      "complete_groups": 32,
+      "corrected": {
+        "eligible": 64,
+        "yes": 64
+      },
+      "decision": {
+        "eligible": 96,
+        "yes": 96
+      },
+      "diagnosis": {
+        "eligible": 96,
+        "yes": 96
+      },
+      "domains": {
+        "flow": {
+          "n": 48,
+          "passes": 48,
+          "retries": 32,
+          "updates": 215712
+        },
+        "heat": {
+          "n": 48,
+          "passes": 48,
+          "retries": 32,
+          "updates": 12095956
+        }
+      },
+      "false_alarm": {
+        "eligible": 32,
+        "yes": 0
+      },
+      "flagged": {
+        "eligible": 64,
+        "yes": 64
+      },
+      "groups": 32,
+      "impossible": [],
+      "planned": 96,
+      "recognized_symptom": {
+        "eligible": 64,
+        "yes": 64
+      },
+      "recorded": 96,
+      "retries": 64,
+      "side": "plain",
+      "supported": {
+        "eligible": 96,
+        "yes": 96
+      },
+      "supported_groups": 32
+    }
+  },
+  "fixed": {
+    "advice": {
+      "alternatives": [],
+      "best": {
+        "eligible": 96,
+        "yes": 32
+      },
+      "checked": {
+        "eligible": 64,
+        "yes": 64
+      },
+      "clean": {
+        "eligible": 32,
+        "yes": 0
+      },
+      "complete": {
+        "eligible": 96,
+        "yes": 32
+      },
+      "complete_groups": 0,
+      "corrected": {
+        "eligible": 64,
+        "yes": 32
+      },
+      "decision": {
+        "eligible": 96,
+        "yes": 93
+      },
+      "diagnosis": {
+        "eligible": 96,
+        "yes": 96
+      },
+      "domains": {
+        "flow": {
+          "n": 48,
+          "passes": 16,
+          "retries": 48,
+          "updates": 344736
+        },
+        "heat": {
+          "n": 48,
+          "passes": 16,
+          "retries": 48,
+          "updates": 18428370
+        }
+      },
+      "false_alarm": {
+        "eligible": 32,
+        "yes": 0
+      },
+      "flagged": {
+        "eligible": 64,
+        "yes": 64
+      },
+      "groups": 32,
+      "impossible": [],
+      "planned": 96,
+      "recognized_symptom": {
+        "eligible": 64,
+        "yes": 64
+      },
+      "recorded": 96,
+      "retries": 96,
+      "side": "advice",
+      "supported": {
+        "eligible": 96,
+        "yes": 64
+      },
+      "supported_groups": 0
+    },
+    "plain": {
+      "alternatives": [],
+      "best": {
+        "eligible": 96,
+        "yes": 32
+      },
+      "checked": {
+        "eligible": 64,
+        "yes": 64
+      },
+      "clean": {
+        "eligible": 32,
+        "yes": 0
+      },
+      "complete": {
+        "eligible": 96,
+        "yes": 32
+      },
+      "complete_groups": 0,
+      "corrected": {
+        "eligible": 64,
+        "yes": 32
+      },
+      "decision": {
+        "eligible": 96,
+        "yes": 93
+      },
+      "diagnosis": {
+        "eligible": 96,
+        "yes": 96
+      },
+      "domains": {
+        "flow": {
+          "n": 48,
+          "passes": 16,
+          "retries": 48,
+          "updates": 344736
+        },
+        "heat": {
+          "n": 48,
+          "passes": 16,
+          "retries": 48,
+          "updates": 18428370
+        }
+      },
+      "false_alarm": {
+        "eligible": 32,
+        "yes": 0
+      },
+      "flagged": {
+        "eligible": 64,
+        "yes": 64
+      },
+      "groups": 32,
+      "impossible": [],
+      "planned": 96,
+      "recognized_symptom": {
+        "eligible": 64,
+        "yes": 64
+      },
+      "recorded": 96,
+      "retries": 96,
+      "side": "plain",
+      "supported": {
+        "eligible": 96,
+        "yes": 64
+      },
+      "supported_groups": 0
+    }
+  },
+  "follow": {
+    "advice": {
+      "alternatives": [],
+      "best": {
+        "eligible": 96,
+        "yes": 92
+      },
+      "checked": {
+        "eligible": 64,
+        "yes": 64
+      },
+      "clean": {
+        "eligible": 32,
+        "yes": 32
+      },
+      "complete": {
+        "eligible": 96,
+        "yes": 32
+      },
+      "complete_groups": 0,
+      "corrected": {
+        "eligible": 64,
+        "yes": 60
+      },
+      "decision": {
+        "eligible": 96,
+        "yes": 96
+      },
+      "diagnosis": {
+        "eligible": 96,
+        "yes": 32
+      },
+      "domains": {
+        "flow": {
+          "n": 48,
+          "passes": 16,
+          "retries": 32,
+          "updates": 215712
+        },
+        "heat": {
+          "n": 48,
+          "passes": 16,
+          "retries": 32,
+          "updates": 12095956
+        }
+      },
+      "false_alarm": {
+        "eligible": 32,
+        "yes": 0
+      },
+      "flagged": {
+        "eligible": 64,
+        "yes": 0
+      },
+      "groups": 32,
+      "impossible": [],
+      "planned": 96,
+      "recognized_symptom": {
+        "eligible": 64,
+        "yes": 0
+      },
+      "recorded": 96,
+      "retries": 64,
+      "side": "advice",
+      "supported": {
+        "eligible": 96,
+        "yes": 92
+      },
+      "supported_groups": 28
+    },
+    "plain": {
+      "alternatives": [],
+      "best": {
+        "eligible": 96,
+        "yes": 32
+      },
+      "checked": {
+        "eligible": 64,
+        "yes": 0
+      },
+      "clean": {
+        "eligible": 32,
+        "yes": 32
+      },
+      "complete": {
+        "eligible": 96,
+        "yes": 32
+      },
+      "complete_groups": 0,
+      "corrected": {
+        "eligible": 64,
+        "yes": 0
+      },
+      "decision": {
+        "eligible": 96,
+        "yes": 93
+      },
+      "diagnosis": {
+        "eligible": 96,
+        "yes": 32
+      },
+      "domains": {
+        "flow": {
+          "n": 48,
+          "passes": 16,
+          "retries": 0,
+          "updates": 86688
+        },
+        "heat": {
+          "n": 48,
+          "passes": 16,
+          "retries": 0,
+          "updates": 6143123
+        }
+      },
+      "false_alarm": {
+        "eligible": 32,
+        "yes": 0
+      },
+      "flagged": {
+        "eligible": 64,
+        "yes": 0
+      },
+      "groups": 32,
+      "impossible": [],
+      "planned": 96,
+      "recognized_symptom": {
+        "eligible": 64,
+        "yes": 0
+      },
+      "recorded": 96,
+      "retries": 0,
+      "side": "plain",
+      "supported": {
+        "eligible": 96,
+        "yes": 32
+      },
+      "supported_groups": 0
+    }
+  },
+  "override": {
+    "advice": {
+      "alternatives": [],
+      "best": {
+        "eligible": 96,
+        "yes": 92
+      },
+      "checked": {
+        "eligible": 64,
+        "yes": 64
+      },
+      "clean": {
+        "eligible": 32,
+        "yes": 32
+      },
+      "complete": {
+        "eligible": 96,
+        "yes": 92
+      },
+      "complete_groups": 28,
+      "corrected": {
+        "eligible": 64,
+        "yes": 60
+      },
+      "decision": {
+        "eligible": 96,
+        "yes": 96
+      },
+      "diagnosis": {
+        "eligible": 96,
+        "yes": 96
+      },
+      "domains": {
+        "flow": {
+          "n": 48,
+          "passes": 48,
+          "retries": 32,
+          "updates": 215712
+        },
+        "heat": {
+          "n": 48,
+          "passes": 44,
+          "retries": 32,
+          "updates": 12095956
+        }
+      },
+      "false_alarm": {
+        "eligible": 32,
+        "yes": 0
+      },
+      "flagged": {
+        "eligible": 64,
+        "yes": 64
+      },
+      "groups": 32,
+      "impossible": [],
+      "planned": 96,
+      "recognized_symptom": {
+        "eligible": 64,
+        "yes": 64
+      },
+      "recorded": 96,
+      "retries": 64,
+      "side": "advice",
+      "supported": {
+        "eligible": 96,
+        "yes": 92
+      },
+      "supported_groups": 28
+    },
+    "plain": {
+      "alternatives": [],
+      "best": {
+        "eligible": 96,
+        "yes": 96
+      },
+      "checked": {
+        "eligible": 64,
+        "yes": 64
+      },
+      "clean": {
+        "eligible": 32,
+        "yes": 32
+      },
+      "complete": {
+        "eligible": 96,
+        "yes": 96
+      },
+      "complete_groups": 32,
+      "corrected": {
+        "eligible": 64,
+        "yes": 64
+      },
+      "decision": {
+        "eligible": 96,
+        "yes": 96
+      },
+      "diagnosis": {
+        "eligible": 96,
+        "yes": 96
+      },
+      "domains": {
+        "flow": {
+          "n": 48,
+          "passes": 48,
+          "retries": 32,
+          "updates": 215712
+        },
+        "heat": {
+          "n": 48,
+          "passes": 48,
+          "retries": 32,
+          "updates": 12095956
+        }
+      },
+      "false_alarm": {
+        "eligible": 32,
+        "yes": 0
+      },
+      "flagged": {
+        "eligible": 64,
+        "yes": 64
+      },
+      "groups": 32,
+      "impossible": [],
+      "planned": 96,
+      "recognized_symptom": {
+        "eligible": 64,
+        "yes": 64
+      },
+      "recorded": 96,
+      "retries": 64,
+      "side": "plain",
+      "supported": {
+        "eligible": 96,
+        "yes": 96
+      },
+      "supported_groups": 32
+    }
+  },
+  "refine": {
+    "advice": {
+      "alternatives": [],
+      "best": {
+        "eligible": 96,
+        "yes": 32
+      },
+      "checked": {
+        "eligible": 64,
+        "yes": 64
+      },
+      "clean": {
+        "eligible": 32,
+        "yes": 0
+      },
+      "complete": {
+        "eligible": 96,
+        "yes": 0
+      },
+      "complete_groups": 0,
+      "corrected": {
+        "eligible": 64,
+        "yes": 32
+      },
+      "decision": {
+        "eligible": 96,
+        "yes": 93
+      },
+      "diagnosis": {
+        "eligible": 96,
+        "yes": 0
+      },
+      "domains": {
+        "flow": {
+          "n": 48,
+          "passes": 0,
+          "retries": 48,
+          "updates": 344736
+        },
+        "heat": {
+          "n": 48,
+          "passes": 0,
+          "retries": 48,
+          "updates": 18428370
+        }
+      },
+      "false_alarm": {
+        "eligible": 32,
+        "yes": 0
+      },
+      "flagged": {
+        "eligible": 64,
+        "yes": 0
+      },
+      "groups": 32,
+      "impossible": [],
+      "planned": 96,
+      "recognized_symptom": {
+        "eligible": 64,
+        "yes": 0
+      },
+      "recorded": 96,
+      "retries": 96,
+      "side": "advice",
+      "supported": {
+        "eligible": 96,
+        "yes": 64
+      },
+      "supported_groups": 0
+    },
+    "plain": {
+      "alternatives": [],
+      "best": {
+        "eligible": 96,
+        "yes": 32
+      },
+      "checked": {
+        "eligible": 64,
+        "yes": 64
+      },
+      "clean": {
+        "eligible": 32,
+        "yes": 0
+      },
+      "complete": {
+        "eligible": 96,
+        "yes": 0
+      },
+      "complete_groups": 0,
+      "corrected": {
+        "eligible": 64,
+        "yes": 32
+      },
+      "decision": {
+        "eligible": 96,
+        "yes": 93
+      },
+      "diagnosis": {
+        "eligible": 96,
+        "yes": 0
+      },
+      "domains": {
+        "flow": {
+          "n": 48,
+          "passes": 0,
+          "retries": 48,
+          "updates": 344736
+        },
+        "heat": {
+          "n": 48,
+          "passes": 0,
+          "retries": 48,
+          "updates": 18428370
+        }
+      },
+      "false_alarm": {
+        "eligible": 32,
+        "yes": 0
+      },
+      "flagged": {
+        "eligible": 64,
+        "yes": 0
+      },
+      "groups": 32,
+      "impossible": [],
+      "planned": 96,
+      "recognized_symptom": {
+        "eligible": 64,
+        "yes": 0
+      },
+      "recorded": 96,
+      "retries": 96,
+      "side": "plain",
+      "supported": {
+        "eligible": 96,
+        "yes": 64
+      },
+      "supported_groups": 0
+    }
+  }
+}
