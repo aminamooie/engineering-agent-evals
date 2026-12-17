@@ -39,6 +39,7 @@ a sequence of actions on the given inputs. It does not establish who took them.
 | If you want to… | Start here |
 |---|---|
 | Test a Python agent, or connect one in another language | [Agent interface](ADAPTER.md) |
+| Compare decisions and solver work on 64 public cases | [Run the comparison](ADAPTER.md#compare-your-own-agent-on-the-same-problems) · [Example scorecard](SCORECARD.md) |
 | Check a volume history exported from another solver | [Conservation checker](BALANCE.md#check-your-own-volume-history) |
 | Inspect a thermal calculation or withhold an unsupported time | [Full-rise tool](TRANSFER.md) |
 | Replace the simulator and reference while keeping the procedure | [Add a domain](ADAPTER.md#add-a-domain) |

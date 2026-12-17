@@ -97,3 +97,48 @@ limit, two calculations, 1% value tolerance and a matching decision. Tasks
 with vector outcomes or a different success criterion require a new contract.
 The [thermal](../src/engrecovery/thermal.py) and [reservoir](../src/engrecovery/flow.py)
 implementations supply two independent examples of that contract.
+
+## Compare your own agent on the same problems
+
+Run `python -m recovery.scorecard example` to reproduce the
+[scripted scorecard](SCORECARD.md) on 64 development cases. It separates a
+decision reversal from better evidence, counts justified deferrals and
+reports extra solver work even when the success rates tie. There is no
+statistical claim from this exercise.
+
+To try another participant, replace the function returned by `make_agent`.
+Start a fresh session each time the factory is called. It receives the same
+actions and observations as the example. The two sides of a case differ
+only in whether the lab supplies suggestions. The order of sides is
+balanced within each group of four cases. This example runs locally.
+
+```python
+from pathlib import Path
+from engrecovery.policies import routine
+from engrecovery.session import canonical
+from recovery.scorecard import collect
+
+
+def make_agent():
+    return routine
+
+
+with Path("decisions.jsonl").open("x", encoding="utf-8") as archive:
+    for record in collect(make_agent):
+        print(canonical(record), file=archive, flush=True)
+```
+
+From an installed checkout, run
+`python -m recovery.scorecard check decisions.jsonl`.
+The checker replays every choice and compares each returned observation.
+The file must contain a prefix of the prescribed schedule, one complete JSON
+record per line. A missing middle session, duplicated case, modified tool reply
+or truncated line fails the check. A valid prefix gets counts on complete
+pairs only. The checker never infers model identity or a study result from an
+external file. Use the [separate trial](STUDY.md) for the registered comparison.
+
+For a **private** stage review, `python -m recovery.scorecard review pilot`
+or `python -m recovery.scorecard review main` reads the local study journal.
+This path uses the registered analysis and cannot send a request. Read the
+actual tool calls in the corresponding JSON packet too. Do not publish any
+private funding or authorization files.

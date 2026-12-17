@@ -22,7 +22,17 @@ Only the third row isolates the effect of changing the duration. It is a solver 
 No agent submitted the third row. The error here affects the supporting timing
 calculation. It leaves the fitted material property unchanged.
 
-## How often did that happen?
+## Were the oscillations a new discovery?
+
+The [original study](../REPORT.md#an-unstable-time-step) had already recorded
+20 oscillating simulations across ten runs. In nine of those runs the agent
+discarded all of the affected calculations. In one it cited an oscillating
+curve as its refinement, despite flagging the curve as unreliable. Those are counts of
+**attempts**, including work the agent rejected. The two curve discrepancies
+below use another test on **the final cited evidence**. The S-117 timing
+problem is different again. Its curve was accurate over the interval it covered.
+
+## How often did the interval matter?
 
 The [per-report file](history.csv) keeps every one of the 160 main submissions.
 We compared analytical half-rise times over the submitted interval and over the
