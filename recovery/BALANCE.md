@@ -96,11 +96,12 @@ formulation consistent with the simulator.
 from engrecovery import audit_volumes
 
 audit = audit_volumes(
-    storage=[[100, 100], [110, 92], [120, 80]],   # before the run, then after each step
-    edges=[[0, 1]],                             # oriented from cell 0 toward cell 1
-    transfers=[[0], [0]],                       # signed volume across each edge in each step
-    scheduled=[[10, -10], [10, -10]],           # trusted wells and boundary flows, inflow positive
-    relative=0.0025, absolute=1e-9,
+    storage=[[100, 100], [110, 92], [120, 80]],  # before the run, then after each step
+    edges=[[0, 1]],  # oriented from cell 0 toward cell 1
+    transfers=[[0], [0]],  # signed volume across each edge in each step
+    scheduled=[[10, -10], [10, -10]],  # trusted wells and boundary flows, inflow positive
+    relative=0.0025,
+    absolute=1e-9,
 )
 print(audit["first_cell_failure"])
 ```

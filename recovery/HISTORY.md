@@ -1,9 +1,9 @@
 # Two reports, the same fitted property, different evidence
 
 On sample S-117 the agent fitted a thermal diffusivity of 6.6321 × 10⁻⁶ m²/s in two
-investigations. Each report passed seven applicable checks. The agent then had to
-support the fit by simulating the experiment. How long does it take the back of the
-sample to reach half of its eventual temperature rise?
+investigations. Each report passed seven applicable checks. To support the fit, the agent also
+simulated the experiment. How long does it take the back of the sample to
+reach half of its eventual temperature rise?
 
 | What happened | Simulation end | Reported time | Error against half the full rise |
 |---|---:|---:|---:|
@@ -11,7 +11,7 @@ sample to reach half of its eventual temperature rise?
 | [Another submission](../runs/main/plain/finite_pulse-03-r0.jsonl) discarded short attempts and cited calls 13 and 14 | 2.5 s | 196.48 ms | 0.031% late |
 | [Offline control](history.json) extended only call 4 to the end of the measurement record | 1.4787 s | 196.48 ms | 0.031% late |
 
-At 0.6 seconds the sample had reached 97.54% of its eventual rise. The solver
+At 0.6 seconds the sample had reached 97.545% of its eventual rise. The solver
 reported half of that smaller rise. Even a perfectly calculated curve over that
 window would have given 193.001 ms. Half the full rise takes 196.418 ms.
 The short calculation's maximum temperature error was only 0.0903% of the plateau.

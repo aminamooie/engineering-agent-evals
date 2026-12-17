@@ -60,5 +60,5 @@ python -m engrecovery full-rise recovery/short-pair.json
 python -m recovery.transfer --check
 ```
 
-[Every input and outcome by report ID](transfer.csv) · [Summary](transfer.json) ·
+[Each outcome by report ID](transfer.csv) · [Summary](transfer.json) ·
 [Intervention](../src/engrecovery/flash.py) · [Independent assessment](transfer.py)

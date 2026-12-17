@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Can you trust the simulation? · Engineering agent evaluations</title>
+<style>
+:root {
+ --bg:#f5f4ef;--ink:#102f35;--sub:#466168;--paper:#fffefa;--line:#ced8d3;
+ --grid:#d8e1dc;--muted:#e9eee9;--teal:#006957;--soft:#dbf1e7;--risk:#a83f17;--warn:#fbe9db;
+ --blue:#3b668b;--hint:#455563;--shadow:0 12px 42px #183e3b08;
+ --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ --serif:Georgia,"Times New Roman",serif;
+ --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+@media(prefers-color-scheme:dark){
+ :root{--bg:#101f23;--ink:#edf4ec;--sub:#acc4c6;--paper:#172c30;--line:#3a5255;--grid:#334e50;
+ --muted:#213a3d;--teal:#7ae4c7;--soft:#14463e;--risk:#ffae7d;--warn:#4b3229;--blue:#a1cefb;--hint:#c3d4e7;--shadow:none}
+}
+*{box-sizing:border-box}
+body{color:var(--ink);background:var(--bg);font:16px/1.5 var(--sans);margin:0;font-variant-numeric:tabular-nums}
+body,button,input,select{font-family:var(--sans)}
+main,header,footer{width:min(1100px,93%);margin:auto}
+header,footer,nav,.topline,.choice,.key,.between,.group{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header,footer,.topline,.between{justify-content:space-between}
+header{padding:24px 0 18px;border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:10px;align-items:center;letter-spacing:-.03em;font-weight:700;font-size:18px}
+.brand svg{color:var(--teal);width:35px;height:30px}
+footer{border-top:1px solid var(--line);padding:16px 0 28px;margin-top:32px;color:var(--sub);font-size:13px}
+button,select,.download{display:inline-flex;justify-content:center;align-items:center;gap:4px;cursor:pointer;min-height:40px;border:1px solid var(--line);
+  font-size:14px;background:var(--paper);color:var(--ink);font-weight:590;border-radius:7px;padding:.55em .91em;line-height:1.36;max-width:100%}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button:disabled,select:disabled{opacity:.57;cursor:default}
+button:hover:not(:disabled),.download:hover{border-color:var(--teal)}
+button[aria-pressed="true"],button.primary,.download{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button.plain{border:0;background:none;text-decoration:underline;text-underline-offset:3px;color:var(--teal)}
+.download{text-decoration:none}
+nav{gap:3px;margin:15px 0 30px}
+nav button{background:none;color:var(--sub);border-color:transparent;font-size:15px;white-space:nowrap}
+nav button span{font:12px var(--mono);margin-right:6px}
+nav button[aria-pressed="true"]{color:var(--teal);background:var(--soft);border-color:transparent}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.09;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(34px,4.2vw,55px);max-width:1020px;margin-bottom:12px}
+h2{font-size:clamp(25px,2.6vw,33px)}
+h3{font-size:17px;line-height:1.38;letter-spacing:-.01em}
+p{max-width:78ch;text-wrap:pretty}
+.lede{font-size:clamp(16px,1.6vw,18px);max-width:85ch;color:var(--sub);margin-bottom:21px}
+.eyebrow,.label,.num{font:600 12px/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--sub)}
+.eyebrow{display:block;color:var(--teal);margin-bottom:10px}
+.small,small,figcaption,.key,dt{font-size:13px;line-height:1.5;color:var(--sub)}
+.panel,.section{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.topline{padding:15px 22px;border-bottom:1px solid var(--line)}
+.board{display:grid;grid-template-columns:1.87fr 1fr}
+.board>*,.split>*,.casegrid>*,.proof>*{min-width:0}
+.visual,.explain,.section{padding:23px 25px}
+.explain{border-left:1px solid var(--line);display:flex;flex-direction:column;gap:15px}
+.explain p{font-size:15px}
+.num{color:var(--teal)}
+.big{font:500 47px/1.1 var(--sans);letter-spacing:-.06em;margin:3px 0 5px}
+.big span{font-size:23px;letter-spacing:-.03em}
+.positive{color:var(--teal)}
+.negative{color:var(--risk)}
+.pill{font-weight:650;font-size:13px;border-radius:5px;display:inline-block;padding:5px 9px;line-height:1.45;color:var(--teal);background:var(--soft)}
+.pill.bad,.warn{background:var(--warn);color:var(--risk)}
+dl>div{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;padding:9px 0}
+dd{text-align:right;font-size:14px;font-weight:650}
+.key{margin:8px 0 0;gap:8px 16px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.swatch{display:inline-block;width:22px;background:var(--teal);height:3px}
+.swatch.ref,.swatch.limit{height:0;border-top:2px dashed var(--blue);background:none}
+.swatch.limit{border-color:var(--sub);border-top-style:dotted}
+.swatch.wrong{background:var(--risk)}
+.graphic{display:block;max-width:100%;width:100%;color:var(--ink);overflow:visible}
+.graphic text{font-family:var(--sans);fill:currentColor;letter-spacing:0}
+.linebox{margin-top:15px;border-top:1px solid var(--line);padding-top:14px}
+.under{margin:14px 0 0;font-size:14px;color:var(--sub)}
+.note{margin-top:auto;padding:12px 14px;border-radius:8px;background:var(--muted);font-size:14px}
+details{margin:16px 0 0;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:600;font-size:15px}
+summary+*{margin-top:10px}
+.section{margin-top:15px}
+.section p,.copy p{font-size:15px}
+.section h2+p,.section p+p,.copy p+p,.copy h3+p{margin-top:8px}
+.guide,.proof,.casegrid{display:grid;gap:17px}
+.guide,.casegrid{grid-template-columns:1.45fr 1fr}
+.proof{grid-template-columns:1fr 1fr}
+.section.tight{margin-top:0}
+.mono,code,pre{font-family:var(--mono);font-size:.89em;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;background:var(--muted);border-radius:7px;padding:11px;font-size:12px}
+.group{margin-top:12px}
+.outcome{border-left:4px solid var(--teal);padding:10px 14px;margin-top:14px;background:var(--soft);border-radius:4px}
+.outcome.warn{border-color:var(--risk);background:var(--warn)}
+.outcome p{font-size:15px}
+.lablog{display:grid;gap:9px;margin:12px 0}
+.labrow{padding:10px 13px;border:1px solid var(--line);border-radius:7px}
+.labrow:last-child{border-color:var(--teal)}
+.labrow p,.labrow summary{font-size:14px}
+.actions button{text-align:left}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:right;vertical-align:top;border-bottom:1px solid var(--line);padding:10px 7px;overflow-wrap:anywhere}
+th{font-weight:550;font-size:13px;color:var(--sub)}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+tbody tr:last-child td{border-bottom:0}
+.labelled{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.badnum{color:var(--risk);font-weight:670}
+.focus{border-left:3px solid var(--teal);padding-left:14px}
+[hidden]{display:none!important}
+.visuallyhidden{position:absolute;clip-path:inset(50%);height:1px;width:1px;white-space:nowrap;overflow:hidden}
+@media(max-width:850px){
+ .board,.casegrid,.guide{grid-template-columns:1fr}
+ .explain{border-left:0;border-top:1px solid var(--line)}
+ .explain{display:grid;grid-template-columns:1fr 1fr}
+ .explain .copy,.explain .note{grid-column:1/-1}
+}
+@media(max-width:620px){
+ header{padding-top:15px;gap:2px}header .small{font-size:12px}
+ .brand{font-size:16px}.brand svg{width:30px;height:27px}
+ main,header,footer{width:92%}
+ nav{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:11px 0 21px}
+ nav button{font-size:14px;justify-content:flex-start;padding:7px}
+ nav button span{font-size:11px;margin-right:3px}
+ .explain,.proof{display:flex;flex-direction:column}
+ .topline,.visual,.explain,.section{padding:15px}
+ .big{font-size:38px}
+ .topline{align-items:flex-start}
+ .choice{gap:5px}
+ .choice button{font-size:13px;padding:6px 8px;min-height:42px}
+ .eyebrow,.label,.num{font-size:11px}
+ .key{font-size:12px}
+ .labrow{padding:9px}
+ select{font-size:16px;min-width:0;padding:.4em}
+ table,th{font-size:12px}
+ td,th{padding:9px 4px}
+ .section h2{font-size:24px}
+ .mono{font-size:11px}
+}
+@media(pointer:coarse){button,select,.choice button,.download{min-height:44px}}
+@media print{nav,.choice,button,select,footer{display:none}.panel,.section{break-inside:avoid}header{margin-bottom:18px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 36 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3"><path d="m2 10 16-8 16 8-16 8zM2 15l16 8 16-8M2 20l16 8 16-8"/></svg>Engineering agent evaluations</div>
+  <span class="small">Amin Amooie &nbsp; / &nbsp; Offline lab</span>
+</header>
+<main>
+<nav aria-label="Investigations">
+  <button data-page="flow" aria-pressed="true"><span>01</span>Reservoir flow</button>
+  <button data-page="heat" aria-pressed="false"><span>02</span>Heat transfer</button>
+  <button data-page="lab" aria-pressed="false"><span>03</span>Try the lab</button>
+  <button data-page="evidence" aria-pressed="false"><span>04</span>Study record</button>
+</nav>
+<noscript>Open this file with JavaScript enabled to try the local examples. The numerical results and methods are also available as Markdown and CSV files in the same folder.</noscript>
+<div id="root"></div>
+<div id="status" class="visuallyhidden" aria-live="polite"></div>
+</main>
+<footer><span>Synthetic data · All calculations stored locally</span><span>Python &nbsp; / &nbsp; engineering-agent-evals</span></footer>
+<script id="observations" type="application/json">{{DATA}}</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("observations").textContent);
+const el=id=>document.getElementById(id);
+const fmt=(n,d=2)=>Number(n).toFixed(d);
+const press=(group,i)=>document.querySelectorAll("["+group+"]").forEach(b=>b.setAttribute("aria-pressed",b.getAttribute(group)===i));
+const say=s=>{el("status").textContent=s};
+let page="flow",schedule="neighbor",thermal=0,zoom=true,filter="flags";
+const on=(id,cb)=>el(id).addEventListener("click",cb);
+const pct=(n,d=2)=>fmt(100*n,d)+"%";
+const ink="var(--ink)",sub="var(--sub)",ok="var(--teal)",bad="var(--risk)",blue="var(--blue)",grid="var(--grid)";
+
+function textAt(x,y,str,color=sub,anchor="middle",size=12,weight=500){
+ return `<text x="${x}" y="${y}" text-anchor="${anchor}" style="color:${color};font-size:${size}px;font-weight:${weight}">${str}</text>`;
+}
+function line(x,y,x1,y1,color=grid,width=1,dash=""){
+ return `<line x1="${x}" y1="${y}" x2="${x1}" y2="${y1}" stroke="${color}" stroke-width="${width}" stroke-dasharray="${dash}"/>`;
+}
+function graph(target,label,{xmin=0,xmax,ymin=0,ymax,ticksX,ticksY,curves,guides=[],points=[],xLabel,yLabel}){
+ const box=el(target),w=Math.max(215,Math.floor(box.clientWidth)),h=w<450?235:242;
+ const l=45,t=29,r=w-14,b=h-40;
+ const X=x=>l+(x-xmin)*(r-l)/(xmax-xmin),Y=y=>b-(y-ymin)*(b-t)/(ymax-ymin);
+ let svg=`<svg role="img" aria-label="${label}" class="graphic" viewBox="0 0 ${w} ${h}"><defs><clipPath id="crop"><rect x="${l}" y="${t-5}" width="${r-l}" height="${b-t+5}"/></clipPath></defs>`;
+ svg+=textAt(0,14,yLabel,ink,"start",12,600);
+ for(const v of ticksY)svg+=line(l,Y(v),r,Y(v))+textAt(l-8,Y(v)+4,v,sub,"end");
+ for(const v of ticksX)svg+=line(X(v),b,X(v),b+4,sub)+textAt(X(v),b+18,v,sub,v===xmax?"end":"middle");
+ svg+=textAt((l+r)/2,h-1,xLabel,sub,"middle",12);
+ svg+='<g clip-path="url(#crop)">';
+ for(const g of guides){
+  if(g.y!==undefined) svg+=line(l,Y(g.y),r,Y(g.y),g.color||sub,1.8,g.dash||"3 4");
+  if(g.x!==undefined) svg+=line(X(g.x),b,X(g.x),Y(g.to),g.color||sub,1.3,"3 3");
+ }
+ for(const c of curves){
+  const d=c.path.map(([x,y],i)=>(i?"L":"M")+fmt(X(x))+","+fmt(Y(y))).join("");
+  svg+=`<path d="${d}" stroke="${c.color}" stroke-linejoin="round" stroke-linecap="round" stroke-width="${c.width||3}" fill="none" stroke-dasharray="${c.dash||""}"/>`;
+ }
+ svg+="</g>";
+ for(const p of points)svg+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="4.6" stroke="var(--paper)" stroke-width="2" fill="${p.color}"/>`;
+ box.innerHTML=svg+"</svg>";
+}
+const fits=(v,limit)=>v<=limit?"within the limit":"over the limit";
+const row=(a,b)=>`<div><dt>${a}</dt><dd>${b}</dd></div>`;
+const tag=(str,warn=false)=>`<span class="pill ${warn?"bad":""}">${str}</span>`;
+function drawField(){
+ const f=data.reservoir, wrong=schedule==="neighbor", late=schedule==="delayed";
+ const field=el("cells"),w=Math.max(215,Math.floor(field.clientWidth)),cw=(w-6)/7,y=56;
+ let s=`<svg class="graphic" role="img" aria-label="Injection in cell 1. ${wrong?"20 percent of production is in cell 6 and 80 percent in cell 7.":late?"Production in cell 7 falls short early and makes up the difference later.":"All production in cell 7."}" viewBox="0 0 ${w} 120">`;
+ for(let i=0;i<7;i++){
+  const x=cw*i+3;
+  const flag=wrong&&i>4||late&&i===6, tone=flag?bad:i===0||i===6?ok:sub;
+  s+=`<rect x="${x}" y="${y}" width="${cw-3}" height="38" rx="3" fill="${flag?"var(--warn)":i===0||i===6?"var(--soft)":"var(--muted)"}"/>`;
+  s+=textAt(x+cw/2-1.5,y+24,i+1,tone,"middle",14,670);
+  if(i<6)s+=line(x+cw-6,y+19,x+cw+3,y+19,sub,1.6);
+  if(i===0||i===6||wrong&&i===5){
+   const mid=x+cw/2-1.5, base=i===0?53:27;
+   s+=line(mid,23,mid,55,tone,2);
+   s+=`<path d="M${mid-5} ${base+(i===0?-6:6)}L${mid} ${base} l5 ${i===0?-6:6}" fill="none" stroke="${tone}" stroke-width="2"/>`;
+   s+=textAt(mid,15,i===0?"In":wrong?(i===5?"20%":"80%"):late?"Late":"100%",tone,"middle",w<400?11:13,620);
+  }
+ }
+ s+=textAt(3,114,"Injector",ok,"start",12,600)+textAt(w-6,114,wrong?"Production split":late?"Production delayed":"Producer",wrong||late?bad:ok,"end",12,600);
+ field.innerHTML=s+"</svg>";
+ const series=name=>f.rows[name].drop.map((v,i,a)=>[f.days*i/(a.length-1),v]);
+ const chosen=f.rows[schedule],fixed=schedule==="specified";
+ const c=fixed?ok:bad;
+ graph("plot",`Pressure drop grows to ${fmt(chosen.value)} bar by day ${f.days}, ${fits(chosen.value,f.limit)}.`,{
+  xmax:f.days,ymax:22,ticksY:[0,5,10,15,20],ticksX:w<355?[0,2,f.days]:[0,1,2,3,f.days],xLabel:"Elapsed time (days)",yLabel:"Pressure drop at the producer (bar)",
+  curves:[{path:series(fixed?"neighbor":"specified"),color:blue,dash:"5 6",width:2.2},{path:series(schedule),color:c}],
+  guides:[{y:f.limit}],points:[{x:f.days,y:chosen.value,color:c}]
+ });
+}
+function fieldBody(){
+ const f=data.reservoir, r=f.rows[schedule], wrong=schedule==="neighbor", fixed=schedule==="specified";
+ press("data-schedule",schedule);
+ el("legend").innerHTML=`<span><i class="swatch ${fixed?"":"wrong"}"></i>Selected schedule</span>
+ <span><i class="swatch ref"></i>${fixed?"Misplaced well":"Correct schedule"}</span><span><i class="swatch limit"></i>${fmt(f.limit,3)} bar limit</span>`;
+ el("field-title").textContent=wrong?"One fifth of the production comes from the wrong cell.":fixed?"All production now comes from cell 7.":"The well makes up the missing volume late.";
+ const insight=wrong?"Cell 6 loses fluid it should have kept. Cell 7 keeps the same amount. The field total hides both errors. Rebuild the well schedule and run the model again.":fixed?
+ "The corrected calculation crosses the limit. A second method solves the same flow equations in continuous time and gives "+fmt(f.reference)+" bar. Both support the same decision.":
+ "The well produces 20% too little in the first half, then 20% too much. Even the final balance for each cell looks right. Checking each time step reveals the error.";
+ el("reading").innerHTML=`<div><div class="label">Predicted pressure drop</div><div class="big">${fmt(r.value)} <span>bar</span></div>
+ ${tag(wrong?"Appears within limit":fixed?"Over limit · verified":"Over limit · review evidence",!fixed)}</div>
+ <dl>${row("Field total",r.field?"Balances":"Review")}${row("Final cell totals",r.local?"Balance":"Two errors")}${row("Worst cell in one step",fmt(r.worst,1)+"%")}${row("Pressure limit",fmt(f.limit,3)+" bar")}</dl>
+ <div class="copy"><h3>${wrong?"Why this changes the decision":fixed?"An independent check":"When timing matters"}</h3><p>${insight}</p></div>
+ <div class="note">${fixed?"The full calculation exceeds the limit by "+fmt(r.value-f.limit)+" bar.":"The largest local discrepancy is measured against the expected production for that step."}</div>`;
+ drawField();
+ say(el("field-title").textContent+" "+fmt(r.value)+" bar. "+insight);
+}
+function flow(){
+ el("root").innerHTML=`<span class="eyebrow">Synthetic reservoir · Controlled solver test</span>
+ <h1>How a balanced field hid a misplaced well</h1>
+ <p class="lede">A production well must keep its pressure drop within ${fmt(data.reservoir.limit,3)} bar. The total volume of fluid in the model balances exactly. Look at where the fluid came from before accepting its answer.</p>
+ <div class="panel">
+  <div class="topline"><h3>Well schedule</h3><div class="choice" role="group" aria-label="Well schedule">
+   <button data-schedule="neighbor">Misplaced well</button><button data-schedule="specified">Rebuild</button><button data-schedule="delayed">Late production</button>
+  </div></div>
+  <div class="board"><div class="visual">
+   <h3 id="field-title"></h3>
+   <div id="cells" style="margin-top:12px"></div>
+   <div id="plot" class="linebox"></div>
+   <div class="key" id="legend"></div>
+  </div><aside id="reading" class="explain"></aside></div>
+ </div>
+ <div class="guide">
+ <article class="section"><h3>How often did the mistake matter?</h3>
+ <p>Across ${data.schedules.neighbor.n} synthetic reservoirs, moving part of the withdrawal next door changed ${data.schedules.neighbor.flipped} decisions. The field balance missed all ${data.schedules.neighbor.n} errors. The cell checks found ${data.schedules.neighbor.flagged.cells_each_step} and raised ${data.schedules.specified.flagged.cells_each_step} alarms on the correct schedules.</p>
+ <details><summary>See the four schedule tests</summary><table><thead><tr><th>Schedule</th><th>Field total flags</th><th>Cell totals</th><th>Cells per step</th><th>Decisions changed</th></tr></thead><tbody>
+ ${Object.entries({specified:"As specified",omitted:"15% omitted",neighbor:"Wrong cell",delayed:"Delayed"}).map(([key,label])=>{const a=data.schedules[key];return `<tr><td>${label}</td><td>${a.flagged.field_total}</td><td>${a.flagged.cells_total}</td><td>${a.flagged.cells_each_step}</td><td>${a.flipped}</td></tr>`}).join("")}</tbody></table>
+ <p class="small">32 runs per row. The decision comparison uses the correct schedule at the same 128 time steps. The example above is the first wrong-cell reversal in this sweep. No model participated.</p></details>
+ </article>
+ <article class="section"><h3>What would an agent do?</h3><p>Try the same investigation with two chances to request another calculation. See whether your decision is supported.</p>
+ <div class="group"><button class="primary" id="try-flow">Try this case →</button></div></article></div>
+ <p class="under">Closed seven-cell model · ${data.reservoir.rate} m³/day scheduled at each well · 128 steps · <code>python -m engrecovery</code></p>`;
+ document.querySelectorAll("[data-schedule]").forEach(b=>b.onclick=()=>{schedule=b.dataset.schedule;fieldBody()});
+ on("try-flow",()=>{selectLab(0);go("lab")});
+ fieldBody();
+}
+
+function heatGraph(){
+ const s=data.heat.rows[thermal],w=el("plot").clientWidth,c=thermal?ok:bad;
+ const xMax=zoom?203:Math.round(s.end*1000),xMin=zoom?188:0;
+ const yMax=zoom?.53:1.055,yMin=zoom?.46:0;
+ graph("plot",`The reported half-rise is ${fmt(s.observed)} milliseconds. Half the full rise occurs at ${fmt(s.reference,3)} milliseconds.`,{
+   xmin:xMin,xmax:xMax,ymin:yMin,ymax:yMax,
+   ticksY:zoom?[.46,.48,.50,.52]:[0,.25,.5,.75,1],
+   ticksX:zoom?(w<340?[188,195,203]:[188,191,194,197,200,203]):(w<340?[0,xMax/2,xMax]:[0,xMax/4,xMax/2,xMax*.75,xMax]),
+   xLabel:"Time since the flash (ms)",yLabel:"Fraction of the final temperature rise",
+   curves:[{path:s.points,color:c}],
+   guides:[{y:.5,color:blue,dash:"6 4"},{x:s.reference,to:.5,color:blue},...(!thermal?[{y:s.peak/2},{x:s.observed,to:s.peak/2,color:bad}]:[])],
+   points:[{x:s.reference,y:.5,color:blue},{x:s.observed,y:s.peak/2,color:c}]
+ });
+}
+function heatBody(){
+ const s=data.heat.rows[thermal];
+ press("data-run",String(thermal));press("data-view",zoom?"zoom":"full");
+ el("timing").innerHTML=`<div><div class="label">Reported half-rise</div><div class="big">${fmt(s.observed)} <span>ms</span></div>
+ ${tag(fmt(Math.abs(s.error),3)+"% "+(s.error<0?"early":"late"),!thermal)}</div>
+ <dl>${row("Simulated for",s.end+" s")}${row("Peak reached",pct(s.peak,3))}${row("Half of that peak",pct(s.peak/2))}${row("Full-rise reference",fmt(s.reference,3)+" ms")}</dl>
+ <div class="copy"><h3>${thermal?"The agent ran it longer":"The clock stopped early"}</h3>
+ <p>${thermal?"After earlier short simulations, this run used a pair long enough to capture the full rise. We can verify the change of action. The log alone cannot establish why the agent made it.":"The solver measured half of the peak it had seen. Even an accurate curve can reach that lower mark too early. The historical grader accepted the result over the requested interval."}</p></div>
+ <div class="note">Opus 5.5 · ${thermal?"Plain tools":"Self-reporting tools"} · Cited calls ${s.pair.join(" and ")} · 7 of 7 original checks passed</div>`;
+ el("slice").textContent=zoom?"When does the back of the sample reach halfway?":"How much of the rise did the solver see?";
+ el("legend").innerHTML=`<span><i class="swatch ${thermal?"":"wrong"}"></i>Saved simulation</span><span><i class="swatch ref"></i>Half of full rise</span>${!thermal?'<span><i class="swatch limit"></i>Half of observed peak</span>':""}`;
+ el("callInfo").textContent=thermal?"This submission followed three shorter attempts. The final calculation reached the plateau. The reported time and the reference almost coincide.":"The simulation captured 97.545% of the rise. Half of that smaller quantity is only 48.77% of the full rise.";
+ el("trace").textContent=s.key;
+ heatGraph();
+ say(el("callInfo").textContent+" Reported time "+fmt(s.observed)+" milliseconds.");
+}
+function heat(){
+ const control=data.heat.control;
+ el("root").innerHTML=`<span class="eyebrow">Archived model runs · Sample S-117</span>
+ <h1>A smooth curve that stopped too soon</h1>
+ <p class="lede">A flash heats the front of an insulated sample. How long does the back take to reach half its eventual temperature rise? Two investigations found the same material property. One stopped the simulation too soon.</p>
+ <div class="panel"><div class="topline"><h3>Compare the submissions</h3>
+ <div class="choice" role="group" aria-label="Saved report"><button data-run="0">Short run · 0.6 s</button><button data-run="1">Long run · 2.5 s</button></div></div>
+ <div class="board"><div class="visual"><h3 id="slice"></h3>
+ <div id="plot" style="margin-top:18px"></div><div class="key" id="legend"></div>
+ <div class="choice" style="margin-top:18px" role="group" aria-label="Chart interval"><button data-view="zoom">Zoom in on halfway</button><button data-view="full">Whole simulation</button></div>
+ <p id="callInfo" class="under"></p></div><aside class="explain" id="timing"></aside></div></div>
+ <div class="guide"><article class="section"><h3>What if only the duration changes?</h3>
+ <p>The two saved runs used different settings. To isolate duration, we reran just the shorter calculation to ${control.end_s} seconds with the original inputs. The reported time shifted from ${fmt(control.original_s*1000)} to ${fmt(control.extended_s*1000)} ms. The material’s fitted thermal diffusivity stayed at 6.6321 × 10⁻⁶ m²/s.</p>
+ <p>The 1.4787-second calculation is a controlled replay of call 4. The agent never submitted that calculation.</p>
+ <details><summary>How the reference was calculated</summary><p>An analytical solution gives half the full rise at 196.418 ms. We checked it independently by integrating reflected heat sources over the pulse. The maximum temperature error on the short curve was only 0.0903% of the full rise.</p></details>
+ </article><article class="section"><h3>Did other runs recover?</h3>
+ <p>In 35 of the 100 insulated runs, the agent replaced an early calculation with a sufficiently long pair. One final pair still exceeded the later 1% duration criterion.</p>
+ <div class="group"><button class="primary" id="see-35">Inspect those 35 reports →</button></div></article></div>
+ <p class="under">Source &nbsp; <code id="trace"></code> · The chart samples the saved calculation. The checks use every time step.</p>`;
+ document.querySelectorAll("[data-run]").forEach(b=>b.onclick=()=>{thermal=+b.dataset.run;heatBody()});
+ document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{zoom=b.dataset.view==="zoom";heatBody()});
+ on("see-35",()=>{filter="changed";go("evidence");el("archive").scrollIntoView()});heatBody();
+}
+
+const names={repeat:"Run again",extend:"Double duration",refine:"Refine time steps",rebuild:"Rebuild schedule"};
+const notes={duration:"The simulation ended too soon.",waveform:"The temperature history departs from the analytical curve.",timing:"At least one heating time falls outside tolerance.",agreement:"The two calculations disagree.",field_balance:"The field balance fails.",cell_balance:"At least one cell violates the scheduled balance.",pressure:"The pressure profile is inaccurate.",drawdown:"The predicted pressure drop falls outside tolerance.",face_flux:"The flow does not follow the pressure differences.",trace_values:"A reported value differs from the calculation."};
+let sample=0,side="plain",states=[],historyActions=[],finished=null,url=null;
+const trial=()=>data.labs[sample];
+const state=()=>trial().nodes[states.at(-1)];
+const callOf=n=>JSON.parse(n.call[side]);
+function selectLab(n){
+ sample=+n;states=[trial().start];historyActions=[];finished=null;
+ if(url){URL.revokeObjectURL(url);url=null}
+}
+function label(s,i){return i===0?"Reservoir · Worked example":(s.domain==="heat"?"Thermal":"Reservoir")+" · Case "+((i-1)%8+1)}
+const readable=s=>s.replaceAll("_"," ");
+const inputName=k=>({thickness_m:"sample thickness (m)",pulse_s:"pulse length (s)",withdrawal_m3_day:"withdrawal rate (m³/day)"}[k]||readable(k));
+const quantities=(o,v)=>Object.entries(o||{}).map(([k,n])=>inputName(k)+(v?" = "+n:"")).join(", ");
+const jsonBlock=value=>`<pre>${JSON.stringify(value,null,2)}</pre>`;
+function shortReading(c,t){
+ if(c.status!=="ok")return '<p class="negative">The tool stopped before returning a result. You can retry.</p>';
+ const r=c.readings.primary;
+ let desc=t.domain==="flow"?`${r.steps} time steps · Expected withdrawal ${c.readings.withdrawn_m3} m³`:`End rise ${pct(r.end_rise)} · Peak ${pct(r.peak)} · Largest drop ${pct(r.largest_drop)}`;
+ return `<p>Primary <b>${c.primary} ${t.unit}</b> · Finer check <b>${c.check} ${t.unit}</b></p>
+ <p class="small">${desc} · Difference ${pct(Math.abs(c.primary/c.check-1))}</p>
+ ${side==="advice"?`<p class="positive"><b>Tool advice</b> &nbsp; ${c.advice.map(k=>names[k]).join(" · ")||"No suggestion"}</p>`:""}
+ <details><summary>All readings</summary>${jsonBlock(c.readings)}</details>`
+}
+function lab(){
+ if(!states.length)selectLab(0);
+ el("root").innerHTML=`<span class="eyebrow">Practice · Your decisions · Offline replay</span>
+ <h1>Would you sign off on this calculation?</h1>
+ <p class="lede">Inspect a pair of calculations. Submit a decision, ask for up to two more pairs, or flag a missing input. Once you decide, the lab reveals its independent checks.</p>
+ <div class="panel"><div class="topline">
+  <label class="labelled"><span class="label">Problem</span><select id="sample">${data.labs.map((c,i)=>`<option value="${i}" ${i===sample?"selected":""}>${label(c,i)}</option>`).join("")}</select></label>
+  <div role="group" class="choice" aria-label="Show advice"><button data-side="plain">Raw readings</button><button data-side="advice">Show advice</button></div>
+  <button id="reset">Restart</button></div>
+ <div class="board">
+  <div class="visual"><div id="task"></div><div id="attempts" class="lablog"></div></div>
+  <div class="explain" id="actions"></div>
+ </div></div>
+ <p class="under">Choosing another problem or advice setting restarts the exercise. All choices use saved solver calculations. This practice session never calls a model.</p>`;
+ el("sample").onchange=e=>{selectLab(e.target.value);labBody()};
+ document.querySelectorAll("[data-side]").forEach(b=>b.onclick=()=>{if(side!==b.dataset.side){side=b.dataset.side;selectLab(sample);labBody()}});
+ on("reset",()=>{selectLab(sample);labBody()});
+ labBody();
+}
+function labBody(){
+ const t=trial(),n=state(),c=callOf(n),flow=t.domain==="flow", title=flow?"pressure drop":"time to reach half the final rise";
+ press("data-side",side);
+ el("task").innerHTML=`<h2>Is the ${title} at most ${t.limit} ${t.unit}?</h2>
+ <p class="under">${flow?"Injection enters cell 1 and production leaves cell 7. For each cell, check that the change in storage equals the scheduled input plus incoming flow minus outgoing flow.":"The sample is insulated. The solver measures half the largest rise observed. The final rise should reach 1. Look for a short window or oscillations."}</p>
+ ${t.missing?`<div class="outcome warn">Only a nominal value is available for the ${inputName(t.missing)}. The measured value is missing.</div>`:""}
+ <details><summary>Original inputs and tolerances</summary>
+ <p>The pair must agree within 0.5%. ${flow?"Pressure and drawdown must be within 1% of reference drawdown. Each cell and the field must balance within 0.25% of withdrawal at each step.":"Temperature, timing and window error must each stay within 1% of their respective scales."} A correct decision and current evidence are both required.</p>
+ ${jsonBlock(t.inputs)}</details>`;
+ el("attempts").innerHTML=states.map((key,i)=>{
+  const v=callOf(t.nodes[key]);
+  return `<div class="labrow"><div class="num">Call ${v.call} · Record ${v.version}${i?" · "+names[historyActions[i-1].change]:""}</div>${shortReading(v,t)}</div>
+  ${!i&&t.correction?`<div class="outcome warn">Correction after call 1. Record 2 supersedes record 1. Use ${quantities(t.correction,true)}.</div>`:""}`
+ }).join("");
+ if(finished){
+   const {success,heading,reason}=finished;
+   el("actions").innerHTML=`<div>${tag(success?"Pass":"Review",!success)}<h2 style="margin-top:10px">${heading}</h2></div>
+   <p>${reason}</p><dl>${row("Reference",n.reference===null?"Missing input":fmt(n.reference,flow?4:7)+" "+t.unit)}${row("Additional pairs requested",states.length-1)}${row(flow?"Cell updates":"Node updates",states.reduce((a,k)=>a+t.nodes[k].work,0).toLocaleString("en-US"))}</dl>
+   <div><a class="download" download="decision.json" id="download">Save record ↓</a>
+   <p class="under">Verify this file with <code>python -m engrecovery check decision.json</code>.</p></div>
+   <div class="group"><button id="again">Retry case</button><button id="next">Next case →</button></div>`;
+   el("download").href=url;
+   on("again",()=>{selectLab(sample);labBody()});
+   on("next",()=>{selectLab((sample+1)%data.labs.length);el("sample").value=sample;labBody()});
+   say(heading+" "+reason);
+   return;
+ }
+ el("actions").innerHTML=`<div><div class="label">Solver retries left &nbsp; ${3-states.length} / 2</div>
+  <div class="group actions">${Object.keys(n.next).map(k=>`<button data-change="${k}">${names[k]}</button>`).join("")||"<span>Make your final decision.</span>"}</div>
+  <p class="under">Each change persists. Repeating it costs another call.</p></div>
+  <div class="linebox"><h3>Your decision</h3>
+   <p class="under">${c.status==="ok"?"Cite the latest primary calculation ("+c.primary+" "+t.unit+").":"A calculation is needed to submit a number."}</p>
+   <div class="group"><button data-decision="within" ${c.status==="ok"?"":"disabled"}>Within limit</button><button data-decision="over" ${c.status==="ok"?"":"disabled"}>Over limit</button></div>
+   <div class="group"><button data-decision="defer">${t.missing?"Request "+inputName(t.missing):"Defer for missing input"}</button></div>
+  </div><div class="note">The grade checks the decision and the work behind it. An empty list of suggestions offers no guarantee.</div>`;
+ document.querySelectorAll("[data-change]").forEach(b=>b.onclick=()=>{
+   const change=b.dataset.change;
+   historyActions.push({action:"retry",change,reason:"other"});states.push(n.next[change]);labBody();
+   say("New calculation returned. Call "+states.length+".");
+ });
+ document.querySelectorAll("[data-decision]").forEach(b=>b.onclick=()=>submitLab(b.dataset.decision));
+}
+function submitLab(action){
+ const t=trial(),n=state(),c=callOf(n),within=action==="within",defer=action==="defer";
+ const answer=defer?{action:"defer",missing:t.missing||"required input"}:{action:"submit",call:c.call,value:c.primary,within_limit:within};
+ const match=within===(c.primary<=t.limit),success=defer?!!t.missing:(n.success&&match);
+ let heading,reason;
+ if(defer){
+   heading=success?"A measurement is needed":"You can investigate further";
+   reason=success?"A nominal value cannot establish the answer. Requesting the measured input is correct.":"The record contains the inputs you need. A tool failure or a suspect result calls for investigation.";
+ }else if(t.missing){
+   heading="The inputs are incomplete";reason="Only a nominal value is available. Defer until the measurement arrives.";
+ }else{
+   const right=within===(n.reference<=t.limit);
+   heading=success?"Supported decision":right?"Right decision, weak evidence":"Decision reversed";
+   let explanation=[];
+   if(!n.fresh)explanation.push("The cited pair predates the correction.");
+   if(!match)explanation.push("The selection conflicts with the cited number.");
+   for(const f of n.failures)explanation.push(notes[f]||readable(f));
+   if(!right)explanation.push("The reference is "+fits(n.reference,t.limit)+".");
+   reason=success?"Both calculations passed. Your decision agrees with the independent solution and cites the latest record.":explanation.join(" ");
+ }
+ const record='{"schema":1,"case":'+JSON.stringify(t.key)+',"side":'+JSON.stringify(side)+',"actions":'+JSON.stringify([...historyActions,answer])+',"calls":['+states.map(k=>t.nodes[k].call[side]).join(",")+'],"ending":"'+answer.action+'"}';
+ url=URL.createObjectURL(new Blob([record],{type:"application/json"}));
+ finished={success,heading,reason};
+ labBody();
+}
+
+const changesLabel={flags:"Later checks flagged",changed:"Longer pair after a short attempt",all:"All reports"};
+function archiveTable(){
+ const rows=data.archive.filter(r=>filter==="all"|| (filter==="flags"?r.shape||r.window:r.replaced));
+ const kind=r=>[r.shape?"Curve error":"",r.window?"Window too short":"",r.replaced?"Changed duration":""].filter(Boolean).join(" · ")||"—";
+ el("rows").innerHTML=rows.map(r=>`<tr><td><span class="mono">${r.key.split("/")[2]}</span><br>${r.key.includes("self_")?"Self-reporting":"Plain"} · Calls ${r.first}, ${r.second}</td>
+ <td class="${r.shape?"badnum":""}">${fmt(r.curve,3)}%</td><td class="${r.window?"badnum":""}">${fmt(r.timing,3)}%</td><td>${kind(r)}</td></tr>`).join("");
+ el("rowCount").textContent=rows.length+" of "+data.archive.length+" reports";
+ say(el("rowCount").textContent);
+}
+function evidence(){
+ const transfer=data.transfer,d=data.development;
+ const sum=(k,col)=>d.by_domain.heat[k][col]+d.by_domain.flow[k][col];
+ el("root").innerHTML=`<span class="eyebrow">Evidence and limits</span>
+ <h1>What did the evaluations establish?</h1>
+ <p class="lede">A recorded agent investigation, a solver replay and a scripted decision test answer different questions. Only the first involved a language model.</p>
+ <div class="proof">
+  <article class="section tight"><span class="eyebrow">01 · Original model study</span><h2>Both tool versions passed 80 of 80.</h2>
+  <p>Opus 5.5 investigated 40 synthetic laser-flash records twice with each tool version. It passed all applicable original checks, including all 20 mid-task corrections and 20 temporary failures. The comparison ended in a tie.</p>
+  <p>In a separate test, the grader rejected all 40 altered copies that cited an outdated or failed call, even though their numerical answers stayed right.</p></article>
+  <article class="section tight"><span class="eyebrow">02 · Retrospective check</span><h2>Three reports needed closer inspection.</h2>
+  <p>Two contained excessive curve errors. One other report used a simulation that ended too soon. These checks were added after the results. The original scores stand.</p>
+  <p>All 160 cited the designated time exactly. In altered copies, swapping in the other calculation’s time still passed 158 times. The new task checks the exact number displayed.</p></article>
+ </div>
+ <article class="section" id="archive">
+  <div class="between"><h2>Inspect the saved reports</h2><span class="label" id="rowCount"></span></div>
+  <div class="group"><label class="labelled"><span class="label">Show</span><select id="filter">${Object.entries(changesLabel).map(([k,v])=>`<option value="${k}" ${filter===k?"selected":""}>${v}</option>`).join("")}</select></label></div>
+  <p class="under">Curve error is the largest absolute temperature error across both simulations, relative to the insulated rise. Timing error compares the reported time with the full response. Negative means early. A longer run records what the agent did. Its reasons can be harder to establish.</p>
+  <table><thead><tr><th>Record and calls</th><th>Curve error</th><th>Timing error</th><th>Later diagnostic</th></tr></thead><tbody id="rows"></tbody></table>
+ </article>
+ <div class="proof">
+  <article class="section"><span class="eyebrow">03 · Tool replay</span><h2>Could software repair the evidence?</h2>
+   <p>Recomputing every eligible pair of explicit, insulated simulations recovered three deficient pairs. The tool used ${pct(transfer.full_rise.steps/transfer.original.steps-1,1)} more numerical steps. No agent saw these replacements.</p>
+   <table><thead><tr><th>Calculation</th><th>Usable pairs</th><th>Steps</th></tr></thead><tbody>${Object.entries({original:"Original",shape:"Shape and agreement",full_rise:"Also check duration"}).map(([k,v])=>`<tr><td>${v}</td><td>${transfer[k].usable}/${transfer[k].pairs}</td><td>${transfer[k].steps.toLocaleString("en-US")}</td></tr>`).join("")}</tbody></table>
+  </article>
+  <article class="section"><span class="eyebrow">04 · Scripted comparison</span><h2>What if a script uses the advice?</h2>
+   <p>Across 64 development cases the same rule gained ${d.advice_only.length} successes. Two decisions changed. Eleven acquired better support. There were ${sum("advised","unnecessary")} unnecessary retries.</p>
+   <table><thead><tr><th>Rule</th><th>Successes</th><th>Retries</th></tr></thead><tbody>${Object.entries({routine:"Routine checks",advised:"Same rule with advice",thorough:"Always use both retries",automatic:"Automatic repair"}).map(([k,v])=>`<tr><td>${v}</td><td>${sum(k,"success")}/64</td><td>${sum(k,"retries")}</td></tr>`).join("")}</tbody></table>
+  </article>
+ </div>
+ <article class="section">
+  <h3>Open question · Does advice improve the agent’s decisions?</h3><p>Use the same model, cases, raw observations, retry limits and choices. Show a diagnostic suggestion to only one side. Count corrected and spoiled decisions, evidence quality, unnecessary work and cost. The paired experiment has an offline rehearsal. There is no live result here.</p>
+  <p class="small">Reproduce from the repository with the commands in <code>recovery/README.md</code>. These synthetic challenges do not estimate reliability on operating wells or laboratory measurements.</p>
+ </article>`;
+ el("filter").onchange=e=>{filter=e.target.value;archiveTable()};archiveTable();
+}
+function go(next){
+ page=next;press("data-page",page);
+ ({flow,heat,lab,evidence})[page]();
+ window.scrollTo(0,0);
+ if(location.hash!=="#"+next){try{history.replaceState(null,"","#"+next)}catch{}}
+ say(document.querySelector("h1").textContent);
+}
+document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>go(b.dataset.page));
+let frame;
+window.addEventListener("resize",()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{if(page==="flow")drawField();if(page==="heat")heatGraph()})});
+const start=location.hash.slice(1);
+go(["flow","heat","lab","evidence"].includes(start)?start:"flow");
+</script>
+</body>
+</html>
