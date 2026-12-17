@@ -6,6 +6,8 @@ another engineer can verify. There are two synthetic tasks, a heat transfer
 measurement and a reservoir pressure limit. Both use the same interface for
 requesting calculations, handling revisions and checking the evidence.
 
+[Read the two-page case study](Engineering-decisions.pdf) · [Rebuild the PDF and check the browser](../presentation/README.md)
+
 **Try the [offline walkthrough](index.html).** From GitHub, download the HTML
 file using the download button and open it locally. No server, sign-in or model
 is required. The **Try the lab** tab gives you 16 practice problems plus the
@@ -82,6 +84,10 @@ python -m pytest recovery
 python -m recovery.trial check
 python -m recovery.trial rehearse --all-cases
 ```
+
+Amendment 59 adds a choice of run order after the four earlier Haiku pilot
+runs. See the current operating instructions for that exception to the original
+advice design. No live stage is started by any command on this page.
 
 [Research plan](PLAN.md) · [The three comparisons](../followup/ORDER.md) · [Protocol changes](../prereg/AMENDMENTS.md) ·
 [Recorded study](../REPORT.md) · [Independent checks](../VALIDATION.md)
