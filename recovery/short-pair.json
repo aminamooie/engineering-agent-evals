@@ -1,0 +1,19 @@
+{
+  "allow_extension": true,
+  "confirmation": {
+    "alpha_m2_s": 6.6321e-06,
+    "dt_s": 0.0003,
+    "n_cells": 40,
+    "pulse_s": 0.0275,
+    "t_end_s": 0.6,
+    "thickness_m": 0.002953
+  },
+  "refinement": {
+    "alpha_m2_s": 6.6321e-06,
+    "dt_s": 7e-05,
+    "n_cells": 80,
+    "pulse_s": 0.0275,
+    "t_end_s": 0.6,
+    "thickness_m": 0.002953
+  }
+}

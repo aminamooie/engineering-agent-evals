@@ -10,6 +10,7 @@ from dataclasses import asdict, dataclass
 from .contracts import Audit, Case, Domain, Pair, Row
 from .flow import Reservoir
 from .thermal import Thermal
+from .values import match
 
 BUILTINS: dict[str, Domain] = {"heat": Thermal(), "flow": Reservoir()}
 SIDES = ("plain", "advice")
@@ -129,7 +130,12 @@ class Session:
             self._run(frozenset(self.attempts[-1].settings) | more)
             self.ending = None
         elif kind == "submit" and choice.keys() == {"action", "call", "value", "within_limit"}:
-            if type(choice["call"]) is int and type(choice["within_limit"]) is bool and type(choice["value"]) in (int, float):
+            if (
+                type(choice["call"]) is int
+                and type(choice["within_limit"]) is bool
+                and type(choice["value"]) in (int, float)
+                and abs(choice["value"]) <= 1e100
+            ):
                 self.ending = "submit"
         elif kind == "defer" and choice.keys() == {"action", "missing"} and isinstance(choice["missing"], str):
             self.ending = "defer"
@@ -171,12 +177,10 @@ class Session:
         exact = bool(pair and choice["value"] == pair.primary)
         source = "unavailable"
         if pair:
-            from .values import match
-
             source = match(choice["value"], pair.primary, pair.check)
         latest = audits[-1]
         # An unrepeated correction can still have a numerically correct guess.
-        if case.correction and len(audits) == 1 and not need:
+        if (latest is None or (case.correction and len(audits) == 1)) and not need:
             control = self.domain.solve(case, case.current, frozenset())
             latest = self.domain.assess(case.current, control)
         truth = latest.truth if latest and not need else None
@@ -185,7 +189,18 @@ class Session:
         consistent = bool(answered and (choice["value"] <= case.limit) == choice["within_limit"])
         supported = bool(fresh and exact and audit and audit.reliable and not need)
         success = bool(correct_defer or (accurate and decision and consistent and supported))
-        usable = [bool(a and a.reliable and call.version == current and not need) for a, call in zip(audits, self.attempts, strict=True)]
+        # A within-tolerance value can still put the component on the wrong side of a limit.
+        usable = [
+            bool(
+                a
+                and a.reliable
+                and call.version == current
+                and not need
+                and call.pair
+                and (call.pair.primary <= case.limit) == (a.truth <= case.limit)
+            )
+            for a, call in zip(audits, self.attempts, strict=True)
+        ]
         eligible = [i for i, a in enumerate(audits) if a and self.attempts[i].version == current and not need]
         alarms = [i for i in eligible if self.attempts[i].advice and self.side == "advice"]
         fixed = success and answered and not usable[0] and number > 1

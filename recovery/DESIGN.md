@@ -82,3 +82,13 @@ local ledger, a fresh funding check, explicit stage approval and an isolated
 output location. No other experiment can be spending from the same pool.
 A pilot must be reconciled against the tool histories and actual usage before the
 main stage. A reserve is an estimate of liability. It is not a provider guarantee.
+
+## Clarification after the scripted development sweep, before model data
+
+In development-heat-borderline-1 the early result was inside the 1% timing
+tolerance but on the wrong side of the deadline. The primary outcome already
+required the correct decision. The original secondary counters would have
+called the retry unnecessary. A pair now counts as adequate for warnings,
+recovery and unnecessary work only when a faithful decision from its primary
+value would also be correct. This affects the secondary counters only. No case,
+solver, warning, policy, main outcome or threshold changed.

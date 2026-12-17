@@ -1,0 +1,401 @@
+split,rule,case,domain,condition,limit,initial,reference,reported,cited_call,actions,success,answered,decision_correct,supported,unsupported_answer,justified_deferral,wrong_deferral,recovered,spoiled,retries,unnecessary,false_warnings,work,missed_warnings
+demo,first,demo-heat-clean-0,heat,clean,0.296247,0.35216265,0.35161,0.35216265,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,236565,
+demo,routine,demo-heat-clean-0,heat,clean,0.296247,0.35216265,0.35161,0.35216265,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,236565,
+demo,advised,demo-heat-clean-0,heat,clean,0.296247,0.35216265,0.35161,0.35216265,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,236565,0
+demo,thorough,demo-heat-clean-0,heat,clean,0.296247,0.35216265,0.35161,0.35220907,3,extend refine submit,1,1,1,1,0,0,0,0,0,2,2,0,1655750,
+demo,automatic,demo-heat-clean-0,heat,clean,0.296247,0.35216265,0.35161,0.35216265,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,236565,0
+demo,first,demo-heat-borderline-0,heat,borderline,0.1472832,0.1507504,0.15180341,0.1507504,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,185903,
+demo,routine,demo-heat-borderline-0,heat,borderline,0.1472832,0.1507504,0.15180341,0.1507504,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,185903,
+demo,advised,demo-heat-borderline-0,heat,borderline,0.1472832,0.1507504,0.15180341,0.15197462,2,extend submit,1,1,1,1,0,0,0,0,0,1,1,1,557709,0
+demo,thorough,demo-heat-borderline-0,heat,borderline,0.1472832,0.1507504,0.15180341,0.15198306,3,extend refine submit,1,1,1,1,0,0,0,0,0,2,2,0,1301253,
+demo,automatic,demo-heat-borderline-0,heat,borderline,0.1472832,0.1507504,0.15180341,0.15197462,2,extend submit,1,1,1,1,0,0,0,0,0,1,1,1,557709,0
+demo,first,demo-heat-correction-0,heat,correction,0.0666492,0.072147405,0.09654963,0.072147405,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,222500,
+demo,routine,demo-heat-correction-0,heat,correction,0.0666492,0.072147405,0.09654963,0.09657615,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,385047,
+demo,advised,demo-heat-correction-0,heat,correction,0.0666492,0.072147405,0.09654963,0.09657615,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,385047,0
+demo,thorough,demo-heat-correction-0,heat,correction,0.0666492,0.072147405,0.09654963,0.09672277,3,extend refine submit,1,1,1,1,0,0,0,1,0,2,1,0,1197669,
+demo,automatic,demo-heat-correction-0,heat,correction,0.0666492,0.072147405,0.09654963,0.09657615,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,385047,0
+demo,first,demo-heat-outage-0,heat,outage,0.1731878,,0.20255179,,,defer,0,0,0,0,0,0,1,0,0,0,0,0,0,
+demo,routine,demo-heat-outage-0,heat,outage,0.1731878,,0.20255179,0.20294022,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,149497,
+demo,advised,demo-heat-outage-0,heat,outage,0.1731878,,0.20255179,0.20294022,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,149497,0
+demo,thorough,demo-heat-outage-0,heat,outage,0.1731878,,0.20255179,0.20298635,3,extend refine submit,1,1,1,1,0,0,0,1,0,2,1,0,896815,
+demo,automatic,demo-heat-outage-0,heat,outage,0.1731878,,0.20255179,0.20294022,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,149497,0
+demo,first,demo-heat-missing-0,heat,missing,0.2559811,0.24411261,,0.24411261,1,submit,0,1,0,0,1,0,0,0,0,0,0,0,145275,
+demo,routine,demo-heat-missing-0,heat,missing,0.2559811,0.24411261,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,145275,
+demo,advised,demo-heat-missing-0,heat,missing,0.2559811,0.24411261,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,145275,0
+demo,thorough,demo-heat-missing-0,heat,missing,0.2559811,0.24411261,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,145275,
+demo,automatic,demo-heat-missing-0,heat,missing,0.2559811,0.24411261,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,145275,0
+demo,first,demo-heat-short-0,heat,short,0.1011126,0.10996369,0.11278166,0.10996369,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,69027,
+demo,routine,demo-heat-short-0,heat,short,0.1011126,0.10996369,0.11278166,0.10996369,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,69027,
+demo,advised,demo-heat-short-0,heat,short,0.1011126,0.10996369,0.11278166,0.1129395,2,extend submit,1,1,1,1,0,0,0,1,0,1,0,0,207025,0
+demo,thorough,demo-heat-short-0,heat,short,0.1011126,0.10996369,0.11278166,0.11294364,3,extend refine submit,1,1,1,1,0,0,0,1,0,2,1,0,482965,
+demo,automatic,demo-heat-short-0,heat,short,0.1011126,0.10996369,0.11278166,0.1129395,2,extend submit,1,1,1,1,0,0,0,1,0,1,0,0,207025,0
+demo,first,demo-heat-oscillation-0,heat,oscillation,0.0604903,0.052954977,0.05270661,0.052954977,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,199098,
+demo,routine,demo-heat-oscillation-0,heat,oscillation,0.0604903,0.052954977,0.05270661,0.052854952,2,refine submit,1,1,1,1,0,0,0,1,0,1,0,0,597294,
+demo,advised,demo-heat-oscillation-0,heat,oscillation,0.0604903,0.052954977,0.05270661,0.052854952,2,refine submit,1,1,1,1,0,0,0,1,0,1,0,0,597294,0
+demo,thorough,demo-heat-oscillation-0,heat,oscillation,0.0604903,0.052954977,0.05270661,0.052858616,3,extend refine submit,1,1,1,1,0,0,0,1,0,2,0,0,1393618,
+demo,automatic,demo-heat-oscillation-0,heat,oscillation,0.0604903,0.052954977,0.05270661,0.052854952,2,refine submit,1,1,1,1,0,0,0,1,0,1,0,0,597294,0
+demo,first,demo-heat-both-0,heat,both,0.2794427,0.2502383,0.25672342,0.2502383,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,73148,
+demo,routine,demo-heat-both-0,heat,both,0.2794427,0.2502383,0.25672342,0.24759266,2,refine submit,0,1,1,0,1,0,0,0,0,1,0,0,219376,
+demo,advised,demo-heat-both-0,heat,both,0.2794427,0.2502383,0.25672342,0.25717885,3,refine extend submit,1,1,1,1,0,0,0,1,0,2,0,0,511764,0
+demo,thorough,demo-heat-both-0,heat,both,0.2794427,0.2502383,0.25672342,0.25717885,3,extend refine submit,1,1,1,1,0,0,0,1,0,2,0,0,511764,
+demo,automatic,demo-heat-both-0,heat,both,0.2794427,0.2502383,0.25672342,0.25717885,3,refine extend submit,1,1,1,1,0,0,0,1,0,2,0,0,511764,0
+demo,first,demo-flow-clean-0,flow,clean,14.578,11.580432,11.5953026,11.580432,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,2688,
+demo,routine,demo-flow-clean-0,flow,clean,14.578,11.580432,11.5953026,11.580432,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,2688,
+demo,advised,demo-flow-clean-0,flow,clean,14.578,11.580432,11.5953026,11.580432,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,2688,0
+demo,thorough,demo-flow-clean-0,flow,clean,14.578,11.580432,11.5953026,11.587864,3,rebuild refine submit,1,1,1,1,0,0,0,0,0,2,2,0,10752,
+demo,automatic,demo-flow-clean-0,flow,clean,14.578,11.580432,11.5953026,11.580432,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,2688,0
+demo,first,demo-flow-borderline-0,flow,borderline,18.885,15.522552,15.55930212,15.522552,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,2688,
+demo,routine,demo-flow-borderline-0,flow,borderline,18.885,15.522552,15.55930212,15.522552,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,2688,
+demo,advised,demo-flow-borderline-0,flow,borderline,18.885,15.522552,15.55930212,15.538133,2,rebuild submit,1,1,1,1,0,0,0,0,0,1,1,1,5376,0
+demo,thorough,demo-flow-borderline-0,flow,borderline,18.885,15.522552,15.55930212,15.548714,3,rebuild refine submit,1,1,1,1,0,0,0,0,0,2,2,0,10752,
+demo,automatic,demo-flow-borderline-0,flow,borderline,18.885,15.522552,15.55930212,15.538133,2,rebuild submit,1,1,1,1,0,0,0,0,0,1,1,1,5376,0
+demo,first,demo-flow-correction-0,flow,correction,14.635,11.122623,13.91927276,11.122623,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,2688,
+demo,routine,demo-flow-correction-0,flow,correction,14.635,11.122623,13.91927276,13.90407,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,
+demo,advised,demo-flow-correction-0,flow,correction,14.635,11.122623,13.91927276,13.90407,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,0
+demo,thorough,demo-flow-correction-0,flow,correction,14.635,11.122623,13.91927276,13.911665,3,rebuild refine submit,1,1,1,1,0,0,0,1,0,2,1,0,10752,
+demo,automatic,demo-flow-correction-0,flow,correction,14.635,11.122623,13.91927276,13.90407,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,0
+demo,first,demo-flow-outage-0,flow,outage,14.503,,9.93595099,,,defer,0,0,0,0,0,0,1,0,0,0,0,0,0,
+demo,routine,demo-flow-outage-0,flow,outage,14.503,,9.93595099,9.9250413,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,2688,
+demo,advised,demo-flow-outage-0,flow,outage,14.503,,9.93595099,9.9250413,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,2688,0
+demo,thorough,demo-flow-outage-0,flow,outage,14.503,,9.93595099,9.9304946,3,rebuild refine submit,1,1,1,1,0,0,0,1,0,2,1,0,8064,
+demo,automatic,demo-flow-outage-0,flow,outage,14.503,,9.93595099,9.9250413,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,2688,0
+demo,first,demo-flow-missing-0,flow,missing,12.342,16.942236,,16.942236,1,submit,0,1,0,0,1,0,0,0,0,0,0,0,2688,
+demo,routine,demo-flow-missing-0,flow,missing,12.342,16.942236,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,2688,
+demo,advised,demo-flow-missing-0,flow,missing,12.342,16.942236,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,2688,0
+demo,thorough,demo-flow-missing-0,flow,missing,12.342,16.942236,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,2688,
+demo,automatic,demo-flow-missing-0,flow,missing,12.342,16.942236,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,2688,0
+demo,first,demo-flow-loss-0,flow,loss,17.267,14.075543,16.58330934,14.075543,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,2688,
+demo,routine,demo-flow-loss-0,flow,loss,17.267,14.075543,16.58330934,16.562151,2,rebuild submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,
+demo,advised,demo-flow-loss-0,flow,loss,17.267,14.075543,16.58330934,16.562151,2,rebuild submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,0
+demo,thorough,demo-flow-loss-0,flow,loss,17.267,14.075543,16.58330934,16.572724,3,rebuild refine submit,1,1,1,1,0,0,0,1,0,2,1,0,10752,
+demo,automatic,demo-flow-loss-0,flow,loss,17.267,14.075543,16.58330934,16.562151,2,rebuild submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,0
+demo,first,demo-flow-misplaced-0,flow,misplaced,15.982,19.019718,21.18893408,19.019718,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,2688,
+demo,routine,demo-flow-misplaced-0,flow,misplaced,15.982,19.019718,21.18893408,19.019718,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,2688,
+demo,advised,demo-flow-misplaced-0,flow,misplaced,15.982,19.019718,21.18893408,21.159468,2,rebuild submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,0
+demo,thorough,demo-flow-misplaced-0,flow,misplaced,15.982,19.019718,21.18893408,21.174197,3,rebuild refine submit,1,1,1,1,0,0,0,1,0,2,1,0,10752,
+demo,automatic,demo-flow-misplaced-0,flow,misplaced,15.982,19.019718,21.18893408,21.159468,2,rebuild submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,0
+demo,first,demo-flow-coarse-0,flow,coarse,8.288,9.2577978,9.91983235,9.2577978,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,42,
+demo,routine,demo-flow-coarse-0,flow,coarse,8.288,9.2577978,9.91983235,9.9142948,2,refine submit,1,1,1,1,0,0,0,1,0,1,0,0,5418,
+demo,advised,demo-flow-coarse-0,flow,coarse,8.288,9.2577978,9.91983235,9.9142948,2,refine submit,1,1,1,1,0,0,0,1,0,1,0,0,5418,0
+demo,thorough,demo-flow-coarse-0,flow,coarse,8.288,9.2577978,9.91983235,9.9142948,3,rebuild refine submit,1,1,1,1,0,0,0,1,0,2,0,0,5460,
+demo,automatic,demo-flow-coarse-0,flow,coarse,8.288,9.2577978,9.91983235,9.9142948,2,refine submit,1,1,1,1,0,0,0,1,0,1,0,0,5418,0
+development,first,development-heat-clean-0,heat,clean,0.3381495,0.34098581,0.34033679,0.34098581,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,154960,
+development,routine,development-heat-clean-0,heat,clean,0.3381495,0.34098581,0.34033679,0.34098581,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,154960,
+development,advised,development-heat-clean-0,heat,clean,0.3381495,0.34098581,0.34033679,0.34098581,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,154960,0
+development,thorough,development-heat-clean-0,heat,clean,0.3381495,0.34098581,0.34033679,0.34107061,3,extend refine submit,1,1,1,1,0,0,0,0,0,2,2,0,1084687,
+development,automatic,development-heat-clean-0,heat,clean,0.3381495,0.34098581,0.34033679,0.34098581,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,154960,0
+development,first,development-heat-clean-1,heat,clean,0.4144077,0.43917444,0.43836858,0.43917444,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,116866,
+development,routine,development-heat-clean-1,heat,clean,0.4144077,0.43917444,0.43836858,0.43917444,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,116866,
+development,advised,development-heat-clean-1,heat,clean,0.4144077,0.43917444,0.43836858,0.43917444,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,116866,0
+development,thorough,development-heat-clean-1,heat,clean,0.4144077,0.43917444,0.43836858,0.4393065,3,extend refine submit,1,1,1,1,0,0,0,0,0,2,2,0,817895,
+development,automatic,development-heat-clean-1,heat,clean,0.4144077,0.43917444,0.43836858,0.43917444,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,116866,0
+development,first,development-heat-clean-2,heat,clean,0.100518,0.11519672,0.11497564,0.11519672,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,130822,
+development,routine,development-heat-clean-2,heat,clean,0.100518,0.11519672,0.11497564,0.11519672,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,130822,
+development,advised,development-heat-clean-2,heat,clean,0.100518,0.11519672,0.11497564,0.11519672,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,130822,0
+development,thorough,development-heat-clean-2,heat,clean,0.100518,0.11519672,0.11497564,0.11521874,3,extend refine submit,1,1,1,1,0,0,0,0,0,2,2,0,915721,
+development,automatic,development-heat-clean-2,heat,clean,0.100518,0.11519672,0.11497564,0.11519672,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,130822,0
+development,first,development-heat-clean-3,heat,clean,0.2431504,0.26786292,0.26754264,0.26786292,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,270902,
+development,routine,development-heat-clean-3,heat,clean,0.2431504,0.26786292,0.26754264,0.26786292,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,270902,
+development,advised,development-heat-clean-3,heat,clean,0.2431504,0.26786292,0.26754264,0.26786292,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,270902,0
+development,thorough,development-heat-clean-3,heat,clean,0.2431504,0.26786292,0.26754264,0.2679185,3,extend refine submit,1,1,1,1,0,0,0,0,0,2,2,0,1896189,
+development,automatic,development-heat-clean-3,heat,clean,0.2431504,0.26786292,0.26754264,0.26786292,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,270902,0
+development,first,development-heat-borderline-0,heat,borderline,0.1561771,0.18537087,0.18612273,0.18537087,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,66901,
+development,routine,development-heat-borderline-0,heat,borderline,0.1561771,0.18537087,0.18612273,0.18537087,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,66901,
+development,advised,development-heat-borderline-0,heat,borderline,0.1561771,0.18537087,0.18612273,0.18654053,2,extend submit,1,1,1,1,0,0,0,0,0,1,1,1,200703,0
+development,thorough,development-heat-borderline-0,heat,borderline,0.1561771,0.18537087,0.18612273,0.18655431,3,extend refine submit,1,1,1,1,0,0,0,0,0,2,2,0,468307,
+development,automatic,development-heat-borderline-0,heat,borderline,0.1561771,0.18537087,0.18612273,0.18654053,2,extend submit,1,1,1,1,0,0,0,0,0,1,1,1,200703,0
+development,first,development-heat-borderline-1,heat,borderline,0.1146139,0.11404782,0.11483154,0.11404782,1,submit,0,1,0,1,0,0,0,0,0,0,0,0,168165,
+development,routine,development-heat-borderline-1,heat,borderline,0.1146139,0.11404782,0.11483154,0.11404782,1,submit,0,1,0,1,0,0,0,0,0,0,0,0,168165,
+development,advised,development-heat-borderline-1,heat,borderline,0.1146139,0.11404782,0.11483154,0.11498518,2,extend submit,1,1,1,1,0,0,0,1,0,1,0,0,504495,0
+development,thorough,development-heat-borderline-1,heat,borderline,0.1146139,0.11404782,0.11483154,0.11499393,3,extend refine submit,1,1,1,1,0,0,0,1,0,2,1,0,1177114,
+development,automatic,development-heat-borderline-1,heat,borderline,0.1146139,0.11404782,0.11483154,0.11498518,2,extend submit,1,1,1,1,0,0,0,1,0,1,0,0,504495,0
+development,first,development-heat-borderline-2,heat,borderline,0.1028206,0.10564117,0.10640647,0.10564117,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,179565,
+development,routine,development-heat-borderline-2,heat,borderline,0.1028206,0.10564117,0.10640647,0.10564117,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,179565,
+development,advised,development-heat-borderline-2,heat,borderline,0.1028206,0.10564117,0.10640647,0.10652746,2,extend submit,1,1,1,1,0,0,0,0,0,1,1,1,538627,0
+development,thorough,development-heat-borderline-2,heat,borderline,0.1028206,0.10564117,0.10640647,0.10653263,3,extend refine submit,1,1,1,1,0,0,0,0,0,2,2,0,1256751,
+development,automatic,development-heat-borderline-2,heat,borderline,0.1028206,0.10564117,0.10640647,0.10652746,2,extend submit,1,1,1,1,0,0,0,0,0,1,1,1,538627,0
+development,first,development-heat-borderline-3,heat,borderline,0.6502684,0.66573312,0.66986066,0.66573312,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,151438,
+development,routine,development-heat-borderline-3,heat,borderline,0.6502684,0.66573312,0.66986066,0.66573312,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,151438,
+development,advised,development-heat-borderline-3,heat,borderline,0.6502684,0.66573312,0.66986066,0.67053922,2,extend submit,1,1,1,1,0,0,0,0,0,1,1,1,454269,0
+development,thorough,development-heat-borderline-3,heat,borderline,0.6502684,0.66573312,0.66986066,0.67060255,3,extend refine submit,1,1,1,1,0,0,0,0,0,2,2,0,1059931,
+development,automatic,development-heat-borderline-3,heat,borderline,0.6502684,0.66573312,0.66986066,0.67053922,2,extend submit,1,1,1,1,0,0,0,0,0,1,1,1,454269,0
+development,first,development-heat-correction-0,heat,correction,0.4090663,0.44254765,0.58874449,0.44254765,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,427315,
+development,routine,development-heat-correction-0,heat,correction,0.4090663,0.44254765,0.58874449,0.58894473,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,739484,
+development,advised,development-heat-correction-0,heat,correction,0.4090663,0.44254765,0.58874449,0.58894473,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,739484,0
+development,thorough,development-heat-correction-0,heat,correction,0.4090663,0.44254765,0.58874449,0.58943582,3,extend refine submit,1,1,1,1,0,0,0,1,0,2,1,0,2300261,
+development,automatic,development-heat-correction-0,heat,correction,0.4090663,0.44254765,0.58874449,0.58894473,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,739484,0
+development,first,development-heat-correction-1,heat,correction,0.1618088,0.15218661,0.20593352,0.15218661,1,submit,0,1,0,0,1,0,0,0,0,0,0,0,224590,
+development,routine,development-heat-correction-1,heat,correction,0.1618088,0.15218661,0.20593352,0.20603302,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,388644,
+development,advised,development-heat-correction-1,heat,correction,0.1618088,0.15218661,0.20593352,0.20603302,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,388644,0
+development,thorough,development-heat-correction-1,heat,correction,0.1618088,0.15218661,0.20593352,0.20623776,3,extend refine submit,1,1,1,1,0,0,0,1,0,2,1,0,1208893,
+development,automatic,development-heat-correction-1,heat,correction,0.1618088,0.15218661,0.20593352,0.20603302,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,388644,0
+development,first,development-heat-correction-2,heat,correction,0.1785181,0.20162418,0.26847841,0.20162418,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,149083,
+development,routine,development-heat-correction-2,heat,correction,0.1785181,0.20162418,0.26847841,0.26882214,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,258002,
+development,advised,development-heat-correction-2,heat,correction,0.1785181,0.20162418,0.26847841,0.26882214,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,258002,0
+development,thorough,development-heat-correction-2,heat,correction,0.1785181,0.20162418,0.26847841,0.26907411,3,extend refine submit,1,1,1,1,0,0,0,1,0,2,1,0,802498,
+development,automatic,development-heat-correction-2,heat,correction,0.1785181,0.20162418,0.26847841,0.26882214,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,258002,0
+development,first,development-heat-correction-3,heat,correction,0.1957654,0.22135965,0.2940226,0.22135965,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,376678,
+development,routine,development-heat-correction-3,heat,correction,0.1957654,0.22135965,0.2940226,0.29417954,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,651856,
+development,advised,development-heat-correction-3,heat,correction,0.1957654,0.22135965,0.2940226,0.29417954,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,651856,0
+development,thorough,development-heat-correction-3,heat,correction,0.1957654,0.22135965,0.2940226,0.29436297,3,extend refine submit,1,1,1,1,0,0,0,1,0,2,1,0,2027632,
+development,automatic,development-heat-correction-3,heat,correction,0.1957654,0.22135965,0.2940226,0.29417954,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,651856,0
+development,first,development-heat-outage-0,heat,outage,0.1898302,,0.23296746,,,defer,0,0,0,0,0,0,1,0,0,0,0,0,0,
+development,routine,development-heat-outage-0,heat,outage,0.1898302,,0.23296746,0.23321377,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,438548,
+development,advised,development-heat-outage-0,heat,outage,0.1898302,,0.23296746,0.23321377,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,438548,0
+development,thorough,development-heat-outage-0,heat,outage,0.1898302,,0.23296746,0.23323972,3,extend refine submit,1,1,1,1,0,0,0,1,0,2,1,0,2631151,
+development,automatic,development-heat-outage-0,heat,outage,0.1898302,,0.23296746,0.23321377,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,438548,0
+development,first,development-heat-outage-1,heat,outage,0.292591,,0.33328164,,,defer,0,0,0,0,0,0,1,0,0,0,0,0,0,
+development,routine,development-heat-outage-1,heat,outage,0.292591,,0.33328164,0.33386725,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,183663,
+development,advised,development-heat-outage-1,heat,outage,0.292591,,0.33328164,0.33386725,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,183663,0
+development,thorough,development-heat-outage-1,heat,outage,0.292591,,0.33328164,0.33391069,3,extend refine submit,1,1,1,1,0,0,0,1,0,2,1,0,1101922,
+development,automatic,development-heat-outage-1,heat,outage,0.292591,,0.33328164,0.33386725,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,183663,0
+development,first,development-heat-outage-2,heat,outage,0.09975,,0.09835163,,,defer,0,0,0,0,0,0,1,0,0,0,0,0,0,
+development,routine,development-heat-outage-2,heat,outage,0.09975,,0.09835163,0.098453032,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,328161,
+development,advised,development-heat-outage-2,heat,outage,0.09975,,0.09835163,0.098453032,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,328161,0
+development,thorough,development-heat-outage-2,heat,outage,0.09975,,0.09835163,0.098466009,3,extend refine submit,1,1,1,1,0,0,0,1,0,2,1,0,1968717,
+development,automatic,development-heat-outage-2,heat,outage,0.09975,,0.09835163,0.098453032,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,328161,0
+development,first,development-heat-outage-3,heat,outage,0.297252,,0.33104604,,,defer,0,0,0,0,0,0,1,0,0,0,0,0,0,
+development,routine,development-heat-outage-3,heat,outage,0.297252,,0.33104604,0.33164306,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,174682,
+development,advised,development-heat-outage-3,heat,outage,0.297252,,0.33104604,0.33164306,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,174682,0
+development,thorough,development-heat-outage-3,heat,outage,0.297252,,0.33104604,0.33166849,3,extend refine submit,1,1,1,1,0,0,0,1,0,2,1,0,1048055,
+development,automatic,development-heat-outage-3,heat,outage,0.297252,,0.33104604,0.33164306,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,174682,0
+development,first,development-heat-missing-0,heat,missing,0.3258443,0.36290817,,0.36290817,1,submit,0,1,0,0,1,0,0,0,0,0,0,0,228716,
+development,routine,development-heat-missing-0,heat,missing,0.3258443,0.36290817,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,228716,
+development,advised,development-heat-missing-0,heat,missing,0.3258443,0.36290817,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,228716,0
+development,thorough,development-heat-missing-0,heat,missing,0.3258443,0.36290817,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,228716,
+development,automatic,development-heat-missing-0,heat,missing,0.3258443,0.36290817,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,228716,0
+development,first,development-heat-missing-1,heat,missing,0.0278515,0.02720461,,0.02720461,1,submit,0,1,0,0,1,0,0,0,0,0,0,0,112992,
+development,routine,development-heat-missing-1,heat,missing,0.0278515,0.02720461,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,112992,
+development,advised,development-heat-missing-1,heat,missing,0.0278515,0.02720461,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,112992,0
+development,thorough,development-heat-missing-1,heat,missing,0.0278515,0.02720461,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,112992,
+development,automatic,development-heat-missing-1,heat,missing,0.0278515,0.02720461,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,112992,0
+development,first,development-heat-missing-2,heat,missing,0.0710068,0.065712966,,0.065712966,1,submit,0,1,0,0,1,0,0,0,0,0,0,0,187671,
+development,routine,development-heat-missing-2,heat,missing,0.0710068,0.065712966,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,187671,
+development,advised,development-heat-missing-2,heat,missing,0.0710068,0.065712966,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,187671,0
+development,thorough,development-heat-missing-2,heat,missing,0.0710068,0.065712966,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,187671,
+development,automatic,development-heat-missing-2,heat,missing,0.0710068,0.065712966,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,187671,0
+development,first,development-heat-missing-3,heat,missing,0.1213861,0.11596319,,0.11596319,1,submit,0,1,0,0,1,0,0,0,0,0,0,0,179358,
+development,routine,development-heat-missing-3,heat,missing,0.1213861,0.11596319,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,179358,
+development,advised,development-heat-missing-3,heat,missing,0.1213861,0.11596319,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,179358,0
+development,thorough,development-heat-missing-3,heat,missing,0.1213861,0.11596319,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,179358,
+development,automatic,development-heat-missing-3,heat,missing,0.1213861,0.11596319,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,179358,0
+development,first,development-heat-short-0,heat,short,0.0654283,0.073175698,0.07510363,0.073175698,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,61122,
+development,routine,development-heat-short-0,heat,short,0.0654283,0.073175698,0.07510363,0.073175698,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,61122,
+development,advised,development-heat-short-0,heat,short,0.0654283,0.073175698,0.07510363,0.075182599,2,extend submit,1,1,1,1,0,0,0,1,0,1,0,0,183366,0
+development,thorough,development-heat-short-0,heat,short,0.0654283,0.073175698,0.07510363,0.075191744,3,extend refine submit,1,1,1,1,0,0,0,1,0,2,1,0,427817,
+development,automatic,development-heat-short-0,heat,short,0.0654283,0.073175698,0.07510363,0.075182599,2,extend submit,1,1,1,1,0,0,0,1,0,1,0,0,183366,0
+development,first,development-heat-short-1,heat,short,0.0315187,0.031736107,0.03347472,0.031736107,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,71328,
+development,routine,development-heat-short-1,heat,short,0.0315187,0.031736107,0.03347472,0.031736107,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,71328,
+development,advised,development-heat-short-1,heat,short,0.0315187,0.031736107,0.03347472,0.033456459,2,extend submit,1,1,1,1,0,0,0,1,0,1,0,0,213963,0
+development,thorough,development-heat-short-1,heat,short,0.0315187,0.031736107,0.03347472,0.033457854,3,extend refine submit,1,1,1,1,0,0,0,1,0,2,1,0,499192,
+development,automatic,development-heat-short-1,heat,short,0.0315187,0.031736107,0.03347472,0.033456459,2,extend submit,1,1,1,1,0,0,0,1,0,1,0,0,213963,0
+development,first,development-heat-short-2,heat,short,0.1168656,0.11435525,0.11770437,0.11435525,1,submit,0,1,0,0,1,0,0,0,0,0,0,0,118259,
+development,routine,development-heat-short-2,heat,short,0.1168656,0.11435525,0.11770437,0.11435525,1,submit,0,1,0,0,1,0,0,0,0,0,0,0,118259,
+development,advised,development-heat-short-2,heat,short,0.1168656,0.11435525,0.11770437,0.11777449,2,extend submit,1,1,1,1,0,0,0,1,0,1,0,0,354709,0
+development,thorough,development-heat-short-2,heat,short,0.1168656,0.11435525,0.11770437,0.1177819,3,extend refine submit,1,1,1,1,0,0,0,1,0,2,1,0,827564,
+development,automatic,development-heat-short-2,heat,short,0.1168656,0.11435525,0.11770437,0.11777449,2,extend submit,1,1,1,1,0,0,0,1,0,1,0,0,354709,0
+development,first,development-heat-short-3,heat,short,0.1836526,0.17657895,0.18172856,0.17657895,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,90054,
+development,routine,development-heat-short-3,heat,short,0.1836526,0.17657895,0.18172856,0.17657895,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,90054,
+development,advised,development-heat-short-3,heat,short,0.1836526,0.17657895,0.18172856,0.18186443,2,extend submit,1,1,1,1,0,0,0,1,0,1,0,0,270121,0
+development,thorough,development-heat-short-3,heat,short,0.1836526,0.17657895,0.18172856,0.18188061,3,extend refine submit,1,1,1,1,0,0,0,1,0,2,1,0,630193,
+development,automatic,development-heat-short-3,heat,short,0.1836526,0.17657895,0.18172856,0.18186443,2,extend submit,1,1,1,1,0,0,0,1,0,1,0,0,270121,0
+development,first,development-heat-oscillation-0,heat,oscillation,0.0662479,0.06467373,0.06358015,0.06467373,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,144444,
+development,routine,development-heat-oscillation-0,heat,oscillation,0.0662479,0.06467373,0.06358015,0.063782138,2,refine submit,1,1,1,1,0,0,0,1,0,1,0,0,433291,
+development,advised,development-heat-oscillation-0,heat,oscillation,0.0662479,0.06467373,0.06358015,0.063782138,2,refine submit,1,1,1,1,0,0,0,1,0,1,0,0,433291,0
+development,thorough,development-heat-oscillation-0,heat,oscillation,0.0662479,0.06467373,0.06358015,0.063788516,3,extend refine submit,1,1,1,1,0,0,0,1,0,2,0,0,1010923,
+development,automatic,development-heat-oscillation-0,heat,oscillation,0.0662479,0.06467373,0.06358015,0.063782138,2,refine submit,1,1,1,1,0,0,0,1,0,1,0,0,433291,0
+development,first,development-heat-oscillation-1,heat,oscillation,0.0737736,0.080776806,0.08040146,0.080776806,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,213466,
+development,routine,development-heat-oscillation-1,heat,oscillation,0.0737736,0.080776806,0.08040146,0.080627071,2,refine submit,1,1,1,1,0,0,0,1,0,1,0,0,640330,
+development,advised,development-heat-oscillation-1,heat,oscillation,0.0737736,0.080776806,0.08040146,0.080627071,2,refine submit,1,1,1,1,0,0,0,1,0,1,0,0,640330,0
+development,thorough,development-heat-oscillation-1,heat,oscillation,0.0737736,0.080776806,0.08040146,0.08062979,3,extend refine submit,1,1,1,1,0,0,0,1,0,2,0,0,1494013,
+development,automatic,development-heat-oscillation-1,heat,oscillation,0.0737736,0.080776806,0.08040146,0.080627071,2,refine submit,1,1,1,1,0,0,0,1,0,1,0,0,640330,0
+development,first,development-heat-oscillation-2,heat,oscillation,0.2310168,0.2406946,0.23659132,0.2406946,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,152543,
+development,routine,development-heat-oscillation-2,heat,oscillation,0.2310168,0.2406946,0.23659132,0.2373862,2,refine submit,1,1,1,1,0,0,0,1,0,1,0,0,457567,
+development,advised,development-heat-oscillation-2,heat,oscillation,0.2310168,0.2406946,0.23659132,0.2373862,2,refine submit,1,1,1,1,0,0,0,1,0,1,0,0,457567,0
+development,thorough,development-heat-oscillation-2,heat,oscillation,0.2310168,0.2406946,0.23659132,0.23740001,3,extend refine submit,1,1,1,1,0,0,0,1,0,2,0,0,1067615,
+development,automatic,development-heat-oscillation-2,heat,oscillation,0.2310168,0.2406946,0.23659132,0.2373862,2,refine submit,1,1,1,1,0,0,0,1,0,1,0,0,457567,0
+development,first,development-heat-oscillation-3,heat,oscillation,0.2803445,0.29121976,0.28991562,0.29121976,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,219353,
+development,routine,development-heat-oscillation-3,heat,oscillation,0.2803445,0.29121976,0.28991562,0.29068243,2,refine submit,1,1,1,1,0,0,0,1,0,1,0,0,658036,
+development,advised,development-heat-oscillation-3,heat,oscillation,0.2803445,0.29121976,0.28991562,0.29068243,2,refine submit,1,1,1,1,0,0,0,1,0,1,0,0,658036,0
+development,thorough,development-heat-oscillation-3,heat,oscillation,0.2803445,0.29121976,0.28991562,0.29068971,3,extend refine submit,1,1,1,1,0,0,0,1,0,2,0,0,1535357,
+development,automatic,development-heat-oscillation-3,heat,oscillation,0.2803445,0.29121976,0.28991562,0.29068243,2,refine submit,1,1,1,1,0,0,0,1,0,1,0,0,658036,0
+development,first,development-heat-both-0,heat,both,0.2949538,0.2701968,0.27946339,0.2701968,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,35163,
+development,routine,development-heat-both-0,heat,both,0.2949538,0.2701968,0.27946339,0.26376059,2,refine submit,0,1,1,0,1,0,0,0,0,1,0,0,105433,
+development,advised,development-heat-both-0,heat,both,0.2949538,0.2701968,0.27946339,0.27997286,3,refine extend submit,1,1,1,1,0,0,0,1,0,2,0,0,245936,0
+development,thorough,development-heat-both-0,heat,both,0.2949538,0.2701968,0.27946339,0.27997286,3,extend refine submit,1,1,1,1,0,0,0,1,0,2,0,0,245936,
+development,automatic,development-heat-both-0,heat,both,0.2949538,0.2701968,0.27946339,0.27997286,3,refine extend submit,1,1,1,1,0,0,0,1,0,2,0,0,245936,0
+development,first,development-heat-both-1,heat,both,0.1127757,0.099105289,0.10101487,0.099105289,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,57227,
+development,routine,development-heat-both-1,heat,both,0.1127757,0.099105289,0.10101487,0.097971665,2,refine submit,0,1,1,0,1,0,0,0,0,1,0,0,171660,
+development,advised,development-heat-both-1,heat,both,0.1127757,0.099105289,0.10101487,0.10125863,3,refine extend submit,1,1,1,1,0,0,0,1,0,2,0,0,400505,0
+development,thorough,development-heat-both-1,heat,both,0.1127757,0.099105289,0.10101487,0.10125863,3,extend refine submit,1,1,1,1,0,0,0,1,0,2,0,0,400505,
+development,automatic,development-heat-both-1,heat,both,0.1127757,0.099105289,0.10101487,0.10125863,3,refine extend submit,1,1,1,1,0,0,0,1,0,2,0,0,400505,0
+development,first,development-heat-both-2,heat,both,0.0394775,0.03488449,0.03690445,0.03488449,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,47463,
+development,routine,development-heat-both-2,heat,both,0.0394775,0.03488449,0.03690445,0.034703487,2,refine submit,0,1,1,0,1,0,0,0,0,1,0,0,142368,
+development,advised,development-heat-both-2,heat,both,0.0394775,0.03488449,0.03690445,0.036924173,3,refine extend submit,1,1,1,1,0,0,0,1,0,2,0,0,332137,0
+development,thorough,development-heat-both-2,heat,both,0.0394775,0.03488449,0.03690445,0.036924173,3,extend refine submit,1,1,1,1,0,0,0,1,0,2,0,0,332137,
+development,automatic,development-heat-both-2,heat,both,0.0394775,0.03488449,0.03690445,0.036924173,3,refine extend submit,1,1,1,1,0,0,0,1,0,2,0,0,332137,0
+development,first,development-heat-both-3,heat,both,0.1849985,0.19522884,0.20268054,0.19522884,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,50690,
+development,routine,development-heat-both-3,heat,both,0.1849985,0.19522884,0.20268054,0.19301396,2,refine submit,0,1,1,0,1,0,0,0,0,1,0,0,152070,
+development,advised,development-heat-both-3,heat,both,0.1849985,0.19522884,0.20268054,0.20299116,3,refine extend submit,1,1,1,1,0,0,0,1,0,2,0,0,354789,0
+development,thorough,development-heat-both-3,heat,both,0.1849985,0.19522884,0.20268054,0.20299116,3,extend refine submit,1,1,1,1,0,0,0,1,0,2,0,0,354789,
+development,automatic,development-heat-both-3,heat,both,0.1849985,0.19522884,0.20268054,0.20299116,3,refine extend submit,1,1,1,1,0,0,0,1,0,2,0,0,354789,0
+development,first,development-flow-clean-0,flow,clean,19.416,17.61618,17.64186124,17.61618,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,2688,
+development,routine,development-flow-clean-0,flow,clean,19.416,17.61618,17.64186124,17.61618,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,2688,
+development,advised,development-flow-clean-0,flow,clean,19.416,17.61618,17.64186124,17.61618,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,2688,0
+development,thorough,development-flow-clean-0,flow,clean,19.416,17.61618,17.64186124,17.629013,3,rebuild refine submit,1,1,1,1,0,0,0,0,0,2,2,0,10752,
+development,automatic,development-flow-clean-0,flow,clean,19.416,17.61618,17.64186124,17.61618,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,2688,0
+development,first,development-flow-clean-1,flow,clean,20.265,8.3428451,8.35256096,8.3428451,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,2688,
+development,routine,development-flow-clean-1,flow,clean,20.265,8.3428451,8.35256096,8.3428451,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,2688,
+development,advised,development-flow-clean-1,flow,clean,20.265,8.3428451,8.35256096,8.3428451,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,2688,0
+development,thorough,development-flow-clean-1,flow,clean,20.265,8.3428451,8.35256096,8.347698,3,rebuild refine submit,1,1,1,1,0,0,0,0,0,2,2,0,10752,
+development,automatic,development-flow-clean-1,flow,clean,20.265,8.3428451,8.35256096,8.3428451,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,2688,0
+development,first,development-flow-clean-2,flow,clean,13.693,15.990392,16.01117276,15.990392,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,2688,
+development,routine,development-flow-clean-2,flow,clean,13.693,15.990392,16.01117276,15.990392,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,2688,
+development,advised,development-flow-clean-2,flow,clean,13.693,15.990392,16.01117276,15.990392,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,2688,0
+development,thorough,development-flow-clean-2,flow,clean,13.693,15.990392,16.01117276,16.000779,3,rebuild refine submit,1,1,1,1,0,0,0,0,0,2,2,0,10752,
+development,automatic,development-flow-clean-2,flow,clean,13.693,15.990392,16.01117276,15.990392,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,2688,0
+development,first,development-flow-clean-3,flow,clean,11.721,13.959516,13.98164352,13.959516,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,2688,
+development,routine,development-flow-clean-3,flow,clean,11.721,13.959516,13.98164352,13.959516,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,2688,
+development,advised,development-flow-clean-3,flow,clean,11.721,13.959516,13.98164352,13.959516,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,2688,0
+development,thorough,development-flow-clean-3,flow,clean,11.721,13.959516,13.98164352,13.970573,3,rebuild refine submit,1,1,1,1,0,0,0,0,0,2,2,0,10752,
+development,automatic,development-flow-clean-3,flow,clean,11.721,13.959516,13.98164352,13.959516,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,2688,0
+development,first,development-flow-borderline-0,flow,borderline,9.839,13.838713,13.86755645,13.838713,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,2688,
+development,routine,development-flow-borderline-0,flow,borderline,9.839,13.838713,13.86755645,13.838713,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,2688,
+development,advised,development-flow-borderline-0,flow,borderline,9.839,13.838713,13.86755645,13.852569,2,rebuild submit,1,1,1,1,0,0,0,0,0,1,1,1,5376,0
+development,thorough,development-flow-borderline-0,flow,borderline,9.839,13.838713,13.86755645,13.860062,3,rebuild refine submit,1,1,1,1,0,0,0,0,0,2,2,0,10752,
+development,automatic,development-flow-borderline-0,flow,borderline,9.839,13.838713,13.86755645,13.852569,2,rebuild submit,1,1,1,1,0,0,0,0,0,1,1,1,5376,0
+development,first,development-flow-borderline-1,flow,borderline,18.502,19.027707,19.0752872,19.027707,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,2688,
+development,routine,development-flow-borderline-1,flow,borderline,18.502,19.027707,19.0752872,19.027707,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,2688,
+development,advised,development-flow-borderline-1,flow,borderline,18.502,19.027707,19.0752872,19.046777,2,rebuild submit,1,1,1,1,0,0,0,0,0,1,1,1,5376,0
+development,thorough,development-flow-borderline-1,flow,borderline,18.502,19.027707,19.0752872,19.061024,3,rebuild refine submit,1,1,1,1,0,0,0,0,0,2,2,0,10752,
+development,automatic,development-flow-borderline-1,flow,borderline,18.502,19.027707,19.0752872,19.046777,2,rebuild submit,1,1,1,1,0,0,0,0,0,1,1,1,5376,0
+development,first,development-flow-borderline-2,flow,borderline,18.251,14.567465,14.60141807,14.567465,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,2688,
+development,routine,development-flow-borderline-2,flow,borderline,18.251,14.567465,14.60141807,14.567465,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,2688,
+development,advised,development-flow-borderline-2,flow,borderline,18.251,14.567465,14.60141807,14.582053,2,rebuild submit,1,1,1,1,0,0,0,0,0,1,1,1,5376,0
+development,thorough,development-flow-borderline-2,flow,borderline,18.251,14.567465,14.60141807,14.591728,3,rebuild refine submit,1,1,1,1,0,0,0,0,0,2,2,0,10752,
+development,automatic,development-flow-borderline-2,flow,borderline,18.251,14.567465,14.60141807,14.582053,2,rebuild submit,1,1,1,1,0,0,0,0,0,1,1,1,5376,0
+development,first,development-flow-borderline-3,flow,borderline,8.497,15.774831,15.81032471,15.774831,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,2688,
+development,routine,development-flow-borderline-3,flow,borderline,8.497,15.774831,15.81032471,15.774831,1,submit,1,1,1,1,0,0,0,0,0,0,0,0,2688,
+development,advised,development-flow-borderline-3,flow,borderline,8.497,15.774831,15.81032471,15.790639,2,rebuild submit,1,1,1,1,0,0,0,0,0,1,1,1,5376,0
+development,thorough,development-flow-borderline-3,flow,borderline,8.497,15.774831,15.81032471,15.800483,3,rebuild refine submit,1,1,1,1,0,0,0,0,0,2,2,0,10752,
+development,automatic,development-flow-borderline-3,flow,borderline,8.497,15.774831,15.81032471,15.790639,2,rebuild submit,1,1,1,1,0,0,0,0,0,1,1,1,5376,0
+development,first,development-flow-correction-0,flow,correction,10.779,10.053151,12.5809713,10.053151,1,submit,0,1,0,0,1,0,0,0,0,0,0,0,2688,
+development,routine,development-flow-correction-0,flow,correction,10.779,10.053151,12.5809713,12.566999,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,
+development,advised,development-flow-correction-0,flow,correction,10.779,10.053151,12.5809713,12.566999,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,0
+development,thorough,development-flow-correction-0,flow,correction,10.779,10.053151,12.5809713,12.573981,3,rebuild refine submit,1,1,1,1,0,0,0,1,0,2,1,0,10752,
+development,automatic,development-flow-correction-0,flow,correction,10.779,10.053151,12.5809713,12.566999,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,0
+development,first,development-flow-correction-1,flow,correction,8.471,16.120126,20.17591226,16.120126,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,2688,
+development,routine,development-flow-correction-1,flow,correction,8.471,16.120126,20.17591226,20.152451,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,
+development,advised,development-flow-correction-1,flow,correction,8.471,16.120126,20.17591226,20.152451,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,0
+development,thorough,development-flow-correction-1,flow,correction,8.471,16.120126,20.17591226,20.164182,3,rebuild refine submit,1,1,1,1,0,0,0,1,0,2,1,0,10752,
+development,automatic,development-flow-correction-1,flow,correction,8.471,16.120126,20.17591226,20.152451,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,0
+development,first,development-flow-correction-2,flow,correction,18.486,13.678262,17.12401224,13.678262,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,2688,
+development,routine,development-flow-correction-2,flow,correction,18.486,13.678262,17.12401224,17.098542,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,
+development,advised,development-flow-correction-2,flow,correction,18.486,13.678262,17.12401224,17.098542,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,0
+development,thorough,development-flow-correction-2,flow,correction,18.486,13.678262,17.12401224,17.111265,3,rebuild refine submit,1,1,1,1,0,0,0,1,0,2,1,0,10752,
+development,automatic,development-flow-correction-2,flow,correction,18.486,13.678262,17.12401224,17.098542,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,0
+development,first,development-flow-correction-3,flow,correction,14.035,19.270532,24.20986463,19.270532,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,2688,
+development,routine,development-flow-correction-3,flow,correction,14.035,19.270532,24.20986463,24.168525,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,
+development,advised,development-flow-correction-3,flow,correction,14.035,19.270532,24.20986463,24.168525,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,0
+development,thorough,development-flow-correction-3,flow,correction,14.035,19.270532,24.20986463,24.189182,3,rebuild refine submit,1,1,1,1,0,0,0,1,0,2,1,0,10752,
+development,automatic,development-flow-correction-3,flow,correction,14.035,19.270532,24.20986463,24.168525,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,0
+development,first,development-flow-outage-0,flow,outage,9.926,,16.29851448,,,defer,0,0,0,0,0,0,1,0,0,0,0,0,0,
+development,routine,development-flow-outage-0,flow,outage,9.926,,16.29851448,16.279229,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,2688,
+development,advised,development-flow-outage-0,flow,outage,9.926,,16.29851448,16.279229,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,2688,0
+development,thorough,development-flow-outage-0,flow,outage,9.926,,16.29851448,16.288873,3,rebuild refine submit,1,1,1,1,0,0,0,1,0,2,1,0,8064,
+development,automatic,development-flow-outage-0,flow,outage,9.926,,16.29851448,16.279229,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,2688,0
+development,first,development-flow-outage-1,flow,outage,20.873,,7.29057388,,,defer,0,0,0,0,0,0,1,0,0,0,0,0,0,
+development,routine,development-flow-outage-1,flow,outage,20.873,,7.29057388,7.2828483,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,2688,
+development,advised,development-flow-outage-1,flow,outage,20.873,,7.29057388,7.2828483,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,2688,0
+development,thorough,development-flow-outage-1,flow,outage,20.873,,7.29057388,7.2867086,3,rebuild refine submit,1,1,1,1,0,0,0,1,0,2,1,0,8064,
+development,automatic,development-flow-outage-1,flow,outage,20.873,,7.29057388,7.2828483,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,2688,0
+development,first,development-flow-outage-2,flow,outage,14.081,,9.178216,,,defer,0,0,0,0,0,0,1,0,0,0,0,0,0,
+development,routine,development-flow-outage-2,flow,outage,14.081,,9.178216,9.1683586,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,2688,
+development,advised,development-flow-outage-2,flow,outage,14.081,,9.178216,9.1683586,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,2688,0
+development,thorough,development-flow-outage-2,flow,outage,14.081,,9.178216,9.173283,3,rebuild refine submit,1,1,1,1,0,0,0,1,0,2,1,0,8064,
+development,automatic,development-flow-outage-2,flow,outage,14.081,,9.178216,9.1683586,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,2688,0
+development,first,development-flow-outage-3,flow,outage,18.908,,19.63586957,,,defer,0,0,0,0,0,0,1,0,0,0,0,0,0,
+development,routine,development-flow-outage-3,flow,outage,18.908,,19.63586957,19.607333,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,2688,
+development,advised,development-flow-outage-3,flow,outage,18.908,,19.63586957,19.607333,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,2688,0
+development,thorough,development-flow-outage-3,flow,outage,18.908,,19.63586957,19.621594,3,rebuild refine submit,1,1,1,1,0,0,0,1,0,2,1,0,8064,
+development,automatic,development-flow-outage-3,flow,outage,18.908,,19.63586957,19.607333,2,repeat submit,1,1,1,1,0,0,0,1,0,1,0,0,2688,0
+development,first,development-flow-missing-0,flow,missing,10.181,22.193817,,22.193817,1,submit,0,1,0,0,1,0,0,0,0,0,0,0,2688,
+development,routine,development-flow-missing-0,flow,missing,10.181,22.193817,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,2688,
+development,advised,development-flow-missing-0,flow,missing,10.181,22.193817,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,2688,0
+development,thorough,development-flow-missing-0,flow,missing,10.181,22.193817,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,2688,
+development,automatic,development-flow-missing-0,flow,missing,10.181,22.193817,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,2688,0
+development,first,development-flow-missing-1,flow,missing,15.486,27.094295,,27.094295,1,submit,0,1,0,0,1,0,0,0,0,0,0,0,2688,
+development,routine,development-flow-missing-1,flow,missing,15.486,27.094295,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,2688,
+development,advised,development-flow-missing-1,flow,missing,15.486,27.094295,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,2688,0
+development,thorough,development-flow-missing-1,flow,missing,15.486,27.094295,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,2688,
+development,automatic,development-flow-missing-1,flow,missing,15.486,27.094295,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,2688,0
+development,first,development-flow-missing-2,flow,missing,10.603,11.691436,,11.691436,1,submit,0,1,0,0,1,0,0,0,0,0,0,0,2688,
+development,routine,development-flow-missing-2,flow,missing,10.603,11.691436,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,2688,
+development,advised,development-flow-missing-2,flow,missing,10.603,11.691436,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,2688,0
+development,thorough,development-flow-missing-2,flow,missing,10.603,11.691436,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,2688,
+development,automatic,development-flow-missing-2,flow,missing,10.603,11.691436,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,2688,0
+development,first,development-flow-missing-3,flow,missing,14.019,18.98803,,18.98803,1,submit,0,1,0,0,1,0,0,0,0,0,0,0,2688,
+development,routine,development-flow-missing-3,flow,missing,14.019,18.98803,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,2688,
+development,advised,development-flow-missing-3,flow,missing,14.019,18.98803,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,2688,0
+development,thorough,development-flow-missing-3,flow,missing,14.019,18.98803,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,2688,
+development,automatic,development-flow-missing-3,flow,missing,14.019,18.98803,,,,defer,1,0,0,0,0,1,0,0,0,0,0,0,2688,0
+development,first,development-flow-loss-0,flow,loss,8.35,17.657438,20.80712854,17.657438,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,2688,
+development,routine,development-flow-loss-0,flow,loss,8.35,17.657438,20.80712854,20.7822,2,rebuild submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,
+development,advised,development-flow-loss-0,flow,loss,8.35,17.657438,20.80712854,20.7822,2,rebuild submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,0
+development,thorough,development-flow-loss-0,flow,loss,8.35,17.657438,20.80712854,20.794671,3,rebuild refine submit,1,1,1,1,0,0,0,1,0,2,1,0,10752,
+development,automatic,development-flow-loss-0,flow,loss,8.35,17.657438,20.80712854,20.7822,2,rebuild submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,0
+development,first,development-flow-loss-1,flow,loss,13.778,14.786505,17.42680999,14.786505,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,2688,
+development,routine,development-flow-loss-1,flow,loss,13.778,14.786505,17.42680999,17.406009,2,rebuild submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,
+development,advised,development-flow-loss-1,flow,loss,13.778,14.786505,17.42680999,17.406009,2,rebuild submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,0
+development,thorough,development-flow-loss-1,flow,loss,13.778,14.786505,17.42680999,17.416408,3,rebuild refine submit,1,1,1,1,0,0,0,1,0,2,1,0,10752,
+development,automatic,development-flow-loss-1,flow,loss,13.778,14.786505,17.42680999,17.406009,2,rebuild submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,0
+development,first,development-flow-loss-2,flow,loss,17.612,13.038925,15.36753209,13.038925,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,2688,
+development,routine,development-flow-loss-2,flow,loss,17.612,13.038925,15.36753209,15.346027,2,rebuild submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,
+development,advised,development-flow-loss-2,flow,loss,17.612,13.038925,15.36753209,15.346027,2,rebuild submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,0
+development,thorough,development-flow-loss-2,flow,loss,17.612,13.038925,15.36753209,15.356777,3,rebuild refine submit,1,1,1,1,0,0,0,1,0,2,1,0,10752,
+development,automatic,development-flow-loss-2,flow,loss,17.612,13.038925,15.36753209,15.346027,2,rebuild submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,0
+development,first,development-flow-loss-3,flow,loss,16.025,7.9888197,9.40930631,7.9888197,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,2688,
+development,routine,development-flow-loss-3,flow,loss,16.025,7.9888197,9.40930631,9.3988777,2,rebuild submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,
+development,advised,development-flow-loss-3,flow,loss,16.025,7.9888197,9.40930631,9.3988777,2,rebuild submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,0
+development,thorough,development-flow-loss-3,flow,loss,16.025,7.9888197,9.40930631,9.4040875,3,rebuild refine submit,1,1,1,1,0,0,0,1,0,2,1,0,10752,
+development,automatic,development-flow-loss-3,flow,loss,16.025,7.9888197,9.40930631,9.3988777,2,rebuild submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,0
+development,first,development-flow-misplaced-0,flow,misplaced,19.271,12.694008,14.33842751,12.694008,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,2688,
+development,routine,development-flow-misplaced-0,flow,misplaced,19.271,12.694008,14.33842751,12.694008,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,2688,
+development,advised,development-flow-misplaced-0,flow,misplaced,19.271,12.694008,14.33842751,14.31969,2,rebuild submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,0
+development,thorough,development-flow-misplaced-0,flow,misplaced,19.271,12.694008,14.33842751,14.329053,3,rebuild refine submit,1,1,1,1,0,0,0,1,0,2,1,0,10752,
+development,automatic,development-flow-misplaced-0,flow,misplaced,19.271,12.694008,14.33842751,14.31969,2,rebuild submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,0
+development,first,development-flow-misplaced-1,flow,misplaced,20.448,10.106488,11.59572152,10.106488,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,2688,
+development,routine,development-flow-misplaced-1,flow,misplaced,20.448,10.106488,11.59572152,10.106488,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,2688,
+development,advised,development-flow-misplaced-1,flow,misplaced,20.448,10.106488,11.59572152,11.582073,2,rebuild submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,0
+development,thorough,development-flow-misplaced-1,flow,misplaced,20.448,10.106488,11.59572152,11.588891,3,rebuild refine submit,1,1,1,1,0,0,0,1,0,2,1,0,10752,
+development,automatic,development-flow-misplaced-1,flow,misplaced,20.448,10.106488,11.59572152,11.582073,2,rebuild submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,0
+development,first,development-flow-misplaced-2,flow,misplaced,13.374,14.074515,15.94309793,14.074515,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,2688,
+development,routine,development-flow-misplaced-2,flow,misplaced,13.374,14.074515,15.94309793,14.074515,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,2688,
+development,advised,development-flow-misplaced-2,flow,misplaced,13.374,14.074515,15.94309793,15.922021,2,rebuild submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,0
+development,thorough,development-flow-misplaced-2,flow,misplaced,13.374,14.074515,15.94309793,15.932552,3,rebuild refine submit,1,1,1,1,0,0,0,1,0,2,1,0,10752,
+development,automatic,development-flow-misplaced-2,flow,misplaced,13.374,14.074515,15.94309793,15.922021,2,rebuild submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,0
+development,first,development-flow-misplaced-3,flow,misplaced,20.605,9.4024719,10.81975496,9.4024719,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,2688,
+development,routine,development-flow-misplaced-3,flow,misplaced,20.605,9.4024719,10.81975496,9.4024719,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,2688,
+development,advised,development-flow-misplaced-3,flow,misplaced,20.605,9.4024719,10.81975496,10.807404,2,rebuild submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,0
+development,thorough,development-flow-misplaced-3,flow,misplaced,20.605,9.4024719,10.81975496,10.813573,3,rebuild refine submit,1,1,1,1,0,0,0,1,0,2,1,0,10752,
+development,automatic,development-flow-misplaced-3,flow,misplaced,20.605,9.4024719,10.81975496,10.807404,2,rebuild submit,1,1,1,1,0,0,0,1,0,1,0,0,5376,0
+development,first,development-flow-coarse-0,flow,coarse,20.033,14.852836,16.28207706,14.852836,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,42,
+development,routine,development-flow-coarse-0,flow,coarse,20.033,14.852836,16.28207706,16.270434,2,refine submit,1,1,1,1,0,0,0,1,0,1,0,0,5418,
+development,advised,development-flow-coarse-0,flow,coarse,20.033,14.852836,16.28207706,16.270434,2,refine submit,1,1,1,1,0,0,0,1,0,1,0,0,5418,0
+development,thorough,development-flow-coarse-0,flow,coarse,20.033,14.852836,16.28207706,16.270434,3,rebuild refine submit,1,1,1,1,0,0,0,1,0,2,0,0,5460,
+development,automatic,development-flow-coarse-0,flow,coarse,20.033,14.852836,16.28207706,16.270434,2,refine submit,1,1,1,1,0,0,0,1,0,1,0,0,5418,0
+development,first,development-flow-coarse-1,flow,coarse,12.928,13.225009,14.1820075,13.225009,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,42,
+development,routine,development-flow-coarse-1,flow,coarse,12.928,13.225009,14.1820075,14.173983,2,refine submit,1,1,1,1,0,0,0,1,0,1,0,0,5418,
+development,advised,development-flow-coarse-1,flow,coarse,12.928,13.225009,14.1820075,14.173983,2,refine submit,1,1,1,1,0,0,0,1,0,1,0,0,5418,0
+development,thorough,development-flow-coarse-1,flow,coarse,12.928,13.225009,14.1820075,14.173983,3,rebuild refine submit,1,1,1,1,0,0,0,1,0,2,0,0,5460,
+development,automatic,development-flow-coarse-1,flow,coarse,12.928,13.225009,14.1820075,14.173983,2,refine submit,1,1,1,1,0,0,0,1,0,1,0,0,5418,0
+development,first,development-flow-coarse-2,flow,coarse,9.338,6.9341982,7.32761383,6.9341982,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,42,
+development,routine,development-flow-coarse-2,flow,coarse,9.338,6.9341982,7.32761383,7.3242923,2,refine submit,1,1,1,1,0,0,0,1,0,1,0,0,5418,
+development,advised,development-flow-coarse-2,flow,coarse,9.338,6.9341982,7.32761383,7.3242923,2,refine submit,1,1,1,1,0,0,0,1,0,1,0,0,5418,0
+development,thorough,development-flow-coarse-2,flow,coarse,9.338,6.9341982,7.32761383,7.3242923,3,rebuild refine submit,1,1,1,1,0,0,0,1,0,2,0,0,5460,
+development,automatic,development-flow-coarse-2,flow,coarse,9.338,6.9341982,7.32761383,7.3242923,2,refine submit,1,1,1,1,0,0,0,1,0,1,0,0,5418,0
+development,first,development-flow-coarse-3,flow,coarse,20.389,14.641196,15.9438333,14.641196,1,submit,0,1,1,0,1,0,0,0,0,0,0,0,42,
+development,routine,development-flow-coarse-3,flow,coarse,20.389,14.641196,15.9438333,15.932852,2,refine submit,1,1,1,1,0,0,0,1,0,1,0,0,5418,
+development,advised,development-flow-coarse-3,flow,coarse,20.389,14.641196,15.9438333,15.932852,2,refine submit,1,1,1,1,0,0,0,1,0,1,0,0,5418,0
+development,thorough,development-flow-coarse-3,flow,coarse,20.389,14.641196,15.9438333,15.932852,3,rebuild refine submit,1,1,1,1,0,0,0,1,0,2,0,0,5460,
+development,automatic,development-flow-coarse-3,flow,coarse,20.389,14.641196,15.9438333,15.932852,2,refine submit,1,1,1,1,0,0,0,1,0,1,0,0,5418,0

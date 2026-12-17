@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import Any, Protocol
+from typing import Any, ClassVar, Protocol
 
 Row = dict[str, Any]
 
@@ -72,7 +72,7 @@ class Domain(Protocol):
     name: str
     question: str
     unit: str
-    changes: dict[str, str]
+    changes: ClassVar[dict[str, str]]
 
     def solve(self, case: Case, inputs: Row, changes: frozenset[str]) -> Pair: ...
     def advise(self, values: Row) -> list[str]: ...

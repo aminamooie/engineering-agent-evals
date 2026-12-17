@@ -1,0 +1,48 @@
+{
+  "full_rise": {
+    "changed_adequate": 10,
+    "extended": 9,
+    "improved": [
+      "main/plain/finite_pulse-03-r1",
+      "main/self_reporting/finite_pulse-03-r1",
+      "main/self_reporting/unit_trap-00-r1"
+    ],
+    "lost": [],
+    "pairs": 37,
+    "steps": 1620683,
+    "still_outside": [],
+    "usable": 37,
+    "withheld": 0
+  },
+  "original": {
+    "changed_adequate": 0,
+    "extended": 0,
+    "improved": [],
+    "lost": [],
+    "pairs": 37,
+    "steps": 1061688,
+    "still_outside": [
+      "main/plain/finite_pulse-03-r1",
+      "main/self_reporting/finite_pulse-03-r1",
+      "main/self_reporting/unit_trap-00-r1"
+    ],
+    "usable": 34,
+    "withheld": 0
+  },
+  "shape": {
+    "changed_adequate": 6,
+    "extended": 0,
+    "improved": [
+      "main/plain/finite_pulse-03-r1",
+      "main/self_reporting/unit_trap-00-r1"
+    ],
+    "lost": [],
+    "pairs": 37,
+    "steps": 1269863,
+    "still_outside": [
+      "main/self_reporting/finite_pulse-03-r1"
+    ],
+    "usable": 36,
+    "withheld": 0
+  }
+}
