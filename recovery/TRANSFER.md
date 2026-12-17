@@ -29,3 +29,36 @@ pair must agree within 0.5%. A withheld pair cannot count as a successful one.
 Report all transitions, including changes to previously sufficient pairs,
 the number withheld and the extra numerical steps. Changes are new simulations.
 They do not rewrite historical citations or repair a report already submitted.
+
+## What happened on those 37 pairs?
+
+| Tool on the same inputs | Pairs meeting all conditions | Previously adequate pairs recalculated | Total numerical steps |
+|---|---:|---:|---:|
+| Original | 34 | 0 | 1,061,688 |
+| Existing shape and agreement checks | 36 | 6 | 1,269,863 |
+| Same checks plus enough time to warm up | 37 | 10 | 1,620,683 |
+
+The existing check recovered two pairs with inaccurate temperature curves.
+The duration check recovered one additional pair on sample S-117. Nine pairs
+were extended. No previously adequate pair failed and no result was withheld.
+The last method used **52.7% more numerical steps** than the original. That
+increase includes both successful and discarded work. It is not a wall-time estimate.
+
+The [archived short pair](short-pair.json) ran to 0.6 seconds. The new tool
+doubled that to 1.2 seconds. The larger of the two time errors dropped from
+1.73% to 0.011%. The separate [duration-only control](HISTORY.md) uses
+the end of the experimental record at 1.4787 seconds. Its purpose is to isolate
+what happened in the old report. The new tool works without knowing the length
+of that experimental record.
+
+The 37 pairs include the examples that prompted this work. They are a regression
+test, not a new estimate of general performance. The earlier [harder simulation
+sweep](../followup/measurement.md) shows errors a shape screen can miss.
+
+```bash
+python -m engrecovery full-rise recovery/short-pair.json
+python -m recovery.transfer --check
+```
+
+[Every input and outcome by report ID](transfer.csv) · [Summary](transfer.json) ·
+[Intervention](../src/engrecovery/flash.py) · [Independent assessment](transfer.py)
