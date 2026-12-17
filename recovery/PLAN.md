@@ -27,7 +27,7 @@ a correction the agent made on its own.
 | Question | Deliverable | What would count as evidence |
 |---|---|---|
 | Where did the first grading rules fall short? | Recalculate both cited curves, the time interval and the exact field source. Check earlier attempts by model turn. | Reproduce the saved submissions, altered copies and a change to duration alone. Keep changed copies out of model counts. |
-| Can someone use the method on a different engineering problem? | One Python interface for a thermal test and an electrical circuit. | A second solver, independent physical reference and different validity rule use the same event history, reporting and scoring code. |
+| Can someone use the method on a different engineering problem? | One Python interface for a thermal test and a reservoir flow model. | A second solver, independent physical reference and different validity rule use the same event history, reporting and scoring code. |
 | Can a safeguard help or harm? | Give the same starting calculations to both versions. Only one receives diagnostic advice. | Count corrected and spoiled answers, unnecessary retries, false reassurance, refusals and work. Separate warnings from automatic repairs. |
 | Does the agent actually recover? | Save calls and returned values, including failed calls and changes of input. Replay the choices. | A later valid calculation on the current inputs supports the report. A promise to redo it earns no credit. |
 | Can another engineer reproduce it? | Offline examples, machine-readable results, tests, a short visual walkthrough and a frozen paired protocol. | A clean checkout reproduces the demonstration without a model, credentials or a service. |
@@ -47,9 +47,9 @@ a correction the agent made on its own.
    live observations. Use fresh cases, a pilot kept out of the comparison and identical
    limits on both sides. Publish a result only after all scheduled comparisons finish.
    Record a stopped study as counts. A tie cannot establish equivalence.
-5. Keep two other questions separate. Comparing models on the original task measures
-   sensitivity to model choice. Giving a model Python in place of engineering tools changes
-   its entire working environment. Neither isolates the effect of diagnostic advice.
+5. Next compare engineering tools with a general agent given Python, then compare
+   cheaper models with Opus. The first changes the whole working environment. The
+   second measures sensitivity to model choice. Neither isolates the effect of diagnostic advice.
    Their existing protocols, budgets, ordering and isolation requirements still apply.
 
 ## Standard for a claim

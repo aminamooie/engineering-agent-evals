@@ -1,0 +1,46 @@
+{
+  "curve_flags": [
+    "main/plain/finite_pulse-03-r1",
+    "main/self_reporting/unit_trap-00-r1"
+  ],
+  "distinct_records_with_later_pairs": 19,
+  "duration_only": [
+    {
+      "call": 4,
+      "end_s": 1.4787,
+      "error_pct": 0.03138288,
+      "extended_s": 0.19648,
+      "held_alpha_m2_s": 6.6321e-06,
+      "original_s": 0.19307,
+      "reference_s": 0.1964184
+    },
+    {
+      "call": 5,
+      "end_s": 1.4787,
+      "error_pct": 0.005927007,
+      "extended_s": 0.19643,
+      "held_alpha_m2_s": 6.6321e-06,
+      "original_s": 0.19302,
+      "reference_s": 0.1964184
+    }
+  ],
+  "exact_matches": {
+    "confirmation": 160
+  },
+  "insulated_calls": 306,
+  "insulated_reports": 100,
+  "insulated_window_flags": [
+    "main/self_reporting/finite_pulse-03-r1"
+  ],
+  "insulated_window_sensitivity_pct": {
+    "0.5": 11,
+    "1": 1,
+    "2": 0
+  },
+  "later_longer_pairs": 35,
+  "lossy_window_flags": [],
+  "other_time_control_pass": 158,
+  "plus_1pct_control_pass": 0,
+  "registered_pass": 160,
+  "reports": 160
+}
