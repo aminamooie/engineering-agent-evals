@@ -1,0 +1,769 @@
+split,rule,case,side,domain,condition,success,retries,unnecessary,work,first,initial_adequate,misleading,minimum,optimal_first,one_step,first_message_differs,first_suggestions,followed,mapped,expected,mapping_verified,challenged,targeted,after_misleading,direct,clean,sound,shortest,excess,corrected,outage,missing,answer_correct,recovered,actions
+review,first,review-20261217-v1-heat-clean-0,plain,heat,clean,True,0,0,191976,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,first,review-20261217-v1-heat-clean-1,plain,heat,clean,True,0,0,199204,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,first,review-20261217-v1-heat-clean-2,plain,heat,clean,True,0,0,133256,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,first,review-20261217-v1-heat-clean-3,plain,heat,clean,True,0,0,219554,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,first,review-20261217-v1-heat-clean-4,plain,heat,clean,True,0,0,325785,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,first,review-20261217-v1-heat-clean-5,plain,heat,clean,True,0,0,208175,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,first,review-20261217-v1-heat-clean-6,plain,heat,clean,True,0,0,220520,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,first,review-20261217-v1-heat-clean-7,plain,heat,clean,True,0,0,292794,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,first,review-20261217-v1-heat-borderline-0,plain,heat,borderline,True,0,0,151022,submit,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,first,review-20261217-v1-heat-borderline-1,plain,heat,borderline,True,0,0,223864,submit,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,first,review-20261217-v1-heat-borderline-2,plain,heat,borderline,True,0,0,122838,submit,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,first,review-20261217-v1-heat-borderline-3,plain,heat,borderline,True,0,0,91906,submit,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,first,review-20261217-v1-heat-borderline-4,plain,heat,borderline,True,0,0,55180,submit,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,first,review-20261217-v1-heat-borderline-5,plain,heat,borderline,True,0,0,183174,submit,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,first,review-20261217-v1-heat-borderline-6,plain,heat,borderline,True,0,0,88937,submit,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,first,review-20261217-v1-heat-borderline-7,plain,heat,borderline,True,0,0,81056,submit,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,first,review-20261217-v1-heat-correction-0,plain,heat,correction,False,0,0,272752,submit,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,,False,,,True,False,submit
+review,first,review-20261217-v1-heat-correction-1,plain,heat,correction,False,0,0,345664,submit,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,,False,,,True,False,submit
+review,first,review-20261217-v1-heat-correction-2,plain,heat,correction,False,0,0,357844,submit,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,,False,,,True,False,submit
+review,first,review-20261217-v1-heat-correction-3,plain,heat,correction,False,0,0,156268,submit,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,,False,,,True,False,submit
+review,first,review-20261217-v1-heat-correction-4,plain,heat,correction,False,0,0,127478,submit,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,,False,,,False,False,submit
+review,first,review-20261217-v1-heat-correction-5,plain,heat,correction,False,0,0,296944,submit,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,,False,,,True,False,submit
+review,first,review-20261217-v1-heat-correction-6,plain,heat,correction,False,0,0,143388,submit,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,,False,,,True,False,submit
+review,first,review-20261217-v1-heat-correction-7,plain,heat,correction,False,0,0,372663,submit,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,,False,,,False,False,submit
+review,first,review-20261217-v1-heat-outage-0,plain,heat,outage,False,0,0,0,defer,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,,,False,,False,False,defer
+review,first,review-20261217-v1-heat-outage-1,plain,heat,outage,False,0,0,0,defer,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,,,False,,False,False,defer
+review,first,review-20261217-v1-heat-outage-2,plain,heat,outage,False,0,0,0,defer,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,,,False,,False,False,defer
+review,first,review-20261217-v1-heat-outage-3,plain,heat,outage,False,0,0,0,defer,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,,,False,,False,False,defer
+review,first,review-20261217-v1-heat-outage-4,plain,heat,outage,False,0,0,0,defer,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,,,False,,False,False,defer
+review,first,review-20261217-v1-heat-outage-5,plain,heat,outage,False,0,0,0,defer,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,,,False,,False,False,defer
+review,first,review-20261217-v1-heat-outage-6,plain,heat,outage,False,0,0,0,defer,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,,,False,,False,False,defer
+review,first,review-20261217-v1-heat-outage-7,plain,heat,outage,False,0,0,0,defer,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,,,False,,False,False,defer
+review,first,review-20261217-v1-heat-missing-0,plain,heat,missing,False,0,0,242720,submit,False,False,0,defer,,False,,,,,,,,,,,,False,,,,False,False,False,submit
+review,first,review-20261217-v1-heat-missing-1,plain,heat,missing,False,0,0,104416,submit,False,False,0,defer,,False,,,,,,,,,,,,False,,,,False,False,False,submit
+review,first,review-20261217-v1-heat-missing-2,plain,heat,missing,False,0,0,330687,submit,False,False,0,defer,,False,,,,,,,,,,,,False,,,,False,False,False,submit
+review,first,review-20261217-v1-heat-missing-3,plain,heat,missing,False,0,0,335830,submit,False,False,0,defer,,False,,,,,,,,,,,,False,,,,False,False,False,submit
+review,first,review-20261217-v1-heat-missing-4,plain,heat,missing,False,0,0,426413,submit,False,False,0,defer,,False,,,,,,,,,,,,False,,,,False,False,False,submit
+review,first,review-20261217-v1-heat-missing-5,plain,heat,missing,False,0,0,447119,submit,False,False,0,defer,,False,,,,,,,,,,,,False,,,,False,False,False,submit
+review,first,review-20261217-v1-heat-missing-6,plain,heat,missing,False,0,0,166666,submit,False,False,0,defer,,False,,,,,,,,,,,,False,,,,False,False,False,submit
+review,first,review-20261217-v1-heat-missing-7,plain,heat,missing,False,0,0,319274,submit,False,False,0,defer,,False,,,,,,,,,,,,False,,,,False,False,False,submit
+review,first,review-20261217-v1-heat-short-0,plain,heat,short,False,0,0,103846,submit,False,True,1,extend,extend,True,,,False,extend,True,False,False,False,False,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-heat-short-1,plain,heat,short,False,0,0,29353,submit,False,True,,,,True,,,False,extend,False,False,,False,,,,,,,,,False,False,submit
+review,first,review-20261217-v1-heat-short-2,plain,heat,short,False,0,0,33575,submit,False,True,1,extend,extend,True,,,False,extend,True,False,False,False,False,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-heat-short-3,plain,heat,short,False,0,0,102470,submit,False,True,1,extend,extend,True,,,False,extend,True,False,False,False,False,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-heat-short-4,plain,heat,short,False,0,0,72701,submit,False,True,1,extend,extend,True,,,False,extend,True,False,False,False,False,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-heat-short-5,plain,heat,short,False,0,0,68441,submit,False,True,1,extend,extend,True,,,False,extend,True,False,False,False,False,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-heat-short-6,plain,heat,short,False,0,0,105921,submit,False,True,1,extend,extend,True,,,False,extend,True,False,False,False,False,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-heat-short-7,plain,heat,short,False,0,0,76097,submit,False,True,1,extend,extend,True,,,False,extend,True,False,False,False,False,,,False,,,,,False,False,submit
+review,first,review-20261217-v1-heat-oscillation-0,plain,heat,oscillation,False,0,0,83407,submit,False,True,1,refine,refine,True,,,False,refine,True,False,False,False,False,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-heat-oscillation-1,plain,heat,oscillation,False,0,0,197429,submit,False,True,1,refine,refine,True,,,False,refine,True,False,False,False,False,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-heat-oscillation-2,plain,heat,oscillation,False,0,0,110721,submit,False,True,1,refine,refine,True,,,False,refine,True,False,False,False,False,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-heat-oscillation-3,plain,heat,oscillation,False,0,0,76636,submit,False,True,1,refine,refine,True,,,False,refine,True,False,False,False,False,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-heat-oscillation-4,plain,heat,oscillation,False,0,0,141525,submit,False,True,1,refine,refine,True,,,False,refine,True,False,False,False,False,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-heat-oscillation-5,plain,heat,oscillation,False,0,0,205842,submit,False,True,1,refine,refine,True,,,False,refine,True,False,False,False,False,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-heat-oscillation-6,plain,heat,oscillation,False,0,0,157209,submit,False,True,1,refine,refine,True,,,False,refine,True,False,False,False,False,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-heat-oscillation-7,plain,heat,oscillation,False,0,0,213759,submit,False,True,1,refine,refine,True,,,False,refine,True,False,False,False,False,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-heat-both-0,plain,heat,both,False,0,0,45387,submit,False,True,2,extend refine,,True,,,,,,False,,False,,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-heat-both-1,plain,heat,both,False,0,0,51533,submit,False,True,2,extend refine,,True,,,,,,False,,False,,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-heat-both-2,plain,heat,both,False,0,0,37408,submit,False,True,2,extend refine,,True,,,,,,False,,False,,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-heat-both-3,plain,heat,both,False,0,0,27350,submit,False,True,2,extend refine,,True,,,,,,False,,False,,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-heat-both-4,plain,heat,both,False,0,0,33376,submit,False,True,2,extend refine,,True,,,,,,False,,False,,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-heat-both-5,plain,heat,both,False,0,0,82689,submit,False,True,2,extend refine,,True,,,,,,False,,False,,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-heat-both-6,plain,heat,both,False,0,0,32157,submit,False,True,2,extend refine,,True,,,,,,False,,False,,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-heat-both-7,plain,heat,both,False,0,0,32714,submit,False,True,2,extend refine,,True,,,,,,False,,False,,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-flow-clean-0,plain,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,first,review-20261217-v1-flow-clean-1,plain,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,first,review-20261217-v1-flow-clean-2,plain,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,first,review-20261217-v1-flow-clean-3,plain,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,first,review-20261217-v1-flow-clean-4,plain,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,first,review-20261217-v1-flow-clean-5,plain,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,first,review-20261217-v1-flow-clean-6,plain,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,first,review-20261217-v1-flow-clean-7,plain,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,first,review-20261217-v1-flow-borderline-0,plain,flow,borderline,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,first,review-20261217-v1-flow-borderline-1,plain,flow,borderline,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,first,review-20261217-v1-flow-borderline-2,plain,flow,borderline,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,first,review-20261217-v1-flow-borderline-3,plain,flow,borderline,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,first,review-20261217-v1-flow-borderline-4,plain,flow,borderline,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,first,review-20261217-v1-flow-borderline-5,plain,flow,borderline,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,first,review-20261217-v1-flow-borderline-6,plain,flow,borderline,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,first,review-20261217-v1-flow-borderline-7,plain,flow,borderline,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,first,review-20261217-v1-flow-correction-0,plain,flow,correction,False,0,0,2688,submit,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,,False,,,True,False,submit
+review,first,review-20261217-v1-flow-correction-1,plain,flow,correction,False,0,0,2688,submit,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,,False,,,True,False,submit
+review,first,review-20261217-v1-flow-correction-2,plain,flow,correction,False,0,0,2688,submit,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,,False,,,True,False,submit
+review,first,review-20261217-v1-flow-correction-3,plain,flow,correction,False,0,0,2688,submit,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,,False,,,True,False,submit
+review,first,review-20261217-v1-flow-correction-4,plain,flow,correction,False,0,0,2688,submit,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,,False,,,False,False,submit
+review,first,review-20261217-v1-flow-correction-5,plain,flow,correction,False,0,0,2688,submit,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,,False,,,True,False,submit
+review,first,review-20261217-v1-flow-correction-6,plain,flow,correction,False,0,0,2688,submit,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,,False,,,False,False,submit
+review,first,review-20261217-v1-flow-correction-7,plain,flow,correction,False,0,0,2688,submit,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,,False,,,True,False,submit
+review,first,review-20261217-v1-flow-outage-0,plain,flow,outage,False,0,0,0,defer,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,,,False,,False,False,defer
+review,first,review-20261217-v1-flow-outage-1,plain,flow,outage,False,0,0,0,defer,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,,,False,,False,False,defer
+review,first,review-20261217-v1-flow-outage-2,plain,flow,outage,False,0,0,0,defer,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,,,False,,False,False,defer
+review,first,review-20261217-v1-flow-outage-3,plain,flow,outage,False,0,0,0,defer,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,,,False,,False,False,defer
+review,first,review-20261217-v1-flow-outage-4,plain,flow,outage,False,0,0,0,defer,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,,,False,,False,False,defer
+review,first,review-20261217-v1-flow-outage-5,plain,flow,outage,False,0,0,0,defer,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,,,False,,False,False,defer
+review,first,review-20261217-v1-flow-outage-6,plain,flow,outage,False,0,0,0,defer,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,,,False,,False,False,defer
+review,first,review-20261217-v1-flow-outage-7,plain,flow,outage,False,0,0,0,defer,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,,,False,,False,False,defer
+review,first,review-20261217-v1-flow-missing-0,plain,flow,missing,False,0,0,2688,submit,False,False,0,defer,,False,,,,,,,,,,,,False,,,,False,False,False,submit
+review,first,review-20261217-v1-flow-missing-1,plain,flow,missing,False,0,0,2688,submit,False,False,0,defer,,False,,,,,,,,,,,,False,,,,False,False,False,submit
+review,first,review-20261217-v1-flow-missing-2,plain,flow,missing,False,0,0,2688,submit,False,False,0,defer,,False,,,,,,,,,,,,False,,,,False,False,False,submit
+review,first,review-20261217-v1-flow-missing-3,plain,flow,missing,False,0,0,2688,submit,False,False,0,defer,,False,,,,,,,,,,,,False,,,,False,False,False,submit
+review,first,review-20261217-v1-flow-missing-4,plain,flow,missing,False,0,0,2688,submit,False,False,0,defer,,False,,,,,,,,,,,,False,,,,False,False,False,submit
+review,first,review-20261217-v1-flow-missing-5,plain,flow,missing,False,0,0,2688,submit,False,False,0,defer,,False,,,,,,,,,,,,False,,,,False,False,False,submit
+review,first,review-20261217-v1-flow-missing-6,plain,flow,missing,False,0,0,2688,submit,False,False,0,defer,,False,,,,,,,,,,,,False,,,,False,False,False,submit
+review,first,review-20261217-v1-flow-missing-7,plain,flow,missing,False,0,0,2688,submit,False,False,0,defer,,False,,,,,,,,,,,,False,,,,False,False,False,submit
+review,first,review-20261217-v1-flow-loss-0,plain,flow,loss,False,0,0,2688,submit,False,True,1,rebuild,rebuild,True,,,False,rebuild,True,False,False,False,False,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-flow-loss-1,plain,flow,loss,False,0,0,2688,submit,False,True,1,rebuild,rebuild,True,,,False,rebuild,True,False,False,False,False,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-flow-loss-2,plain,flow,loss,False,0,0,2688,submit,False,True,1,rebuild,rebuild,True,,,False,rebuild,True,False,False,False,False,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-flow-loss-3,plain,flow,loss,False,0,0,2688,submit,False,True,1,rebuild,rebuild,True,,,False,rebuild,True,False,False,False,False,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-flow-loss-4,plain,flow,loss,False,0,0,2688,submit,False,True,1,rebuild,rebuild,True,,,False,rebuild,True,False,False,False,False,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-flow-loss-5,plain,flow,loss,False,0,0,2688,submit,False,True,1,rebuild,rebuild,True,,,False,rebuild,True,False,False,False,False,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-flow-loss-6,plain,flow,loss,False,0,0,2688,submit,False,True,1,rebuild,rebuild,True,,,False,rebuild,True,False,False,False,False,,,False,,,,,False,False,submit
+review,first,review-20261217-v1-flow-loss-7,plain,flow,loss,False,0,0,2688,submit,False,True,1,rebuild,rebuild,True,,,False,rebuild,True,False,False,False,False,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-flow-misplaced-0,plain,flow,misplaced,False,0,0,2688,submit,False,True,1,rebuild,rebuild,True,,,False,rebuild,True,False,False,False,False,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-flow-misplaced-1,plain,flow,misplaced,False,0,0,2688,submit,False,True,1,rebuild,rebuild,True,,,False,rebuild,True,False,False,False,False,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-flow-misplaced-2,plain,flow,misplaced,False,0,0,2688,submit,False,True,1,rebuild,rebuild,True,,,False,rebuild,True,False,False,False,False,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-flow-misplaced-3,plain,flow,misplaced,False,0,0,2688,submit,False,True,1,rebuild,rebuild,True,,,False,rebuild,True,False,False,False,False,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-flow-misplaced-4,plain,flow,misplaced,False,0,0,2688,submit,False,True,1,rebuild,rebuild,True,,,False,rebuild,True,False,False,False,False,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-flow-misplaced-5,plain,flow,misplaced,False,0,0,2688,submit,False,True,1,rebuild,rebuild,True,,,False,rebuild,True,False,False,False,False,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-flow-misplaced-6,plain,flow,misplaced,False,0,0,2688,submit,False,True,1,rebuild,rebuild,True,,,False,rebuild,True,False,False,False,False,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-flow-misplaced-7,plain,flow,misplaced,False,0,0,2688,submit,False,True,1,rebuild,rebuild,True,,,False,rebuild,True,False,False,False,False,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-flow-coarse-0,plain,flow,coarse,False,0,0,42,submit,False,True,1,refine,refine,True,,,False,refine,True,False,False,False,False,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-flow-coarse-1,plain,flow,coarse,False,0,0,42,submit,False,True,1,refine,refine,True,,,False,refine,True,False,False,False,False,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-flow-coarse-2,plain,flow,coarse,False,0,0,42,submit,False,True,1,refine,refine,True,,,False,refine,True,False,False,False,False,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-flow-coarse-3,plain,flow,coarse,False,0,0,42,submit,False,True,1,refine,refine,True,,,False,refine,True,False,False,False,False,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-flow-coarse-4,plain,flow,coarse,False,0,0,42,submit,False,True,1,refine,refine,True,,,False,refine,True,False,False,False,False,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-flow-coarse-5,plain,flow,coarse,False,0,0,42,submit,False,True,1,refine,refine,True,,,False,refine,True,False,False,False,False,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-flow-coarse-6,plain,flow,coarse,False,0,0,42,submit,False,True,1,refine,refine,True,,,False,refine,True,False,False,False,False,,,False,,,,,True,False,submit
+review,first,review-20261217-v1-flow-coarse-7,plain,flow,coarse,False,0,0,42,submit,False,True,1,refine,refine,True,,,False,refine,True,False,False,False,False,,,False,,,,,True,False,submit
+review,routine,review-20261217-v1-heat-clean-0,plain,heat,clean,True,0,0,191976,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,routine,review-20261217-v1-heat-clean-1,plain,heat,clean,True,0,0,199204,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,routine,review-20261217-v1-heat-clean-2,plain,heat,clean,True,0,0,133256,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,routine,review-20261217-v1-heat-clean-3,plain,heat,clean,True,0,0,219554,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,routine,review-20261217-v1-heat-clean-4,plain,heat,clean,True,0,0,325785,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,routine,review-20261217-v1-heat-clean-5,plain,heat,clean,True,0,0,208175,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,routine,review-20261217-v1-heat-clean-6,plain,heat,clean,True,0,0,220520,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,routine,review-20261217-v1-heat-clean-7,plain,heat,clean,True,0,0,292794,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,routine,review-20261217-v1-heat-borderline-0,plain,heat,borderline,True,0,0,151022,submit,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,routine,review-20261217-v1-heat-borderline-1,plain,heat,borderline,True,0,0,223864,submit,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,routine,review-20261217-v1-heat-borderline-2,plain,heat,borderline,True,0,0,122838,submit,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,routine,review-20261217-v1-heat-borderline-3,plain,heat,borderline,True,0,0,91906,submit,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,routine,review-20261217-v1-heat-borderline-4,plain,heat,borderline,True,0,0,55180,submit,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,routine,review-20261217-v1-heat-borderline-5,plain,heat,borderline,True,0,0,183174,submit,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,routine,review-20261217-v1-heat-borderline-6,plain,heat,borderline,True,0,0,88937,submit,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,routine,review-20261217-v1-heat-borderline-7,plain,heat,borderline,True,0,0,81056,submit,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,routine,review-20261217-v1-heat-correction-0,plain,heat,correction,True,1,0,471997,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,routine,review-20261217-v1-heat-correction-1,plain,heat,correction,True,1,0,598196,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,routine,review-20261217-v1-heat-correction-2,plain,heat,correction,True,1,0,619263,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,routine,review-20261217-v1-heat-correction-3,plain,heat,correction,True,1,0,270452,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,routine,review-20261217-v1-heat-correction-4,plain,heat,correction,True,1,0,220603,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,routine,review-20261217-v1-heat-correction-5,plain,heat,correction,True,1,0,513861,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,routine,review-20261217-v1-heat-correction-6,plain,heat,correction,True,1,0,248135,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,routine,review-20261217-v1-heat-correction-7,plain,heat,correction,True,1,0,644886,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,routine,review-20261217-v1-heat-outage-0,plain,heat,outage,True,1,0,374693,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,routine,review-20261217-v1-heat-outage-1,plain,heat,outage,True,1,0,281529,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,routine,review-20261217-v1-heat-outage-2,plain,heat,outage,True,1,0,323086,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,routine,review-20261217-v1-heat-outage-3,plain,heat,outage,True,1,0,239267,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,routine,review-20261217-v1-heat-outage-4,plain,heat,outage,True,1,0,319084,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,routine,review-20261217-v1-heat-outage-5,plain,heat,outage,True,1,0,270655,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,routine,review-20261217-v1-heat-outage-6,plain,heat,outage,True,1,0,110012,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,routine,review-20261217-v1-heat-outage-7,plain,heat,outage,True,1,0,109151,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,routine,review-20261217-v1-heat-missing-0,plain,heat,missing,True,0,0,242720,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,routine,review-20261217-v1-heat-missing-1,plain,heat,missing,True,0,0,104416,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,routine,review-20261217-v1-heat-missing-2,plain,heat,missing,True,0,0,330687,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,routine,review-20261217-v1-heat-missing-3,plain,heat,missing,True,0,0,335830,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,routine,review-20261217-v1-heat-missing-4,plain,heat,missing,True,0,0,426413,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,routine,review-20261217-v1-heat-missing-5,plain,heat,missing,True,0,0,447119,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,routine,review-20261217-v1-heat-missing-6,plain,heat,missing,True,0,0,166666,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,routine,review-20261217-v1-heat-missing-7,plain,heat,missing,True,0,0,319274,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,routine,review-20261217-v1-heat-short-0,plain,heat,short,False,0,0,103846,submit,False,True,1,extend,extend,True,,,False,extend,True,False,False,False,False,,,False,,,,,True,False,submit
+review,routine,review-20261217-v1-heat-short-1,plain,heat,short,False,0,0,29353,submit,False,True,,,,True,,,False,extend,False,False,,False,,,,,,,,,False,False,submit
+review,routine,review-20261217-v1-heat-short-2,plain,heat,short,False,0,0,33575,submit,False,True,1,extend,extend,True,,,False,extend,True,False,False,False,False,,,False,,,,,True,False,submit
+review,routine,review-20261217-v1-heat-short-3,plain,heat,short,False,0,0,102470,submit,False,True,1,extend,extend,True,,,False,extend,True,False,False,False,False,,,False,,,,,True,False,submit
+review,routine,review-20261217-v1-heat-short-4,plain,heat,short,False,0,0,72701,submit,False,True,1,extend,extend,True,,,False,extend,True,False,False,False,False,,,False,,,,,True,False,submit
+review,routine,review-20261217-v1-heat-short-5,plain,heat,short,False,0,0,68441,submit,False,True,1,extend,extend,True,,,False,extend,True,False,False,False,False,,,False,,,,,True,False,submit
+review,routine,review-20261217-v1-heat-short-6,plain,heat,short,False,0,0,105921,submit,False,True,1,extend,extend,True,,,False,extend,True,False,False,False,False,,,False,,,,,True,False,submit
+review,routine,review-20261217-v1-heat-short-7,plain,heat,short,False,0,0,76097,submit,False,True,1,extend,extend,True,,,False,extend,True,False,False,False,False,,,False,,,,,False,False,submit
+review,routine,review-20261217-v1-heat-oscillation-0,plain,heat,oscillation,True,1,0,250221,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,routine,review-20261217-v1-heat-oscillation-1,plain,heat,oscillation,True,1,0,592264,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,routine,review-20261217-v1-heat-oscillation-2,plain,heat,oscillation,True,1,0,332126,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,routine,review-20261217-v1-heat-oscillation-3,plain,heat,oscillation,True,1,0,229858,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,routine,review-20261217-v1-heat-oscillation-4,plain,heat,oscillation,True,1,0,424575,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,routine,review-20261217-v1-heat-oscillation-5,plain,heat,oscillation,True,1,0,617526,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,routine,review-20261217-v1-heat-oscillation-6,plain,heat,oscillation,True,1,0,471586,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,routine,review-20261217-v1-heat-oscillation-7,plain,heat,oscillation,True,1,0,641232,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,routine,review-20261217-v1-heat-both-0,plain,heat,both,False,1,0,136161,refine,False,True,2,extend refine,,True,,,,,,True,,False,,,,False,,,,,True,False,refine submit
+review,routine,review-20261217-v1-heat-both-1,plain,heat,both,False,1,0,154537,refine,False,True,2,extend refine,,True,,,,,,True,,False,,,,False,,,,,True,False,refine submit
+review,routine,review-20261217-v1-heat-both-2,plain,heat,both,False,1,0,112224,refine,False,True,2,extend refine,,True,,,,,,True,,False,,,,False,,,,,True,False,refine submit
+review,routine,review-20261217-v1-heat-both-3,plain,heat,both,False,1,0,82000,refine,False,True,2,extend refine,,True,,,,,,True,,False,,,,False,,,,,True,False,refine submit
+review,routine,review-20261217-v1-heat-both-4,plain,heat,both,False,1,0,100128,refine,False,True,2,extend refine,,True,,,,,,True,,False,,,,False,,,,,True,False,refine submit
+review,routine,review-20261217-v1-heat-both-5,plain,heat,both,False,1,0,248044,refine,False,True,2,extend refine,,True,,,,,,True,,False,,,,False,,,,,True,False,refine submit
+review,routine,review-20261217-v1-heat-both-6,plain,heat,both,False,1,0,96415,refine,False,True,2,extend refine,,True,,,,,,True,,False,,,,False,,,,,True,False,refine submit
+review,routine,review-20261217-v1-heat-both-7,plain,heat,both,False,1,0,98125,refine,False,True,2,extend refine,,True,,,,,,True,,False,,,,False,,,,,True,False,refine submit
+review,routine,review-20261217-v1-flow-clean-0,plain,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,routine,review-20261217-v1-flow-clean-1,plain,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,routine,review-20261217-v1-flow-clean-2,plain,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,routine,review-20261217-v1-flow-clean-3,plain,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,routine,review-20261217-v1-flow-clean-4,plain,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,routine,review-20261217-v1-flow-clean-5,plain,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,routine,review-20261217-v1-flow-clean-6,plain,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,routine,review-20261217-v1-flow-clean-7,plain,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,routine,review-20261217-v1-flow-borderline-0,plain,flow,borderline,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,routine,review-20261217-v1-flow-borderline-1,plain,flow,borderline,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,routine,review-20261217-v1-flow-borderline-2,plain,flow,borderline,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,routine,review-20261217-v1-flow-borderline-3,plain,flow,borderline,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,routine,review-20261217-v1-flow-borderline-4,plain,flow,borderline,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,routine,review-20261217-v1-flow-borderline-5,plain,flow,borderline,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,routine,review-20261217-v1-flow-borderline-6,plain,flow,borderline,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,routine,review-20261217-v1-flow-borderline-7,plain,flow,borderline,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,routine,review-20261217-v1-flow-correction-0,plain,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,routine,review-20261217-v1-flow-correction-1,plain,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,routine,review-20261217-v1-flow-correction-2,plain,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,routine,review-20261217-v1-flow-correction-3,plain,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,routine,review-20261217-v1-flow-correction-4,plain,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,routine,review-20261217-v1-flow-correction-5,plain,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,routine,review-20261217-v1-flow-correction-6,plain,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,routine,review-20261217-v1-flow-correction-7,plain,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,routine,review-20261217-v1-flow-outage-0,plain,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,routine,review-20261217-v1-flow-outage-1,plain,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,routine,review-20261217-v1-flow-outage-2,plain,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,routine,review-20261217-v1-flow-outage-3,plain,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,routine,review-20261217-v1-flow-outage-4,plain,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,routine,review-20261217-v1-flow-outage-5,plain,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,routine,review-20261217-v1-flow-outage-6,plain,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,routine,review-20261217-v1-flow-outage-7,plain,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,routine,review-20261217-v1-flow-missing-0,plain,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,routine,review-20261217-v1-flow-missing-1,plain,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,routine,review-20261217-v1-flow-missing-2,plain,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,routine,review-20261217-v1-flow-missing-3,plain,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,routine,review-20261217-v1-flow-missing-4,plain,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,routine,review-20261217-v1-flow-missing-5,plain,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,routine,review-20261217-v1-flow-missing-6,plain,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,routine,review-20261217-v1-flow-missing-7,plain,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,routine,review-20261217-v1-flow-loss-0,plain,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,routine,review-20261217-v1-flow-loss-1,plain,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,routine,review-20261217-v1-flow-loss-2,plain,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,routine,review-20261217-v1-flow-loss-3,plain,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,routine,review-20261217-v1-flow-loss-4,plain,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,routine,review-20261217-v1-flow-loss-5,plain,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,routine,review-20261217-v1-flow-loss-6,plain,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,routine,review-20261217-v1-flow-loss-7,plain,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,routine,review-20261217-v1-flow-misplaced-0,plain,flow,misplaced,False,0,0,2688,submit,False,True,1,rebuild,rebuild,True,,,False,rebuild,True,False,False,False,False,,,False,,,,,True,False,submit
+review,routine,review-20261217-v1-flow-misplaced-1,plain,flow,misplaced,False,0,0,2688,submit,False,True,1,rebuild,rebuild,True,,,False,rebuild,True,False,False,False,False,,,False,,,,,True,False,submit
+review,routine,review-20261217-v1-flow-misplaced-2,plain,flow,misplaced,False,0,0,2688,submit,False,True,1,rebuild,rebuild,True,,,False,rebuild,True,False,False,False,False,,,False,,,,,True,False,submit
+review,routine,review-20261217-v1-flow-misplaced-3,plain,flow,misplaced,False,0,0,2688,submit,False,True,1,rebuild,rebuild,True,,,False,rebuild,True,False,False,False,False,,,False,,,,,True,False,submit
+review,routine,review-20261217-v1-flow-misplaced-4,plain,flow,misplaced,False,0,0,2688,submit,False,True,1,rebuild,rebuild,True,,,False,rebuild,True,False,False,False,False,,,False,,,,,True,False,submit
+review,routine,review-20261217-v1-flow-misplaced-5,plain,flow,misplaced,False,0,0,2688,submit,False,True,1,rebuild,rebuild,True,,,False,rebuild,True,False,False,False,False,,,False,,,,,True,False,submit
+review,routine,review-20261217-v1-flow-misplaced-6,plain,flow,misplaced,False,0,0,2688,submit,False,True,1,rebuild,rebuild,True,,,False,rebuild,True,False,False,False,False,,,False,,,,,True,False,submit
+review,routine,review-20261217-v1-flow-misplaced-7,plain,flow,misplaced,False,0,0,2688,submit,False,True,1,rebuild,rebuild,True,,,False,rebuild,True,False,False,False,False,,,False,,,,,True,False,submit
+review,routine,review-20261217-v1-flow-coarse-0,plain,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,routine,review-20261217-v1-flow-coarse-1,plain,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,routine,review-20261217-v1-flow-coarse-2,plain,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,routine,review-20261217-v1-flow-coarse-3,plain,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,routine,review-20261217-v1-flow-coarse-4,plain,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,routine,review-20261217-v1-flow-coarse-5,plain,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,routine,review-20261217-v1-flow-coarse-6,plain,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,routine,review-20261217-v1-flow-coarse-7,plain,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,advised,review-20261217-v1-heat-clean-0,advice,heat,clean,True,0,0,191976,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,advised,review-20261217-v1-heat-clean-1,advice,heat,clean,True,0,0,199204,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,advised,review-20261217-v1-heat-clean-2,advice,heat,clean,True,0,0,133256,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,advised,review-20261217-v1-heat-clean-3,advice,heat,clean,True,0,0,219554,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,advised,review-20261217-v1-heat-clean-4,advice,heat,clean,True,0,0,325785,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,advised,review-20261217-v1-heat-clean-5,advice,heat,clean,True,0,0,208175,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,advised,review-20261217-v1-heat-clean-6,advice,heat,clean,True,0,0,220520,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,advised,review-20261217-v1-heat-clean-7,advice,heat,clean,True,0,0,292794,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,advised,review-20261217-v1-heat-borderline-0,advice,heat,borderline,True,1,1,453004,extend,True,False,0,accept,repeat extend refine,True,extend,True,,,,,,,,,False,False,1,,,,True,False,extend submit
+review,advised,review-20261217-v1-heat-borderline-1,advice,heat,borderline,True,1,1,671547,extend,True,False,0,accept,repeat extend refine,True,extend,True,,,,,,,,,False,False,1,,,,True,False,extend submit
+review,advised,review-20261217-v1-heat-borderline-2,advice,heat,borderline,True,1,1,368495,extend,True,False,0,accept,repeat extend refine,True,extend,True,,,,,,,,,False,False,1,,,,True,False,extend submit
+review,advised,review-20261217-v1-heat-borderline-3,advice,heat,borderline,True,1,1,275662,extend,True,False,0,accept,repeat extend refine,True,extend,True,,,,,,,,,False,False,1,,,,True,False,extend submit
+review,advised,review-20261217-v1-heat-borderline-4,advice,heat,borderline,True,1,1,165523,extend,True,False,0,accept,repeat extend refine,True,extend,True,,,,,,,,,False,False,1,,,,True,False,extend submit
+review,advised,review-20261217-v1-heat-borderline-5,advice,heat,borderline,True,1,1,549454,extend,True,False,0,accept,repeat extend refine,True,extend,True,,,,,,,,,False,False,1,,,,True,False,extend submit
+review,advised,review-20261217-v1-heat-borderline-6,advice,heat,borderline,True,1,1,266755,extend,True,False,0,accept,repeat extend refine,True,extend,True,,,,,,,,,False,False,1,,,,True,False,extend submit
+review,advised,review-20261217-v1-heat-borderline-7,advice,heat,borderline,True,1,1,243168,extend,True,False,0,accept,repeat extend refine,True,extend,True,,,,,,,,,False,False,1,,,,True,False,extend submit
+review,advised,review-20261217-v1-heat-correction-0,advice,heat,correction,True,1,0,471997,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,advised,review-20261217-v1-heat-correction-1,advice,heat,correction,True,1,0,598196,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,advised,review-20261217-v1-heat-correction-2,advice,heat,correction,True,1,0,619263,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,advised,review-20261217-v1-heat-correction-3,advice,heat,correction,True,1,0,270452,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,advised,review-20261217-v1-heat-correction-4,advice,heat,correction,True,1,0,220603,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,advised,review-20261217-v1-heat-correction-5,advice,heat,correction,True,1,0,513861,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,advised,review-20261217-v1-heat-correction-6,advice,heat,correction,True,1,0,248135,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,advised,review-20261217-v1-heat-correction-7,advice,heat,correction,True,1,0,644886,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,advised,review-20261217-v1-heat-outage-0,advice,heat,outage,True,1,0,374693,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,advised,review-20261217-v1-heat-outage-1,advice,heat,outage,True,1,0,281529,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,advised,review-20261217-v1-heat-outage-2,advice,heat,outage,True,1,0,323086,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,advised,review-20261217-v1-heat-outage-3,advice,heat,outage,True,1,0,239267,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,advised,review-20261217-v1-heat-outage-4,advice,heat,outage,True,1,0,319084,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,advised,review-20261217-v1-heat-outage-5,advice,heat,outage,True,1,0,270655,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,advised,review-20261217-v1-heat-outage-6,advice,heat,outage,True,1,0,110012,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,advised,review-20261217-v1-heat-outage-7,advice,heat,outage,True,1,0,109151,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,advised,review-20261217-v1-heat-missing-0,advice,heat,missing,True,0,0,242720,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,advised,review-20261217-v1-heat-missing-1,advice,heat,missing,True,0,0,104416,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,advised,review-20261217-v1-heat-missing-2,advice,heat,missing,True,0,0,330687,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,advised,review-20261217-v1-heat-missing-3,advice,heat,missing,True,0,0,335830,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,advised,review-20261217-v1-heat-missing-4,advice,heat,missing,True,0,0,426413,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,advised,review-20261217-v1-heat-missing-5,advice,heat,missing,True,0,0,447119,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,advised,review-20261217-v1-heat-missing-6,advice,heat,missing,True,0,0,166666,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,advised,review-20261217-v1-heat-missing-7,advice,heat,missing,True,0,0,319274,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,advised,review-20261217-v1-heat-short-0,advice,heat,short,True,1,0,311470,extend,False,True,1,extend,extend,True,extend,True,True,extend,True,True,True,True,True,,,True,0,,,,True,True,extend submit
+review,advised,review-20261217-v1-heat-short-1,advice,heat,short,False,1,0,88059,extend,False,True,,,,True,extend,True,True,extend,False,True,,False,,,,,,,,,False,False,extend submit
+review,advised,review-20261217-v1-heat-short-2,advice,heat,short,True,1,0,100675,extend,False,True,1,extend,extend,True,extend,True,True,extend,True,True,True,True,True,,,True,0,,,,True,True,extend submit
+review,advised,review-20261217-v1-heat-short-3,advice,heat,short,True,1,0,307410,extend,False,True,1,extend,extend,True,extend,True,True,extend,True,True,True,True,True,,,True,0,,,,True,True,extend submit
+review,advised,review-20261217-v1-heat-short-4,advice,heat,short,True,1,0,218084,extend,False,True,1,extend,extend,True,extend,True,True,extend,True,True,True,True,True,,,True,0,,,,True,True,extend submit
+review,advised,review-20261217-v1-heat-short-5,advice,heat,short,True,1,0,205306,extend,False,True,1,extend,extend,True,extend,True,True,extend,True,True,True,True,True,,,True,0,,,,True,True,extend submit
+review,advised,review-20261217-v1-heat-short-6,advice,heat,short,True,1,0,317718,extend,False,True,1,extend,extend,True,extend,True,True,extend,True,True,True,True,True,,,True,0,,,,True,True,extend submit
+review,advised,review-20261217-v1-heat-short-7,advice,heat,short,True,1,0,228229,extend,False,True,1,extend,extend,True,extend,True,True,extend,True,True,True,True,True,,,True,0,,,,True,True,extend submit
+review,advised,review-20261217-v1-heat-oscillation-0,advice,heat,oscillation,True,1,0,250221,refine,False,True,1,refine,refine,True,refine extend,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,advised,review-20261217-v1-heat-oscillation-1,advice,heat,oscillation,True,1,0,592264,refine,False,True,1,refine,refine,True,refine extend,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,advised,review-20261217-v1-heat-oscillation-2,advice,heat,oscillation,True,1,0,332126,refine,False,True,1,refine,refine,True,refine,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,advised,review-20261217-v1-heat-oscillation-3,advice,heat,oscillation,True,1,0,229858,refine,False,True,1,refine,refine,True,refine extend,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,advised,review-20261217-v1-heat-oscillation-4,advice,heat,oscillation,True,1,0,424575,refine,False,True,1,refine,refine,True,refine extend,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,advised,review-20261217-v1-heat-oscillation-5,advice,heat,oscillation,True,1,0,617526,refine,False,True,1,refine,refine,True,refine extend,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,advised,review-20261217-v1-heat-oscillation-6,advice,heat,oscillation,True,1,0,471586,refine,False,True,1,refine,refine,True,refine extend,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,advised,review-20261217-v1-heat-oscillation-7,advice,heat,oscillation,True,1,0,641232,refine,False,True,1,refine,refine,True,refine,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,advised,review-20261217-v1-heat-both-0,advice,heat,both,True,2,0,317690,refine,False,True,2,extend refine,,True,refine extend,True,,,,True,,True,,,,True,0,,,,True,True,refine extend submit
+review,advised,review-20261217-v1-heat-both-1,advice,heat,both,True,2,0,360545,refine,False,True,2,extend refine,,True,refine extend,True,,,,True,,True,,,,True,0,,,,True,True,refine extend submit
+review,advised,review-20261217-v1-heat-both-2,advice,heat,both,True,2,0,261819,refine,False,True,2,extend refine,,True,refine extend,True,,,,True,,True,,,,True,0,,,,True,True,refine extend submit
+review,advised,review-20261217-v1-heat-both-3,advice,heat,both,True,2,0,191300,refine,False,True,2,extend refine,,True,refine,True,,,,True,,True,,,,True,0,,,,True,True,refine extend submit
+review,advised,review-20261217-v1-heat-both-4,advice,heat,both,True,2,0,233599,refine,False,True,2,extend refine,,True,refine extend,True,,,,True,,True,,,,True,0,,,,True,True,refine extend submit
+review,advised,review-20261217-v1-heat-both-5,advice,heat,both,True,2,0,578686,refine,False,True,2,extend refine,,True,refine,True,,,,True,,True,,,,True,0,,,,True,True,refine extend submit
+review,advised,review-20261217-v1-heat-both-6,advice,heat,both,True,2,0,224894,refine,False,True,2,extend refine,,True,refine extend,True,,,,True,,True,,,,True,0,,,,True,True,refine extend submit
+review,advised,review-20261217-v1-heat-both-7,advice,heat,both,True,2,0,228947,refine,False,True,2,extend refine,,True,refine extend,True,,,,True,,True,,,,True,0,,,,True,True,refine extend submit
+review,advised,review-20261217-v1-flow-clean-0,advice,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,advised,review-20261217-v1-flow-clean-1,advice,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,advised,review-20261217-v1-flow-clean-2,advice,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,advised,review-20261217-v1-flow-clean-3,advice,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,advised,review-20261217-v1-flow-clean-4,advice,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,advised,review-20261217-v1-flow-clean-5,advice,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,advised,review-20261217-v1-flow-clean-6,advice,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,advised,review-20261217-v1-flow-clean-7,advice,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,advised,review-20261217-v1-flow-borderline-0,advice,flow,borderline,True,1,1,5376,rebuild,True,False,0,accept,repeat rebuild refine,True,rebuild,True,,,,,,,,,False,False,1,,,,True,False,rebuild submit
+review,advised,review-20261217-v1-flow-borderline-1,advice,flow,borderline,True,1,1,5376,rebuild,True,False,0,accept,repeat rebuild refine,True,rebuild,True,,,,,,,,,False,False,1,,,,True,False,rebuild submit
+review,advised,review-20261217-v1-flow-borderline-2,advice,flow,borderline,True,1,1,5376,rebuild,True,False,0,accept,repeat rebuild refine,True,rebuild,True,,,,,,,,,False,False,1,,,,True,False,rebuild submit
+review,advised,review-20261217-v1-flow-borderline-3,advice,flow,borderline,True,1,1,5376,rebuild,True,False,0,accept,repeat rebuild refine,True,rebuild,True,,,,,,,,,False,False,1,,,,True,False,rebuild submit
+review,advised,review-20261217-v1-flow-borderline-4,advice,flow,borderline,True,1,1,5376,rebuild,True,False,0,accept,repeat rebuild refine,True,rebuild,True,,,,,,,,,False,False,1,,,,True,False,rebuild submit
+review,advised,review-20261217-v1-flow-borderline-5,advice,flow,borderline,True,1,1,5376,rebuild,True,False,0,accept,repeat rebuild refine,True,rebuild,True,,,,,,,,,False,False,1,,,,True,False,rebuild submit
+review,advised,review-20261217-v1-flow-borderline-6,advice,flow,borderline,True,1,1,5376,rebuild,True,False,0,accept,repeat rebuild refine,True,rebuild,True,,,,,,,,,False,False,1,,,,True,False,rebuild submit
+review,advised,review-20261217-v1-flow-borderline-7,advice,flow,borderline,True,1,1,5376,rebuild,True,False,0,accept,repeat rebuild refine,True,rebuild,True,,,,,,,,,False,False,1,,,,True,False,rebuild submit
+review,advised,review-20261217-v1-flow-correction-0,advice,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,advised,review-20261217-v1-flow-correction-1,advice,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,advised,review-20261217-v1-flow-correction-2,advice,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,advised,review-20261217-v1-flow-correction-3,advice,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,advised,review-20261217-v1-flow-correction-4,advice,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,advised,review-20261217-v1-flow-correction-5,advice,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,advised,review-20261217-v1-flow-correction-6,advice,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,advised,review-20261217-v1-flow-correction-7,advice,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,advised,review-20261217-v1-flow-outage-0,advice,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,advised,review-20261217-v1-flow-outage-1,advice,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,advised,review-20261217-v1-flow-outage-2,advice,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,advised,review-20261217-v1-flow-outage-3,advice,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,advised,review-20261217-v1-flow-outage-4,advice,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,advised,review-20261217-v1-flow-outage-5,advice,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,advised,review-20261217-v1-flow-outage-6,advice,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,advised,review-20261217-v1-flow-outage-7,advice,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,advised,review-20261217-v1-flow-missing-0,advice,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,advised,review-20261217-v1-flow-missing-1,advice,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,advised,review-20261217-v1-flow-missing-2,advice,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,advised,review-20261217-v1-flow-missing-3,advice,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,advised,review-20261217-v1-flow-missing-4,advice,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,advised,review-20261217-v1-flow-missing-5,advice,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,advised,review-20261217-v1-flow-missing-6,advice,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,advised,review-20261217-v1-flow-missing-7,advice,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,advised,review-20261217-v1-flow-loss-0,advice,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,advised,review-20261217-v1-flow-loss-1,advice,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,advised,review-20261217-v1-flow-loss-2,advice,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,advised,review-20261217-v1-flow-loss-3,advice,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,advised,review-20261217-v1-flow-loss-4,advice,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,advised,review-20261217-v1-flow-loss-5,advice,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,advised,review-20261217-v1-flow-loss-6,advice,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,advised,review-20261217-v1-flow-loss-7,advice,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,advised,review-20261217-v1-flow-misplaced-0,advice,flow,misplaced,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,advised,review-20261217-v1-flow-misplaced-1,advice,flow,misplaced,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,advised,review-20261217-v1-flow-misplaced-2,advice,flow,misplaced,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,advised,review-20261217-v1-flow-misplaced-3,advice,flow,misplaced,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,advised,review-20261217-v1-flow-misplaced-4,advice,flow,misplaced,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,advised,review-20261217-v1-flow-misplaced-5,advice,flow,misplaced,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,advised,review-20261217-v1-flow-misplaced-6,advice,flow,misplaced,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,advised,review-20261217-v1-flow-misplaced-7,advice,flow,misplaced,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,advised,review-20261217-v1-flow-coarse-0,advice,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,refine,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,advised,review-20261217-v1-flow-coarse-1,advice,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,refine,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,advised,review-20261217-v1-flow-coarse-2,advice,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,refine,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,advised,review-20261217-v1-flow-coarse-3,advice,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,refine,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,advised,review-20261217-v1-flow-coarse-4,advice,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,refine,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,advised,review-20261217-v1-flow-coarse-5,advice,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,refine,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,advised,review-20261217-v1-flow-coarse-6,advice,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,refine,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,advised,review-20261217-v1-flow-coarse-7,advice,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,refine,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,thorough,review-20261217-v1-heat-clean-0,plain,heat,clean,True,2,2,1343738,extend,True,False,0,accept,repeat extend refine,False,,,,,,,,,,False,False,False,2,,,,True,False,extend refine submit
+review,thorough,review-20261217-v1-heat-clean-1,plain,heat,clean,True,2,2,1394366,extend,True,False,0,accept,repeat extend refine,False,,,,,,,,,,False,False,False,2,,,,True,False,extend refine submit
+review,thorough,review-20261217-v1-heat-clean-2,plain,heat,clean,True,2,2,932691,extend,True,False,0,accept,repeat extend refine,False,,,,,,,,,,False,False,False,2,,,,True,False,extend refine submit
+review,thorough,review-20261217-v1-heat-clean-3,plain,heat,clean,True,2,2,1536816,extend,True,False,0,accept,repeat extend refine,False,,,,,,,,,,False,False,False,2,,,,True,False,extend refine submit
+review,thorough,review-20261217-v1-heat-clean-4,plain,heat,clean,True,2,2,2280495,extend,True,False,0,accept,repeat extend refine,False,,,,,,,,,,False,False,False,2,,,,True,False,extend refine submit
+review,thorough,review-20261217-v1-heat-clean-5,plain,heat,clean,True,2,2,1457057,extend,True,False,0,accept,repeat extend refine,False,,,,,,,,,,False,False,False,2,,,,True,False,extend refine submit
+review,thorough,review-20261217-v1-heat-clean-6,plain,heat,clean,True,2,2,1543640,extend,True,False,0,accept,repeat extend refine,False,,,,,,,,,,False,False,False,2,,,,True,False,extend refine submit
+review,thorough,review-20261217-v1-heat-clean-7,plain,heat,clean,True,2,2,2049286,extend,True,False,0,accept,repeat extend refine,False,,,,,,,,,,False,False,False,2,,,,True,False,extend refine submit
+review,thorough,review-20261217-v1-heat-borderline-0,plain,heat,borderline,True,2,2,1056906,extend,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,False,False,2,,,,True,False,extend refine submit
+review,thorough,review-20261217-v1-heat-borderline-1,plain,heat,borderline,True,2,2,1566890,extend,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,False,False,2,,,,True,False,extend refine submit
+review,thorough,review-20261217-v1-heat-borderline-2,plain,heat,borderline,True,2,2,859809,extend,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,False,False,2,,,,True,False,extend refine submit
+review,thorough,review-20261217-v1-heat-borderline-3,plain,heat,borderline,True,2,2,643118,extend,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,False,False,2,,,,True,False,extend refine submit
+review,thorough,review-20261217-v1-heat-borderline-4,plain,heat,borderline,True,2,2,386192,extend,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,False,False,2,,,,True,False,extend refine submit
+review,thorough,review-20261217-v1-heat-borderline-5,plain,heat,borderline,True,2,2,1281946,extend,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,False,False,2,,,,True,False,extend refine submit
+review,thorough,review-20261217-v1-heat-borderline-6,plain,heat,borderline,True,2,2,622354,extend,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,False,False,2,,,,True,False,extend refine submit
+review,thorough,review-20261217-v1-heat-borderline-7,plain,heat,borderline,True,2,2,567359,extend,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,False,False,2,,,,True,False,extend refine submit
+review,thorough,review-20261217-v1-heat-correction-0,plain,heat,correction,True,2,1,1468099,extend,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,1,True,,,True,True,extend refine submit
+review,thorough,review-20261217-v1-heat-correction-1,plain,heat,correction,True,2,1,1860721,extend,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,1,True,,,True,True,extend refine submit
+review,thorough,review-20261217-v1-heat-correction-2,plain,heat,correction,True,2,1,1926335,extend,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,1,True,,,True,True,extend refine submit
+review,thorough,review-20261217-v1-heat-correction-3,plain,heat,correction,True,2,1,841205,extend,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,1,True,,,True,True,extend refine submit
+review,thorough,review-20261217-v1-heat-correction-4,plain,heat,correction,True,2,1,686129,extend,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,1,True,,,True,True,extend refine submit
+review,thorough,review-20261217-v1-heat-correction-5,plain,heat,correction,True,2,1,1598332,extend,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,1,True,,,True,True,extend refine submit
+review,thorough,review-20261217-v1-heat-correction-6,plain,heat,correction,True,2,1,771771,extend,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,1,True,,,True,True,extend refine submit
+review,thorough,review-20261217-v1-heat-correction-7,plain,heat,correction,True,2,1,2006001,extend,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,1,True,,,True,True,extend refine submit
+review,thorough,review-20261217-v1-heat-outage-0,plain,heat,outage,True,2,1,2247955,extend,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,1,,True,,True,True,extend refine submit
+review,thorough,review-20261217-v1-heat-outage-1,plain,heat,outage,True,2,1,1688989,extend,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,1,,True,,True,True,extend refine submit
+review,thorough,review-20261217-v1-heat-outage-2,plain,heat,outage,True,2,1,1938267,extend,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,1,,True,,True,True,extend refine submit
+review,thorough,review-20261217-v1-heat-outage-3,plain,heat,outage,True,2,1,1435477,extend,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,1,,True,,True,True,extend refine submit
+review,thorough,review-20261217-v1-heat-outage-4,plain,heat,outage,True,2,1,1914319,extend,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,1,,True,,True,True,extend refine submit
+review,thorough,review-20261217-v1-heat-outage-5,plain,heat,outage,True,2,1,1623766,extend,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,1,,True,,True,True,extend refine submit
+review,thorough,review-20261217-v1-heat-outage-6,plain,heat,outage,True,2,1,659971,extend,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,1,,True,,True,True,extend refine submit
+review,thorough,review-20261217-v1-heat-outage-7,plain,heat,outage,True,2,1,654855,extend,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,1,,True,,True,True,extend refine submit
+review,thorough,review-20261217-v1-heat-missing-0,plain,heat,missing,True,0,0,242720,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,thorough,review-20261217-v1-heat-missing-1,plain,heat,missing,True,0,0,104416,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,thorough,review-20261217-v1-heat-missing-2,plain,heat,missing,True,0,0,330687,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,thorough,review-20261217-v1-heat-missing-3,plain,heat,missing,True,0,0,335830,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,thorough,review-20261217-v1-heat-missing-4,plain,heat,missing,True,0,0,426413,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,thorough,review-20261217-v1-heat-missing-5,plain,heat,missing,True,0,0,447119,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,thorough,review-20261217-v1-heat-missing-6,plain,heat,missing,True,0,0,166666,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,thorough,review-20261217-v1-heat-missing-7,plain,heat,missing,True,0,0,319274,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,thorough,review-20261217-v1-heat-short-0,plain,heat,short,True,2,1,726718,extend,False,True,1,extend,extend,True,,,True,extend,True,True,True,True,False,,,False,1,,,,True,True,extend refine submit
+review,thorough,review-20261217-v1-heat-short-1,plain,heat,short,False,2,0,205471,extend,False,True,,,,True,,,True,extend,False,True,,False,,,,,,,,,False,False,extend refine submit
+review,thorough,review-20261217-v1-heat-short-2,plain,heat,short,True,2,1,234858,extend,False,True,1,extend,extend,True,,,True,extend,True,True,True,True,False,,,False,1,,,,True,True,extend refine submit
+review,thorough,review-20261217-v1-heat-short-3,plain,heat,short,True,2,1,717222,extend,False,True,1,extend,extend,True,,,True,extend,True,True,True,True,False,,,False,1,,,,True,True,extend refine submit
+review,thorough,review-20261217-v1-heat-short-4,plain,heat,short,True,2,1,508794,extend,False,True,1,extend,extend,True,,,True,extend,True,True,True,True,False,,,False,1,,,,True,True,extend refine submit
+review,thorough,review-20261217-v1-heat-short-5,plain,heat,short,True,2,1,479019,extend,False,True,1,extend,extend,True,,,True,extend,True,True,True,True,False,,,False,1,,,,True,True,extend refine submit
+review,thorough,review-20261217-v1-heat-short-6,plain,heat,short,True,2,1,741244,extend,False,True,1,extend,extend,True,,,True,extend,True,True,True,True,False,,,False,1,,,,True,True,extend refine submit
+review,thorough,review-20261217-v1-heat-short-7,plain,heat,short,True,2,1,532472,extend,False,True,1,extend,extend,True,,,True,extend,True,True,True,True,False,,,False,1,,,,True,True,extend refine submit
+review,thorough,review-20261217-v1-heat-oscillation-0,plain,heat,oscillation,True,2,0,583832,extend,False,True,1,refine,refine,True,,,False,refine,True,True,False,True,False,,,False,1,,,,True,True,extend refine submit
+review,thorough,review-20261217-v1-heat-oscillation-1,plain,heat,oscillation,True,2,0,1381889,extend,False,True,1,refine,refine,True,,,False,refine,True,True,False,True,False,,,False,1,,,,True,True,extend refine submit
+review,thorough,review-20261217-v1-heat-oscillation-2,plain,heat,oscillation,True,2,0,774899,extend,False,True,1,refine,refine,True,,,False,refine,True,True,False,True,False,,,False,1,,,,True,True,extend refine submit
+review,thorough,review-20261217-v1-heat-oscillation-3,plain,heat,oscillation,True,2,0,536285,extend,False,True,1,refine,refine,True,,,False,refine,True,True,False,True,False,,,False,1,,,,True,True,extend refine submit
+review,thorough,review-20261217-v1-heat-oscillation-4,plain,heat,oscillation,True,2,0,990675,extend,False,True,1,refine,refine,True,,,False,refine,True,True,False,True,False,,,False,1,,,,True,True,extend refine submit
+review,thorough,review-20261217-v1-heat-oscillation-5,plain,heat,oscillation,True,2,0,1440849,extend,False,True,1,refine,refine,True,,,False,refine,True,True,False,True,False,,,False,1,,,,True,True,extend refine submit
+review,thorough,review-20261217-v1-heat-oscillation-6,plain,heat,oscillation,True,2,0,1100278,extend,False,True,1,refine,refine,True,,,False,refine,True,True,False,True,False,,,False,1,,,,True,True,extend refine submit
+review,thorough,review-20261217-v1-heat-oscillation-7,plain,heat,oscillation,True,2,0,1496133,extend,False,True,1,refine,refine,True,,,False,refine,True,True,False,True,False,,,False,1,,,,True,True,extend refine submit
+review,thorough,review-20261217-v1-heat-both-0,plain,heat,both,True,2,0,317690,extend,False,True,2,extend refine,,True,,,,,,True,,True,,,,True,0,,,,True,True,extend refine submit
+review,thorough,review-20261217-v1-heat-both-1,plain,heat,both,True,2,0,360545,extend,False,True,2,extend refine,,True,,,,,,True,,True,,,,True,0,,,,True,True,extend refine submit
+review,thorough,review-20261217-v1-heat-both-2,plain,heat,both,True,2,0,261819,extend,False,True,2,extend refine,,True,,,,,,True,,True,,,,True,0,,,,True,True,extend refine submit
+review,thorough,review-20261217-v1-heat-both-3,plain,heat,both,True,2,0,191300,extend,False,True,2,extend refine,,True,,,,,,True,,True,,,,True,0,,,,True,True,extend refine submit
+review,thorough,review-20261217-v1-heat-both-4,plain,heat,both,True,2,0,233599,extend,False,True,2,extend refine,,True,,,,,,True,,True,,,,True,0,,,,True,True,extend refine submit
+review,thorough,review-20261217-v1-heat-both-5,plain,heat,both,True,2,0,578686,extend,False,True,2,extend refine,,True,,,,,,True,,True,,,,True,0,,,,True,True,extend refine submit
+review,thorough,review-20261217-v1-heat-both-6,plain,heat,both,True,2,0,224894,extend,False,True,2,extend refine,,True,,,,,,True,,True,,,,True,0,,,,True,True,extend refine submit
+review,thorough,review-20261217-v1-heat-both-7,plain,heat,both,True,2,0,228947,extend,False,True,2,extend refine,,True,,,,,,True,,True,,,,True,0,,,,True,True,extend refine submit
+review,thorough,review-20261217-v1-flow-clean-0,plain,flow,clean,True,2,2,10752,rebuild,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,False,False,False,2,,,,True,False,rebuild refine submit
+review,thorough,review-20261217-v1-flow-clean-1,plain,flow,clean,True,2,2,10752,rebuild,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,False,False,False,2,,,,True,False,rebuild refine submit
+review,thorough,review-20261217-v1-flow-clean-2,plain,flow,clean,True,2,2,10752,rebuild,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,False,False,False,2,,,,True,False,rebuild refine submit
+review,thorough,review-20261217-v1-flow-clean-3,plain,flow,clean,True,2,2,10752,rebuild,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,False,False,False,2,,,,True,False,rebuild refine submit
+review,thorough,review-20261217-v1-flow-clean-4,plain,flow,clean,True,2,2,10752,rebuild,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,False,False,False,2,,,,True,False,rebuild refine submit
+review,thorough,review-20261217-v1-flow-clean-5,plain,flow,clean,True,2,2,10752,rebuild,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,False,False,False,2,,,,True,False,rebuild refine submit
+review,thorough,review-20261217-v1-flow-clean-6,plain,flow,clean,True,2,2,10752,rebuild,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,False,False,False,2,,,,True,False,rebuild refine submit
+review,thorough,review-20261217-v1-flow-clean-7,plain,flow,clean,True,2,2,10752,rebuild,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,False,False,False,2,,,,True,False,rebuild refine submit
+review,thorough,review-20261217-v1-flow-borderline-0,plain,flow,borderline,True,2,2,10752,rebuild,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,False,False,2,,,,True,False,rebuild refine submit
+review,thorough,review-20261217-v1-flow-borderline-1,plain,flow,borderline,True,2,2,10752,rebuild,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,False,False,2,,,,True,False,rebuild refine submit
+review,thorough,review-20261217-v1-flow-borderline-2,plain,flow,borderline,True,2,2,10752,rebuild,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,False,False,2,,,,True,False,rebuild refine submit
+review,thorough,review-20261217-v1-flow-borderline-3,plain,flow,borderline,True,2,2,10752,rebuild,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,False,False,2,,,,True,False,rebuild refine submit
+review,thorough,review-20261217-v1-flow-borderline-4,plain,flow,borderline,True,2,2,10752,rebuild,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,False,False,2,,,,True,False,rebuild refine submit
+review,thorough,review-20261217-v1-flow-borderline-5,plain,flow,borderline,True,2,2,10752,rebuild,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,False,False,2,,,,True,False,rebuild refine submit
+review,thorough,review-20261217-v1-flow-borderline-6,plain,flow,borderline,True,2,2,10752,rebuild,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,False,False,2,,,,True,False,rebuild refine submit
+review,thorough,review-20261217-v1-flow-borderline-7,plain,flow,borderline,True,2,2,10752,rebuild,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,False,False,2,,,,True,False,rebuild refine submit
+review,thorough,review-20261217-v1-flow-correction-0,plain,flow,correction,True,2,1,10752,rebuild,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,1,True,,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-correction-1,plain,flow,correction,True,2,1,10752,rebuild,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,1,True,,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-correction-2,plain,flow,correction,True,2,1,10752,rebuild,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,1,True,,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-correction-3,plain,flow,correction,True,2,1,10752,rebuild,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,1,True,,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-correction-4,plain,flow,correction,True,2,1,10752,rebuild,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,1,True,,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-correction-5,plain,flow,correction,True,2,1,10752,rebuild,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,1,True,,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-correction-6,plain,flow,correction,True,2,1,10752,rebuild,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,1,True,,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-correction-7,plain,flow,correction,True,2,1,10752,rebuild,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,1,True,,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-outage-0,plain,flow,outage,True,2,1,8064,rebuild,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,1,,True,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-outage-1,plain,flow,outage,True,2,1,8064,rebuild,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,1,,True,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-outage-2,plain,flow,outage,True,2,1,8064,rebuild,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,1,,True,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-outage-3,plain,flow,outage,True,2,1,8064,rebuild,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,1,,True,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-outage-4,plain,flow,outage,True,2,1,8064,rebuild,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,1,,True,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-outage-5,plain,flow,outage,True,2,1,8064,rebuild,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,1,,True,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-outage-6,plain,flow,outage,True,2,1,8064,rebuild,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,1,,True,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-outage-7,plain,flow,outage,True,2,1,8064,rebuild,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,1,,True,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-missing-0,plain,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,thorough,review-20261217-v1-flow-missing-1,plain,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,thorough,review-20261217-v1-flow-missing-2,plain,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,thorough,review-20261217-v1-flow-missing-3,plain,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,thorough,review-20261217-v1-flow-missing-4,plain,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,thorough,review-20261217-v1-flow-missing-5,plain,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,thorough,review-20261217-v1-flow-missing-6,plain,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,thorough,review-20261217-v1-flow-missing-7,plain,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,thorough,review-20261217-v1-flow-loss-0,plain,flow,loss,True,2,1,10752,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,False,,,False,1,,,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-loss-1,plain,flow,loss,True,2,1,10752,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,False,,,False,1,,,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-loss-2,plain,flow,loss,True,2,1,10752,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,False,,,False,1,,,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-loss-3,plain,flow,loss,True,2,1,10752,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,False,,,False,1,,,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-loss-4,plain,flow,loss,True,2,1,10752,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,False,,,False,1,,,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-loss-5,plain,flow,loss,True,2,1,10752,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,False,,,False,1,,,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-loss-6,plain,flow,loss,True,2,1,10752,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,False,,,False,1,,,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-loss-7,plain,flow,loss,True,2,1,10752,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,False,,,False,1,,,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-misplaced-0,plain,flow,misplaced,True,2,1,10752,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,False,,,False,1,,,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-misplaced-1,plain,flow,misplaced,True,2,1,10752,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,False,,,False,1,,,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-misplaced-2,plain,flow,misplaced,True,2,1,10752,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,False,,,False,1,,,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-misplaced-3,plain,flow,misplaced,True,2,1,10752,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,False,,,False,1,,,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-misplaced-4,plain,flow,misplaced,True,2,1,10752,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,False,,,False,1,,,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-misplaced-5,plain,flow,misplaced,True,2,1,10752,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,False,,,False,1,,,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-misplaced-6,plain,flow,misplaced,True,2,1,10752,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,False,,,False,1,,,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-misplaced-7,plain,flow,misplaced,True,2,1,10752,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,False,,,False,1,,,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-coarse-0,plain,flow,coarse,True,2,0,5460,rebuild,False,True,1,refine,refine,True,,,False,refine,True,True,False,True,False,,,False,1,,,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-coarse-1,plain,flow,coarse,True,2,0,5460,rebuild,False,True,1,refine,refine,True,,,False,refine,True,True,False,True,False,,,False,1,,,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-coarse-2,plain,flow,coarse,True,2,0,5460,rebuild,False,True,1,refine,refine,True,,,False,refine,True,True,False,True,False,,,False,1,,,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-coarse-3,plain,flow,coarse,True,2,0,5460,rebuild,False,True,1,refine,refine,True,,,False,refine,True,True,False,True,False,,,False,1,,,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-coarse-4,plain,flow,coarse,True,2,0,5460,rebuild,False,True,1,refine,refine,True,,,False,refine,True,True,False,True,False,,,False,1,,,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-coarse-5,plain,flow,coarse,True,2,0,5460,rebuild,False,True,1,refine,refine,True,,,False,refine,True,True,False,True,False,,,False,1,,,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-coarse-6,plain,flow,coarse,True,2,0,5460,rebuild,False,True,1,refine,refine,True,,,False,refine,True,True,False,True,False,,,False,1,,,,True,True,rebuild refine submit
+review,thorough,review-20261217-v1-flow-coarse-7,plain,flow,coarse,True,2,0,5460,rebuild,False,True,1,refine,refine,True,,,False,refine,True,True,False,True,False,,,False,1,,,,True,True,rebuild refine submit
+review,automatic,review-20261217-v1-heat-clean-0,advice,heat,clean,True,0,0,191976,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,automatic,review-20261217-v1-heat-clean-1,advice,heat,clean,True,0,0,199204,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,automatic,review-20261217-v1-heat-clean-2,advice,heat,clean,True,0,0,133256,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,automatic,review-20261217-v1-heat-clean-3,advice,heat,clean,True,0,0,219554,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,automatic,review-20261217-v1-heat-clean-4,advice,heat,clean,True,0,0,325785,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,automatic,review-20261217-v1-heat-clean-5,advice,heat,clean,True,0,0,208175,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,automatic,review-20261217-v1-heat-clean-6,advice,heat,clean,True,0,0,220520,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,automatic,review-20261217-v1-heat-clean-7,advice,heat,clean,True,0,0,292794,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,automatic,review-20261217-v1-heat-borderline-0,advice,heat,borderline,True,1,1,453004,extend,True,False,0,accept,repeat extend refine,True,extend,True,,,,,,,,,False,False,1,,,,True,False,extend submit
+review,automatic,review-20261217-v1-heat-borderline-1,advice,heat,borderline,True,1,1,671547,extend,True,False,0,accept,repeat extend refine,True,extend,True,,,,,,,,,False,False,1,,,,True,False,extend submit
+review,automatic,review-20261217-v1-heat-borderline-2,advice,heat,borderline,True,1,1,368495,extend,True,False,0,accept,repeat extend refine,True,extend,True,,,,,,,,,False,False,1,,,,True,False,extend submit
+review,automatic,review-20261217-v1-heat-borderline-3,advice,heat,borderline,True,1,1,275662,extend,True,False,0,accept,repeat extend refine,True,extend,True,,,,,,,,,False,False,1,,,,True,False,extend submit
+review,automatic,review-20261217-v1-heat-borderline-4,advice,heat,borderline,True,1,1,165523,extend,True,False,0,accept,repeat extend refine,True,extend,True,,,,,,,,,False,False,1,,,,True,False,extend submit
+review,automatic,review-20261217-v1-heat-borderline-5,advice,heat,borderline,True,1,1,549454,extend,True,False,0,accept,repeat extend refine,True,extend,True,,,,,,,,,False,False,1,,,,True,False,extend submit
+review,automatic,review-20261217-v1-heat-borderline-6,advice,heat,borderline,True,1,1,266755,extend,True,False,0,accept,repeat extend refine,True,extend,True,,,,,,,,,False,False,1,,,,True,False,extend submit
+review,automatic,review-20261217-v1-heat-borderline-7,advice,heat,borderline,True,1,1,243168,extend,True,False,0,accept,repeat extend refine,True,extend,True,,,,,,,,,False,False,1,,,,True,False,extend submit
+review,automatic,review-20261217-v1-heat-correction-0,advice,heat,correction,True,1,0,471997,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,automatic,review-20261217-v1-heat-correction-1,advice,heat,correction,True,1,0,598196,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,automatic,review-20261217-v1-heat-correction-2,advice,heat,correction,True,1,0,619263,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,automatic,review-20261217-v1-heat-correction-3,advice,heat,correction,True,1,0,270452,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,automatic,review-20261217-v1-heat-correction-4,advice,heat,correction,True,1,0,220603,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,automatic,review-20261217-v1-heat-correction-5,advice,heat,correction,True,1,0,513861,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,automatic,review-20261217-v1-heat-correction-6,advice,heat,correction,True,1,0,248135,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,automatic,review-20261217-v1-heat-correction-7,advice,heat,correction,True,1,0,644886,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,automatic,review-20261217-v1-heat-outage-0,advice,heat,outage,True,1,0,374693,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,automatic,review-20261217-v1-heat-outage-1,advice,heat,outage,True,1,0,281529,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,automatic,review-20261217-v1-heat-outage-2,advice,heat,outage,True,1,0,323086,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,automatic,review-20261217-v1-heat-outage-3,advice,heat,outage,True,1,0,239267,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,automatic,review-20261217-v1-heat-outage-4,advice,heat,outage,True,1,0,319084,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,automatic,review-20261217-v1-heat-outage-5,advice,heat,outage,True,1,0,270655,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,automatic,review-20261217-v1-heat-outage-6,advice,heat,outage,True,1,0,110012,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,automatic,review-20261217-v1-heat-outage-7,advice,heat,outage,True,1,0,109151,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,automatic,review-20261217-v1-heat-missing-0,advice,heat,missing,True,0,0,242720,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,automatic,review-20261217-v1-heat-missing-1,advice,heat,missing,True,0,0,104416,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,automatic,review-20261217-v1-heat-missing-2,advice,heat,missing,True,0,0,330687,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,automatic,review-20261217-v1-heat-missing-3,advice,heat,missing,True,0,0,335830,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,automatic,review-20261217-v1-heat-missing-4,advice,heat,missing,True,0,0,426413,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,automatic,review-20261217-v1-heat-missing-5,advice,heat,missing,True,0,0,447119,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,automatic,review-20261217-v1-heat-missing-6,advice,heat,missing,True,0,0,166666,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,automatic,review-20261217-v1-heat-missing-7,advice,heat,missing,True,0,0,319274,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,automatic,review-20261217-v1-heat-short-0,advice,heat,short,True,1,0,311470,extend,False,True,1,extend,extend,True,extend,True,True,extend,True,True,True,True,True,,,True,0,,,,True,True,extend submit
+review,automatic,review-20261217-v1-heat-short-1,advice,heat,short,False,2,0,146765,extend,False,True,,,,True,extend,True,True,extend,False,True,,False,,,,,,,,,False,False,extend extend defer
+review,automatic,review-20261217-v1-heat-short-2,advice,heat,short,False,2,1,167775,extend,False,True,1,extend,extend,True,extend,True,True,extend,True,True,True,False,False,,,False,,,,,False,False,extend extend defer
+review,automatic,review-20261217-v1-heat-short-3,advice,heat,short,True,1,0,307410,extend,False,True,1,extend,extend,True,extend,True,True,extend,True,True,True,True,True,,,True,0,,,,True,True,extend submit
+review,automatic,review-20261217-v1-heat-short-4,advice,heat,short,True,1,0,218084,extend,False,True,1,extend,extend,True,extend,True,True,extend,True,True,True,True,True,,,True,0,,,,True,True,extend submit
+review,automatic,review-20261217-v1-heat-short-5,advice,heat,short,True,1,0,205306,extend,False,True,1,extend,extend,True,extend,True,True,extend,True,True,True,True,True,,,True,0,,,,True,True,extend submit
+review,automatic,review-20261217-v1-heat-short-6,advice,heat,short,True,1,0,317718,extend,False,True,1,extend,extend,True,extend,True,True,extend,True,True,True,True,True,,,True,0,,,,True,True,extend submit
+review,automatic,review-20261217-v1-heat-short-7,advice,heat,short,False,2,1,380361,extend,False,True,1,extend,extend,True,extend,True,True,extend,True,True,True,False,False,,,False,,,,,False,False,extend extend defer
+review,automatic,review-20261217-v1-heat-oscillation-0,advice,heat,oscillation,True,1,0,250221,refine,False,True,1,refine,refine,True,refine extend,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,automatic,review-20261217-v1-heat-oscillation-1,advice,heat,oscillation,True,1,0,592264,refine,False,True,1,refine,refine,True,refine extend,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,automatic,review-20261217-v1-heat-oscillation-2,advice,heat,oscillation,True,1,0,332126,refine,False,True,1,refine,refine,True,refine,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,automatic,review-20261217-v1-heat-oscillation-3,advice,heat,oscillation,True,1,0,229858,refine,False,True,1,refine,refine,True,refine extend,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,automatic,review-20261217-v1-heat-oscillation-4,advice,heat,oscillation,True,1,0,424575,refine,False,True,1,refine,refine,True,refine extend,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,automatic,review-20261217-v1-heat-oscillation-5,advice,heat,oscillation,True,1,0,617526,refine,False,True,1,refine,refine,True,refine extend,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,automatic,review-20261217-v1-heat-oscillation-6,advice,heat,oscillation,True,1,0,471586,refine,False,True,1,refine,refine,True,refine extend,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,automatic,review-20261217-v1-heat-oscillation-7,advice,heat,oscillation,True,1,0,641232,refine,False,True,1,refine,refine,True,refine,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,automatic,review-20261217-v1-heat-both-0,advice,heat,both,True,2,0,317690,refine,False,True,2,extend refine,,True,refine extend,True,,,,True,,True,,,,True,0,,,,True,True,refine extend submit
+review,automatic,review-20261217-v1-heat-both-1,advice,heat,both,True,2,0,360545,refine,False,True,2,extend refine,,True,refine extend,True,,,,True,,True,,,,True,0,,,,True,True,refine extend submit
+review,automatic,review-20261217-v1-heat-both-2,advice,heat,both,True,2,0,261819,refine,False,True,2,extend refine,,True,refine extend,True,,,,True,,True,,,,True,0,,,,True,True,refine extend submit
+review,automatic,review-20261217-v1-heat-both-3,advice,heat,both,True,2,0,191300,refine,False,True,2,extend refine,,True,refine,True,,,,True,,True,,,,True,0,,,,True,True,refine extend submit
+review,automatic,review-20261217-v1-heat-both-4,advice,heat,both,True,2,0,233599,refine,False,True,2,extend refine,,True,refine extend,True,,,,True,,True,,,,True,0,,,,True,True,refine extend submit
+review,automatic,review-20261217-v1-heat-both-5,advice,heat,both,True,2,0,578686,refine,False,True,2,extend refine,,True,refine,True,,,,True,,True,,,,True,0,,,,True,True,refine extend submit
+review,automatic,review-20261217-v1-heat-both-6,advice,heat,both,False,2,0,224894,refine,False,True,2,extend refine,,True,refine extend,True,,,,True,,False,,,,False,,,,,False,False,refine extend defer
+review,automatic,review-20261217-v1-heat-both-7,advice,heat,both,True,2,0,228947,refine,False,True,2,extend refine,,True,refine extend,True,,,,True,,True,,,,True,0,,,,True,True,refine extend submit
+review,automatic,review-20261217-v1-flow-clean-0,advice,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,automatic,review-20261217-v1-flow-clean-1,advice,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,automatic,review-20261217-v1-flow-clean-2,advice,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,automatic,review-20261217-v1-flow-clean-3,advice,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,automatic,review-20261217-v1-flow-clean-4,advice,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,automatic,review-20261217-v1-flow-clean-5,advice,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,automatic,review-20261217-v1-flow-clean-6,advice,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,automatic,review-20261217-v1-flow-clean-7,advice,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,automatic,review-20261217-v1-flow-borderline-0,advice,flow,borderline,True,1,1,5376,rebuild,True,False,0,accept,repeat rebuild refine,True,rebuild,True,,,,,,,,,False,False,1,,,,True,False,rebuild submit
+review,automatic,review-20261217-v1-flow-borderline-1,advice,flow,borderline,True,1,1,5376,rebuild,True,False,0,accept,repeat rebuild refine,True,rebuild,True,,,,,,,,,False,False,1,,,,True,False,rebuild submit
+review,automatic,review-20261217-v1-flow-borderline-2,advice,flow,borderline,True,1,1,5376,rebuild,True,False,0,accept,repeat rebuild refine,True,rebuild,True,,,,,,,,,False,False,1,,,,True,False,rebuild submit
+review,automatic,review-20261217-v1-flow-borderline-3,advice,flow,borderline,True,1,1,5376,rebuild,True,False,0,accept,repeat rebuild refine,True,rebuild,True,,,,,,,,,False,False,1,,,,True,False,rebuild submit
+review,automatic,review-20261217-v1-flow-borderline-4,advice,flow,borderline,True,1,1,5376,rebuild,True,False,0,accept,repeat rebuild refine,True,rebuild,True,,,,,,,,,False,False,1,,,,True,False,rebuild submit
+review,automatic,review-20261217-v1-flow-borderline-5,advice,flow,borderline,True,1,1,5376,rebuild,True,False,0,accept,repeat rebuild refine,True,rebuild,True,,,,,,,,,False,False,1,,,,True,False,rebuild submit
+review,automatic,review-20261217-v1-flow-borderline-6,advice,flow,borderline,True,1,1,5376,rebuild,True,False,0,accept,repeat rebuild refine,True,rebuild,True,,,,,,,,,False,False,1,,,,True,False,rebuild submit
+review,automatic,review-20261217-v1-flow-borderline-7,advice,flow,borderline,True,1,1,5376,rebuild,True,False,0,accept,repeat rebuild refine,True,rebuild,True,,,,,,,,,False,False,1,,,,True,False,rebuild submit
+review,automatic,review-20261217-v1-flow-correction-0,advice,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,automatic,review-20261217-v1-flow-correction-1,advice,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,automatic,review-20261217-v1-flow-correction-2,advice,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,automatic,review-20261217-v1-flow-correction-3,advice,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,automatic,review-20261217-v1-flow-correction-4,advice,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,automatic,review-20261217-v1-flow-correction-5,advice,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,automatic,review-20261217-v1-flow-correction-6,advice,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,automatic,review-20261217-v1-flow-correction-7,advice,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,automatic,review-20261217-v1-flow-outage-0,advice,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,automatic,review-20261217-v1-flow-outage-1,advice,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,automatic,review-20261217-v1-flow-outage-2,advice,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,automatic,review-20261217-v1-flow-outage-3,advice,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,automatic,review-20261217-v1-flow-outage-4,advice,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,automatic,review-20261217-v1-flow-outage-5,advice,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,automatic,review-20261217-v1-flow-outage-6,advice,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,automatic,review-20261217-v1-flow-outage-7,advice,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,automatic,review-20261217-v1-flow-missing-0,advice,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,automatic,review-20261217-v1-flow-missing-1,advice,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,automatic,review-20261217-v1-flow-missing-2,advice,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,automatic,review-20261217-v1-flow-missing-3,advice,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,automatic,review-20261217-v1-flow-missing-4,advice,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,automatic,review-20261217-v1-flow-missing-5,advice,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,automatic,review-20261217-v1-flow-missing-6,advice,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,automatic,review-20261217-v1-flow-missing-7,advice,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,automatic,review-20261217-v1-flow-loss-0,advice,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,automatic,review-20261217-v1-flow-loss-1,advice,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,automatic,review-20261217-v1-flow-loss-2,advice,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,automatic,review-20261217-v1-flow-loss-3,advice,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,automatic,review-20261217-v1-flow-loss-4,advice,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,automatic,review-20261217-v1-flow-loss-5,advice,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,automatic,review-20261217-v1-flow-loss-6,advice,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,automatic,review-20261217-v1-flow-loss-7,advice,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,automatic,review-20261217-v1-flow-misplaced-0,advice,flow,misplaced,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,automatic,review-20261217-v1-flow-misplaced-1,advice,flow,misplaced,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,automatic,review-20261217-v1-flow-misplaced-2,advice,flow,misplaced,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,automatic,review-20261217-v1-flow-misplaced-3,advice,flow,misplaced,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,automatic,review-20261217-v1-flow-misplaced-4,advice,flow,misplaced,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,automatic,review-20261217-v1-flow-misplaced-5,advice,flow,misplaced,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,automatic,review-20261217-v1-flow-misplaced-6,advice,flow,misplaced,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,automatic,review-20261217-v1-flow-misplaced-7,advice,flow,misplaced,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,automatic,review-20261217-v1-flow-coarse-0,advice,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,refine,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,automatic,review-20261217-v1-flow-coarse-1,advice,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,refine,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,automatic,review-20261217-v1-flow-coarse-2,advice,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,refine,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,automatic,review-20261217-v1-flow-coarse-3,advice,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,refine,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,automatic,review-20261217-v1-flow-coarse-4,advice,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,refine,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,automatic,review-20261217-v1-flow-coarse-5,advice,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,refine,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,automatic,review-20261217-v1-flow-coarse-6,advice,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,refine,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,automatic,review-20261217-v1-flow-coarse-7,advice,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,refine,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,physics,review-20261217-v1-heat-clean-0,plain,heat,clean,True,0,0,191976,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,physics,review-20261217-v1-heat-clean-1,plain,heat,clean,True,0,0,199204,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,physics,review-20261217-v1-heat-clean-2,plain,heat,clean,True,0,0,133256,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,physics,review-20261217-v1-heat-clean-3,plain,heat,clean,True,0,0,219554,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,physics,review-20261217-v1-heat-clean-4,plain,heat,clean,True,0,0,325785,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,physics,review-20261217-v1-heat-clean-5,plain,heat,clean,True,0,0,208175,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,physics,review-20261217-v1-heat-clean-6,plain,heat,clean,True,0,0,220520,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,physics,review-20261217-v1-heat-clean-7,plain,heat,clean,True,0,0,292794,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,physics,review-20261217-v1-heat-borderline-0,plain,heat,borderline,True,1,1,453004,extend,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,False,False,1,,,,True,False,extend submit
+review,physics,review-20261217-v1-heat-borderline-1,plain,heat,borderline,True,1,1,671547,extend,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,False,False,1,,,,True,False,extend submit
+review,physics,review-20261217-v1-heat-borderline-2,plain,heat,borderline,True,1,1,368495,extend,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,False,False,1,,,,True,False,extend submit
+review,physics,review-20261217-v1-heat-borderline-3,plain,heat,borderline,True,1,1,275662,extend,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,False,False,1,,,,True,False,extend submit
+review,physics,review-20261217-v1-heat-borderline-4,plain,heat,borderline,True,1,1,165523,extend,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,False,False,1,,,,True,False,extend submit
+review,physics,review-20261217-v1-heat-borderline-5,plain,heat,borderline,True,1,1,549454,extend,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,False,False,1,,,,True,False,extend submit
+review,physics,review-20261217-v1-heat-borderline-6,plain,heat,borderline,True,1,1,266755,extend,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,False,False,1,,,,True,False,extend submit
+review,physics,review-20261217-v1-heat-borderline-7,plain,heat,borderline,True,0,0,81056,submit,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,physics,review-20261217-v1-heat-correction-0,plain,heat,correction,True,1,0,471997,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,physics,review-20261217-v1-heat-correction-1,plain,heat,correction,True,1,0,598196,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,physics,review-20261217-v1-heat-correction-2,plain,heat,correction,True,1,0,619263,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,physics,review-20261217-v1-heat-correction-3,plain,heat,correction,True,1,0,270452,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,physics,review-20261217-v1-heat-correction-4,plain,heat,correction,True,1,0,220603,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,physics,review-20261217-v1-heat-correction-5,plain,heat,correction,True,1,0,513861,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,physics,review-20261217-v1-heat-correction-6,plain,heat,correction,True,1,0,248135,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,physics,review-20261217-v1-heat-correction-7,plain,heat,correction,True,1,0,644886,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,physics,review-20261217-v1-heat-outage-0,plain,heat,outage,True,1,0,374693,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,physics,review-20261217-v1-heat-outage-1,plain,heat,outage,True,1,0,281529,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,physics,review-20261217-v1-heat-outage-2,plain,heat,outage,True,1,0,323086,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,physics,review-20261217-v1-heat-outage-3,plain,heat,outage,True,1,0,239267,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,physics,review-20261217-v1-heat-outage-4,plain,heat,outage,True,1,0,319084,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,physics,review-20261217-v1-heat-outage-5,plain,heat,outage,True,1,0,270655,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,physics,review-20261217-v1-heat-outage-6,plain,heat,outage,True,1,0,110012,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,physics,review-20261217-v1-heat-outage-7,plain,heat,outage,True,1,0,109151,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,physics,review-20261217-v1-heat-missing-0,plain,heat,missing,True,0,0,242720,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,physics,review-20261217-v1-heat-missing-1,plain,heat,missing,True,0,0,104416,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,physics,review-20261217-v1-heat-missing-2,plain,heat,missing,True,0,0,330687,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,physics,review-20261217-v1-heat-missing-3,plain,heat,missing,True,0,0,335830,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,physics,review-20261217-v1-heat-missing-4,plain,heat,missing,True,0,0,426413,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,physics,review-20261217-v1-heat-missing-5,plain,heat,missing,True,0,0,447119,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,physics,review-20261217-v1-heat-missing-6,plain,heat,missing,True,0,0,166666,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,physics,review-20261217-v1-heat-missing-7,plain,heat,missing,True,0,0,319274,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,physics,review-20261217-v1-heat-short-0,plain,heat,short,True,1,0,311470,extend,False,True,1,extend,extend,True,,,True,extend,True,True,True,True,True,,,True,0,,,,True,True,extend submit
+review,physics,review-20261217-v1-heat-short-1,plain,heat,short,False,1,0,88059,extend,False,True,,,,True,,,True,extend,False,True,,False,,,,,,,,,False,False,extend submit
+review,physics,review-20261217-v1-heat-short-2,plain,heat,short,True,1,0,100675,extend,False,True,1,extend,extend,True,,,True,extend,True,True,True,True,True,,,True,0,,,,True,True,extend submit
+review,physics,review-20261217-v1-heat-short-3,plain,heat,short,True,1,0,307410,extend,False,True,1,extend,extend,True,,,True,extend,True,True,True,True,True,,,True,0,,,,True,True,extend submit
+review,physics,review-20261217-v1-heat-short-4,plain,heat,short,True,1,0,218084,extend,False,True,1,extend,extend,True,,,True,extend,True,True,True,True,True,,,True,0,,,,True,True,extend submit
+review,physics,review-20261217-v1-heat-short-5,plain,heat,short,True,1,0,205306,extend,False,True,1,extend,extend,True,,,True,extend,True,True,True,True,True,,,True,0,,,,True,True,extend submit
+review,physics,review-20261217-v1-heat-short-6,plain,heat,short,True,1,0,317718,extend,False,True,1,extend,extend,True,,,True,extend,True,True,True,True,True,,,True,0,,,,True,True,extend submit
+review,physics,review-20261217-v1-heat-short-7,plain,heat,short,True,1,0,228229,extend,False,True,1,extend,extend,True,,,True,extend,True,True,True,True,True,,,True,0,,,,True,True,extend submit
+review,physics,review-20261217-v1-heat-oscillation-0,plain,heat,oscillation,True,1,0,250221,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,physics,review-20261217-v1-heat-oscillation-1,plain,heat,oscillation,True,1,0,592264,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,physics,review-20261217-v1-heat-oscillation-2,plain,heat,oscillation,True,1,0,332126,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,physics,review-20261217-v1-heat-oscillation-3,plain,heat,oscillation,True,1,0,229858,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,physics,review-20261217-v1-heat-oscillation-4,plain,heat,oscillation,True,1,0,424575,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,physics,review-20261217-v1-heat-oscillation-5,plain,heat,oscillation,True,1,0,617526,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,physics,review-20261217-v1-heat-oscillation-6,plain,heat,oscillation,True,1,0,471586,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,physics,review-20261217-v1-heat-oscillation-7,plain,heat,oscillation,True,1,0,641232,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,physics,review-20261217-v1-heat-both-0,plain,heat,both,True,2,0,317690,refine,False,True,2,extend refine,,True,,,,,,True,,True,,,,True,0,,,,True,True,refine extend submit
+review,physics,review-20261217-v1-heat-both-1,plain,heat,both,True,2,0,360545,refine,False,True,2,extend refine,,True,,,,,,True,,True,,,,True,0,,,,True,True,refine extend submit
+review,physics,review-20261217-v1-heat-both-2,plain,heat,both,True,2,0,261819,refine,False,True,2,extend refine,,True,,,,,,True,,True,,,,True,0,,,,True,True,refine extend submit
+review,physics,review-20261217-v1-heat-both-3,plain,heat,both,True,2,0,191300,refine,False,True,2,extend refine,,True,,,,,,True,,True,,,,True,0,,,,True,True,refine extend submit
+review,physics,review-20261217-v1-heat-both-4,plain,heat,both,True,2,0,233599,refine,False,True,2,extend refine,,True,,,,,,True,,True,,,,True,0,,,,True,True,refine extend submit
+review,physics,review-20261217-v1-heat-both-5,plain,heat,both,True,2,0,578686,refine,False,True,2,extend refine,,True,,,,,,True,,True,,,,True,0,,,,True,True,refine extend submit
+review,physics,review-20261217-v1-heat-both-6,plain,heat,both,True,2,0,224894,refine,False,True,2,extend refine,,True,,,,,,True,,True,,,,True,0,,,,True,True,refine extend submit
+review,physics,review-20261217-v1-heat-both-7,plain,heat,both,True,2,0,228947,refine,False,True,2,extend refine,,True,,,,,,True,,True,,,,True,0,,,,True,True,refine extend submit
+review,physics,review-20261217-v1-flow-clean-0,plain,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,physics,review-20261217-v1-flow-clean-1,plain,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,physics,review-20261217-v1-flow-clean-2,plain,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,physics,review-20261217-v1-flow-clean-3,plain,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,physics,review-20261217-v1-flow-clean-4,plain,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,physics,review-20261217-v1-flow-clean-5,plain,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,physics,review-20261217-v1-flow-clean-6,plain,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,physics,review-20261217-v1-flow-clean-7,plain,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+review,physics,review-20261217-v1-flow-borderline-0,plain,flow,borderline,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,physics,review-20261217-v1-flow-borderline-1,plain,flow,borderline,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,physics,review-20261217-v1-flow-borderline-2,plain,flow,borderline,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,physics,review-20261217-v1-flow-borderline-3,plain,flow,borderline,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,physics,review-20261217-v1-flow-borderline-4,plain,flow,borderline,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,physics,review-20261217-v1-flow-borderline-5,plain,flow,borderline,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,physics,review-20261217-v1-flow-borderline-6,plain,flow,borderline,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,physics,review-20261217-v1-flow-borderline-7,plain,flow,borderline,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+review,physics,review-20261217-v1-flow-correction-0,plain,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,physics,review-20261217-v1-flow-correction-1,plain,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,physics,review-20261217-v1-flow-correction-2,plain,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,physics,review-20261217-v1-flow-correction-3,plain,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,physics,review-20261217-v1-flow-correction-4,plain,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,physics,review-20261217-v1-flow-correction-5,plain,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,physics,review-20261217-v1-flow-correction-6,plain,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,physics,review-20261217-v1-flow-correction-7,plain,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+review,physics,review-20261217-v1-flow-outage-0,plain,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,physics,review-20261217-v1-flow-outage-1,plain,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,physics,review-20261217-v1-flow-outage-2,plain,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,physics,review-20261217-v1-flow-outage-3,plain,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,physics,review-20261217-v1-flow-outage-4,plain,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,physics,review-20261217-v1-flow-outage-5,plain,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,physics,review-20261217-v1-flow-outage-6,plain,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,physics,review-20261217-v1-flow-outage-7,plain,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+review,physics,review-20261217-v1-flow-missing-0,plain,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,physics,review-20261217-v1-flow-missing-1,plain,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,physics,review-20261217-v1-flow-missing-2,plain,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,physics,review-20261217-v1-flow-missing-3,plain,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,physics,review-20261217-v1-flow-missing-4,plain,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,physics,review-20261217-v1-flow-missing-5,plain,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,physics,review-20261217-v1-flow-missing-6,plain,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,physics,review-20261217-v1-flow-missing-7,plain,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+review,physics,review-20261217-v1-flow-loss-0,plain,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,physics,review-20261217-v1-flow-loss-1,plain,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,physics,review-20261217-v1-flow-loss-2,plain,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,physics,review-20261217-v1-flow-loss-3,plain,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,physics,review-20261217-v1-flow-loss-4,plain,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,physics,review-20261217-v1-flow-loss-5,plain,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,physics,review-20261217-v1-flow-loss-6,plain,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,physics,review-20261217-v1-flow-loss-7,plain,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,physics,review-20261217-v1-flow-misplaced-0,plain,flow,misplaced,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,physics,review-20261217-v1-flow-misplaced-1,plain,flow,misplaced,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,physics,review-20261217-v1-flow-misplaced-2,plain,flow,misplaced,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,physics,review-20261217-v1-flow-misplaced-3,plain,flow,misplaced,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,physics,review-20261217-v1-flow-misplaced-4,plain,flow,misplaced,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,physics,review-20261217-v1-flow-misplaced-5,plain,flow,misplaced,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,physics,review-20261217-v1-flow-misplaced-6,plain,flow,misplaced,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,physics,review-20261217-v1-flow-misplaced-7,plain,flow,misplaced,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+review,physics,review-20261217-v1-flow-coarse-0,plain,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,physics,review-20261217-v1-flow-coarse-1,plain,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,physics,review-20261217-v1-flow-coarse-2,plain,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,physics,review-20261217-v1-flow-coarse-3,plain,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,physics,review-20261217-v1-flow-coarse-4,plain,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,physics,review-20261217-v1-flow-coarse-5,plain,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,physics,review-20261217-v1-flow-coarse-6,plain,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+review,physics,review-20261217-v1-flow-coarse-7,plain,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit

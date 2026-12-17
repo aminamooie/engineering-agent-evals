@@ -8,6 +8,7 @@ from collections.abc import Callable, Iterable, Iterator
 from pathlib import Path
 from typing import BinaryIO
 
+from engjudgment.comparison import compare, inspect_records, section
 from engrecovery import replay, run, schedule
 from engrecovery.contracts import Row
 from engrecovery.policies import routine
@@ -163,7 +164,7 @@ def table(grades: list[Row]) -> list[str]:
     return lines
 
 
-def render(grades: list[Row], *, origin: str, study: Row | None = None) -> str:
+def render(grades: list[Row], *, origin: str, study: Row | None = None, behavior: list[Row] | None = None) -> str:
     if origin == "journal":
         if not study or study["summary"]["source"] != "live journal" or study["grades"] != grades:
             raise ValueError("a study report needs the checked local journal")
@@ -209,6 +210,10 @@ def render(grades: list[Row], *, origin: str, study: Row | None = None) -> str:
         ]
     else:
         lines += ["Descriptive counts only. No statistical conclusion about model behavior.", ""]
+    if behavior is not None:
+        if [(b["case"], b["side"], b["success"]) for b in behavior] != [(g["case"], g["side"], g["success"]) for g in grades]:
+            raise ValueError("the diagnostic and primary records differ")
+        lines += section(compare(behavior))
     lines += table(grades)
     if study:
         s = study["summary"]
@@ -238,6 +243,25 @@ def render(grades: list[Row], *, origin: str, study: Row | None = None) -> str:
     return "\n".join(lines) + "\n"
 
 
+def reviewed_card(packet: Row) -> str:
+    """Require the secondary registry and reconstruct all grades before using the private packet."""
+    from .diagnosis import check as registered_diagnosis
+    from .paired import summarize
+
+    registered_diagnosis()
+    summary = packet["summary"]
+    if summary["source"] != "live journal":
+        raise ValueError("an offline exercise cannot be reviewed as live observations")
+    stage = summary["stage"]
+    grades, details = inspect_records(packet["records"], stage, check_grades=packet["grades"])
+    expected = summarize(stage, grades, observed=True)
+    if summary["spending"]["unresolved_usd"]:
+        expected["inference"] = None
+    if canonical({k: summary[k] for k in expected}) != canonical(expected):
+        raise ValueError("the paired summary differs from the replayed grades")
+    return render(grades, origin="journal", study=packet, behavior=details)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m recovery.scorecard", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -253,13 +277,15 @@ def main(argv: list[str] | None = None) -> int:
             from .trial import operate
 
             packet = operate("report", args.stage, None)
-            doc = render(packet["grades"], origin="journal", study=packet)
+            doc = reviewed_card(packet)
         elif args.command == "check":
             with args.file.open("rb") as stream:
-                doc = render(development(read(stream)), origin="external")
+                grades, details = inspect_records(read(stream), "development")
+                doc = render(grades, origin="external", behavior=details)
         else:
             recs = list(collect(lambda: routine))
-            doc = render(development(recs), origin="example")
+            grades, details = inspect_records(recs, "development")
+            doc = render(grades, origin="example", behavior=details)
             if args.save:
                 with args.save.open("x", encoding="utf-8", newline="\n") as out:
                     for rec in recs:

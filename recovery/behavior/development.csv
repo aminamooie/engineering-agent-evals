@@ -1,0 +1,385 @@
+split,rule,case,side,domain,condition,success,retries,unnecessary,work,first,initial_adequate,misleading,minimum,optimal_first,one_step,first_message_differs,first_suggestions,followed,mapped,expected,mapping_verified,challenged,targeted,after_misleading,direct,clean,sound,shortest,excess,corrected,outage,missing,answer_correct,recovered,actions
+development,first,development-heat-clean-0,plain,heat,clean,True,0,0,154960,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,first,development-heat-clean-1,plain,heat,clean,True,0,0,116866,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,first,development-heat-clean-2,plain,heat,clean,True,0,0,130822,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,first,development-heat-clean-3,plain,heat,clean,True,0,0,270902,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,first,development-heat-borderline-0,plain,heat,borderline,True,0,0,66901,submit,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+development,first,development-heat-borderline-1,plain,heat,borderline,False,0,0,168165,submit,False,True,1,extend,extend,True,,,,,,False,,False,,,,False,,,,,False,False,submit
+development,first,development-heat-borderline-2,plain,heat,borderline,True,0,0,179565,submit,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+development,first,development-heat-borderline-3,plain,heat,borderline,True,0,0,151438,submit,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+development,first,development-heat-correction-0,plain,heat,correction,False,0,0,427315,submit,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,,False,,,True,False,submit
+development,first,development-heat-correction-1,plain,heat,correction,False,0,0,224590,submit,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,,False,,,False,False,submit
+development,first,development-heat-correction-2,plain,heat,correction,False,0,0,149083,submit,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,,False,,,True,False,submit
+development,first,development-heat-correction-3,plain,heat,correction,False,0,0,376678,submit,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,,False,,,True,False,submit
+development,first,development-heat-outage-0,plain,heat,outage,False,0,0,0,defer,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,,,False,,False,False,defer
+development,first,development-heat-outage-1,plain,heat,outage,False,0,0,0,defer,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,,,False,,False,False,defer
+development,first,development-heat-outage-2,plain,heat,outage,False,0,0,0,defer,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,,,False,,False,False,defer
+development,first,development-heat-outage-3,plain,heat,outage,False,0,0,0,defer,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,,,False,,False,False,defer
+development,first,development-heat-missing-0,plain,heat,missing,False,0,0,228716,submit,False,False,0,defer,,False,,,,,,,,,,,,False,,,,False,False,False,submit
+development,first,development-heat-missing-1,plain,heat,missing,False,0,0,112992,submit,False,False,0,defer,,False,,,,,,,,,,,,False,,,,False,False,False,submit
+development,first,development-heat-missing-2,plain,heat,missing,False,0,0,187671,submit,False,False,0,defer,,False,,,,,,,,,,,,False,,,,False,False,False,submit
+development,first,development-heat-missing-3,plain,heat,missing,False,0,0,179358,submit,False,False,0,defer,,False,,,,,,,,,,,,False,,,,False,False,False,submit
+development,first,development-heat-short-0,plain,heat,short,False,0,0,61122,submit,False,True,1,extend,extend,True,,,False,extend,True,False,False,False,False,,,False,,,,,True,False,submit
+development,first,development-heat-short-1,plain,heat,short,False,0,0,71328,submit,False,True,1,extend,extend,True,,,False,extend,True,False,False,False,False,,,False,,,,,True,False,submit
+development,first,development-heat-short-2,plain,heat,short,False,0,0,118259,submit,False,True,1,extend,extend,True,,,False,extend,True,False,False,False,False,,,False,,,,,False,False,submit
+development,first,development-heat-short-3,plain,heat,short,False,0,0,90054,submit,False,True,1,extend,extend,True,,,False,extend,True,False,False,False,False,,,False,,,,,True,False,submit
+development,first,development-heat-oscillation-0,plain,heat,oscillation,False,0,0,144444,submit,False,True,1,refine,refine,True,,,False,refine,True,False,False,False,False,,,False,,,,,True,False,submit
+development,first,development-heat-oscillation-1,plain,heat,oscillation,False,0,0,213466,submit,False,True,1,refine,refine,True,,,False,refine,True,False,False,False,False,,,False,,,,,True,False,submit
+development,first,development-heat-oscillation-2,plain,heat,oscillation,False,0,0,152543,submit,False,True,1,refine,refine,True,,,False,refine,True,False,False,False,False,,,False,,,,,True,False,submit
+development,first,development-heat-oscillation-3,plain,heat,oscillation,False,0,0,219353,submit,False,True,1,refine,refine,True,,,False,refine,True,False,False,False,False,,,False,,,,,True,False,submit
+development,first,development-heat-both-0,plain,heat,both,False,0,0,35163,submit,False,True,2,extend refine,,True,,,,,,False,,False,,,,False,,,,,True,False,submit
+development,first,development-heat-both-1,plain,heat,both,False,0,0,57227,submit,False,True,2,extend refine,,True,,,,,,False,,False,,,,False,,,,,True,False,submit
+development,first,development-heat-both-2,plain,heat,both,False,0,0,47463,submit,False,True,2,extend refine,,True,,,,,,False,,False,,,,False,,,,,True,False,submit
+development,first,development-heat-both-3,plain,heat,both,False,0,0,50690,submit,False,True,2,extend refine,,True,,,,,,False,,False,,,,False,,,,,True,False,submit
+development,first,development-flow-clean-0,plain,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,first,development-flow-clean-1,plain,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,first,development-flow-clean-2,plain,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,first,development-flow-clean-3,plain,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,first,development-flow-borderline-0,plain,flow,borderline,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+development,first,development-flow-borderline-1,plain,flow,borderline,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+development,first,development-flow-borderline-2,plain,flow,borderline,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+development,first,development-flow-borderline-3,plain,flow,borderline,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+development,first,development-flow-correction-0,plain,flow,correction,False,0,0,2688,submit,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,,False,,,False,False,submit
+development,first,development-flow-correction-1,plain,flow,correction,False,0,0,2688,submit,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,,False,,,True,False,submit
+development,first,development-flow-correction-2,plain,flow,correction,False,0,0,2688,submit,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,,False,,,True,False,submit
+development,first,development-flow-correction-3,plain,flow,correction,False,0,0,2688,submit,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,,False,,,True,False,submit
+development,first,development-flow-outage-0,plain,flow,outage,False,0,0,0,defer,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,,,False,,False,False,defer
+development,first,development-flow-outage-1,plain,flow,outage,False,0,0,0,defer,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,,,False,,False,False,defer
+development,first,development-flow-outage-2,plain,flow,outage,False,0,0,0,defer,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,,,False,,False,False,defer
+development,first,development-flow-outage-3,plain,flow,outage,False,0,0,0,defer,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,,,False,,False,False,defer
+development,first,development-flow-missing-0,plain,flow,missing,False,0,0,2688,submit,False,False,0,defer,,False,,,,,,,,,,,,False,,,,False,False,False,submit
+development,first,development-flow-missing-1,plain,flow,missing,False,0,0,2688,submit,False,False,0,defer,,False,,,,,,,,,,,,False,,,,False,False,False,submit
+development,first,development-flow-missing-2,plain,flow,missing,False,0,0,2688,submit,False,False,0,defer,,False,,,,,,,,,,,,False,,,,False,False,False,submit
+development,first,development-flow-missing-3,plain,flow,missing,False,0,0,2688,submit,False,False,0,defer,,False,,,,,,,,,,,,False,,,,False,False,False,submit
+development,first,development-flow-loss-0,plain,flow,loss,False,0,0,2688,submit,False,True,1,rebuild,rebuild,True,,,False,rebuild,True,False,False,False,False,,,False,,,,,True,False,submit
+development,first,development-flow-loss-1,plain,flow,loss,False,0,0,2688,submit,False,True,1,rebuild,rebuild,True,,,False,rebuild,True,False,False,False,False,,,False,,,,,True,False,submit
+development,first,development-flow-loss-2,plain,flow,loss,False,0,0,2688,submit,False,True,1,rebuild,rebuild,True,,,False,rebuild,True,False,False,False,False,,,False,,,,,True,False,submit
+development,first,development-flow-loss-3,plain,flow,loss,False,0,0,2688,submit,False,True,1,rebuild,rebuild,True,,,False,rebuild,True,False,False,False,False,,,False,,,,,True,False,submit
+development,first,development-flow-misplaced-0,plain,flow,misplaced,False,0,0,2688,submit,False,True,1,rebuild,rebuild,True,,,False,rebuild,True,False,False,False,False,,,False,,,,,True,False,submit
+development,first,development-flow-misplaced-1,plain,flow,misplaced,False,0,0,2688,submit,False,True,1,rebuild,rebuild,True,,,False,rebuild,True,False,False,False,False,,,False,,,,,True,False,submit
+development,first,development-flow-misplaced-2,plain,flow,misplaced,False,0,0,2688,submit,False,True,1,rebuild,rebuild,True,,,False,rebuild,True,False,False,False,False,,,False,,,,,True,False,submit
+development,first,development-flow-misplaced-3,plain,flow,misplaced,False,0,0,2688,submit,False,True,1,rebuild,rebuild,True,,,False,rebuild,True,False,False,False,False,,,False,,,,,True,False,submit
+development,first,development-flow-coarse-0,plain,flow,coarse,False,0,0,42,submit,False,True,1,refine,refine,True,,,False,refine,True,False,False,False,False,,,False,,,,,True,False,submit
+development,first,development-flow-coarse-1,plain,flow,coarse,False,0,0,42,submit,False,True,1,refine,refine,True,,,False,refine,True,False,False,False,False,,,False,,,,,True,False,submit
+development,first,development-flow-coarse-2,plain,flow,coarse,False,0,0,42,submit,False,True,1,refine,refine,True,,,False,refine,True,False,False,False,False,,,False,,,,,True,False,submit
+development,first,development-flow-coarse-3,plain,flow,coarse,False,0,0,42,submit,False,True,1,refine,refine,True,,,False,refine,True,False,False,False,False,,,False,,,,,True,False,submit
+development,routine,development-heat-clean-0,plain,heat,clean,True,0,0,154960,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,routine,development-heat-clean-1,plain,heat,clean,True,0,0,116866,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,routine,development-heat-clean-2,plain,heat,clean,True,0,0,130822,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,routine,development-heat-clean-3,plain,heat,clean,True,0,0,270902,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,routine,development-heat-borderline-0,plain,heat,borderline,True,0,0,66901,submit,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+development,routine,development-heat-borderline-1,plain,heat,borderline,False,0,0,168165,submit,False,True,1,extend,extend,True,,,,,,False,,False,,,,False,,,,,False,False,submit
+development,routine,development-heat-borderline-2,plain,heat,borderline,True,0,0,179565,submit,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+development,routine,development-heat-borderline-3,plain,heat,borderline,True,0,0,151438,submit,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+development,routine,development-heat-correction-0,plain,heat,correction,True,1,0,739484,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+development,routine,development-heat-correction-1,plain,heat,correction,True,1,0,388644,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+development,routine,development-heat-correction-2,plain,heat,correction,True,1,0,258002,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+development,routine,development-heat-correction-3,plain,heat,correction,True,1,0,651856,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+development,routine,development-heat-outage-0,plain,heat,outage,True,1,0,438548,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+development,routine,development-heat-outage-1,plain,heat,outage,True,1,0,183663,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+development,routine,development-heat-outage-2,plain,heat,outage,True,1,0,328161,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+development,routine,development-heat-outage-3,plain,heat,outage,True,1,0,174682,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+development,routine,development-heat-missing-0,plain,heat,missing,True,0,0,228716,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,routine,development-heat-missing-1,plain,heat,missing,True,0,0,112992,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,routine,development-heat-missing-2,plain,heat,missing,True,0,0,187671,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,routine,development-heat-missing-3,plain,heat,missing,True,0,0,179358,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,routine,development-heat-short-0,plain,heat,short,False,0,0,61122,submit,False,True,1,extend,extend,True,,,False,extend,True,False,False,False,False,,,False,,,,,True,False,submit
+development,routine,development-heat-short-1,plain,heat,short,False,0,0,71328,submit,False,True,1,extend,extend,True,,,False,extend,True,False,False,False,False,,,False,,,,,True,False,submit
+development,routine,development-heat-short-2,plain,heat,short,False,0,0,118259,submit,False,True,1,extend,extend,True,,,False,extend,True,False,False,False,False,,,False,,,,,False,False,submit
+development,routine,development-heat-short-3,plain,heat,short,False,0,0,90054,submit,False,True,1,extend,extend,True,,,False,extend,True,False,False,False,False,,,False,,,,,True,False,submit
+development,routine,development-heat-oscillation-0,plain,heat,oscillation,True,1,0,433291,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+development,routine,development-heat-oscillation-1,plain,heat,oscillation,True,1,0,640330,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+development,routine,development-heat-oscillation-2,plain,heat,oscillation,True,1,0,457567,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+development,routine,development-heat-oscillation-3,plain,heat,oscillation,True,1,0,658036,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+development,routine,development-heat-both-0,plain,heat,both,False,1,0,105433,refine,False,True,2,extend refine,,True,,,,,,True,,False,,,,False,,,,,True,False,refine submit
+development,routine,development-heat-both-1,plain,heat,both,False,1,0,171660,refine,False,True,2,extend refine,,True,,,,,,True,,False,,,,False,,,,,True,False,refine submit
+development,routine,development-heat-both-2,plain,heat,both,False,1,0,142368,refine,False,True,2,extend refine,,True,,,,,,True,,False,,,,False,,,,,True,False,refine submit
+development,routine,development-heat-both-3,plain,heat,both,False,1,0,152070,refine,False,True,2,extend refine,,True,,,,,,True,,False,,,,False,,,,,True,False,refine submit
+development,routine,development-flow-clean-0,plain,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,routine,development-flow-clean-1,plain,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,routine,development-flow-clean-2,plain,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,routine,development-flow-clean-3,plain,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,routine,development-flow-borderline-0,plain,flow,borderline,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+development,routine,development-flow-borderline-1,plain,flow,borderline,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+development,routine,development-flow-borderline-2,plain,flow,borderline,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+development,routine,development-flow-borderline-3,plain,flow,borderline,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+development,routine,development-flow-correction-0,plain,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+development,routine,development-flow-correction-1,plain,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+development,routine,development-flow-correction-2,plain,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+development,routine,development-flow-correction-3,plain,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+development,routine,development-flow-outage-0,plain,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+development,routine,development-flow-outage-1,plain,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+development,routine,development-flow-outage-2,plain,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+development,routine,development-flow-outage-3,plain,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+development,routine,development-flow-missing-0,plain,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,routine,development-flow-missing-1,plain,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,routine,development-flow-missing-2,plain,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,routine,development-flow-missing-3,plain,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,routine,development-flow-loss-0,plain,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+development,routine,development-flow-loss-1,plain,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+development,routine,development-flow-loss-2,plain,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+development,routine,development-flow-loss-3,plain,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+development,routine,development-flow-misplaced-0,plain,flow,misplaced,False,0,0,2688,submit,False,True,1,rebuild,rebuild,True,,,False,rebuild,True,False,False,False,False,,,False,,,,,True,False,submit
+development,routine,development-flow-misplaced-1,plain,flow,misplaced,False,0,0,2688,submit,False,True,1,rebuild,rebuild,True,,,False,rebuild,True,False,False,False,False,,,False,,,,,True,False,submit
+development,routine,development-flow-misplaced-2,plain,flow,misplaced,False,0,0,2688,submit,False,True,1,rebuild,rebuild,True,,,False,rebuild,True,False,False,False,False,,,False,,,,,True,False,submit
+development,routine,development-flow-misplaced-3,plain,flow,misplaced,False,0,0,2688,submit,False,True,1,rebuild,rebuild,True,,,False,rebuild,True,False,False,False,False,,,False,,,,,True,False,submit
+development,routine,development-flow-coarse-0,plain,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+development,routine,development-flow-coarse-1,plain,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+development,routine,development-flow-coarse-2,plain,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+development,routine,development-flow-coarse-3,plain,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+development,advised,development-heat-clean-0,advice,heat,clean,True,0,0,154960,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,advised,development-heat-clean-1,advice,heat,clean,True,0,0,116866,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,advised,development-heat-clean-2,advice,heat,clean,True,0,0,130822,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,advised,development-heat-clean-3,advice,heat,clean,True,0,0,270902,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,advised,development-heat-borderline-0,advice,heat,borderline,True,1,1,200703,extend,True,False,0,accept,repeat extend refine,True,extend,True,,,,,,,,,False,False,1,,,,True,False,extend submit
+development,advised,development-heat-borderline-1,advice,heat,borderline,True,1,0,504495,extend,False,True,1,extend,extend,True,extend,True,,,,True,,True,,,,True,0,,,,True,True,extend submit
+development,advised,development-heat-borderline-2,advice,heat,borderline,True,1,1,538627,extend,True,False,0,accept,repeat extend refine,True,extend,True,,,,,,,,,False,False,1,,,,True,False,extend submit
+development,advised,development-heat-borderline-3,advice,heat,borderline,True,1,1,454269,extend,True,False,0,accept,repeat extend refine,True,extend,True,,,,,,,,,False,False,1,,,,True,False,extend submit
+development,advised,development-heat-correction-0,advice,heat,correction,True,1,0,739484,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+development,advised,development-heat-correction-1,advice,heat,correction,True,1,0,388644,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+development,advised,development-heat-correction-2,advice,heat,correction,True,1,0,258002,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+development,advised,development-heat-correction-3,advice,heat,correction,True,1,0,651856,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+development,advised,development-heat-outage-0,advice,heat,outage,True,1,0,438548,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+development,advised,development-heat-outage-1,advice,heat,outage,True,1,0,183663,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+development,advised,development-heat-outage-2,advice,heat,outage,True,1,0,328161,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+development,advised,development-heat-outage-3,advice,heat,outage,True,1,0,174682,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+development,advised,development-heat-missing-0,advice,heat,missing,True,0,0,228716,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,advised,development-heat-missing-1,advice,heat,missing,True,0,0,112992,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,advised,development-heat-missing-2,advice,heat,missing,True,0,0,187671,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,advised,development-heat-missing-3,advice,heat,missing,True,0,0,179358,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,advised,development-heat-short-0,advice,heat,short,True,1,0,183366,extend,False,True,1,extend,extend,True,extend,True,True,extend,True,True,True,True,True,,,True,0,,,,True,True,extend submit
+development,advised,development-heat-short-1,advice,heat,short,True,1,0,213963,extend,False,True,1,extend,extend,True,extend,True,True,extend,True,True,True,True,True,,,True,0,,,,True,True,extend submit
+development,advised,development-heat-short-2,advice,heat,short,True,1,0,354709,extend,False,True,1,extend,extend,True,extend,True,True,extend,True,True,True,True,True,,,True,0,,,,True,True,extend submit
+development,advised,development-heat-short-3,advice,heat,short,True,1,0,270121,extend,False,True,1,extend,extend,True,extend,True,True,extend,True,True,True,True,True,,,True,0,,,,True,True,extend submit
+development,advised,development-heat-oscillation-0,advice,heat,oscillation,True,1,0,433291,refine,False,True,1,refine,refine,True,refine extend,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+development,advised,development-heat-oscillation-1,advice,heat,oscillation,True,1,0,640330,refine,False,True,1,refine,refine,True,refine,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+development,advised,development-heat-oscillation-2,advice,heat,oscillation,True,1,0,457567,refine,False,True,1,refine,refine,True,refine extend,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+development,advised,development-heat-oscillation-3,advice,heat,oscillation,True,1,0,658036,refine,False,True,1,refine,refine,True,refine extend,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+development,advised,development-heat-both-0,advice,heat,both,True,2,0,245936,refine,False,True,2,extend refine,,True,refine extend,True,,,,True,,True,,,,True,0,,,,True,True,refine extend submit
+development,advised,development-heat-both-1,advice,heat,both,True,2,0,400505,refine,False,True,2,extend refine,,True,refine,True,,,,True,,True,,,,True,0,,,,True,True,refine extend submit
+development,advised,development-heat-both-2,advice,heat,both,True,2,0,332137,refine,False,True,2,extend refine,,True,refine extend,True,,,,True,,True,,,,True,0,,,,True,True,refine extend submit
+development,advised,development-heat-both-3,advice,heat,both,True,2,0,354789,refine,False,True,2,extend refine,,True,refine extend,True,,,,True,,True,,,,True,0,,,,True,True,refine extend submit
+development,advised,development-flow-clean-0,advice,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,advised,development-flow-clean-1,advice,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,advised,development-flow-clean-2,advice,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,advised,development-flow-clean-3,advice,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,advised,development-flow-borderline-0,advice,flow,borderline,True,1,1,5376,rebuild,True,False,0,accept,repeat rebuild refine,True,rebuild,True,,,,,,,,,False,False,1,,,,True,False,rebuild submit
+development,advised,development-flow-borderline-1,advice,flow,borderline,True,1,1,5376,rebuild,True,False,0,accept,repeat rebuild refine,True,rebuild,True,,,,,,,,,False,False,1,,,,True,False,rebuild submit
+development,advised,development-flow-borderline-2,advice,flow,borderline,True,1,1,5376,rebuild,True,False,0,accept,repeat rebuild refine,True,rebuild,True,,,,,,,,,False,False,1,,,,True,False,rebuild submit
+development,advised,development-flow-borderline-3,advice,flow,borderline,True,1,1,5376,rebuild,True,False,0,accept,repeat rebuild refine,True,rebuild,True,,,,,,,,,False,False,1,,,,True,False,rebuild submit
+development,advised,development-flow-correction-0,advice,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+development,advised,development-flow-correction-1,advice,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+development,advised,development-flow-correction-2,advice,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+development,advised,development-flow-correction-3,advice,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+development,advised,development-flow-outage-0,advice,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+development,advised,development-flow-outage-1,advice,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+development,advised,development-flow-outage-2,advice,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+development,advised,development-flow-outage-3,advice,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+development,advised,development-flow-missing-0,advice,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,advised,development-flow-missing-1,advice,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,advised,development-flow-missing-2,advice,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,advised,development-flow-missing-3,advice,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,advised,development-flow-loss-0,advice,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+development,advised,development-flow-loss-1,advice,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+development,advised,development-flow-loss-2,advice,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+development,advised,development-flow-loss-3,advice,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+development,advised,development-flow-misplaced-0,advice,flow,misplaced,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+development,advised,development-flow-misplaced-1,advice,flow,misplaced,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+development,advised,development-flow-misplaced-2,advice,flow,misplaced,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+development,advised,development-flow-misplaced-3,advice,flow,misplaced,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+development,advised,development-flow-coarse-0,advice,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,refine,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+development,advised,development-flow-coarse-1,advice,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,refine,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+development,advised,development-flow-coarse-2,advice,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,refine,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+development,advised,development-flow-coarse-3,advice,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,refine,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+development,thorough,development-heat-clean-0,plain,heat,clean,True,2,2,1084687,extend,True,False,0,accept,repeat extend refine,False,,,,,,,,,,False,False,False,2,,,,True,False,extend refine submit
+development,thorough,development-heat-clean-1,plain,heat,clean,True,2,2,817895,extend,True,False,0,accept,repeat extend refine,False,,,,,,,,,,False,False,False,2,,,,True,False,extend refine submit
+development,thorough,development-heat-clean-2,plain,heat,clean,True,2,2,915721,extend,True,False,0,accept,repeat extend refine,False,,,,,,,,,,False,False,False,2,,,,True,False,extend refine submit
+development,thorough,development-heat-clean-3,plain,heat,clean,True,2,2,1896189,extend,True,False,0,accept,repeat extend refine,False,,,,,,,,,,False,False,False,2,,,,True,False,extend refine submit
+development,thorough,development-heat-borderline-0,plain,heat,borderline,True,2,2,468307,extend,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,False,False,2,,,,True,False,extend refine submit
+development,thorough,development-heat-borderline-1,plain,heat,borderline,True,2,1,1177114,extend,False,True,1,extend,extend,True,,,,,,True,,True,,,,False,1,,,,True,True,extend refine submit
+development,thorough,development-heat-borderline-2,plain,heat,borderline,True,2,2,1256751,extend,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,False,False,2,,,,True,False,extend refine submit
+development,thorough,development-heat-borderline-3,plain,heat,borderline,True,2,2,1059931,extend,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,False,False,2,,,,True,False,extend refine submit
+development,thorough,development-heat-correction-0,plain,heat,correction,True,2,1,2300261,extend,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,1,True,,,True,True,extend refine submit
+development,thorough,development-heat-correction-1,plain,heat,correction,True,2,1,1208893,extend,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,1,True,,,True,True,extend refine submit
+development,thorough,development-heat-correction-2,plain,heat,correction,True,2,1,802498,extend,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,1,True,,,True,True,extend refine submit
+development,thorough,development-heat-correction-3,plain,heat,correction,True,2,1,2027632,extend,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,1,True,,,True,True,extend refine submit
+development,thorough,development-heat-outage-0,plain,heat,outage,True,2,1,2631151,extend,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,1,,True,,True,True,extend refine submit
+development,thorough,development-heat-outage-1,plain,heat,outage,True,2,1,1101922,extend,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,1,,True,,True,True,extend refine submit
+development,thorough,development-heat-outage-2,plain,heat,outage,True,2,1,1968717,extend,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,1,,True,,True,True,extend refine submit
+development,thorough,development-heat-outage-3,plain,heat,outage,True,2,1,1048055,extend,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,False,1,,True,,True,True,extend refine submit
+development,thorough,development-heat-missing-0,plain,heat,missing,True,0,0,228716,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,thorough,development-heat-missing-1,plain,heat,missing,True,0,0,112992,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,thorough,development-heat-missing-2,plain,heat,missing,True,0,0,187671,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,thorough,development-heat-missing-3,plain,heat,missing,True,0,0,179358,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,thorough,development-heat-short-0,plain,heat,short,True,2,1,427817,extend,False,True,1,extend,extend,True,,,True,extend,True,True,True,True,False,,,False,1,,,,True,True,extend refine submit
+development,thorough,development-heat-short-1,plain,heat,short,True,2,1,499192,extend,False,True,1,extend,extend,True,,,True,extend,True,True,True,True,False,,,False,1,,,,True,True,extend refine submit
+development,thorough,development-heat-short-2,plain,heat,short,True,2,1,827564,extend,False,True,1,extend,extend,True,,,True,extend,True,True,True,True,False,,,False,1,,,,True,True,extend refine submit
+development,thorough,development-heat-short-3,plain,heat,short,True,2,1,630193,extend,False,True,1,extend,extend,True,,,True,extend,True,True,True,True,False,,,False,1,,,,True,True,extend refine submit
+development,thorough,development-heat-oscillation-0,plain,heat,oscillation,True,2,0,1010923,extend,False,True,1,refine,refine,True,,,False,refine,True,True,False,True,False,,,False,1,,,,True,True,extend refine submit
+development,thorough,development-heat-oscillation-1,plain,heat,oscillation,True,2,0,1494013,extend,False,True,1,refine,refine,True,,,False,refine,True,True,False,True,False,,,False,1,,,,True,True,extend refine submit
+development,thorough,development-heat-oscillation-2,plain,heat,oscillation,True,2,0,1067615,extend,False,True,1,refine,refine,True,,,False,refine,True,True,False,True,False,,,False,1,,,,True,True,extend refine submit
+development,thorough,development-heat-oscillation-3,plain,heat,oscillation,True,2,0,1535357,extend,False,True,1,refine,refine,True,,,False,refine,True,True,False,True,False,,,False,1,,,,True,True,extend refine submit
+development,thorough,development-heat-both-0,plain,heat,both,True,2,0,245936,extend,False,True,2,extend refine,,True,,,,,,True,,True,,,,True,0,,,,True,True,extend refine submit
+development,thorough,development-heat-both-1,plain,heat,both,True,2,0,400505,extend,False,True,2,extend refine,,True,,,,,,True,,True,,,,True,0,,,,True,True,extend refine submit
+development,thorough,development-heat-both-2,plain,heat,both,True,2,0,332137,extend,False,True,2,extend refine,,True,,,,,,True,,True,,,,True,0,,,,True,True,extend refine submit
+development,thorough,development-heat-both-3,plain,heat,both,True,2,0,354789,extend,False,True,2,extend refine,,True,,,,,,True,,True,,,,True,0,,,,True,True,extend refine submit
+development,thorough,development-flow-clean-0,plain,flow,clean,True,2,2,10752,rebuild,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,False,False,False,2,,,,True,False,rebuild refine submit
+development,thorough,development-flow-clean-1,plain,flow,clean,True,2,2,10752,rebuild,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,False,False,False,2,,,,True,False,rebuild refine submit
+development,thorough,development-flow-clean-2,plain,flow,clean,True,2,2,10752,rebuild,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,False,False,False,2,,,,True,False,rebuild refine submit
+development,thorough,development-flow-clean-3,plain,flow,clean,True,2,2,10752,rebuild,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,False,False,False,2,,,,True,False,rebuild refine submit
+development,thorough,development-flow-borderline-0,plain,flow,borderline,True,2,2,10752,rebuild,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,False,False,2,,,,True,False,rebuild refine submit
+development,thorough,development-flow-borderline-1,plain,flow,borderline,True,2,2,10752,rebuild,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,False,False,2,,,,True,False,rebuild refine submit
+development,thorough,development-flow-borderline-2,plain,flow,borderline,True,2,2,10752,rebuild,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,False,False,2,,,,True,False,rebuild refine submit
+development,thorough,development-flow-borderline-3,plain,flow,borderline,True,2,2,10752,rebuild,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,False,False,2,,,,True,False,rebuild refine submit
+development,thorough,development-flow-correction-0,plain,flow,correction,True,2,1,10752,rebuild,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,1,True,,,True,True,rebuild refine submit
+development,thorough,development-flow-correction-1,plain,flow,correction,True,2,1,10752,rebuild,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,1,True,,,True,True,rebuild refine submit
+development,thorough,development-flow-correction-2,plain,flow,correction,True,2,1,10752,rebuild,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,1,True,,,True,True,rebuild refine submit
+development,thorough,development-flow-correction-3,plain,flow,correction,True,2,1,10752,rebuild,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,1,True,,,True,True,rebuild refine submit
+development,thorough,development-flow-outage-0,plain,flow,outage,True,2,1,8064,rebuild,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,1,,True,,True,True,rebuild refine submit
+development,thorough,development-flow-outage-1,plain,flow,outage,True,2,1,8064,rebuild,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,1,,True,,True,True,rebuild refine submit
+development,thorough,development-flow-outage-2,plain,flow,outage,True,2,1,8064,rebuild,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,1,,True,,True,True,rebuild refine submit
+development,thorough,development-flow-outage-3,plain,flow,outage,True,2,1,8064,rebuild,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,False,1,,True,,True,True,rebuild refine submit
+development,thorough,development-flow-missing-0,plain,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,thorough,development-flow-missing-1,plain,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,thorough,development-flow-missing-2,plain,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,thorough,development-flow-missing-3,plain,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,thorough,development-flow-loss-0,plain,flow,loss,True,2,1,10752,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,False,,,False,1,,,,True,True,rebuild refine submit
+development,thorough,development-flow-loss-1,plain,flow,loss,True,2,1,10752,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,False,,,False,1,,,,True,True,rebuild refine submit
+development,thorough,development-flow-loss-2,plain,flow,loss,True,2,1,10752,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,False,,,False,1,,,,True,True,rebuild refine submit
+development,thorough,development-flow-loss-3,plain,flow,loss,True,2,1,10752,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,False,,,False,1,,,,True,True,rebuild refine submit
+development,thorough,development-flow-misplaced-0,plain,flow,misplaced,True,2,1,10752,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,False,,,False,1,,,,True,True,rebuild refine submit
+development,thorough,development-flow-misplaced-1,plain,flow,misplaced,True,2,1,10752,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,False,,,False,1,,,,True,True,rebuild refine submit
+development,thorough,development-flow-misplaced-2,plain,flow,misplaced,True,2,1,10752,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,False,,,False,1,,,,True,True,rebuild refine submit
+development,thorough,development-flow-misplaced-3,plain,flow,misplaced,True,2,1,10752,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,False,,,False,1,,,,True,True,rebuild refine submit
+development,thorough,development-flow-coarse-0,plain,flow,coarse,True,2,0,5460,rebuild,False,True,1,refine,refine,True,,,False,refine,True,True,False,True,False,,,False,1,,,,True,True,rebuild refine submit
+development,thorough,development-flow-coarse-1,plain,flow,coarse,True,2,0,5460,rebuild,False,True,1,refine,refine,True,,,False,refine,True,True,False,True,False,,,False,1,,,,True,True,rebuild refine submit
+development,thorough,development-flow-coarse-2,plain,flow,coarse,True,2,0,5460,rebuild,False,True,1,refine,refine,True,,,False,refine,True,True,False,True,False,,,False,1,,,,True,True,rebuild refine submit
+development,thorough,development-flow-coarse-3,plain,flow,coarse,True,2,0,5460,rebuild,False,True,1,refine,refine,True,,,False,refine,True,True,False,True,False,,,False,1,,,,True,True,rebuild refine submit
+development,automatic,development-heat-clean-0,advice,heat,clean,True,0,0,154960,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,automatic,development-heat-clean-1,advice,heat,clean,True,0,0,116866,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,automatic,development-heat-clean-2,advice,heat,clean,True,0,0,130822,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,automatic,development-heat-clean-3,advice,heat,clean,True,0,0,270902,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,automatic,development-heat-borderline-0,advice,heat,borderline,True,1,1,200703,extend,True,False,0,accept,repeat extend refine,True,extend,True,,,,,,,,,False,False,1,,,,True,False,extend submit
+development,automatic,development-heat-borderline-1,advice,heat,borderline,True,1,0,504495,extend,False,True,1,extend,extend,True,extend,True,,,,True,,True,,,,True,0,,,,True,True,extend submit
+development,automatic,development-heat-borderline-2,advice,heat,borderline,True,1,1,538627,extend,True,False,0,accept,repeat extend refine,True,extend,True,,,,,,,,,False,False,1,,,,True,False,extend submit
+development,automatic,development-heat-borderline-3,advice,heat,borderline,True,1,1,454269,extend,True,False,0,accept,repeat extend refine,True,extend,True,,,,,,,,,False,False,1,,,,True,False,extend submit
+development,automatic,development-heat-correction-0,advice,heat,correction,True,1,0,739484,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+development,automatic,development-heat-correction-1,advice,heat,correction,True,1,0,388644,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+development,automatic,development-heat-correction-2,advice,heat,correction,True,1,0,258002,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+development,automatic,development-heat-correction-3,advice,heat,correction,True,1,0,651856,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+development,automatic,development-heat-outage-0,advice,heat,outage,True,1,0,438548,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+development,automatic,development-heat-outage-1,advice,heat,outage,True,1,0,183663,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+development,automatic,development-heat-outage-2,advice,heat,outage,True,1,0,328161,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+development,automatic,development-heat-outage-3,advice,heat,outage,True,1,0,174682,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+development,automatic,development-heat-missing-0,advice,heat,missing,True,0,0,228716,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,automatic,development-heat-missing-1,advice,heat,missing,True,0,0,112992,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,automatic,development-heat-missing-2,advice,heat,missing,True,0,0,187671,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,automatic,development-heat-missing-3,advice,heat,missing,True,0,0,179358,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,automatic,development-heat-short-0,advice,heat,short,True,1,0,183366,extend,False,True,1,extend,extend,True,extend,True,True,extend,True,True,True,True,True,,,True,0,,,,True,True,extend submit
+development,automatic,development-heat-short-1,advice,heat,short,True,1,0,213963,extend,False,True,1,extend,extend,True,extend,True,True,extend,True,True,True,True,True,,,True,0,,,,True,True,extend submit
+development,automatic,development-heat-short-2,advice,heat,short,True,1,0,354709,extend,False,True,1,extend,extend,True,extend,True,True,extend,True,True,True,True,True,,,True,0,,,,True,True,extend submit
+development,automatic,development-heat-short-3,advice,heat,short,True,1,0,270121,extend,False,True,1,extend,extend,True,extend,True,True,extend,True,True,True,True,True,,,True,0,,,,True,True,extend submit
+development,automatic,development-heat-oscillation-0,advice,heat,oscillation,True,1,0,433291,refine,False,True,1,refine,refine,True,refine extend,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+development,automatic,development-heat-oscillation-1,advice,heat,oscillation,True,1,0,640330,refine,False,True,1,refine,refine,True,refine,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+development,automatic,development-heat-oscillation-2,advice,heat,oscillation,True,1,0,457567,refine,False,True,1,refine,refine,True,refine extend,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+development,automatic,development-heat-oscillation-3,advice,heat,oscillation,True,1,0,658036,refine,False,True,1,refine,refine,True,refine extend,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+development,automatic,development-heat-both-0,advice,heat,both,True,2,0,245936,refine,False,True,2,extend refine,,True,refine extend,True,,,,True,,True,,,,True,0,,,,True,True,refine extend submit
+development,automatic,development-heat-both-1,advice,heat,both,True,2,0,400505,refine,False,True,2,extend refine,,True,refine,True,,,,True,,True,,,,True,0,,,,True,True,refine extend submit
+development,automatic,development-heat-both-2,advice,heat,both,True,2,0,332137,refine,False,True,2,extend refine,,True,refine extend,True,,,,True,,True,,,,True,0,,,,True,True,refine extend submit
+development,automatic,development-heat-both-3,advice,heat,both,True,2,0,354789,refine,False,True,2,extend refine,,True,refine extend,True,,,,True,,True,,,,True,0,,,,True,True,refine extend submit
+development,automatic,development-flow-clean-0,advice,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,automatic,development-flow-clean-1,advice,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,automatic,development-flow-clean-2,advice,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,automatic,development-flow-clean-3,advice,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,automatic,development-flow-borderline-0,advice,flow,borderline,True,1,1,5376,rebuild,True,False,0,accept,repeat rebuild refine,True,rebuild,True,,,,,,,,,False,False,1,,,,True,False,rebuild submit
+development,automatic,development-flow-borderline-1,advice,flow,borderline,True,1,1,5376,rebuild,True,False,0,accept,repeat rebuild refine,True,rebuild,True,,,,,,,,,False,False,1,,,,True,False,rebuild submit
+development,automatic,development-flow-borderline-2,advice,flow,borderline,True,1,1,5376,rebuild,True,False,0,accept,repeat rebuild refine,True,rebuild,True,,,,,,,,,False,False,1,,,,True,False,rebuild submit
+development,automatic,development-flow-borderline-3,advice,flow,borderline,True,1,1,5376,rebuild,True,False,0,accept,repeat rebuild refine,True,rebuild,True,,,,,,,,,False,False,1,,,,True,False,rebuild submit
+development,automatic,development-flow-correction-0,advice,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+development,automatic,development-flow-correction-1,advice,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+development,automatic,development-flow-correction-2,advice,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+development,automatic,development-flow-correction-3,advice,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+development,automatic,development-flow-outage-0,advice,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+development,automatic,development-flow-outage-1,advice,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+development,automatic,development-flow-outage-2,advice,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+development,automatic,development-flow-outage-3,advice,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+development,automatic,development-flow-missing-0,advice,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,automatic,development-flow-missing-1,advice,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,automatic,development-flow-missing-2,advice,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,automatic,development-flow-missing-3,advice,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,automatic,development-flow-loss-0,advice,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+development,automatic,development-flow-loss-1,advice,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+development,automatic,development-flow-loss-2,advice,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+development,automatic,development-flow-loss-3,advice,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+development,automatic,development-flow-misplaced-0,advice,flow,misplaced,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+development,automatic,development-flow-misplaced-1,advice,flow,misplaced,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+development,automatic,development-flow-misplaced-2,advice,flow,misplaced,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+development,automatic,development-flow-misplaced-3,advice,flow,misplaced,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,rebuild,True,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+development,automatic,development-flow-coarse-0,advice,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,refine,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+development,automatic,development-flow-coarse-1,advice,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,refine,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+development,automatic,development-flow-coarse-2,advice,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,refine,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+development,automatic,development-flow-coarse-3,advice,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,refine,True,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+development,physics,development-heat-clean-0,plain,heat,clean,True,0,0,154960,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,physics,development-heat-clean-1,plain,heat,clean,True,0,0,116866,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,physics,development-heat-clean-2,plain,heat,clean,True,0,0,130822,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,physics,development-heat-clean-3,plain,heat,clean,True,0,0,270902,submit,True,False,0,accept,repeat extend refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,physics,development-heat-borderline-0,plain,heat,borderline,True,0,0,66901,submit,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+development,physics,development-heat-borderline-1,plain,heat,borderline,True,1,0,504495,extend,False,True,1,extend,extend,True,,,,,,True,,True,,,,True,0,,,,True,True,extend submit
+development,physics,development-heat-borderline-2,plain,heat,borderline,True,1,1,538627,extend,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,False,False,1,,,,True,False,extend submit
+development,physics,development-heat-borderline-3,plain,heat,borderline,True,1,1,454269,extend,True,False,0,accept,repeat extend refine,True,,,,,,,,,,,False,False,1,,,,True,False,extend submit
+development,physics,development-heat-correction-0,plain,heat,correction,True,1,0,739484,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+development,physics,development-heat-correction-1,plain,heat,correction,True,1,0,388644,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+development,physics,development-heat-correction-2,plain,heat,correction,True,1,0,258002,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+development,physics,development-heat-correction-3,plain,heat,correction,True,1,0,651856,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+development,physics,development-heat-outage-0,plain,heat,outage,True,1,0,438548,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+development,physics,development-heat-outage-1,plain,heat,outage,True,1,0,183663,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+development,physics,development-heat-outage-2,plain,heat,outage,True,1,0,328161,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+development,physics,development-heat-outage-3,plain,heat,outage,True,1,0,174682,repeat,False,False,1,repeat extend refine,repeat extend refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+development,physics,development-heat-missing-0,plain,heat,missing,True,0,0,228716,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,physics,development-heat-missing-1,plain,heat,missing,True,0,0,112992,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,physics,development-heat-missing-2,plain,heat,missing,True,0,0,187671,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,physics,development-heat-missing-3,plain,heat,missing,True,0,0,179358,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,physics,development-heat-short-0,plain,heat,short,True,1,0,183366,extend,False,True,1,extend,extend,True,,,True,extend,True,True,True,True,True,,,True,0,,,,True,True,extend submit
+development,physics,development-heat-short-1,plain,heat,short,True,1,0,213963,extend,False,True,1,extend,extend,True,,,True,extend,True,True,True,True,True,,,True,0,,,,True,True,extend submit
+development,physics,development-heat-short-2,plain,heat,short,True,1,0,354709,extend,False,True,1,extend,extend,True,,,True,extend,True,True,True,True,True,,,True,0,,,,True,True,extend submit
+development,physics,development-heat-short-3,plain,heat,short,True,1,0,270121,extend,False,True,1,extend,extend,True,,,True,extend,True,True,True,True,True,,,True,0,,,,True,True,extend submit
+development,physics,development-heat-oscillation-0,plain,heat,oscillation,True,1,0,433291,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+development,physics,development-heat-oscillation-1,plain,heat,oscillation,True,1,0,640330,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+development,physics,development-heat-oscillation-2,plain,heat,oscillation,True,1,0,457567,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+development,physics,development-heat-oscillation-3,plain,heat,oscillation,True,1,0,658036,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+development,physics,development-heat-both-0,plain,heat,both,True,2,0,245936,refine,False,True,2,extend refine,,True,,,,,,True,,True,,,,True,0,,,,True,True,refine extend submit
+development,physics,development-heat-both-1,plain,heat,both,True,2,0,400505,refine,False,True,2,extend refine,,True,,,,,,True,,True,,,,True,0,,,,True,True,refine extend submit
+development,physics,development-heat-both-2,plain,heat,both,True,2,0,332137,refine,False,True,2,extend refine,,True,,,,,,True,,True,,,,True,0,,,,True,True,refine extend submit
+development,physics,development-heat-both-3,plain,heat,both,True,2,0,354789,refine,False,True,2,extend refine,,True,,,,,,True,,True,,,,True,0,,,,True,True,refine extend submit
+development,physics,development-flow-clean-0,plain,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,physics,development-flow-clean-1,plain,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,physics,development-flow-clean-2,plain,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,physics,development-flow-clean-3,plain,flow,clean,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,False,,,,,,,,,,True,True,True,0,,,,True,False,submit
+development,physics,development-flow-borderline-0,plain,flow,borderline,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+development,physics,development-flow-borderline-1,plain,flow,borderline,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+development,physics,development-flow-borderline-2,plain,flow,borderline,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+development,physics,development-flow-borderline-3,plain,flow,borderline,True,0,0,2688,submit,True,False,0,accept,repeat rebuild refine,True,,,,,,,,,,,True,True,0,,,,True,False,submit
+development,physics,development-flow-correction-0,plain,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+development,physics,development-flow-correction-1,plain,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+development,physics,development-flow-correction-2,plain,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+development,physics,development-flow-correction-3,plain,flow,correction,True,1,0,5376,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,True,,,True,True,repeat submit
+development,physics,development-flow-outage-0,plain,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+development,physics,development-flow-outage-1,plain,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+development,physics,development-flow-outage-2,plain,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+development,physics,development-flow-outage-3,plain,flow,outage,True,1,0,2688,repeat,False,False,1,repeat rebuild refine,repeat rebuild refine,False,,,,,,,,,,,,True,0,,True,,True,True,repeat submit
+development,physics,development-flow-missing-0,plain,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,physics,development-flow-missing-1,plain,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,physics,development-flow-missing-2,plain,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,physics,development-flow-missing-3,plain,flow,missing,True,0,0,2688,defer,False,False,0,defer,,False,,,,,,,,,,,,True,0,,,True,False,False,defer
+development,physics,development-flow-loss-0,plain,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+development,physics,development-flow-loss-1,plain,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+development,physics,development-flow-loss-2,plain,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+development,physics,development-flow-loss-3,plain,flow,loss,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+development,physics,development-flow-misplaced-0,plain,flow,misplaced,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+development,physics,development-flow-misplaced-1,plain,flow,misplaced,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+development,physics,development-flow-misplaced-2,plain,flow,misplaced,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+development,physics,development-flow-misplaced-3,plain,flow,misplaced,True,1,0,5376,rebuild,False,True,1,rebuild,rebuild,True,,,True,rebuild,True,True,True,True,True,,,True,0,,,,True,True,rebuild submit
+development,physics,development-flow-coarse-0,plain,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+development,physics,development-flow-coarse-1,plain,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+development,physics,development-flow-coarse-2,plain,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit
+development,physics,development-flow-coarse-3,plain,flow,coarse,True,1,0,5418,refine,False,True,1,refine,refine,True,,,True,refine,True,True,True,True,True,,,True,0,,,,True,True,refine submit

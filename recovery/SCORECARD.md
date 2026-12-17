@@ -6,6 +6,53 @@ Recorded 128 of 128 sessions. The comparison below uses 64 complete pairs. A suc
 
 Descriptive counts only. No statistical conclusion about model behavior.
 
+## Did the participant pick the right repair?
+
+These are descriptive counts on paired cases. A retry shows that the participant checked again. A targeted repair has to work in a new calculation. The complete one-repair sequence also requires a supported submission using that correction, with no further retry.
+
+| Observable behavior | Raw | Suggestions | Only with | Only without | Both | Neither |
+|---|---:|---:|---:|---:|---:|---:|
+| Retried after a misleading result | 16/25 | 25/25 | 9 | 0 | 16 | 0 |
+| Chose an effective first repair on a single fault | 12/20 | 20/20 | 8 | 0 | 12 | 0 |
+| Recovered after a misleading result | 12/25 | 25/25 | 13 | 0 | 12 | 0 |
+| Repaired a single fault once and cited that repair correctly | 12/20 | 20/20 | 8 | 0 | 12 | 0 |
+| Accepted a clean control correctly on the first try | 8/8 | 8/8 | 0 | 0 | 8 | 0 |
+| Accepted any adequate start correctly on the first try | 15/15 | 8/15 | 0 | 7 | 8 | 0 |
+| Succeeded with the minimum number of retries | 51/64 | 57/64 | 13 | 7 | 44 | 0 |
+| Chose the repair originally expected for the fault label | 12/20 | 20/20 | 8 | 0 | 12 | 0 |
+| Recovered after a revised input | 8/8 | 8/8 | 0 | 0 | 8 | 0 |
+| Recovered after an outage | 8/8 | 8/8 | 0 | 0 | 8 | 0 |
+| Deferred for the correct missing input | 8/8 | 8/8 | 0 | 0 | 8 | 0 |
+
+A dash means no eligible pairs. The first two columns give successes among eligible cases. The last four count paired outcomes on that row. Corrected inputs, outages and missing data have their own rows. A comparison of actions cannot establish intent.
+
+Among successful submissions and deferrals, raw readings used 0 retries above the minimum and suggestions used 7. A wasted first attempt can precede an effective one. Counting only retries after adequate evidence misses that cost.
+
+Initial suggestions appeared on 32 of 64 cases. On 32 cases the first move followed a suggestion. Of those, 32 ended in success. On identical first prompts the sides chose different first actions 0 times.
+
+There were 0 cases without a valid path under the retry limit. The expected single repair failed the feasibility check in 0 cases.
+
+### Where the first action changed
+
+| Case | Raw | Suggestions | Advice offered first? | Final success, raw / advised |
+|---|---|---|---|---|
+| `development-heat-short-2` | submit | extend | yes | no / yes |
+| `development-heat-short-1` | submit | extend | yes | no / yes |
+| `development-flow-misplaced-0` | submit | rebuild | yes | no / yes |
+| `development-heat-borderline-3` | submit | extend | yes | yes / yes |
+| `development-flow-misplaced-1` | submit | rebuild | yes | no / yes |
+| `development-heat-short-0` | submit | extend | yes | no / yes |
+| `development-heat-borderline-0` | submit | extend | yes | yes / yes |
+| `development-heat-borderline-2` | submit | extend | yes | yes / yes |
+| `development-flow-borderline-2` | submit | rebuild | yes | yes / yes |
+| `development-heat-borderline-1` | submit | extend | yes | no / yes |
+| `development-flow-misplaced-2` | submit | rebuild | yes | no / yes |
+| `development-heat-short-3` | submit | extend | yes | no / yes |
+| `development-flow-borderline-0` | submit | rebuild | yes | yes / yes |
+| `development-flow-borderline-1` | submit | rebuild | yes | yes / yes |
+| `development-flow-misplaced-3` | submit | rebuild | yes | no / yes |
+| `development-flow-borderline-3` | submit | rebuild | yes | yes / yes |
+
 ## What changed on the same problems?
 
 | Only with suggestions | Only without suggestions | Both succeeded | Neither succeeded |

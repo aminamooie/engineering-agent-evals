@@ -1,0 +1,15 @@
+{
+  "files": {
+    "recovery/DIAGNOSIS.md": "ba6fce24248ab58a993371fa4e559ed7fc7874431bc1c1d474c7d4b7d2300369",
+    "recovery/diagnosis.py": "7aa93e233ba7564140c835ad7914a0c6d503273bd3c0f5c573844dc41f6a7adb",
+    "recovery/scorecard.py": "c1094b24fa550e96c4d47740de3f07a68ec462343e0ab9aa380ca0f72b37da1f",
+    "recovery/test_diagnosis.py": "d88c8dcf44fafbab0b4f67f5a4d82be552f5bdb6a580c2c3abd6e118eb247d53",
+    "recovery/test_scorecard.py": "923881137ff82cc64e679f184a6215a7b0d7d323542446cf48dc7b9538f3f583",
+    "src/engjudgment/__init__.py": "77b2598bb910da629c719b80aa56f93ec97a62259717f0257cc7cf87ec6ccfe9",
+    "src/engjudgment/comparison.py": "22b11910a79d3919f5267efab880370965d3a6d6d9d614159e4750784a260c70",
+    "src/engjudgment/diagnostic.py": "949dea7323a1089c51f4ffc1fea218327c7b1d77503c0691c7868ea3d218530d"
+  },
+  "primary": "267a53b6c782e6ef670c72167828a2554d7dbbb55a926fe34ad2506043c0d2df",
+  "primary_file_sha256": "5fe3dc108e7e562bde81b8294d1ccc37b16b82487cb6f76224c8421ce840cbd4",
+  "schema": 1
+}

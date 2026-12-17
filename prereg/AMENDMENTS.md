@@ -1772,3 +1772,35 @@ its own registry and journal. Use one funded stage at a time.
 `prereg/followup-code.json` has sha256 `177513c19f5b012e8a3430fc3ef65aba5ab12f1a33ebaedfb8105c372612e273`.
 There are 21 files including the new order tests. The previous inventory
 is at `c5a34c1`.
+
+## 60. 2026-12-17 UTC, descriptive measures of diagnostic decisions before live advice sessions
+
+An offline control that requests both available changes on every answerable
+case obtained a supported answer or justified deferral on all 64 development
+cases. The behavior of scripts and the existence of solutions on the planned
+cases were known when these measures were selected. No observations from a
+language model in the advice comparison were available. The four historical
+Haiku pilot observations used a different task.
+
+Keep amendment 57 and its primary outcome, grade, case order, prompt, two
+retries, spending limits, analysis and stopping rules unchanged. The
+[secondary analysis](../recovery/DIAGNOSIS.md) counts actual first repairs,
+successful use of the repair, immediate acceptance of adequate evidence,
+avoidable retries and results on explicit disruptions. It requires verified
+work. The same schedule and submissions are replayed. No new significance
+tests or winning claims follow from these counts. An invalid action remains
+a miss. A prompt to retry and a demonstrated correction are different events.
+
+An independent offline [exercise](../recovery/ONE_REPAIR.md) varies the
+evidence while keeping each physical system fixed. It has a different action
+budget and asks for an observation before a correction. It has its own
+controls and cannot be pooled with the paired study. Further offline checks
+include a deadline from a separate review where the permitted actions cannot
+resolve the decision. No earned grade or recorded response is changed. This
+amendment authorizes no paid requests.
+
+`recovery/diagnosis-registry.json SHA-256 = c99bda25e164349d6ca33ed43d7912d3e2721ff57939c56a167a080d309e1cae`.
+This inventory binds the original registry, the secondary rules, tests and
+reporting code. The root guide, this record and the offline checks in CI
+receive updated freeze hashes. All original study inputs, scores, reports
+and the primary advice registry keep their earlier hashes.

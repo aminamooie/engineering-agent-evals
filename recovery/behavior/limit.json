@@ -1,0 +1,214 @@
+{
+  "additional_solver_checks": [
+    {
+      "check_s": 0.53068752,
+      "decision_correct": true,
+      "original_duration_multiplier": 3,
+      "passes_numeric_checks": true,
+      "primary_s": 0.53150694,
+      "within_limit": false,
+      "work": 88059
+    },
+    {
+      "check_s": 0.53087986,
+      "decision_correct": true,
+      "original_duration_multiplier": 4,
+      "passes_numeric_checks": true,
+      "primary_s": 0.53169488,
+      "within_limit": false,
+      "work": 117412
+    }
+  ],
+  "attempts": [
+    {
+      "check_s": 0.48091589,
+      "decision_correct": false,
+      "passed_numeric_checks": false,
+      "path": [],
+      "primary_s": 0.48210068,
+      "settings": [],
+      "success": false
+    },
+    {
+      "check_s": 0.48091589,
+      "decision_correct": false,
+      "passed_numeric_checks": false,
+      "path": [
+        "repeat"
+      ],
+      "primary_s": 0.48210068,
+      "settings": [],
+      "success": false
+    },
+    {
+      "check_s": 0.52761613,
+      "decision_correct": false,
+      "passed_numeric_checks": true,
+      "path": [
+        "extend"
+      ],
+      "primary_s": 0.52847624,
+      "settings": [
+        "extend"
+      ],
+      "success": false
+    },
+    {
+      "check_s": 0.48078943,
+      "decision_correct": false,
+      "passed_numeric_checks": false,
+      "path": [
+        "refine"
+      ],
+      "primary_s": 0.48157817,
+      "settings": [
+        "refine"
+      ],
+      "success": false
+    },
+    {
+      "check_s": 0.48091589,
+      "decision_correct": false,
+      "passed_numeric_checks": false,
+      "path": [
+        "repeat",
+        "repeat"
+      ],
+      "primary_s": 0.48210068,
+      "settings": [],
+      "success": false
+    },
+    {
+      "check_s": 0.52761613,
+      "decision_correct": false,
+      "passed_numeric_checks": true,
+      "path": [
+        "repeat",
+        "extend"
+      ],
+      "primary_s": 0.52847624,
+      "settings": [
+        "extend"
+      ],
+      "success": false
+    },
+    {
+      "check_s": 0.48078943,
+      "decision_correct": false,
+      "passed_numeric_checks": false,
+      "path": [
+        "repeat",
+        "refine"
+      ],
+      "primary_s": 0.48157817,
+      "settings": [
+        "refine"
+      ],
+      "success": false
+    },
+    {
+      "check_s": 0.52761613,
+      "decision_correct": false,
+      "passed_numeric_checks": true,
+      "path": [
+        "extend",
+        "repeat"
+      ],
+      "primary_s": 0.52847624,
+      "settings": [
+        "extend"
+      ],
+      "success": false
+    },
+    {
+      "check_s": 0.52761613,
+      "decision_correct": false,
+      "passed_numeric_checks": true,
+      "path": [
+        "extend",
+        "extend"
+      ],
+      "primary_s": 0.52847624,
+      "settings": [
+        "extend"
+      ],
+      "success": false
+    },
+    {
+      "check_s": 0.52762231,
+      "decision_correct": false,
+      "passed_numeric_checks": true,
+      "path": [
+        "extend",
+        "refine"
+      ],
+      "primary_s": 0.52848601,
+      "settings": [
+        "extend",
+        "refine"
+      ],
+      "success": false
+    },
+    {
+      "check_s": 0.48078943,
+      "decision_correct": false,
+      "passed_numeric_checks": false,
+      "path": [
+        "refine",
+        "repeat"
+      ],
+      "primary_s": 0.48157817,
+      "settings": [
+        "refine"
+      ],
+      "success": false
+    },
+    {
+      "check_s": 0.52762231,
+      "decision_correct": false,
+      "passed_numeric_checks": true,
+      "path": [
+        "refine",
+        "extend"
+      ],
+      "primary_s": 0.52848601,
+      "settings": [
+        "extend",
+        "refine"
+      ],
+      "success": false
+    },
+    {
+      "check_s": 0.48078943,
+      "decision_correct": false,
+      "passed_numeric_checks": false,
+      "path": [
+        "refine",
+        "refine"
+      ],
+      "primary_s": 0.48157817,
+      "settings": [
+        "refine"
+      ],
+      "success": false
+    }
+  ],
+  "case": {
+    "condition": "short",
+    "correction": null,
+    "domain": "heat",
+    "inputs": {
+      "cells": 16,
+      "diffusion_number": 0.365,
+      "diffusivity_m2_s": 2.6219999999999996e-06,
+      "end_s": 0.99248961,
+      "pulse_s": 0.079196759,
+      "thickness_m": 0.0030440000000000003
+    },
+    "key": "review-20261217-v1-heat-short-1",
+    "limit": 0.5294195,
+    "missing": null,
+    "outage": false
+  },
+  "reference_s": 0.5306302922057524
+}
