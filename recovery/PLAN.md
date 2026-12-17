@@ -38,7 +38,7 @@ a correction the agent made on its own.
    Publish a retrospective diagnostic alongside them. Show sensitivity to the 1% choice.
 2. Implement a shared task interface, independent grading and a small set of public examples.
    Test the guard on good calculations, plausible wrong ones, a correction, an outage and
-   insufficient information. Include cases where legitimate oscillation must survive.
+   insufficient information. Keep heat-loss cases outside a guard that assumes a rising plateau.
 3. Try several transparent decision rules offline. One uses the first result, one responds
    to advice, another spends extra work even when the first result is adequate. Include a
    bounded mechanical retry as a separate comparison. These exercise the machinery and

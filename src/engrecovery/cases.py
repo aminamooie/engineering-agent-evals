@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+from dataclasses import replace
 from random import Random
 
 from .contracts import Case
@@ -91,3 +92,9 @@ def schedule(split: str) -> list[tuple[Case, str]]:
         sides = ("plain", "advice") if index % 2 == 0 else ("advice", "plain")
         jobs.extend((c, side) for side in sides)
     return jobs
+
+
+def worked_example() -> Case:
+    """First decision reversal from the neighboring-cell schedule test, selected after the sweep."""
+    base = make("development-flow-borderline-1", "flow", "borderline")
+    return replace(base, key="worked-flow-decision", condition="misplaced")

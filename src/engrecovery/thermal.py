@@ -21,7 +21,8 @@ class Thermal:
         "Will the back face of an insulated slab reach half its final temperature rise by the limit? "
         "The explicit solver measures half its largest rise in the window. "
         "Rise is normalized by the expected final plateau of 1. Both grids use the same pulse. "
-        "Check for a physically plausible curve and enough observation time."
+        "Require both temperature histories within 1% of the full rise, both times within 1% of the correct "
+        "time and a window that biases the timing by at most 1%."
     )
     unit = "s"
     changes: ClassVar[dict[str, str]] = {"extend": "Double the simulation duration.", "refine": "Halve both time steps."}
@@ -76,7 +77,18 @@ class Thermal:
         end = pair.readings["end_s"] / scale
         shift = abs(series.half_rise_fo(0, pulse, end) / full - 1)
         worst = 0.0
+        raw_times = []
         for trace in pair.traces:
+            if (
+                len(trace.fo) < 2
+                or trace.fo.shape != trace.rear.shape
+                or not np.isfinite(trace.fo).all()
+                or trace.fo[0] != 0
+                or not np.all(np.diff(trace.fo) > 0)
+                or not np.isclose(trace.fo[-1], end, rtol=1e-10, atol=1e-12)
+            ):
+                raise ValueError("the thermal history has an invalid clock")
+            raw_times.append(shown(trace.half_rise()[0] * scale))
             for i in range(0, len(trace.fo), 2048):
                 segment = slice(i, i + 2048)
                 exact = series.rear_face(trace.fo[segment], pulse_fo=pulse)
@@ -84,6 +96,12 @@ class Thermal:
         time_error = max(abs(t / target - 1) for t in (pair.primary, pair.check))
         return Audit(
             target,
-            dict(duration=shift <= 0.01, waveform=worst <= 0.01, timing=time_error <= 0.01, agreement=agreement(pair.visible()) <= 0.005),
+            dict(
+                duration=bool(shift <= 0.01),
+                waveform=worst <= 0.01,
+                timing=time_error <= 0.01,
+                agreement=agreement(pair.visible()) <= 0.005,
+                trace_values=raw_times == [pair.primary, pair.check],
+            ),
             dict(window_bias=shift, max_rise_error=worst, relative_time_error=time_error),
         )

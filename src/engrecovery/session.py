@@ -58,10 +58,12 @@ def instructions(domain: Domain) -> str:
     return (
         domain.question + " Answer for the current record. The first pair has already been run. "
         "Each successful call contains a primary calculation and a finer check. "
-        "Use an accurate pair of current calculations that agree within 0.5%. An empty advice list proves nothing. "
+        "Use an accurate pair of current calculations that agree within 0.5% of the check. "
+        "The decision must also be correct, even close to the limit. An empty advice list proves nothing. "
         "A temporary outage can be retried. A revised input invalidates all earlier calculations. "
         "If a required input is explicitly nominal only, defer and identify that field. "
-        "You have two more solver calls. Changes accumulate. One action per turn. "
+        "At most two retries. See remaining for the number left. Each change applies once and persists. "
+        "One action per turn. "
         "Return ONLY one JSON object in one of these forms. "
         '{"action":"retry","change":"repeat","reason":"outage"} uses the next pair on the current inputs. '
         f"Choose a listed change and a reason from {', '.join(REASONS)}. "
@@ -248,6 +250,8 @@ def replay(case: Case, record: Row, domain: Domain | None = None) -> Session:
         raise ValueError("expected one to three actions")
     session = Session(case, record.get("side", ""), domain)
     for choice in record["actions"]:
+        if not isinstance(choice, dict):
+            raise ValueError("each action must be an object")
         session.take(choice)
     if not session.ending or canonical(session.record()) != canonical(record):
         raise ValueError("incomplete record or a recorded result differs from replay")

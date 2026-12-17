@@ -43,10 +43,12 @@ def simulate(inputs: Row, q: Vector, steps: int) -> FlowTrace:
     t = np.array(inputs["conductance_m3_per_day_bar"], dtype=float)
     if not 2 <= len(c) <= 64 or len(t) != len(c) - 1 or not 0 < steps <= 4096 or not dt > 0 or not np.all(c > 0) or not np.all(t > 0):
         raise ValueError("invalid cell chain, duration or time step count")
+    if q.shape not in ((len(c),), (steps, len(c))) or not np.isfinite(q).all():
+        raise ValueError("expected one well schedule or a schedule at each step")
     system = np.diag(c / dt + np.r_[0, t] + np.r_[t, 0]) - np.diag(t, 1) - np.diag(t, -1)
     states = np.zeros((steps + 1, len(c)))
     for k in range(steps):
-        states[k + 1] = np.linalg.solve(system, c / dt * states[k] + q)
+        states[k + 1] = np.linalg.solve(system, c / dt * states[k] + (q if q.ndim == 1 else q[k]))
     flux = t * (states[1:, :-1] - states[1:, 1:])
     return FlowTrace(dt, states, flux)
 
@@ -64,7 +66,9 @@ class Reservoir:
         "Seven closed, connected cells. Injection enters cell 1 and withdrawal leaves cell 7. "
         "The imported well schedule may differ from the field record. Face volume is positive to the right. "
         "Storage change equals well input plus incoming volume minus outgoing volume. Check each cell and the field. "
-        "Backward Euler is used with two time resolutions."
+        "Backward Euler is used with two time resolutions. Require each cell and the field to balance at each step "
+        "within 0.25% of withdrawal. Require consistent face fluxes and both final pressure profiles and "
+        "drawdowns accurate to 1% of producer drawdown."
     )
     unit = "bar"
     changes: ClassVar[dict[str, str]] = {

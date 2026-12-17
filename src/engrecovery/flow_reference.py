@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 from scipy.linalg import expm
 
-from .contracts import Audit, Pair, Row, agreement
+from .contracts import Audit, Pair, Row, agreement, shown
 
 
 def assess_flow(inputs: Row, pair: Pair) -> Audit:
@@ -25,7 +25,17 @@ def assess_flow(inputs: Row, pair: Pair) -> Audit:
     reference = expm(days * generator)[:n, n]
     truth = float(-reference[-1])
     pressure_error = local = field = flux_error = 0.0
+    raw_values = []
     for run in pair.traces:
+        if (
+            not np.isfinite(run.pressure).all()
+            or not np.isfinite(run.flux).all()
+            or run.pressure.shape != (len(run.flux) + 1, n)
+            or run.flux.shape != (len(run.flux), n - 1)
+            or not np.all(run.pressure[0] == 0)
+        ):
+            raise ValueError("invalid flow history or initial state")
+        raw_values.append(shown(-run.pressure[-1, -1]))
         if not np.isclose(len(run.flux) * run.dt, days, atol=1e-12, rtol=1e-12):
             raise ValueError("the history ends on the wrong day")
         pressure_error = max(pressure_error, float(np.max(abs(run.pressure[-1] - reference))) / truth)
@@ -46,6 +56,7 @@ def assess_flow(inputs: Row, pair: Pair) -> Audit:
             pressure=pressure_error <= 0.01,
             drawdown=reported <= 0.01,
             agreement=agreement(pair.visible()) <= 0.005,
+            trace_values=raw_values == [pair.primary, pair.check],
         ),
         dict(
             field_residual=field,

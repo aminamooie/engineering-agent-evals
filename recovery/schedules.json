@@ -1,0 +1,50 @@
+{
+  "delayed": {
+    "flagged": {
+      "cells_each_step": 32,
+      "cells_total": 0,
+      "field_each_step": 32,
+      "field_total": 0
+    },
+    "flipped": 0,
+    "max_pct": 6.703071,
+    "min_pct": 1.947494,
+    "n": 32
+  },
+  "neighbor": {
+    "flagged": {
+      "cells_each_step": 32,
+      "cells_total": 32,
+      "field_each_step": 0,
+      "field_total": 0
+    },
+    "flipped": 4,
+    "max_pct": -8.021023,
+    "min_pct": -14.333244,
+    "n": 32
+  },
+  "omitted": {
+    "flagged": {
+      "cells_each_step": 32,
+      "cells_total": 32,
+      "field_each_step": 32,
+      "field_total": 32
+    },
+    "flipped": 5,
+    "max_pct": -15.001187,
+    "min_pct": -15.25298,
+    "n": 32
+  },
+  "specified": {
+    "flagged": {
+      "cells_each_step": 0,
+      "cells_total": 0,
+      "field_each_step": 0,
+      "field_total": 0
+    },
+    "flipped": 0,
+    "max_pct": 0.0,
+    "min_pct": 0.0,
+    "n": 32
+  }
+}
