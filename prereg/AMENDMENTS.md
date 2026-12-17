@@ -1724,3 +1724,23 @@ recovery/registry.json SHA-256 = 5fe3dc108e7e562bde81b8294d1ccc37b16b82487cb6f76
 
 A registered limit is not approval for spending. Each stage needs its own
 authorization and funding check. No live data are required by the new CI steps.
+
+## 58. 2026-12-17 UTC, keep the completed pilot reproducible during the main stage
+
+After the four Haiku pilot runs and before any main run or other follow-up
+pilot, a restart test revealed a defect in the projection printed in PILOT.md.
+It included every later main reservation. As a result, recalculating the pilot
+on restart could produce different text and block the next request.
+
+In a disposable copy of the completed pilot a single simulated one-cent
+reservation reproduced that failure. Three offline tests reproduced it across
+Haiku, Sonnet and the general comparison. The pilot projection now includes
+only calls made in the pilot. All main charges and unresolved reservations
+still reduce the available budget. The same three tests check that the pilot
+renders identically and a depleted budget still refuses to continue.
+
+The existing pilot report and review reproduce unchanged. No original record,
+grade, numerical target, spending cap, model, request or decision rule changed.
+This correction is separate from the prospective advice comparison in 57.
+
+`prereg/followup-code.json` has sha256 `0f0aa2e475c6f22c020dad47eba7dc92cedd86b49a40f5730f07026af22f3091`.

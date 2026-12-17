@@ -767,7 +767,7 @@ def projection(root: Path) -> str:
         return f"- What the main runs would cost: not projected yet ({why})."
     runs = Counter(side for _, _, side in _plan(harness.load_cases(), "main"))
     need = {s: per_run[s] * runs[s] for s in SIDES}
-    pilot = ledger.committed()
+    pilot = models.pilot_committed(ledger)
     each = "; ".join(f"{runs[s]} runs with {NAMES[s]} at its costliest pilot run, ${per_run[s]:.4f}, need ${need[s]:.2f}" for s in SIDES)
     return (
         f"- What the main runs would cost, priced from the pilot's responses' usage at {runner.MODEL}'s list prices: {each}. "

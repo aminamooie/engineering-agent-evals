@@ -1111,6 +1111,16 @@ def stop_line(key: str) -> str:
     )
 
 
+def pilot_committed(ledger: runner.Ledger) -> float:
+    """Reproduce the pilot cost after the main stage has started.
+
+    Preserve the original summation order, including unfinished attempts in the pilot.
+    Only the historical projection uses this subtotal. Check funding against the entire ledger.
+    """
+    charges = ledger.charges()
+    return sum(charges[r["line"]] for r in ledger.rows if r["event"] == "hold" and r["run"].startswith("pilot/"))
+
+
 def projection(root: Path) -> str:
     """A model batch's main runs priced at its costliest pilot run (runner.fits's rule), from its own journal: so a
     fresh render of the pilot report equals the saved one."""
@@ -1119,7 +1129,7 @@ def projection(root: Path) -> str:
     per_run, why = runner.pilot_cost(ledger, root)
     if per_run is None:
         return f"- What the main runs would cost: not projected yet ({why})."
-    main, pilot = len(plan_of(key, "main")), ledger.committed()
+    main, pilot = len(plan_of(key, "main")), pilot_committed(ledger)
     return (
         f"- What the main runs would cost: the costliest pilot run cost ${per_run:.4f}, priced from its responses' usage at "
         f"{runner.MODEL}'s list prices. At that, the {main} main runs would need ${per_run * main:.2f}; with the pilot's "

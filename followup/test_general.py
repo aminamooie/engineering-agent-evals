@@ -610,3 +610,24 @@ def test_the_scripted_agent_of_each_side_runs_through_the_runner_accurate_and_ve
         "all 2 runs reproduced through the runner, each accurate and verified by code, each asked with its own side's "
         "instructions and tools"
     )
+
+
+@pytest.mark.usefixtures("gate_open", "common_report", "boxes")
+def test_pilot_projection_excludes_main_charges_on_both_sides() -> None:
+    fake = SidesAPI(counted=3000, input_tokens=3000)
+    general.stage("pilot", 10.0, client_for(fake), no_sleep)
+    root = models.batch_folder(GENERAL)
+    (root / "PILOT_READ.md").write_text(read_table())
+    saved = (root / "PILOT.md").read_text()
+    with general.swap(Echo), runner.Ledger(root / "journal.jsonl", models.CAPS[GENERAL]) as ledger:
+        assert general.fits(ledger, 160, root)[0]
+        before = ledger.committed()
+        for run, _, _side in models.plan_of(GENERAL, "main")[:2]:
+            hold = ledger.hold(run, 0.04, model=OPUS, effort="medium")
+            ledger.close(hold, 0.02, reason="usage", usage={"input_tokens": 5000, "output_tokens": 0, "inference_geo": "global"})
+        assert ledger.committed() == pytest.approx(before + 0.04)
+        assert general.stage_document(root, "pilot") == saved
+        assert general.fits(ledger, 160, root)[0]
+        ledger.cap = before + 0.04
+        ok, why = general.fits(ledger, 160, root)
+        assert not ok and "left" in why and "reports" not in why

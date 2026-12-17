@@ -1172,3 +1172,26 @@ def test_the_command_line_refuses_an_incomplete_or_mixed_command(argv: list[str]
     with pytest.raises(SystemExit) as stop:
         models.main(argv)
     assert stop.value.code == 2
+
+
+@pytest.mark.usefixtures("gate_open")
+@pytest.mark.parametrize("model", list(MODELS))
+def test_pilot_projection_excludes_main_commitments_on_resume(model: str) -> None:
+    fake = FakeAPI(counted=1000, input_tokens=1000)
+    models.stage("pilot", model, models.PILOT_CAPS[model], client_for(fake), no_sleep)
+    root = models.folder(model)
+    (root / "PILOT_READ.md").write_text(read_table())
+    saved = (root / "PILOT.md").read_text()
+    with models.swap(model), runner.Ledger(root / "journal.jsonl", models.CAPS[model]) as ledger:
+        assert runner.fits(ledger, 160, root)[0]
+        before = ledger.committed()
+        run = models.plan_of(model, "main")[0][0]
+        hold = ledger.hold(run, 0.02, model=model, effort=MODELS[model].effort)
+        assert models.stage_document(root, "pilot") == saved
+        assert ledger.committed() == pytest.approx(before + 0.02)
+        ledger.close(hold, 0.02, reason="unpriced")
+        assert runner.fits(ledger, 160, root)[0]
+        assert models.stage_document(root, "pilot") == saved
+        ledger.cap = before + 0.02
+        ok, why = runner.fits(ledger, 160, root)
+        assert not ok and "left" in why and "reports" not in why
