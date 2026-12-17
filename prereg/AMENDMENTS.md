@@ -1744,3 +1744,31 @@ grade, numerical target, spending cap, model, request or decision rule changed.
 This correction is separate from the prospective advice comparison in 57.
 
 `prereg/followup-code.json` has sha256 `0f0aa2e475c6f22c020dad47eba7dc92cedd86b49a40f5730f07026af22f3091`.
+
+## 59. 2026-12-17 UTC, a choice of queue at the completed pilot
+
+The Haiku pilot was authorized and completed after the freeze in amendment
+56. Its four results were known before this amendment. There are no Haiku
+main results and no Sonnet or general comparison runs. The purpose of the
+change is to give the engineering environment comparison higher priority,
+alongside the separate advice study described in amendment 57.
+
+This is a limited exception to the order in 54 and the corresponding
+operational note in the advice design. Preserve the old queue by default.
+After the completed Haiku pilot and before the next reading or start, the
+operator may select the general comparison, then Haiku main, then Sonnet.
+The [selection procedure](../followup/ORDER.md) binds the existing pilot
+record and admissions to this order. A dry check writes nothing. No order
+selection authorizes spending. A changed record blocks further execution
+and reporting. Do not attribute the interval from the first reading to
+Haiku main to that pilot, as intervening work can consume credit.
+
+The gate still requires each prior batch to finish or stop by dated
+amendment, and its closing reading. All caps, admission checks, models,
+prompts, grading criteria, case orders within batches, review rules and
+inference rules remain unchanged. The separate advice comparison has
+its own registry and journal. Use one funded stage at a time.
+
+`prereg/followup-code.json` has sha256 `177513c19f5b012e8a3430fc3ef65aba5ab12f1a33ebaedfb8105c372612e273`.
+There are 21 files including the new order tests. The previous inventory
+is at `c5a34c1`.

@@ -1149,7 +1149,7 @@ def test_the_registered_files_are_every_local_module_the_batches_import() -> Non
         if name not in seen:
             seen.add(name)
             todo += sorted(local_imports(name) - seen)
-    tests = {f"followup/test_{m}.py" for m in ("container", "evidence", "general", "models", "sandbox")}
+    tests = {f"followup/test_{m}.py" for m in ("container", "evidence", "general", "models", "order", "sandbox")}
     image = {"followup/container/Dockerfile"}  # the image the Python side's calculations run in
     assert sorted(seen | tests | image) == sorted(models.REGISTERED)
 

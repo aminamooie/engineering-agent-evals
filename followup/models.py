@@ -8,6 +8,8 @@ too.
                                                         first request with M's settings
     python -m followup.models pilot --model M --cap D   paid: the four pilot runs, into runs/models/M/
     python -m followup.models main --model M --cap D    paid: the 160 main runs, once runner.fits admits them
+    python -m followup.models python-first [--select]   check the alternative order or record it once, after Haiku's
+                                                        reviewed pilot and before the next reading (amendment 59)
     python -m followup.models status                    each batch's state, its records checked, and what its next
                                                         stage waits for; writes nothing
     python -m followup.models report [--check]          check every batch's records, grade its runs, compare each model
@@ -18,7 +20,8 @@ Written and tested against fake transports only. The design was fixed before any
 corrected before any data (amendment 54). It sits outside the original registration: the Opus record, its rules and its
 grades are untouched.
 
-The batches run in one order only (ORDER): Haiku 5.5, Sonnet 5.5, then the general comparison. Each has its own folder
+The default order is Haiku, Sonnet, general. Amendment 59 permits selecting a single alternative after Haiku's
+completed pilot. With that selection, general runs before Haiku main and Sonnet. Each has its own folder
 under runs/models/, with its own journal, lock, stage records and cap. No stage of a batch, its pilot included, starts
 until the gate admits it:
 - the code that runs and reports the batches matches prereg/followup-code.json, whose digest the latest amendment
@@ -95,6 +98,7 @@ from __future__ import annotations
 import argparse
 import contextlib
 import datetime
+import hashlib
 import itertools
 import json
 import math
@@ -184,7 +188,7 @@ GENERAL_REPEATS = 2  # fresh attempts per side on each record
 GENERAL_PILOT = ("heat_loss-00", "missing_thickness-03", "revised-00", "tool_unavailable-03")  # ordinary, no thickness, a
 # correction, an outage: one pair each
 GENERAL_CAP = 90.0  # the most its journal may commit, pilot and main runs together, in dollars
-ORDER = (HAIKU.id, SONNET.id, GENERAL)  # the only order the batches may run in
+ORDER = (HAIKU.id, SONNET.id, GENERAL)  # default order, before an explicit post-pilot selection
 FAMILY = (HAIKU.id, SONNET.id)  # this file's comparison, with Holm across the two
 IDENTITY = {HAIKU.id: (HAIKU.id, HAIKU.effort), SONNET.id: (SONNET.id, SONNET.effort), GENERAL: (OPUS, "medium")}
 CAPS = {HAIKU.id: HAIKU.cap, SONNET.id: SONNET.cap, GENERAL: GENERAL_CAP}
@@ -211,6 +215,7 @@ REGISTERED = (
     "followup/test_evidence.py",
     "followup/test_general.py",
     "followup/test_models.py",
+    "followup/test_order.py",
     "followup/test_sandbox.py",
     "src/checked_flash/__init__.py",
     "src/checked_flash/guard.py",
@@ -489,9 +494,119 @@ def console_file() -> Path:
     return MODELS_ROOT / "CONSOLE.md"
 
 
+def order_file() -> Path:
+    return MODELS_ROOT / "PYTHON_FIRST.json"
+
+
+def execution_order() -> tuple[str, ...]:
+    return (GENERAL, *FAMILY) if order_file().exists() else ORDER
+
+
+def _pilot_anchor() -> str:
+    """Bind the already reviewed pilot to the new order while allowing later main rows to append."""
+    root = folder(HAIKU.id)
+    pilot = f"before {HAIKU.id} pilot"
+    readings, bad = console()
+    if bad or pilot not in readings:
+        raise ValueError(bad[0] if bad else "missing pre-pilot reading")
+    reading = readings[pilot]
+    starts = [s for s in stage_records(HAIKU.id) if s["stage"] == "pilot"]
+    if not starts or any(
+        s["batch"] != HAIKU.id
+        or s["reading"] != pilot
+        or s["points"] != [pilot]
+        or s["read_on"] != reading.date
+        or s["credit"] != reading.credit
+        or cap_problem(HAIKU.id, "pilot", s["cap"])
+        for s in starts
+    ):
+        raise ValueError("the pilot needs its original admissions and reading")
+    problems = validate(HAIKU.id)
+    if problems:
+        raise ValueError(problems[0])
+    files = [root / "PILOT.md", root / "PILOT_READ.md", *(p for p in (root / "pilot").rglob("*") if p.is_file())]
+    pilot_rows = [r for r in _journal(root) if r["run"].startswith("pilot/")]
+    if not pilot_rows or sum(r["event"] == "hold" for r in pilot_rows) * 2 != len(pilot_rows):
+        raise ValueError("the pilot has unsettled requests")
+    with swap(HAIKU.id):
+        ledger = ledger_of(root, CAPS[HAIKU.id])
+        cost, why = runner.pilot_cost(ledger, root)
+        if cost is None:
+            raise ValueError(f"incomplete pilot: {why}")
+        if pilot_committed(ledger) > starts[-1]["cap"] or ledger.breaches():
+            raise ValueError("reconcile the spending journal first")
+        issue = runner.pilot_reports(root)
+        if issue:
+            raise ValueError(issue)
+    proof = {
+        "files": {p.relative_to(root).as_posix(): harness.sha256(p) for p in files},
+        "journal": pilot_rows,
+        "pilot_starts": starts,
+        "reading": [reading.point, reading.date, reading.credit],
+    }
+    digest = hashlib.sha256(json.dumps(proof, sort_keys=True).encode()).hexdigest()
+    return json.dumps({"schema": 1, "after_haiku_pilot": [GENERAL, *FAMILY], "pilot_sha256": digest}, sort_keys=True) + "\n"
+
+
+def order_problem() -> str | None:
+    """Refuse a changed pilot, torn marker, mixed order or loss of a selection after any later start."""
+    try:
+        chosen = order_file().exists()
+        if chosen and order_file().read_text() != _pilot_anchor():
+            return "order selection or original Haiku pilot changed"
+        for key in ORDER:
+            for row in stage_records(key):
+                original = key == HAIKU.id and row["stage"] == "pilot"
+                expected = "python-first" if chosen and not original else None
+                if row.get("order") != expected:
+                    return "the order selection and the recorded stage starts disagree"
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, RuntimeError) as exc:
+        return f"cannot verify the order selection: {exc}"
+    return None
+
+
+def choose_python_first(*, select: bool = False) -> str:
+    """Read-only unless explicitly selecting. No model client, spending, or change to pilot files."""
+    problems = registered()
+    if problems:
+        raise ValueError(problems[0])
+    issue = order_problem()
+    if issue:
+        raise ValueError(issue)
+    if order_file().exists():
+        if select:
+            raise ValueError("Python first is already selected")
+        return "Python first is selected. The Haiku pilot still matches."
+    root = folder(HAIKU.id)
+    if any(p.is_file() for k in (GENERAL, SONNET.id) for p in batch_folder(k).rglob("*")) or any(
+        (root / item).exists() for item in ("STOPPED.md", "main", "REVIEW.md", "REVIEW_PACKETS.md")
+    ):
+        raise ValueError("select only after the Haiku pilot and before any other stage or stop")
+    readings, bad = console()
+    if bad or set(readings) != {f"before {HAIKU.id} pilot"}:
+        raise ValueError("select after the pilot reading and before any later stage reading")
+    if (
+        any(s["stage"] != "pilot" for s in stage_records(HAIKU.id))
+        or any(not row["run"].startswith("pilot/") for row in _journal(root))
+        or interrupted(HAIKU.id)
+    ):
+        raise ValueError("the original batch must contain only a complete Haiku pilot")
+    marker = _pilot_anchor()
+    if not select:
+        return "Ready to select the Python comparison next. No order changed."
+    with order_file().open("x") as f:
+        f.write(marker)
+        f.flush()
+        os.fsync(f.fileno())
+    return "Selected the Python comparison, then Haiku main, then Sonnet. No permission to spend."
+
+
 def points() -> list[str]:
     """Every reading point, in the order the readings are taken."""
-    return [p for key in ORDER for p in (f"before {key} pilot", f"before {key} main", f"after {key}")]
+    result = [p for key in execution_order() for p in (f"before {key} pilot", f"before {key} main", f"after {key}")]
+    pilot = f"before {HAIKU.id} pilot"
+    result.remove(pilot)
+    return [pilot, *result]
 
 
 def _dollars(cell: str) -> float | None:
@@ -554,6 +669,9 @@ def console_fall(key: str, stage: str, readings: dict[str, Reading]) -> float | 
     """How far the Console's credit fell over one stage of a batch, from the reading before it to the batch's next one
     (before its main stage, or after the batch), or None until both are recorded. It covers everything billed to the
     credit in that time, not only the stage."""
+    if key == HAIKU.id and stage == "pilot" and order_file().exists():
+        # The next reading can include other experiments. Retain the original closeout separately.
+        return None
     start = readings.get(f"before {key} {stage}")
     ends = [f"before {key} main", f"after {key}"] if stage == "pilot" else [f"after {key}"]
     end = next((readings[p] for p in ends if p in readings), None)
@@ -751,11 +869,15 @@ def interrupted(key: str) -> list[str]:
 def gate(key: str, stage: str | None = None) -> str | None:
     """Why the batch's stage may not start yet, or None: see the module's note. With no stage, every condition but the
     stage's own Console reading (admit checks the reading against the cap)."""
-    k = ORDER.index(_batch(key))
+    order = execution_order()
+    k = order.index(_batch(key))
     wrong = registered()
     if wrong:
         return f"the code is not the registered code ({wrong[0]})"
-    for earlier in ORDER[:k]:
+    issue = order_problem()
+    if issue:
+        return issue
+    for earlier in order[:k]:
         try:
             s, problems, pending = state(earlier), validate(earlier), interrupted(earlier)
         except (ValueError, TornRecord) as exc:
@@ -769,7 +891,7 @@ def gate(key: str, stage: str | None = None) -> str | None:
     readings, bad = console()
     if bad:
         return f"{console_file()} has a row that does not read: {bad[0]}"
-    for earlier in ORDER[:k]:
+    for earlier in order[:k]:
         if f"after {earlier}" not in readings:
             return f"the owner's Console reading after {earlier} is not in {console_file()}"
     try:
@@ -869,6 +991,8 @@ def admit(key: str, stage: str, cap: float) -> tuple[float | None, str]:
         "committed_at_start": now,
         "points": [p for p in order if p in readings],
     }
+    if order_file().exists():
+        record["order"] = "python-first"
     path = batch_folder(key) / "stages.jsonl"
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a") as f:
@@ -1274,6 +1398,9 @@ def problems_before_report() -> list[str]:
     wrong = registered()
     if wrong:
         return wrong
+    issue = order_problem()
+    if issue:
+        return [issue]
     out = []
     for key in ORDER:
         try:
@@ -1512,6 +1639,13 @@ def document(
         + "; ".join(f"{m.name}, {rates(m)}" for m in MODELS.values())
         + ". Retries count as calls.",
         "",
+    ]
+    if order_file().exists():
+        lines += [
+            "The Haiku pilot preceded the switch to the Python comparison. Its Console fall is omitted because later work can intervene.",
+            "",
+        ]
+    lines += [
         "| model | stage | calls | priced from usage $ | calls without usage | reserved without usage $ | owner's cap $ | credit $ "
         "| Console fall $ |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|",
@@ -1696,7 +1830,7 @@ def status() -> list[str]:
     which the owner gives when the stage is run."""
     lines = []
     readings, bad = console()
-    for key in ORDER:
+    for key in execution_order():
         try:
             s, problems, pending = state(key), validate(key), interrupted(key)
             stage_name = next_stage(key)
@@ -1715,7 +1849,7 @@ def status() -> list[str]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m followup.models", description="Cheaper models on the study's runs")
-    parser.add_argument("command", choices=["replay", "preflight", "pilot", "main", "status", "report", "register"])
+    parser.add_argument("command", choices=["replay", "preflight", "pilot", "main", "status", "report", "register", "python-first"])
     parser.add_argument("--model", choices=list(MODELS), help="replay, preflight, pilot and main")
     parser.add_argument(
         "--cap",
@@ -1725,17 +1859,27 @@ def main(argv: list[str] | None = None) -> int:
         "owner's Console reading before it covers it, and is refused otherwise",
     )
     parser.add_argument("--check", action="store_true", help="report: compare with the files in followup/, writing nothing")
+    parser.add_argument("--select", action="store_true", help="python-first: record the alternative execution order. No model call.")
     args = parser.parse_args(argv)
+    if args.select and args.command != "python-first":
+        parser.error("--select goes with python-first")
     if args.check and args.command != "report":
         parser.error("--check goes with report")
     if args.cap is not None and args.command not in ("pilot", "main"):
         parser.error("--cap goes with pilot and main")
-    if args.model is not None and args.command in ("status", "report", "register"):
+    if args.model is not None and args.command in ("status", "report", "register", "python-first"):
         parser.error(f"{args.command} takes no --model")
     if args.command == "report":
         return report(args.check)
     if args.command == "status":
         print("\n".join(status()))
+        return 0
+    if args.command == "python-first":
+        try:
+            print(choose_python_first(select=args.select))
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, RuntimeError) as exc:
+            print(f"Cannot select Python first. {exc}")
+            return 2
         return 0
     if args.command == "register":
         print(register())

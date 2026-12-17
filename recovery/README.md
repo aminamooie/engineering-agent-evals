@@ -82,5 +82,5 @@ python -m recovery.trial check
 python -m recovery.trial rehearse --all-cases
 ```
 
-[Research plan](PLAN.md) · [Protocol changes](../prereg/AMENDMENTS.md) ·
+[Research plan](PLAN.md) · [The three comparisons](../followup/ORDER.md) · [Protocol changes](../prereg/AMENDMENTS.md) ·
 [Recorded study](../REPORT.md) · [Independent checks](../VALIDATION.md)

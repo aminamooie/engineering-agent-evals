@@ -48,8 +48,9 @@ alone and verified alone are secondary, Holm-adjusted across the two. Until then
 no claim. A batch stopped for good before all its planned runs stays counts: a stop decided during the batch is no
 stopping rule registered before the data.
 
-The order, the gate, the folder, the Console readings and the records are followup/models.py's: this batch runs after
-Haiku 5.5's and Sonnet 5.5's, under runs/models/general/.
+The order, gate, folder, Console readings and records use followup/models.py. By default this batch runs after
+Haiku and Sonnet. The amendment 59 selection moves it after Haiku's completed pilot, before Haiku main and Sonnet.
+The folder remains runs/models/general/.
 
 The frozen runner is not edited. For one stage, swap() sets runner.ToolEnv to side_env, which gives each run its side's
 environment and sets runner.INSTRUCTIONS and runner.TOOLS to that side's before the run's first request; runner.plan to

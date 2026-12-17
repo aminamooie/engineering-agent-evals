@@ -50,7 +50,9 @@ a correction the agent made on its own.
 5. Next compare engineering tools with a general agent given Python, then compare
    cheaper models with Opus. The first changes the whole working environment. The
    second measures sensitivity to model choice. Neither isolates the effect of diagnostic advice.
-   Their existing protocols, budgets, ordering and isolation requirements still apply.
+   Their existing budgets, review and isolation requirements still apply. Amendment 59
+   allows a [one-time change to the earlier run order](../followup/ORDER.md)
+   after the completed Haiku pilot and before the next stage reading.
 
 ## Standard for a claim
 
