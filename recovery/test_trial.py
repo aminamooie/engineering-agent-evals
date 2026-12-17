@@ -193,3 +193,27 @@ def test_complete_live_main_only_and_no_artificial_ties():
 
 def test_end_to_end_rehearsal_uses_synthetic_transport():
     assert rehearse("test") == [dict(source="scripted rehearsal", stage="pilot", replayed=8, fake_requests=14)]
+
+
+def test_change_to_registry_needs_a_new_protocol_entry(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    from . import paired
+
+    assert len(paired.registered()) == 64
+    target = tmp_path / "registry.json"
+    target.write_text(paired.REGISTRY.read_text() + " ")
+    monkeypatch.setattr(paired, "REGISTRY", target)
+    with pytest.raises(ValueError, match="dated amendment"):
+        paired.registered()
+
+
+def test_synthetic_journal_cannot_be_presented_as_observed(tmp_path: Path):
+    from .trial import report
+
+    client = Client()
+    client.phase = "ok"
+    with runner.Ledger(tmp_path / "journal.jsonl", 2.0) as ledger:
+        inspect(tmp_path, ledger, "reg", create=True)
+        Participant(tmp_path, ledger, "reg", "pilot", client)(*initial())
+        ledger.rows[-1]["message_id"] = "fixture_1"
+        with pytest.raises(ValueError, match="rehearsal"):
+            report(tmp_path, ledger, "reg", "pilot")

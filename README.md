@@ -1,125 +1,122 @@
 # Engineering agent evaluations
 
-A Python benchmark, with a completed study, for people who build or evaluate AI agents for engineering and science
-work.
+**Can an AI agent tell when a simulation gives a plausible but misleading answer, fix the problem and support its decision?**
+
+I built this Python benchmark around a problem I face in engineering software.
+A simulator can finish normally, two calculations can agree, and an engineer
+can still make the wrong call. The lab records what an agent actually does,
+replays its calculations and checks the evidence against the physics.
+
+In one reservoir example, a well appears to meet a pressure limit. The total
+fluid balance is perfect. A local check finds that part of the production came
+from the wrong cell. Correcting the well schedule reverses the decision.
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="recovery/overview-small-dark.svg">
+  <source media="(max-width: 600px)" srcset="recovery/overview-small.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="recovery/overview-dark.svg">
+  <img src="recovery/overview.svg" alt="In a synthetic reservoir, taking one fifth of the production from the wrong cell predicts a 16.63 bar pressure drop under an 18.502 bar limit. Correcting the well schedule gives 19.05 bar, over the limit. The independent solution gives 19.08 bar.">
+</picture>
+
+## Try it
+
+**[Download the interactive lab](recovery/index.html)** using GitHub’s download button, then open the file locally.
+Compare two saved model reports, change the well schedule or investigate one of
+17 practice problems. You can save your decisions for independent replay.
+
+### Quick start
+
+With Python 3.11 or newer, run from the repository. After installation these
+examples need no API key, model or network connection.
+
+```bash
+python3 -m venv .venv && . .venv/bin/activate
+python -m pip install -e .
+python -m engrecovery
+```
+
+The demo uses the same **scripted** decision rule twice. With raw readings it
+accepts the bad schedule. With diagnostic advice it asks for a new calculation.
+[Connect your own agent](recovery/ADAPTER.md) · [Check a volume history](recovery/BALANCE.md#check-your-own-volume-history) · [Replay a saved model run](#replay-the-models-work)
+
+## What the experiments show
+
+| Question | Evidence |
+|---|---|
+| Did the agent recover from interruptions? | **Yes, in all 40 tested disruptions.** In the laser-flash study, Opus 5.5 repeated work after 20 input corrections and recovered from 20 temporary failures. [See the calls](followup/recovery.md). |
+| Did the original tool diagnostics help? | **The study could not separate the two versions.** Both passed 80 of 80 runs across the same 40 synthetic records. [Original study](FINDINGS.md) · [Full report](REPORT.md). |
+| Could passing work still be misleading? | **Yes.** A later check found two reports with inaccurate temperature curves. A third simulation ended too early. The agent had extended a similar simulation on the very same sample in another run. [Compare the two submissions](recovery/HISTORY.md). |
+| Can the same evaluation method work in another field? | In a [separate solver test](recovery/BALANCE.md), local conservation checks detected all 32 misplaced withdrawals that field totals missed. Four changed the engineering decision. No model took this test. |
+
+The new lab tests a harder question. When an agent sees a specific warning,
+does it obtain better evidence, make a better decision or spend time repeating
+work that was already sound? [Scripted examples](recovery/RESULTS.md) exercise all
+three outcomes. The [paired model comparison](recovery/DESIGN.md) has an offline
+rehearsal. It has no live result here.
+
+## What gets checked
+
+The thermal task compares a numerical temperature history with an analytical
+solution. The reservoir task checks pressure against an independent solution
+and accounts for fluid in every cell at every step. Both require a current
+citation and a correct decision. A claim that work was repeated earns no credit
+unless the later calculation is in the record.
+
+[Lab and evidence guide](recovery/README.md) · [Physics and grading](recovery/METHODS.md) · [Add a domain](recovery/ADAPTER.md#add-a-domain)
+
+These are controlled synthetic problems. They do not establish field reliability,
+time savings or an advantage over a general agent given Python.
+
+<details>
+<summary>Original laser-flash study, evidence tests and solver improvements</summary>
+
+A pulse heats the front of a thin sample. The warming of the back face reveals
+how fast heat spreads through the material. The original agent fitted that
+property, checked it with simulations and submitted a report citing its calls.
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="followup/setup-small-dark.svg">
   <source media="(max-width: 600px)" srcset="followup/setup-small.svg">
   <source media="(prefers-color-scheme: dark)" srcset="followup/setup-dark.svg">
-  <img src="followup/setup.svg" alt="How a run works. A simulated lab gives the agent a laser-flash record. In some runs the first successful fit's reply corrects the sample's thickness or the laser pulse's duration, or the first fit or simulation fails once. The agent works with eight tools and files a report that cites its evidence. A grader written in code, not an AI model, checks the tool log and the report against the physics with nine checks.">
+  <img src="followup/setup.svg" alt="An agent uses eight tools on a synthetic measurement. The lab can revise the input or interrupt a tool. Code checks the calls and the report against the physics.">
 </picture>
 
-## Why it exists
-
-An engineering agent must do more than produce a number. It has to run the tools, check the physics, show its
-evidence and recover when an input changes or a tool fails. This benchmark tests that on a textbook measurement
-anyone can check: a laser-flash test (ASTM E1461). A laser pulse heats one face of a thin sample, and the far face's
-warming shows how fast heat spreads, its thermal diffusivity. It grew out of my industry work on AI agents for
-reservoir simulation.
-
-## What you can do with it
-
-- Replay a recorded run offline and see how the grader judged it.
-- Grade your own agent's tool calls on any of the 40 records ([how](#check-your-own-calls)).
-- Re-grade all 160 recorded runs from committed files ([how](#replay-the-models-work)).
-- Use the separate checked solver in your own agent ([how](#try-a-tool-that-can-correct-or-withhold-a-calculation)).
-
-## What's new
-
-Code, not an AI model, grades the work against the physics: nine checks read the agent's tool calls and written
-report, not only its final answer. The lab disrupts the task on purpose, and the checks were locked before the main
-runs.
-
-## What we found
-
-**Main result.** Claude Opus 5.5 at medium effort passed every applicable check in all 160 runs: the 40 records,
-twice each with two tool versions, plain and self-reporting (whose tools also report validity, unit and plausibility
-checks). The two versions tied, so for this model the benchmark did not separate them. The total cost was $17.09,
-including four trial runs. ([findings](FINDINGS.md), [cost](REPORT.md#7-cost))
-
-**Recovery.** The recovery check passed in all 40 runs that tested it: 20 with a lab correction mid-task and 20
-with a one-time tool outage. ([an example](followup/recovery.md))
-
-**Altered copies.** After the study, a script altered 40 copies of passing reports to cite bad evidence: the stale
-fit from before the lab's correction, or the call that failed in an outage. The model made no such error in its 160
-runs. The value check alone passed all 40; the evidence and recovery checks failed all 40, so the full grader
-rejected them. Grading the evidence caught planted errors that a numbers-only grader missed.
-([counts](followup/citation-totals.csv), [method](followup/recovery.md))
+We deliberately changed the citations in 40 copies of successful reports.
+Every numerical answer still passed. The evidence checks rejected all 40.
+The original reports contained no such error. [Altered copies](followup/recovery.md)
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="followup/altered-copies-small-dark.svg">
   <source media="(max-width: 600px)" srcset="followup/altered-copies-small.svg">
   <source media="(prefers-color-scheme: dark)" srcset="followup/altered-copies-dark.svg">
-  <img src="followup/altered-copies.svg" alt="On the 40 original reports, the value check alone and the full grader both passed 40 of 40. On 40 copies that a script altered to cite the stale fit or the failed call, the value check alone still passed 40 of 40, while the full grader passed 0 of 40. The model made no such error in its 160 runs.">
+  <img src="followup/altered-copies.svg" alt="The full grader rejected 40 deliberately altered copies that a numbers-only test accepted.">
 </picture>
 
-**The solver at its limit.** At the largest step its stability rule allows, the explicit simulator can return a
-wrong, oscillating curve whose half-rise time, which the checks read, is still nearly exact; one passing run cited
-such a curve. A checked solver, built after the study and never used by the agent, screens the curve for an
-impossible peak or dip, retries once with a smaller step, and otherwise withholds the result. Replayed on the 129
-recorded calls for an insulated sample, it kept every curve's error within 1% of the full temperature rise (the
-original tool: 104). On 87 new, harder cases: 79 within 1% (originally 44), 2 withheld, 6 outside.
-([report](REPORT.md#an-unstable-time-step), [solver work](followup/README.md), [counts](followup/tool-results.json))
+A separate solver developed after the study retries an implausible calculation
+or withholds the result. It improved the temperature histories on the original
+129 eligible calls. On 87 harder inputs, six results were still outside tolerance
+and two were withheld. [Why a good time can hide a bad curve](followup/measurement.md)
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="followup/checked-solver-small-dark.svg">
   <source media="(max-width: 600px)" srcset="followup/checked-solver-small.svg">
   <source media="(prefers-color-scheme: dark)" srcset="followup/checked-solver-dark.svg">
-  <img src="followup/checked-solver.svg" alt="On the 129 recorded calls for an insulated sample, the checked solver kept every curve's error within 1% of the full temperature rise at every time step, against 104 for the original explicit simulator. On 87 new, harder cases it kept 79 within 1%, against 44 originally; it withheld 2 and returned 6 outside 1%.">
+  <img src="followup/checked-solver.svg" alt="The checked solver increased curves within 1% from 104 to 129 on 129 recorded calls. On 87 harder cases the count rose from 44 to 79.">
 </picture>
 
-## Quick start
-
-After the install it runs offline, with no API key (Python 3.11 or newer):
+The [new full-rise tool](recovery/TRANSFER.md) can also extend the observation
+window when the caller explicitly requests it. On 37 eligible pairs from the
+saved reports, the original calculation met the later conditions 34 times,
+the shape screen 36 and the longer-window option 37. The last approach required
+52.7% more numerical steps. None of the agents saw these recalculations.
 
 ```bash
-python3 -m venv .venv && . .venv/bin/activate
-python -m pip install -e .
 python -m followup.check_run
+python -m engrecovery full-rise recovery/short-pair.json
 ```
 
-```text
-Local replay · saved requests
-Heat transfer experiment · revised-00 · 11 calls
-The task is to estimate how quickly heat spreads through the sample.
-Call 2 (fit_adiabatic) brought a correction. The lab changed the thickness from 1.437 to 1.356 mm.
-The report gives a diffusivity of 9.1622 mm²/s.
-It cites the fit from call 5 and the simulations from calls 10 and 9.
-The report passed every applicable check in the original study.
-...
-The original study's checks and the additional temperature check both passed in this replay.
-```
-
-An altered copy that cites the stale fit fails, with exit code 1:
-
-```bash
-python -m followup.check_run --example stale
-```
-
-```text
-Local replay · altered example
-...
-It cites the fit from call 2 and the simulations from calls 10 and 9.
-The number passed its test.
-Failed checks · evidence, recovery
-The cited fit predates the lab's correction.
-...
-Review this result before use.
-```
-
-## Limits
-
-- One model at one effort passed every check, so the tool versions could not be ranked. Other models, and a
-  general-purpose agent given only the data and Python, were not tested.
-- The 40 records are synthetic and one-dimensional, made from the same equations the tools fit.
-- The grader's error rate on real agent mistakes was not measured; the altered copies test one planted kind.
-
-## Go deeper
-
-[Full report](REPORT.md) · [findings](FINDINGS.md) · [equations](EQUATIONS.md) · [validation](VALIDATION.md) ·
-[records](cases/flash-v1/cases.json) · [transcripts](runs/main) · [solver work](followup/README.md) ·
-[study-plan changes](prereg/AMENDMENTS.md) · [setup and methods](#full-documentation)
+[Equations](EQUATIONS.md) · [Validation](VALIDATION.md) · [Records](cases/flash-v1/cases.json) · [Transcripts](runs/main) · [Study amendments](prereg/AMENDMENTS.md)
+</details>
 
 ## Full documentation
 

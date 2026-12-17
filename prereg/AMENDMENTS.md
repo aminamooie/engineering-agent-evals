@@ -1682,3 +1682,45 @@ At registration `prereg/followup-code.json` has sha256 `b0c46602964eaff5953cd643
 It lists the same 20 files as entry 55. Only `followup/models.py` and
 `followup/test_models.py` changed. No paid call had been made for any follow-up batch when
 this entry was frozen. The previous inventory remains at `7a9a643`.
+
+## 57. 2026-12-17 UTC, two engineering decisions and a prospective advice comparison
+
+**Timing.** After the original study, after the four-run Haiku pilot in entry 56,
+before its main runs, and before any model data for the comparison below.
+The additional retrospective work was prompted by the available runs. The
+historical grade, the fixed inputs, their 160 main logs, the reporting code
+and all twenty files registered for the earlier follow-ups are unchanged.
+The 202-file study manifest updates only README.md, this amendment log and
+the CI workflow. The previous inventory is at `f76d6c3`.
+
+**Historical evidence.** The original time check used the interval requested
+by the agent. A later analysis compares that interval with the full physical
+response, checks the reported source of the time and records later changes of
+duration. Another replay tests a new tool on the explicit insulated subset
+of cited pairs. These diagnostics and calculations cannot revise any grade.
+
+**Development evidence.** The same interface now accepts an insulated flash
+test and a synthetic reservoir. The controlled schedule experiment was
+specified in `d7adfb3`. Its illustrated reversal was selected after the
+sweep. The scripted comparison and the walkthrough contain no model trials.
+The single clarification to the descriptive adequacy counters is recorded
+at the end of `recovery/DESIGN.md`.
+
+**Prospective experiment.** Follow `recovery/DESIGN.md`, `METHODS.md` and
+`STUDY.md` in that folder. These specify the usable evidence, the participant,
+the intervention, separate pilot, 64 paired main cases, analysis, incomplete
+runs and spending limits. The baseline and treatment receive the same data
+except for the proposed changes in the advice list. A shared analytical grade
+is applied only after the decision. This is a separate question from the
+historical tool comparison, the Python comparison and the cheaper models.
+
+The rehearsal in `40e9c8a` subsequently gained a check against the digest
+below and two regression tests. No experiment settings changed. This registry
+fixes the ordered case digests and 42 files, including the instructions,
+model request, grading, analysis, scheduling and study dependencies. Its history
+in Git establishes local order, without an independent timestamp.
+
+recovery/registry.json SHA-256 = 5fe3dc108e7e562bde81b8294d1ccc37b16b82487cb6f76224c8421ce840cbd4
+
+A registered limit is not approval for spending. Each stage needs its own
+authorization and funding check. No live data are required by the new CI steps.

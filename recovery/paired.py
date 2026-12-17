@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import math
+import re
 from collections.abc import Callable
 from dataclasses import asdict
 from pathlib import Path
@@ -69,6 +70,9 @@ def inventory() -> Row:
 
 def registered() -> str:
     actual = inventory()
+    anchors = re.findall(r"recovery/registry.json SHA-256 = ([a-f0-9]{64})", (ROOT / "prereg/AMENDMENTS.md").read_text())
+    if not anchors or anchors[-1] != hashlib.sha256(REGISTRY.read_bytes()).hexdigest():
+        raise ValueError("the paired registry differs from its dated amendment")
     if decode(REGISTRY.read_text()) != actual:
         raise ValueError("the paired study code, instructions or cases differ from the registry")
     return hashed(actual)

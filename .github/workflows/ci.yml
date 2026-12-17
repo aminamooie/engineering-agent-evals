@@ -59,3 +59,22 @@ jobs:
           python -m pytest followup -q
           python -m followup --check
           python -m followup.resolution_study --check
+      - name: Check the thermal and reservoir interfaces offline
+        run: |
+          python -m pytest recovery -q
+          python -m recovery.trial check
+          python -m engrecovery
+      - name: Reproduce the evidence, diagrams and offline participant comparison
+        if: matrix.python-version == '3.12'
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: |
+          pyright recovery
+          python -m recovery.history --check
+          python -m recovery.transfer --check
+          python -m recovery.schedules --check
+          python -m recovery.demo --check
+          python -m recovery.overview --check
+          python -m recovery.explorer --check
+          python -m recovery.trial rehearse --all-cases
