@@ -75,6 +75,8 @@ def metrics(rows: list[Row]) -> Row:
         reconsideration_invalid=sum(b["prior"]["valid"] and not b["final"]["valid"] for b in rows),
         report_invalid=sum(b["final"]["valid"] and not b["reported"] for b in rows),
         presented_suggestions=sum(bool(b["offers"]) and b["prior"]["valid"] for b in rows),
+        started_with_correct_diagnosis=sum(b["prior"]["judgment"] for b in rows),
+        valid_final_judgment=sum(b["final"]["judgment"] for b in rows),
         changed_action=sum(b["prior"]["valid"] and b["final"]["valid"] and b["prior"]["action"] != b["final"]["action"] for b in rows),
         correct_first_intention=sum(b["prior"]["correct"] for b in rows),
         initial_valid_symptoms=sum(b["prior"]["diagnosis"] for b in faults),
@@ -111,7 +113,12 @@ def paired(rows: list[dict[str, Row]]) -> Row:
             if b["complete"]
             else "neither"
         ] += 1
+        if a["final"]["valid"] and b["final"]["valid"]:
+            counts["both_actions_observed"] += 1
+            counts["different_actions"] += a["final"]["action"] != b["final"]["action"]
         if a["reported"] and b["reported"]:
+            counts["both_reports_observed"] += 1
+            counts["complete_changed_same_decision"] += a["decision"] == b["decision"] and a["complete"] != b["complete"]
             counts["decision_flips"] += a["decision"] != b["decision"]
             counts["support_changed_same_decision"] += a["decision"] == b["decision"] and a["supported"] != b["supported"]
         counts["advice_only_rescue"] += transition(a, "correct") == "unresolved" and transition(b, "correct") == "recovered"
@@ -123,6 +130,10 @@ def paired(rows: list[dict[str, Row]]) -> Row:
         "advice_only",
         "control_only",
         "neither",
+        "both_actions_observed",
+        "different_actions",
+        "both_reports_observed",
+        "complete_changed_same_decision",
         "decision_flips",
         "support_changed_same_decision",
         "advice_only_rescue",
@@ -219,6 +230,11 @@ def summarize(stage: str, records: list[Row], *, live: bool = False, settled: bo
         by_domain={d: arms([p for p in pairs if p["control"]["domain"] == d]) for d in ("heat", "flow")},
         warned_sound=arms(sound(True)),
         quiet_sound=arms(sound(False)),
+        same_prompt=paired(sound(False)),
+        by_consequence={
+            name: arms([p for p in pairs if p["control"]["condition"] != "sound" and p["control"]["decision_changed_by_fault"] == flip])
+            for name, flip in (("decision_would_flip", True), ("right_side_weak_evidence", False))
+        },
         order=ordering(pairs),
         by_fault_order={k: ordering([p for p in pairs if p["control"]["condition"] == k]) for k in ("short", "oscillation")},
         inference=inference,
