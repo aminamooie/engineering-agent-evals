@@ -32,6 +32,16 @@ a correction the agent made on its own.
 | Does the agent actually recover? | Save calls and returned values, including failed calls and changes of input. Replay the choices. | A later valid calculation on the current inputs supports the report. A promise to redo it earns no credit. |
 | Can another engineer reproduce it? | Offline examples, machine-readable results, tests, a short visual walkthrough and a frozen paired protocol. | A clean checkout reproduces the demonstration without a model, credentials or a service. |
 
+## Separating diagnosis from eventual success
+
+A blanket retry strategy succeeded on every development example. That
+motivated two additions. [Descriptive measures](DIAGNOSIS.md) check the
+first action and restraint in the original paired analysis. A separate
+[one-repair exercise](ONE_REPAIR.md) requires a specific observation before
+acting and tests three versions of the same physical system. [Scripted
+results](JUDGMENT.md) are available for both. The original model study keeps
+its primary outcome and two retries.
+
 ## Order of work
 
 1. Preserve the original log set, grades, preregistration and the separate model comparisons.

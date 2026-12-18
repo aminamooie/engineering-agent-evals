@@ -1,6 +1,6 @@
 # Engineering agent evaluations
 
-**Can an AI agent tell when a simulation gives a plausible but misleading answer, fix the problem and support its decision?**
+**Can an AI agent tell when a simulation is misleading, choose the right repair and know when to stop?**
 
 I built this Python benchmark around a problem I face in engineering software.
 A simulator can finish normally, two calculations can agree, and an engineer
@@ -20,9 +20,16 @@ from the wrong cell. Correcting the well schedule reverses the decision.
 
 ## Try it
 
-**[Download the interactive lab](recovery/index.html)** using GitHub’s download button, then open the file locally.
-Compare two saved model reports, change the well schedule or investigate one of
-17 practice problems. You can save your decisions for independent replay.
+**[Try the one-repair challenge](recovery/judgment.html)** · [Read the one-page example](recovery/Choosing-a-repair.pdf)
+
+You get three versions of the same physical system. One calculation is sound.
+The other two need different repairs. Point to a reading, choose your action
+and see whether the evidence supports your decision. To use the page offline,
+download the HTML file from GitHub and open it locally.
+
+The [original walkthrough](recovery/index.html) also lets you compare two saved
+model reports, change the well schedule or investigate one of 17 practice
+problems. Both pages can save your decisions for independent replay.
 
 ### Quick start
 
@@ -32,10 +39,12 @@ examples need no API key, model or network connection.
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
 python -m pip install -e .
+python -m engjudgment
 python -m engrecovery
 ```
 
-The demo uses the same **scripted** decision rule twice. With raw readings it
+The first command after installation walks through three versions of one
+reservoir. The second uses the same **scripted** decision rule twice. With raw readings it
 accepts the bad schedule. With diagnostic advice it asks for a new calculation.
 [Connect your own agent](recovery/ADAPTER.md) · [Check a volume history](recovery/BALANCE.md#check-your-own-volume-history) · [Replay a saved model run](#replay-the-models-work)
 
@@ -43,16 +52,19 @@ accepts the bad schedule. With diagnostic advice it asks for a new calculation.
 
 | Question | Evidence |
 |---|---|
+| Can a correct answer hide poor judgment? | In a separate [one-repair exercise](recovery/JUDGMENT.md), a fixed script made the correct yes-or-no decision **96/96** times. Only **64** decisions had valid evidence. It passed **0/32** systems across all three versions. A script that inspected the measurements passed **32/32**. |
 | Did the agent recover from interruptions? | **Yes, in all 40 tested disruptions.** In the laser-flash study, Opus 5.5 repeated work after 20 input corrections and recovered from 20 temporary failures. [See the calls](followup/recovery.md). |
 | Did the original tool diagnostics help? | **The study could not separate the two versions.** Both passed 80 of 80 runs across the same 40 synthetic records. [Original study](FINDINGS.md) · [Full report](REPORT.md). |
 | Could passing work still be misleading? | **Yes.** A later check found two reports with inaccurate temperature curves. A third simulation ended too early. The agent had extended a similar simulation on the very same sample in another run. [Compare the two submissions](recovery/HISTORY.md). |
 | Can the same evaluation method work in another field? | In a [separate solver test](recovery/BALANCE.md), local conservation checks detected all 32 misplaced withdrawals that field totals missed. Four changed the engineering decision. No model took this test. |
 
-The new lab tests a harder question. When an agent sees a specific warning,
-does it obtain better evidence, make a better decision or spend time repeating
-work that was already sound? [Scripted examples](recovery/RESULTS.md) exercise all
-three outcomes. The [paired model comparison](recovery/DESIGN.md) has an offline
-rehearsal. It has no live result here.
+What happens when the lab offers advice? In [64 development problems](recovery/RESULTS.md)
+a script that followed the suggestions succeeded on 13 more problems and
+repeated seven sound calculations. In the separate one-repair exercise,
+[following the first suggestion](recovery/behavior/override.md) overrode four
+correct diagnoses. Both are scripted results. The [paired model study](recovery/DESIGN.md)
+has an offline rehearsal and a [scorecard for actual repairs](recovery/SCORECARD.md).
+Whether advice helps a language model remains open.
 
 ## What gets checked
 

@@ -38,3 +38,25 @@ The generator reads the walkthrough's recorded curves, checks quoted counts
 and coordinates, and uses fixed page geometry. It stops if text exceeds a
 line budget. Inspect the rendered pages if fonts or library versions change.
 The selection of the reservoir example is discussed in [the schedule test](../recovery/BALANCE.md).
+
+## One repair, three versions of the same system
+
+[The one-page brief](../recovery/Choosing-a-repair.pdf) is generated from the
+[practice page](../recovery/judgment.html) and the per-rule results. Use
+the same PDF dependencies and the same local jsdom setup described above.
+
+```bash
+python -m recovery.judgment_page --check
+python presentation/diagnosis_brief.py . one-page.pdf
+node presentation/export_judgment.cjs | python presentation/check_judgment.py
+```
+
+The last command submits a practice decision for each of 96 cases, three
+actions and two displays. It extracts the page's actual download and
+checks the selected measurements, diagnosis, action, source, decision,
+support and final verdict against a Python replay. It includes both good
+and bad submissions. It samples a reading and final response for each
+path. The separate Python tests cover additional combinations and
+malformed actions. The browser contains worked alternatives for teaching.
+Use the Python adapter to keep future observations out of a participant's
+input.

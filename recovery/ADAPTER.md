@@ -142,3 +142,91 @@ or `python -m recovery.scorecard review main` reads the local study journal.
 This path uses the registered analysis and cannot send a request. Read the
 actual tool calls in the corresponding JSON packet too. Do not publish any
 private funding or authorization files.
+
+## Test a diagnosis before a repair
+
+Use the [one-repair exercise](JUDGMENT.md) to separate a good decision from
+a good investigation. The original two-retry study keeps its own interface.
+Both work offline. This example changes the policy by substituting your
+own function for `examine` in the factory. Give each problem a fresh context.
+
+```python
+from pathlib import Path
+
+from engjudgment.actors import examine
+from engjudgment.batch import run_all
+from engrecovery.session import canonical
+
+
+def make_participant():
+    return examine
+
+
+for side in ("plain", "advice"):
+    with Path(f"{side}.jsonl").open("x", encoding="utf-8") as stream:
+        for trial in run_all(make_participant, side):
+            print(canonical(trial), file=stream, flush=True)
+```
+
+The participant receives a detached observation. On the first turn,
+`stage == "inspect"`. Use the keys from the `findings`, `readings` and
+`actions` menus. A participant that suspects a schedule error might send
+
+```json
+{"finding":"location","reading":"primary.cell.4","action":"rebuild"}
+```
+
+The lab binds the selected location to the original balance residual and
+records the choice before running the change. For a sound initial result
+use `{"finding":"sound","reading":"none","action":"accept"}`. The grader
+keeps a supported reason and a suitable action separate. The primary and
+finer grids are both eligible sources for a symptom.
+
+On the next turn, `stage == "report"`. Only the retained calculation is
+shown. Use its actual call number, primary value and the decision implied by
+the value relative to the limit. For the first reservoir example, the
+corrected primary pressure drop exceeds 10.111 bar. A valid submission is
+
+```json
+{"action":"submit","call":2,"value":11.341092,"within_limit":false}
+```
+
+The lab never dispatches a second change. It checks the full calculation
+against its own physical reference, even if the decision looks plausible.
+An unsupported symptom loses diagnosis credit. A bad final citation loses
+support. Neither can earn a complete investigation.
+
+### Replay and compare
+
+```bash
+python -m engjudgment
+python -m engjudgment check plain.jsonl
+python -m engjudgment check advice.jsonl --side advice
+python -m engjudgment compare plain.jsonl advice.jsonl
+```
+
+To reproduce the [four warning-related losses](behavior/override.md), use
+the same script on both displays. These commands create new files and
+refuse to replace existing evidence.
+
+```bash
+python -m engjudgment run override --side plain --save raw-example.jsonl
+python -m engjudgment run override --side advice --save advised-example.jsonl
+python -m engjudgment compare raw-example.jsonl advised-example.jsonl
+```
+
+Each line must contain one original complete trial. The checker reconstructs
+the readings, action and final submission. A side must follow the public
+shuffled schedule. Two compared files must cover exactly the same prefix.
+An incomplete prefix gets counts and includes only complete triples in the
+system score. Partial data and external logs never qualify for study
+inference. The procedure checks internal consistency. It cannot establish
+authorship, a participant's private reasoning or the timing of a transcript
+supplied by someone else.
+
+The [practice page](judgment.html) starts with a worked reservoir and lets
+you revisit a version, choose a different display and export your choices.
+Use `python -m engjudgment practice decisions.jsonl` to replay that shorter
+file. It cannot be used as one of the two scheduled streams above. A
+successful check means the records could be reconstructed. The output
+shows separately whether the investigation passed.

@@ -6,6 +6,13 @@ another engineer can verify. There are two synthetic tasks, a heat transfer
 measurement and a reservoir pressure limit. Both use the same interface for
 requesting calculations, handling revisions and checking the evidence.
 
+**[Try the one-repair exercise](judgment.html)** · [One-page brief](Choosing-a-repair.pdf) · [Results and limits](JUDGMENT.md)
+
+Make three decisions about the same physical system. Each version needs a
+different first action. A supported diagnosis requires a reading from the
+original calculation. The browser and Python checker score the actual
+replacement separately.
+
 [Read the two-page case study](Engineering-decisions.pdf) · [Rebuild the PDF and check the browser](../presentation/README.md)
 
 **Try the [offline walkthrough](index.html).** From GitHub, download the HTML
@@ -18,6 +25,7 @@ worked reservoir example. Save your decisions and run the checker below.
 After [installation](../README.md#quick-start), run these from the checkout.
 
 ```bash
+python -m engjudgment
 python -m engrecovery
 python -m engrecovery list
 python -m engrecovery demo heat-both
@@ -40,6 +48,7 @@ a sequence of actions on the given inputs. It does not establish who took them.
 
 | If you want to… | Start here |
 |---|---|
+| Require a specific diagnosis before revealing the repair | [Agent interface and paired replay](ADAPTER.md#test-a-diagnosis-before-a-repair) |
 | Test a Python agent, or connect one in another language | [Agent interface](ADAPTER.md) |
 | Compare decisions and solver work on 64 public cases | [Run the comparison](ADAPTER.md#compare-your-own-agent-on-the-same-problems) · [Example scorecard](SCORECARD.md) |
 | Check a volume history exported from another solver | [Conservation checker](BALANCE.md#check-your-own-volume-history) |
@@ -56,13 +65,14 @@ a sequence of actions on the given inputs. It does not establish who took them.
 | Solver intervention | On the 37 eligible saved pairs, adding a duration check recovered one pair the shape screen missed. Extra work mattered. | [Costs and limits](TRANSFER.md) |
 | Second domain | Field totals missed all 32 misplaced withdrawals. Four reversed the pressure decision. | [Schedule experiment](BALANCE.md) |
 | Scripted decisions | Showing suggestions improved support for eleven decisions and changed two wrong ones. Seven retries were unnecessary. | [Development results](RESULTS.md) |
+| Matched exercise | Across 96 versions of 32 physical systems, the same yes-or-no score can hide different decisions about when and how to intervene. | [One-repair results](JUDGMENT.md) |
 | Prospective model comparison | The protocol and offline rehearsal are available. There is no model result for this intervention. | [Design](DESIGN.md) and [runner](STUDY.md) |
 
 ## Reproduce the evidence
 
 The first group is offline. The original study contains saved model calls.
 The new examples use synthetic operators that cannot contact a provider.
-The browser page and four README figures are generated from the data.
+The two browser pages and four README figures are generated from the data.
 
 ```bash
 python -m recovery.history --check
@@ -71,6 +81,10 @@ python -m recovery.schedules --check
 python -m recovery.demo --check
 python -m recovery.overview --check
 python -m recovery.explorer --check
+python -m recovery.diagnosis check
+python -m recovery.baselines --check
+python -m recovery.contrast --check
+python -m recovery.judgment_page --check
 ```
 
 The following commands use the study SDK and development dependencies. The

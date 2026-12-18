@@ -63,6 +63,8 @@ jobs:
         run: |
           python -m pytest recovery -q
           python -m recovery.trial check
+          python -m recovery.diagnosis check
+          python -m engjudgment
           python -m engrecovery
       - name: Reproduce the evidence, diagrams and offline participant comparison
         if: matrix.python-version == '3.12'
@@ -77,4 +79,7 @@ jobs:
           python -m recovery.demo --check
           python -m recovery.overview --check
           python -m recovery.explorer --check
+          python -m recovery.baselines --check
+          python -m recovery.contrast --check
+          python -m recovery.judgment_page --check
           python -m recovery.trial rehearse --all-cases

@@ -23,6 +23,13 @@ No agent pilot or main data enter the following table.
 | Always spend both retries when answerable | 64 | 56 | 8 | 112 | 59 |
 | Let the tool retry by itself | 64 | 56 | 8 | 52 | 7 |
 
+Here an unnecessary call means a retry **after an adequate calculation**.
+The blanket rule also made eight ineffective first moves before reaching a
+good result. On the shortest successful paths, all 64 cases together require
+45 retries. The blanket rule spent 67 more. The [diagnostic scorecard](SCORECARD.md)
+keeps both definitions, and the [one-repair exercise](JUDGMENT.md) tests the
+choice directly.
+
 ## Of 13 extra successes, two changed the decision
 
 * **Two decisions reversed.** Both calculations originally suggested the
