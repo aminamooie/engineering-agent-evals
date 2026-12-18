@@ -647,17 +647,32 @@ def test_no_stage_of_sonnet_starts_before_haikus_batch_closes_and_the_console_is
     assert [models.state(k) for k in models.ORDER] == ["finished"] * 3
 
 
-def stop_for_good(key: str, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, number: int = 60, sentence: str | None = None) -> None:
+def stop_for_good(key: str, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, *, sentence: str | None = None) -> int:
     """A dated amendment stopping the batch (or saying `sentence` instead), in a copy of prereg/AMENDMENTS.md, and the
-    batch's STOPPED.md naming it."""
+    batch's STOPPED.md naming it. Allocate a new number in the copy for every call. A fixed number eventually
+    identifies a real study amendment, which the gate correctly refuses as evidence of a stop."""
     amendments = tmp_path / "AMENDMENTS.md"
     if not amendments.exists():
         amendments.write_text(prereg.AMENDMENTS.read_text())
         monkeypatch.setattr(prereg, "AMENDMENTS", amendments)
+    number = 1 + max(int(n) for n in re.findall(r"(?m)^## (\d+)\. ", amendments.read_text()))
     with amendments.open("a") as f:
         f.write(f"\n## {number}. 2026-12-20 UTC, {key}\n\n{models.stop_sentence(key) if sentence is None else sentence}\n")
     models.batch_folder(key).mkdir(parents=True, exist_ok=True)
     (models.batch_folder(key) / "STOPPED.md").write_text(f"Stopped for good by amendment {number} (2026-12-20).\n")
+    return number
+
+
+def test_each_mock_stop_follows_the_actual_record_without_reusing_an_id(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    original = prereg.AMENDMENTS
+    before = original.read_bytes()
+    first = stop_for_good(HAIKU.id, monkeypatch, tmp_path)
+    second = stop_for_good(SONNET.id, monkeypatch, tmp_path)
+    assert original.read_bytes() == before and prereg.AMENDMENTS.read_bytes().startswith(before)
+    assert first > max(int(n) for n in re.findall(rb"(?m)^## (\d+)\. ", before))
+    assert second == first + 1
+    assert models.stopped_by(HAIKU.id) == f"amendment {first} (2026-12-20)"
+    assert models.stopped_by(SONNET.id) == f"amendment {second} (2026-12-20)"
 
 
 def test_the_first_batch_needs_the_console_reading_before_its_stage_and_a_stopped_batch_takes_no_stage(
@@ -668,8 +683,8 @@ def test_the_first_batch_needs_the_console_reading_before_its_stage_and_a_stoppe
     record_console(f"before {HAIKU.id} pilot")
     assert models.gate(HAIKU.id, "pilot") is None
     assert models.gate(HAIKU.id, "main") == f"the owner's Console reading before {HAIKU.id} main is not in {models.console_file()}"
-    stop_for_good(HAIKU.id, monkeypatch, tmp_path)
-    assert models.gate(HAIKU.id, "pilot") == f"{HAIKU.id}'s batch was stopped for good by amendment 60 (2026-12-20)"
+    number = stop_for_good(HAIKU.id, monkeypatch, tmp_path)
+    assert models.gate(HAIKU.id, "pilot") == f"{HAIKU.id}'s batch was stopped for good by amendment {number} (2026-12-20)"
     monkeypatch.setattr(models, "registered", lambda: ["followup/models.py changed since its registration"])
     assert models.gate(HAIKU.id) == "the code is not the registered code (followup/models.py changed since its registration)"
     assert models.stage("pilot", HAIKU.id, 0.5, client_for(unreachable), no_sleep) == [
@@ -681,21 +696,29 @@ def test_the_first_batch_needs_the_console_reading_before_its_stage_and_a_stoppe
     ("text", "why"),
     [
         ("Stopped by the owner.\n", "must begin 'Stopped for good by amendment N (YYYY-MM-DD).'"),
-        ("Stopped for good by amendment 99 (2026-12-20).\n", "names amendment 99 of 2026-12-20, but AMENDMENTS.md has no such entry"),
-        ("Stopped for good by amendment 60 (2026-12-21).\n", "names amendment 60 of 2026-12-21, but AMENDMENTS.md has no such entry"),
+        (
+            "Stopped for good by amendment {missing} (2026-12-20).\n",
+            "names amendment {missing} of 2026-12-20, but AMENDMENTS.md has no such entry",
+        ),
+        (
+            "Stopped for good by amendment {existing} (2026-12-21).\n",
+            "names amendment {existing} of 2026-12-21, but AMENDMENTS.md has no such entry",
+        ),
     ],
 )
 def test_stopped_md_must_name_a_dated_amendment_that_stops_the_batch(
     text: str, why: str, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
-    stop_for_good(HAIKU.id, monkeypatch, tmp_path)
+    number = stop_for_good(HAIKU.id, monkeypatch, tmp_path)
+    text = text.format(existing=number, missing=number + 1)
+    why = why.format(existing=number, missing=number + 1)
     (models.batch_folder(HAIKU.id) / "STOPPED.md").write_text(text)
     with pytest.raises(ValueError, match=re.escape(why)):
         models.state(HAIKU.id)
     record_console(f"before {HAIKU.id} pilot")
     assert why in str(models.gate(HAIKU.id))
-    stop_for_good(SONNET.id, monkeypatch, tmp_path, number=61)  # an amendment that stops another batch only
-    (models.batch_folder(HAIKU.id) / "STOPPED.md").write_text("Stopped for good by amendment 61 (2026-12-20).\n")
+    other = stop_for_good(SONNET.id, monkeypatch, tmp_path)  # an amendment that stops another batch only
+    (models.batch_folder(HAIKU.id) / "STOPPED.md").write_text(f"Stopped for good by amendment {other} (2026-12-20).\n")
     never = "which does not decide to stop the batch: it never says 'Stops the claude-haiku-5-5 batch for good.'"
     with pytest.raises(ValueError, match=re.escape(never)):
         models.stopped_by(HAIKU.id)
@@ -714,11 +737,11 @@ def test_an_amendment_that_only_registers_or_designs_a_batch_does_not_stop_it(mo
         models.state(HAIKU.id)
     record_console(f"before {HAIKU.id} pilot", f"after {HAIKU.id}")
     assert "which does not decide to stop the batch" in str(models.gate(SONNET.id))
-    stop_for_good(HAIKU.id, monkeypatch, tmp_path, number=62, sentence=f"This amendment registers the {HAIKU.id} batch.")
+    stop_for_good(HAIKU.id, monkeypatch, tmp_path, sentence=f"This amendment registers the {HAIKU.id} batch.")
     with pytest.raises(ValueError, match="which does not decide to stop the batch"):
         models.stopped_by(HAIKU.id)
-    stop_for_good(HAIKU.id, monkeypatch, tmp_path, number=63, sentence=f"Stops the {HAIKU.id}\nbatch for good.")  # across a line
-    assert models.stopped_by(HAIKU.id) == "amendment 63 (2026-12-20)" and models.state(HAIKU.id) == "stopped"
+    number = stop_for_good(HAIKU.id, monkeypatch, tmp_path, sentence=f"Stops the {HAIKU.id}\nbatch for good.")  # across a line
+    assert models.stopped_by(HAIKU.id) == f"amendment {number} (2026-12-20)" and models.state(HAIKU.id) == "stopped"
     assert models.gate(SONNET.id) is None
 
 

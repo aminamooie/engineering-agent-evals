@@ -1844,3 +1844,21 @@ differ from the first local 1B inventory at `24a6b46`. The design, cases,
 prompts, measurements, decision rules and analysis have the same hashes.
 
 `study1b/registry.json SHA-256 = 85ee7abead9a8af4f3d4aa064385f0a3d94e8c3f86d47b84389853307663e27b`.
+
+## 62. 2026-12-18 UTC, separate simulated stops from real study amendments
+
+The tests of the older Python and lower-cost model queue used fixed
+numbers for fictitious stop decisions in temporary copies of this log.
+When entries 60 and 61 became real study amendments, the gate correctly
+rejected the simulated stops. The tests now append each example after
+the last entry in their own copy. A regression test checks that two
+successive examples have distinct numbers and preserve the real log.
+Missing, misdated, unrelated and wrong-batch decisions must still fail.
+
+Only the three test files for models, general and order changed in the
+21-file inventory. The previous inventory is at `154fd28`. The four-run
+Haiku pilot was already known. No model, case, grade, prompt, spending
+limit, order or admission rule changes. This entry stops no batch and
+authorizes no work. The 1A and 1B registrations remain unchanged.
+
+`prereg/followup-code.json` has sha256 `9e877e7511c44437d455cfa19bb3ab4b9eba8b71f8a69cefbdc23ade448d7fff`.

@@ -172,7 +172,7 @@ def test_stopped_general_requires_closeout_then_separate_haiku_reading_before_so
     assert not models.order_problem()
     assert models.gate(HAIKU.id, "main") is None
     assert models.committed(HAIKU.id) > 0.01
-    stop_for_good(HAIKU.id, monkeypatch, tmp_path, number=61)
+    stop_for_good(HAIKU.id, monkeypatch, tmp_path)
     assert HA in str(models.gate(SONNET.id, "pilot"))
     record_console(HP, GA, HM, HA, SP)
     assert models.gate(SONNET.id, "pilot") is None

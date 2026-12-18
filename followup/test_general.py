@@ -521,7 +521,7 @@ def test_a_batch_stopped_for_good_is_an_incomplete_sample_and_stays_counts(monke
     python = [run for run, side in runs_of("heat_loss-00") if side == PYTHON]
     rows = "".join(f"| {general.packet_id(run)} | computed |\n" for run in python)
     (root / general.VERDICTS_FILE).write_text("| packet | verdict |\n|---|---|\n" + rows)
-    stop_for_good(GENERAL, monkeypatch, tmp_path)
+    number = stop_for_good(GENERAL, monkeypatch, tmp_path)
     assert models.state(GENERAL) == "stopped"
     files = general.build()
     assert files is not None
@@ -529,7 +529,7 @@ def test_a_batch_stopped_for_good_is_an_incomplete_sample_and_stays_counts(monke
     assert f"Counts only, with no p and no conclusion, {general.STOPPED_SHORT}." in text
     assert "registered tests apply" not in text and "p = " not in text
     assert "| accurate and verified | 1 | 39 | 0 | 0 | 1 | n/a |  |" in text
-    assert "| the study's tools | stopped | 2 | 78 | 0 | 0 | amendment 60 (2026-12-20) |" in text
+    assert f"| the study's tools | stopped | 2 | 78 | 0 | 0 | amendment {number} (2026-12-20) |" in text
 
 
 def test_the_report_refuses_a_batch_file_that_holds_a_secret_without_printing_it(
