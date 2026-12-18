@@ -143,6 +143,19 @@ the scripts. They cannot establish a general benefit or harm to an AI agent.
 
 [See all four losses](behavior/override.md) · [All paired counts](behavior/paired.json) · [1,344 individual outcomes](behavior/one-repair.csv) · [Every available action](behavior/actions.csv)
 
+## Could the simulator and grader share a mistake?
+
+A [second implementation](reference_check.py) reads the physical inputs,
+the prescribed faults and the choices from the exported exercise. It imports
+neither simulator nor grader. It solves **both** resolutions for each of the
+288 actions and checks the displayed measurements against the new solutions.
+All **576** values agreed within the [rounding tolerance](REFERENCE_CHECK.md).
+The supported outcomes and all **96** best first choices agreed exactly.
+
+This checks that the programs implement the stated synthetic systems
+consistently. It cannot establish that those systems match a field site or
+a physical specimen.
+
 ## What if no action can solve the problem?
 
 In [128 additional examples](behavior/review.csv) from the same problem

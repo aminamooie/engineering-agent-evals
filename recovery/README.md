@@ -85,6 +85,7 @@ python -m recovery.diagnosis check
 python -m recovery.baselines --check
 python -m recovery.contrast --check
 python -m recovery.judgment_page --check
+python -I recovery/reference_check.py
 ```
 
 The following commands use the study SDK and development dependencies. The
