@@ -100,3 +100,13 @@ jobs:
           pyright study1b
           python -m study1b verify
           python -m study1b rehearse --all-cases
+      - name: Verify the registered structured interface and exercise crash recovery
+        if: matrix.python-version == '3.12'
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: |
+          python -m pytest investigations
+          python -m investigations verify 1a
+          python -m investigations rehearse 1a --all-cases
+          python -m investigations rehearse 1b --all-cases

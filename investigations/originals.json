@@ -1,0 +1,54 @@
+{
+  "commit": "3b5a9e0ef2d5104cb60820be2475635cc7096c53",
+  "evidence": {
+    "1a-audit.json": "23a29b015b283d6cf5a34daf57b3f543d1c9daff8d31d00e6c68e629c4d70440",
+    "1a-live.json": "4b23e84b183f81517e50da367e9f6c3a1f90137986b7c33ce57c5f41c364df05",
+    "1a-replay.json": "4b23e84b183f81517e50da367e9f6c3a1f90137986b7c33ce57c5f41c364df05",
+    "1b-audit.json": "370d205066b135f234c2063ead61a740ebbb2820cc0416b97536db6fe5efa893",
+    "1b-live.json": "3f22fd8a598331a749ff4fe82d47e5f7bb2030d143ee15358588caccccf68b5e",
+    "1b-replay.json": "3f22fd8a598331a749ff4fe82d47e5f7bb2030d143ee15358588caccccf68b5e",
+    "closeout.json": "7131eb090bab8fe856fbf952d60b87145dbb463f4ad5272252d720b8e6229e08",
+    "format-check.txt": "6998e3894ca0e107808eaa613e79226f6b1e75c22735b28f84a436f109433079",
+    "message-checks.csv": "0100a398607cf50293afe3cfafc161710a68bf621778f9e23414f409ae63098d"
+  },
+  "journals": {
+    "runs/advice-v1/admissions.jsonl": "61b10fed77d510cfe38919981f782675d8091b37eb1bcf3432d9b961ca1dfcbf",
+    "runs/advice-v1/checkpoint.json": "9320748ea59bada79c370d88bfd1f229d188f60dcd3632b68b44a2afeb78c138",
+    "runs/advice-v1/journal.jsonl": "2e7c8d3185ee5a6638e491f2667ba760079e353fcb575575ad522abab2794319",
+    "runs/judgment-1b-v1/study.sqlite3": "5c5465dc1d43fc2ea835db21e6555b017156a2ba21b008c34ca96b7ec7f9ecc5"
+  },
+  "totals": {
+    "observed_formats": {
+      "bare JSON": 29,
+      "fence": 7,
+      "prose and fence": 1
+    },
+    "stages": [
+      {
+        "billable_tokens": {
+          "input_tokens": 13429,
+          "output_tokens": 8828
+        },
+        "display_delta_usd": "0.23",
+        "requests": 13,
+        "review_sha256": "92610f42d807957350086f2b423b3311b544198d00bf09b6436e8000ba87296a",
+        "stage_projection_usd": "6.362624",
+        "study": "1a",
+        "usage_usd": "0.230276"
+      },
+      {
+        "billable_tokens": {
+          "input_tokens": 20523,
+          "output_tokens": 8363
+        },
+        "display_delta_usd": "0.25",
+        "requests": 24,
+        "review_sha256": "e1d4846bd15b56e2b066fce29112e5675041b77d3af2d1b41798d57e8deae4bd",
+        "stage_projection_usd": "23.967552",
+        "study": "1b",
+        "usage_usd": "0.249352"
+      }
+    ],
+    "usd": "0.479628"
+  }
+}

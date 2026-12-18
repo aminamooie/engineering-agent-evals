@@ -1,0 +1,56 @@
+{
+  "allocation": {
+    "1a": {
+      "main": {
+        "messages_at_most": 384,
+        "ordered_sha256": "20404eeb9924486ffb8f1698839d76a0b5d1c18beac5b529d7f07c1763dff0c1",
+        "units": 128
+      },
+      "pilot": {
+        "messages_at_most": 24,
+        "ordered_sha256": "095f999614e2f5a8d8f07d0359d58bf66542a53af834bd5a965e80b484b0e716",
+        "units": 8
+      }
+    },
+    "1b": {
+      "main": {
+        "messages_at_most": 816,
+        "ordered_sha256": "fd3250944f7396d5fdfe2e55f7fb9387e25b3ab1f90e0ae6fa7676af1d75a229",
+        "units": 144
+      },
+      "pilot": {
+        "messages_at_most": 34,
+        "ordered_sha256": "2bc769700029268bf8021523f806223d59170c7e9f7e6f62450df77eb1b7f622",
+        "units": 6
+      }
+    }
+  },
+  "authority": "standing-sub-ten-v1",
+  "ceiling_usd": 9.7,
+  "effort": "medium",
+  "files": {
+    "investigations/README.md": "e987f48a7e18f3f804281e2c4301349cc22fd8128a45860a0b622be712b0d912",
+    "investigations/__init__.py": "4d901f856c3dcbde5c1fd17794b5370e0606c29e33d2e7d6f6e101ca6196c6f5",
+    "investigations/__main__.py": "994fe78b45ad7b9539a60e6c2675b66fad2cbc49747daaf81eebcc392f971ff9",
+    "investigations/ledger.py": "112c9956eb13257f304d09fe54f0598a5b086a3c50df428ee56e10d03dcffde4",
+    "investigations/originals.json": "67f2a86fa434e2131c32d2df4ccfaaf02f29159c1222a917a3be4c14926b29b2",
+    "investigations/paired.py": "9b7f854530db6933642cf09ebe7d2868c11ba90d9355498b8ed3ca6597070a26",
+    "investigations/registration.py": "307e76a942001d4eb1abe0ab62b09702d8e30adffc1b29afa2fd26ca1b9ee7a1",
+    "investigations/test_contract.py": "47a32d0dea3121ae22a48a17385e52869360f1af4b0f61157368fed484f444ba",
+    "investigations/test_ledger.py": "1569ef40ab30f55230e1748c99c44e050d676ce03fb491706e70875a90a545a9",
+    "investigations/test_registration.py": "ebb22a190453c19bf84ed4cd1fc773ed4338f0c31ce7537b27aa4815167535dd",
+    "investigations/transport.py": "ec4fb9afc54380c07938d51e0fdb4ab8d76b5f700299f112745298771af9fa4c",
+    "investigations/trial.py": "150ec2cc7008c49f9b7f7afb56b5c6e3e2c9b27ee2b4e0f73c23b8aad5c486d4",
+    "investigations/wire.py": "deab68d45d192425722bbc72d33aa24b8eb52f408b8eb432e13f66c8e354fbfc"
+  },
+  "model": "claude-opus-5-5",
+  "output": "native json_schema, strict local validation, no extraction",
+  "output_limit": 2048,
+  "pilot_limits_usd": {
+    "1a": 2,
+    "1b": 3
+  },
+  "predecessor": "c5e89391c91c0abf3d6fb85978e4a057d61c03b8158c3a4942e8b6ac7e73ced4",
+  "protocol": "engineering-structured-v2",
+  "thinking": "adaptive"
+}

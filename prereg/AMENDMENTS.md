@@ -1879,3 +1879,31 @@ No 1B model observation has been collected. Both studies' allocations,
 prompts, grading, controls, comparisons and operating limits are unchanged.
 
 `study1b/registry.json SHA-256 = c5e89391c91c0abf3d6fb85978e4a057d61c03b8158c3a4942e8b6ac7e73ced4`.
+
+## 64. 2026-12-18 UTC, after the initial 1A and 1B pilots, before revised observations
+
+The first pilots are closed. Of 37 responses, eight contained a Markdown
+fence. Both the apparent 1A difference and the incomplete 1B branches are
+unsuitable evidence of an engineering treatment effect. Retain all original
+text, admissions, charges and grades. Keep those journals under the prior
+revision. No main case was enrolled.
+
+Register the response contract in investigations/README.md. Use native
+schema constraints in both conditions on every turn with strict validation,
+no text extraction and no corrective retry. Keep the prior model, effort,
+tasks, advice, grading, descriptive secondary measures, main allocation and
+tests of the scientific hypotheses. Use new physical instances for the two
+pilots. Exclude both generations of pilots from inference. Preserve failures
+and account separately for format, content, choice and physical evidence.
+
+The owner's standing authority covers complete studies below USD 10.
+Use a separate durable account per study, USD 2 and 3 pilot limits and
+USD 9.70 cumulative for each revised protocol including its new pilot.
+The previous study-specific charges were USD 0.230276 and USD 0.249352.
+No fresh account statement is required or inferred. A main enrollment
+requires the reviewed complete reconciled pilot and a forecast that fits.
+Report outstanding holds, estimation risk and incomplete studies explicitly.
+No operator can pool approvals across studies. The optional environment
+extension requires its own subsequent registration.
+
+`investigations/registry.json SHA-256 = 4c683a8903a8eb55627c6c995a883d68a2a2436f597e43b8ea02adcb60289d6b`.

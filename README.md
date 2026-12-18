@@ -73,7 +73,10 @@ Whether advice helps an actual model remains open. [Experiment 1A](recovery/DESI
 offers advice from the start and [checks actual repairs](recovery/SCORECARD.md).
 [Experiment 1B](study1b/DESIGN.md) first records an independent diagnosis,
 then compares advice with another look at the same measurements. Both have
-offline rehearsals. [Research sequence](followup/ORDER.md).
+offline rehearsals. The first live pilots exposed a formatting problem.
+Eight of 37 replies contained Markdown fences. We preserved those records and
+[registered a structured response interface](investigations/README.md) for fresh
+pilots and the unused main samples. [Earlier research sequence](followup/ORDER.md).
 
 ## What gets checked
 
