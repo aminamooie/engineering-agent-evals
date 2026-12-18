@@ -18,11 +18,11 @@ def test_preserved_rescued_and_lost_are_visible() -> None:
     s = q["summary"]
     t = markdown(q)
     assert "programmed demonstration" in t and "primary result" not in t.lower()
-    assert "lost 2 correct choices" in t and "Advice alone recovered 0" in t
+    assert "| Right plan lost | 0 | 2 |" in t and "| Wrong plan corrected | 0 | 0 |" in t
     assert "heat 00 · short" in t and "Reversed" in t
     assert s["same_prompt"]["both_actions_observed"] == 1
     assert sum(v["control"]["cases"] for v in s["by_consequence"].values()) == 4
-    assert "Advice alone recovered 4" in markdown(example("prompted", REG))
+    assert "| Wrong plan corrected | 0 | 4 |" in markdown(example("prompted", REG))
     s["inference"] = contrast(6, 0, 42, 6)
     with pytest.raises(ValueError, match="inference"):
         markdown(q)

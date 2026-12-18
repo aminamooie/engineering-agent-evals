@@ -1837,4 +1837,10 @@ governs any change to the older queue. The root guide, this record and CI
 receive new freeze hashes. The original two-domain primary and secondary
 registrations remain unchanged.
 
-`study1b/registry.json SHA-256 = beec5adcaece755b8ab49ab6dfc59245d28c70a6d1a853bfc9ffedb3c9df9f6f`.
+Before collecting any data, the reader-facing report was refined to show
+rescued and lost plans beside the second look and to show the count of
+systems passing all three versions. Only the report renderer and its tests
+differ from the first local 1B inventory at `24a6b46`. The design, cases,
+prompts, measurements, decision rules and analysis have the same hashes.
+
+`study1b/registry.json SHA-256 = 85ee7abead9a8af4f3d4aa064385f0a3d94e8c3f86d47b84389853307663e27b`.

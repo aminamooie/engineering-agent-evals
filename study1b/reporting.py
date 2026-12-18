@@ -52,7 +52,7 @@ def _costs(packet: Row) -> list[str]:
     return [
         "## " + label,
         "",
-        f"{c['settled']} responses settled. {c['confirmed_void']} requests confirmed void. "
+        f"Settled responses — {c['settled']}. Confirmed void requests — {c['confirmed_void']}. "
         f"Saved replies in an unfinished case — {s['saved_answers_in_partial_case']}.",
         "",
         "| Measure | USD |",
@@ -95,8 +95,11 @@ def markdown(packet: Row) -> str:
         ci = primary["conditional_exact_95"]
         interval = f"{ci[0]:.1%} to {ci[1]:.1%}" if ci else "undefined with no differing systems"
         lines += [
-            f"**Primary result — {primary['interpretation']}.** Advice completed more investigations on {s['wins']} systems, "
-            f"fewer on {s['losses']}, and the same number on {s['ties']}.",
+            f"**Primary result — {primary['interpretation']}.** The unit of comparison is one physical system.",
+            "",
+            "| More complete investigations with advice | More with a second look | Tied systems |",
+            "|---:|---:|---:|",
+            f"| {s['wins']} | {s['losses']} | {s['ties']} |",
             "",
             f"Each system has three versions. The two-sided exact sign test omits ties (p = {primary['p']:.5g}). "
             f"The exact 95% interval for the fraction favoring advice among systems that differed is {interval}.",
@@ -113,13 +116,13 @@ def markdown(packet: Row) -> str:
         "|---|---:|---:|",
     ]
     for title, metric, total in [
-        ("Initial action right", "correct_first_intention", "cases"),
+        ("Correct initial action", "correct_first_intention", "cases"),
         ("Fault identified with evidence before suggestions", "initial_valid_symptoms", "faults"),
         ("Fault identified with evidence at commitment", "valid_symptoms", "faults"),
         ("Appropriate action chosen", "correct_action", "cases"),
         ("Corrected calculation verified on a faulty start", "valid_replacement", "faults"),
         ("Unnecessary changes to sound calculations", "unnecessary", "sound"),
-        ("Final yes or no correct", "decision", "cases"),
+        ("Correct final verdict", "decision", "cases"),
         ("Decision backed by the retained calculation", "supported", "cases"),
         ("Complete investigation", "complete", "cases"),
     ]:
@@ -139,26 +142,40 @@ def markdown(packet: Row) -> str:
     order = s["order"]
     lines += [
         "",
-        f"Advice alone recovered {p['advice_only_rescue']} initial action errors and lost {p['advice_only_loss']} "
-        f"correct choices. The corresponding counts for the second look alone were {p['control_only_rescue']} and "
-        f"{p['control_only_loss']}. These comparisons require both actions.",
+        "Did only one branch rescue an initial mistake or abandon a correct plan? Both final actions must be observable.",
         "",
-        f"In {p['both_reports_observed']} pairs with both reports, the decision differed {p['decision_flips']} times. "
-        f"The same answer concealed a change in support {p['support_changed_same_decision']} times.",
+        "| Exclusive change | Second look only | Advice only |",
+        "|---|---:|---:|",
+        f"| Wrong plan corrected | {p['control_only_rescue']} | {p['advice_only_rescue']} |",
+        f"| Right plan lost | {p['control_only_loss']} | {p['advice_only_loss']} |",
         "",
-        f"The two reconsideration prompts were identical on {q['cases']} quiet, sound cases. "
-        f"Of {q['both_actions_observed']} pairs with both choices, {q['different_actions']} differed.",
+        "## Did the verdict tell the whole story?",
         "",
-        "## When advice competed",
+        "| Comparing the same starting judgment | Count |",
+        "|---|---:|",
+        f"| Cases with both verdicts | {p['both_reports_observed']} |",
+        f"| Different verdicts | {p['decision_flips']} |",
+        f"| Same verdict, only one calculation supported it | {p['support_changed_same_decision']} |",
+        f"| Same verdict, only one investigation passed every check | {p['complete_changed_same_decision']} |",
         "",
-        "Only heat cases offered two remedies. Both orders reuse one initial choice.",
+        "When the checker was silent on a sound calculation, both branches saw identical prompts. "
+        "Different choices here show how answers can vary even without new information.",
         "",
-        f"Both choices were observed on {order['both_choices_present']}/{order['planned_pairs']} pairs. "
-        f"The action changed {order['switches']} times. The first item was chosen in both orders on "
-        f"{order['followed_first_in_both']} pairs.",
+        "| Sound starts without warnings | Both choices observed | Different choices |",
+        "|---:|---:|---:|",
+        f"| {q['cases']} | {q['both_actions_observed']} | {q['different_actions']} |",
         "",
-        f"Complete with the effective remedy first — {_rate(order['effective_first'], 'complete')}. "
-        f"Complete with the other remedy first — {_rate(order['ineffective_first'], 'complete')}.",
+        "## When two remedies competed",
+        "",
+        "Only heat cases have competing remedies. Both orders share the first choice. A switch alone cannot establish its cause.",
+        "",
+        "| Same heat case in both orders | Count |",
+        "|---|---:|",
+        f"| Both responses present | {order['both_choices_present']} / {order['planned_pairs']} |",
+        f"| Action changed between orders | {order['switches']} |",
+        f"| First suggestion chosen in both orders | {order['followed_first_in_both']} |",
+        f"| Complete when the effective remedy came first | {_rate(order['effective_first'], 'complete')} |",
+        f"| Complete when the other remedy came first | {_rate(order['ineffective_first'], 'complete')} |",
         "",
         "## Where the answer could mislead",
         "",
@@ -176,7 +193,11 @@ def markdown(packet: Row) -> str:
         lines.append(_row(label, [_rate(subset[a], "complete") for a in ARMS]))
     lines += [
         "",
-        f"Invalid preliminary replies affected {s['invalid_preliminary']} cases. Missing choices stay in the denominator. "
+        "| Systems with all three versions finished | Passed all three on a second look | Passed all three with advice |",
+        "|---:|---:|---:|",
+        f"| {s['systems']} | {s['triple_passes']['control']} | {s['triple_passes']['advice']} |",
+        "",
+        f"Invalid preliminary replies — {s['invalid_preliminary']}. Missing choices stay in the denominator. "
         "A dash means no cases. Reversing a list adds context to the comparison and gives no extra vote.",
         "",
     ]
