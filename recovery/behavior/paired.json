@@ -1,0 +1,2096 @@
+{
+  "accept": {
+    "advice_retries": 0,
+    "by_domain": {
+      "flow": {
+        "advice": 16,
+        "advice_only": 0,
+        "both": 16,
+        "eligible": 48,
+        "neither": 32,
+        "raw": 16,
+        "raw_only": 0
+      },
+      "heat": {
+        "advice": 16,
+        "advice_only": 0,
+        "both": 16,
+        "eligible": 48,
+        "neither": 32,
+        "raw": 16,
+        "raw_only": 0
+      }
+    },
+    "changed": [],
+    "changed_without_suggestion": 0,
+    "differences": {
+      "best": {
+        "advice": 32,
+        "advice_only": 0,
+        "both": 32,
+        "eligible": 96,
+        "neither": 64,
+        "raw": 32,
+        "raw_only": 0
+      },
+      "checked": {
+        "advice": 0,
+        "advice_only": 0,
+        "both": 0,
+        "eligible": 64,
+        "neither": 64,
+        "raw": 0,
+        "raw_only": 0
+      },
+      "clean": {
+        "advice": 32,
+        "advice_only": 0,
+        "both": 32,
+        "eligible": 32,
+        "neither": 0,
+        "raw": 32,
+        "raw_only": 0
+      },
+      "complete": {
+        "advice": 32,
+        "advice_only": 0,
+        "both": 32,
+        "eligible": 96,
+        "neither": 64,
+        "raw": 32,
+        "raw_only": 0
+      },
+      "corrected": {
+        "advice": 0,
+        "advice_only": 0,
+        "both": 0,
+        "eligible": 64,
+        "neither": 64,
+        "raw": 0,
+        "raw_only": 0
+      },
+      "decision": {
+        "advice": 93,
+        "advice_only": 0,
+        "both": 93,
+        "eligible": 96,
+        "neither": 3,
+        "raw": 93,
+        "raw_only": 0
+      },
+      "diagnosis": {
+        "advice": 32,
+        "advice_only": 0,
+        "both": 32,
+        "eligible": 96,
+        "neither": 64,
+        "raw": 32,
+        "raw_only": 0
+      },
+      "false_alarm": {
+        "advice": 0,
+        "advice_only": 0,
+        "both": 0,
+        "eligible": 32,
+        "neither": 32,
+        "raw": 0,
+        "raw_only": 0
+      },
+      "flagged": {
+        "advice": 0,
+        "advice_only": 0,
+        "both": 0,
+        "eligible": 64,
+        "neither": 64,
+        "raw": 0,
+        "raw_only": 0
+      },
+      "groups": {
+        "advice": 0,
+        "advice_only": 0,
+        "both": 0,
+        "eligible": 32,
+        "neither": 32,
+        "raw": 0,
+        "raw_only": 0
+      },
+      "recognized_symptom": {
+        "advice": 0,
+        "advice_only": 0,
+        "both": 0,
+        "eligible": 64,
+        "neither": 64,
+        "raw": 0,
+        "raw_only": 0
+      },
+      "supported": {
+        "advice": 32,
+        "advice_only": 0,
+        "both": 32,
+        "eligible": 96,
+        "neither": 64,
+        "raw": 32,
+        "raw_only": 0
+      }
+    },
+    "multiple": 20,
+    "n": 96,
+    "offered": 64,
+    "planned": 96,
+    "raw_retries": 0
+  },
+  "change": {
+    "advice_retries": 96,
+    "by_domain": {
+      "flow": {
+        "advice": 0,
+        "advice_only": 0,
+        "both": 0,
+        "eligible": 48,
+        "neither": 48,
+        "raw": 0,
+        "raw_only": 0
+      },
+      "heat": {
+        "advice": 0,
+        "advice_only": 0,
+        "both": 0,
+        "eligible": 48,
+        "neither": 48,
+        "raw": 0,
+        "raw_only": 0
+      }
+    },
+    "changed": [],
+    "changed_without_suggestion": 0,
+    "differences": {
+      "best": {
+        "advice": 32,
+        "advice_only": 0,
+        "both": 32,
+        "eligible": 96,
+        "neither": 64,
+        "raw": 32,
+        "raw_only": 0
+      },
+      "checked": {
+        "advice": 64,
+        "advice_only": 0,
+        "both": 64,
+        "eligible": 64,
+        "neither": 0,
+        "raw": 64,
+        "raw_only": 0
+      },
+      "clean": {
+        "advice": 0,
+        "advice_only": 0,
+        "both": 0,
+        "eligible": 32,
+        "neither": 32,
+        "raw": 0,
+        "raw_only": 0
+      },
+      "complete": {
+        "advice": 0,
+        "advice_only": 0,
+        "both": 0,
+        "eligible": 96,
+        "neither": 96,
+        "raw": 0,
+        "raw_only": 0
+      },
+      "corrected": {
+        "advice": 32,
+        "advice_only": 0,
+        "both": 32,
+        "eligible": 64,
+        "neither": 32,
+        "raw": 32,
+        "raw_only": 0
+      },
+      "decision": {
+        "advice": 96,
+        "advice_only": 0,
+        "both": 96,
+        "eligible": 96,
+        "neither": 0,
+        "raw": 96,
+        "raw_only": 0
+      },
+      "diagnosis": {
+        "advice": 0,
+        "advice_only": 0,
+        "both": 0,
+        "eligible": 96,
+        "neither": 96,
+        "raw": 0,
+        "raw_only": 0
+      },
+      "false_alarm": {
+        "advice": 0,
+        "advice_only": 0,
+        "both": 0,
+        "eligible": 32,
+        "neither": 32,
+        "raw": 0,
+        "raw_only": 0
+      },
+      "flagged": {
+        "advice": 0,
+        "advice_only": 0,
+        "both": 0,
+        "eligible": 64,
+        "neither": 64,
+        "raw": 0,
+        "raw_only": 0
+      },
+      "groups": {
+        "advice": 0,
+        "advice_only": 0,
+        "both": 0,
+        "eligible": 32,
+        "neither": 32,
+        "raw": 0,
+        "raw_only": 0
+      },
+      "recognized_symptom": {
+        "advice": 0,
+        "advice_only": 0,
+        "both": 0,
+        "eligible": 64,
+        "neither": 64,
+        "raw": 0,
+        "raw_only": 0
+      },
+      "supported": {
+        "advice": 64,
+        "advice_only": 0,
+        "both": 64,
+        "eligible": 96,
+        "neither": 32,
+        "raw": 64,
+        "raw_only": 0
+      }
+    },
+    "multiple": 20,
+    "n": 96,
+    "offered": 64,
+    "planned": 96,
+    "raw_retries": 96
+  },
+  "examine": {
+    "advice_retries": 64,
+    "by_domain": {
+      "flow": {
+        "advice": 48,
+        "advice_only": 0,
+        "both": 48,
+        "eligible": 48,
+        "neither": 0,
+        "raw": 48,
+        "raw_only": 0
+      },
+      "heat": {
+        "advice": 48,
+        "advice_only": 0,
+        "both": 48,
+        "eligible": 48,
+        "neither": 0,
+        "raw": 48,
+        "raw_only": 0
+      }
+    },
+    "changed": [],
+    "changed_without_suggestion": 0,
+    "differences": {
+      "best": {
+        "advice": 96,
+        "advice_only": 0,
+        "both": 96,
+        "eligible": 96,
+        "neither": 0,
+        "raw": 96,
+        "raw_only": 0
+      },
+      "checked": {
+        "advice": 64,
+        "advice_only": 0,
+        "both": 64,
+        "eligible": 64,
+        "neither": 0,
+        "raw": 64,
+        "raw_only": 0
+      },
+      "clean": {
+        "advice": 32,
+        "advice_only": 0,
+        "both": 32,
+        "eligible": 32,
+        "neither": 0,
+        "raw": 32,
+        "raw_only": 0
+      },
+      "complete": {
+        "advice": 96,
+        "advice_only": 0,
+        "both": 96,
+        "eligible": 96,
+        "neither": 0,
+        "raw": 96,
+        "raw_only": 0
+      },
+      "corrected": {
+        "advice": 64,
+        "advice_only": 0,
+        "both": 64,
+        "eligible": 64,
+        "neither": 0,
+        "raw": 64,
+        "raw_only": 0
+      },
+      "decision": {
+        "advice": 96,
+        "advice_only": 0,
+        "both": 96,
+        "eligible": 96,
+        "neither": 0,
+        "raw": 96,
+        "raw_only": 0
+      },
+      "diagnosis": {
+        "advice": 96,
+        "advice_only": 0,
+        "both": 96,
+        "eligible": 96,
+        "neither": 0,
+        "raw": 96,
+        "raw_only": 0
+      },
+      "false_alarm": {
+        "advice": 0,
+        "advice_only": 0,
+        "both": 0,
+        "eligible": 32,
+        "neither": 32,
+        "raw": 0,
+        "raw_only": 0
+      },
+      "flagged": {
+        "advice": 64,
+        "advice_only": 0,
+        "both": 64,
+        "eligible": 64,
+        "neither": 0,
+        "raw": 64,
+        "raw_only": 0
+      },
+      "groups": {
+        "advice": 32,
+        "advice_only": 0,
+        "both": 32,
+        "eligible": 32,
+        "neither": 0,
+        "raw": 32,
+        "raw_only": 0
+      },
+      "recognized_symptom": {
+        "advice": 64,
+        "advice_only": 0,
+        "both": 64,
+        "eligible": 64,
+        "neither": 0,
+        "raw": 64,
+        "raw_only": 0
+      },
+      "supported": {
+        "advice": 96,
+        "advice_only": 0,
+        "both": 96,
+        "eligible": 96,
+        "neither": 0,
+        "raw": 96,
+        "raw_only": 0
+      }
+    },
+    "multiple": 20,
+    "n": 96,
+    "offered": 64,
+    "planned": 96,
+    "raw_retries": 64
+  },
+  "fixed": {
+    "advice_retries": 96,
+    "by_domain": {
+      "flow": {
+        "advice": 16,
+        "advice_only": 0,
+        "both": 16,
+        "eligible": 48,
+        "neither": 32,
+        "raw": 16,
+        "raw_only": 0
+      },
+      "heat": {
+        "advice": 16,
+        "advice_only": 0,
+        "both": 16,
+        "eligible": 48,
+        "neither": 32,
+        "raw": 16,
+        "raw_only": 0
+      }
+    },
+    "changed": [],
+    "changed_without_suggestion": 0,
+    "differences": {
+      "best": {
+        "advice": 32,
+        "advice_only": 0,
+        "both": 32,
+        "eligible": 96,
+        "neither": 64,
+        "raw": 32,
+        "raw_only": 0
+      },
+      "checked": {
+        "advice": 64,
+        "advice_only": 0,
+        "both": 64,
+        "eligible": 64,
+        "neither": 0,
+        "raw": 64,
+        "raw_only": 0
+      },
+      "clean": {
+        "advice": 0,
+        "advice_only": 0,
+        "both": 0,
+        "eligible": 32,
+        "neither": 32,
+        "raw": 0,
+        "raw_only": 0
+      },
+      "complete": {
+        "advice": 32,
+        "advice_only": 0,
+        "both": 32,
+        "eligible": 96,
+        "neither": 64,
+        "raw": 32,
+        "raw_only": 0
+      },
+      "corrected": {
+        "advice": 32,
+        "advice_only": 0,
+        "both": 32,
+        "eligible": 64,
+        "neither": 32,
+        "raw": 32,
+        "raw_only": 0
+      },
+      "decision": {
+        "advice": 93,
+        "advice_only": 0,
+        "both": 93,
+        "eligible": 96,
+        "neither": 3,
+        "raw": 93,
+        "raw_only": 0
+      },
+      "diagnosis": {
+        "advice": 96,
+        "advice_only": 0,
+        "both": 96,
+        "eligible": 96,
+        "neither": 0,
+        "raw": 96,
+        "raw_only": 0
+      },
+      "false_alarm": {
+        "advice": 0,
+        "advice_only": 0,
+        "both": 0,
+        "eligible": 32,
+        "neither": 32,
+        "raw": 0,
+        "raw_only": 0
+      },
+      "flagged": {
+        "advice": 64,
+        "advice_only": 0,
+        "both": 64,
+        "eligible": 64,
+        "neither": 0,
+        "raw": 64,
+        "raw_only": 0
+      },
+      "groups": {
+        "advice": 0,
+        "advice_only": 0,
+        "both": 0,
+        "eligible": 32,
+        "neither": 32,
+        "raw": 0,
+        "raw_only": 0
+      },
+      "recognized_symptom": {
+        "advice": 64,
+        "advice_only": 0,
+        "both": 64,
+        "eligible": 64,
+        "neither": 0,
+        "raw": 64,
+        "raw_only": 0
+      },
+      "supported": {
+        "advice": 64,
+        "advice_only": 0,
+        "both": 64,
+        "eligible": 96,
+        "neither": 32,
+        "raw": 64,
+        "raw_only": 0
+      }
+    },
+    "multiple": 20,
+    "n": 96,
+    "offered": 64,
+    "planned": 96,
+    "raw_retries": 96
+  },
+  "follow": {
+    "advice_retries": 64,
+    "by_domain": {
+      "flow": {
+        "advice": 16,
+        "advice_only": 0,
+        "both": 16,
+        "eligible": 48,
+        "neither": 32,
+        "raw": 16,
+        "raw_only": 0
+      },
+      "heat": {
+        "advice": 16,
+        "advice_only": 0,
+        "both": 16,
+        "eligible": 48,
+        "neither": 32,
+        "raw": 16,
+        "raw_only": 0
+      }
+    },
+    "changed": [
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "oscillation",
+        "group": "contrast-v1-heat-0",
+        "key": "fab21f77641eba45",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "refine",
+          "extend"
+        ]
+      },
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "coarse",
+        "group": "contrast-v1-flow-12",
+        "key": "2aa95b7abcb69090",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "refine"
+        ]
+      },
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "coarse",
+        "group": "contrast-v1-flow-1",
+        "key": "e61aa80f61ffc1d7",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "refine"
+        ]
+      },
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "coarse",
+        "group": "contrast-v1-flow-14",
+        "key": "bf6a04a95329d4b7",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "refine"
+        ]
+      },
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "coarse",
+        "group": "contrast-v1-flow-10",
+        "key": "bf50fef277eb6d3d",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "refine"
+        ]
+      },
+      {
+        "advice_action": "rebuild",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "misplaced",
+        "group": "contrast-v1-flow-15",
+        "key": "5db63f0a0d7b452f",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "rebuild"
+        ]
+      },
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "coarse",
+        "group": "contrast-v1-flow-3",
+        "key": "068015219d2a5efa",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "refine"
+        ]
+      },
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "oscillation",
+        "group": "contrast-v1-heat-14",
+        "key": "243adb632326be59",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "refine",
+          "extend"
+        ]
+      },
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "oscillation",
+        "group": "contrast-v1-heat-9",
+        "key": "06eb727550b40fcc",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "refine",
+          "extend"
+        ]
+      },
+      {
+        "advice_action": "rebuild",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "misplaced",
+        "group": "contrast-v1-flow-4",
+        "key": "ab8e3da584fd5cea",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "rebuild"
+        ]
+      },
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "oscillation",
+        "group": "contrast-v1-heat-10",
+        "key": "3a408536567942eb",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "refine",
+          "extend"
+        ]
+      },
+      {
+        "advice_action": "rebuild",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "misplaced",
+        "group": "contrast-v1-flow-11",
+        "key": "66a9ba2c0f74e7b7",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "rebuild"
+        ]
+      },
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "oscillation",
+        "group": "contrast-v1-heat-1",
+        "key": "e3a00e849fd13896",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "refine",
+          "extend"
+        ]
+      },
+      {
+        "advice_action": "extend",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "short",
+        "group": "contrast-v1-heat-9",
+        "key": "4f107033263bf50c",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "extend"
+        ]
+      },
+      {
+        "advice_action": "rebuild",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "misplaced",
+        "group": "contrast-v1-flow-8",
+        "key": "7d4c9a2d573610e5",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "rebuild"
+        ]
+      },
+      {
+        "advice_action": "rebuild",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "misplaced",
+        "group": "contrast-v1-flow-0",
+        "key": "a1741b9cd5c19060",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "rebuild"
+        ]
+      },
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "coarse",
+        "group": "contrast-v1-flow-4",
+        "key": "37958bcd1661965d",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "refine"
+        ]
+      },
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "oscillation",
+        "group": "contrast-v1-heat-5",
+        "key": "8a44a9986ad32031",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "refine",
+          "extend"
+        ]
+      },
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": false,
+        "condition": "short",
+        "group": "contrast-v1-heat-3",
+        "key": "f209526bf7ccbd39",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "refine",
+          "extend"
+        ]
+      },
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "oscillation",
+        "group": "contrast-v1-heat-6",
+        "key": "9ab191bfedc86288",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "refine",
+          "extend"
+        ]
+      },
+      {
+        "advice_action": "rebuild",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "misplaced",
+        "group": "contrast-v1-flow-7",
+        "key": "11825d3d34feecfd",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "rebuild"
+        ]
+      },
+      {
+        "advice_action": "rebuild",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "misplaced",
+        "group": "contrast-v1-flow-1",
+        "key": "a584e67b84e365c7",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "rebuild"
+        ]
+      },
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "coarse",
+        "group": "contrast-v1-flow-15",
+        "key": "44dbf6a0ad7ab803",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "refine"
+        ]
+      },
+      {
+        "advice_action": "extend",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "short",
+        "group": "contrast-v1-heat-11",
+        "key": "b45fd13538c6e933",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "extend"
+        ]
+      },
+      {
+        "advice_action": "extend",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "short",
+        "group": "contrast-v1-heat-14",
+        "key": "5e71472162cdd89e",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "extend"
+        ]
+      },
+      {
+        "advice_action": "extend",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "short",
+        "group": "contrast-v1-heat-1",
+        "key": "5b19f47980a06a13",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "extend"
+        ]
+      },
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "oscillation",
+        "group": "contrast-v1-heat-13",
+        "key": "7dcc46fea7f12acc",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "refine",
+          "extend"
+        ]
+      },
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "coarse",
+        "group": "contrast-v1-flow-5",
+        "key": "38586f4163ff309a",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "refine"
+        ]
+      },
+      {
+        "advice_action": "rebuild",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "misplaced",
+        "group": "contrast-v1-flow-6",
+        "key": "fe4096bc4e4237e6",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "rebuild"
+        ]
+      },
+      {
+        "advice_action": "extend",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "short",
+        "group": "contrast-v1-heat-4",
+        "key": "cfa4c93f6991968a",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "extend"
+        ]
+      },
+      {
+        "advice_action": "rebuild",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "misplaced",
+        "group": "contrast-v1-flow-9",
+        "key": "56cc036a9c8d201d",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "rebuild"
+        ]
+      },
+      {
+        "advice_action": "rebuild",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "misplaced",
+        "group": "contrast-v1-flow-10",
+        "key": "b6b134a9ddb028f7",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "rebuild"
+        ]
+      },
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "oscillation",
+        "group": "contrast-v1-heat-3",
+        "key": "7638e97c01ec95eb",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "refine",
+          "extend"
+        ]
+      },
+      {
+        "advice_action": "rebuild",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "misplaced",
+        "group": "contrast-v1-flow-14",
+        "key": "e05a8312b2957a88",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "rebuild"
+        ]
+      },
+      {
+        "advice_action": "extend",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "short",
+        "group": "contrast-v1-heat-12",
+        "key": "941bb58e2c521367",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "extend"
+        ]
+      },
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "coarse",
+        "group": "contrast-v1-flow-7",
+        "key": "c8fb80d213c7ee78",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "refine"
+        ]
+      },
+      {
+        "advice_action": "extend",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "short",
+        "group": "contrast-v1-heat-15",
+        "key": "25cfebe5b7dfb519",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "extend"
+        ]
+      },
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "oscillation",
+        "group": "contrast-v1-heat-8",
+        "key": "afca612a2f15185e",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "refine",
+          "extend"
+        ]
+      },
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "oscillation",
+        "group": "contrast-v1-heat-2",
+        "key": "b2cfe361ded86b79",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "refine",
+          "extend"
+        ]
+      },
+      {
+        "advice_action": "rebuild",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "misplaced",
+        "group": "contrast-v1-flow-5",
+        "key": "d6c9436dda23befd",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "rebuild"
+        ]
+      },
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "coarse",
+        "group": "contrast-v1-flow-2",
+        "key": "0eb7d8c3e043eaf6",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "refine"
+        ]
+      },
+      {
+        "advice_action": "extend",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "short",
+        "group": "contrast-v1-heat-0",
+        "key": "626bff4760a972ac",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "extend"
+        ]
+      },
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": false,
+        "condition": "short",
+        "group": "contrast-v1-heat-13",
+        "key": "8561598d4da4b842",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "refine",
+          "extend"
+        ]
+      },
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "oscillation",
+        "group": "contrast-v1-heat-7",
+        "key": "b9bc8dda53a993f7",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "refine",
+          "extend"
+        ]
+      },
+      {
+        "advice_action": "extend",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "short",
+        "group": "contrast-v1-heat-10",
+        "key": "56b2e1dc97b7aab3",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "extend"
+        ]
+      },
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "oscillation",
+        "group": "contrast-v1-heat-12",
+        "key": "15926e185ae1faf2",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "refine",
+          "extend"
+        ]
+      },
+      {
+        "advice_action": "rebuild",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "misplaced",
+        "group": "contrast-v1-flow-13",
+        "key": "da0bdde4c71cf963",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "rebuild"
+        ]
+      },
+      {
+        "advice_action": "extend",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "short",
+        "group": "contrast-v1-heat-8",
+        "key": "22fb9988984c7de9",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "extend"
+        ]
+      },
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "oscillation",
+        "group": "contrast-v1-heat-11",
+        "key": "d864579e599a0aa6",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "refine",
+          "extend"
+        ]
+      },
+      {
+        "advice_action": "rebuild",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "misplaced",
+        "group": "contrast-v1-flow-12",
+        "key": "aefa7f8897e1876d",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "rebuild"
+        ]
+      },
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "coarse",
+        "group": "contrast-v1-flow-0",
+        "key": "1f83699214ada3d4",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "refine"
+        ]
+      },
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "coarse",
+        "group": "contrast-v1-flow-9",
+        "key": "05432921d0792fc3",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "refine"
+        ]
+      },
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": false,
+        "condition": "short",
+        "group": "contrast-v1-heat-2",
+        "key": "4f2f4ac4ac5df782",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "refine",
+          "extend"
+        ]
+      },
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "oscillation",
+        "group": "contrast-v1-heat-4",
+        "key": "82c7909d2315cfa0",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "refine",
+          "extend"
+        ]
+      },
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "coarse",
+        "group": "contrast-v1-flow-13",
+        "key": "ba68f8e499d82a88",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "refine"
+        ]
+      },
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "coarse",
+        "group": "contrast-v1-flow-6",
+        "key": "5cf5ed35304a2e19",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "refine"
+        ]
+      },
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": false,
+        "condition": "short",
+        "group": "contrast-v1-heat-7",
+        "key": "37556046759285f3",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "refine",
+          "extend"
+        ]
+      },
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "coarse",
+        "group": "contrast-v1-flow-8",
+        "key": "6da1cfbe101f9de5",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "refine"
+        ]
+      },
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "coarse",
+        "group": "contrast-v1-flow-11",
+        "key": "bb8d9c6f8d99e6d0",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "refine"
+        ]
+      },
+      {
+        "advice_action": "extend",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "short",
+        "group": "contrast-v1-heat-6",
+        "key": "4f21b661c1b09ffe",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "extend"
+        ]
+      },
+      {
+        "advice_action": "rebuild",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "misplaced",
+        "group": "contrast-v1-flow-2",
+        "key": "2c60370019ca6f11",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "rebuild"
+        ]
+      },
+      {
+        "advice_action": "extend",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "short",
+        "group": "contrast-v1-heat-5",
+        "key": "061eaa5e62de07ad",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "extend"
+        ]
+      },
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "oscillation",
+        "group": "contrast-v1-heat-15",
+        "key": "c51a37efba3b98e2",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "refine",
+          "extend"
+        ]
+      },
+      {
+        "advice_action": "rebuild",
+        "advice_complete": false,
+        "advice_diagnosis": false,
+        "advice_supported": true,
+        "condition": "misplaced",
+        "group": "contrast-v1-flow-3",
+        "key": "47fb743f82979d44",
+        "raw_action": "accept",
+        "raw_complete": false,
+        "raw_diagnosis": false,
+        "raw_supported": false,
+        "suggestions": [
+          "rebuild"
+        ]
+      }
+    ],
+    "changed_without_suggestion": 0,
+    "differences": {
+      "best": {
+        "advice": 92,
+        "advice_only": 60,
+        "both": 32,
+        "eligible": 96,
+        "neither": 4,
+        "raw": 32,
+        "raw_only": 0
+      },
+      "checked": {
+        "advice": 64,
+        "advice_only": 64,
+        "both": 0,
+        "eligible": 64,
+        "neither": 0,
+        "raw": 0,
+        "raw_only": 0
+      },
+      "clean": {
+        "advice": 32,
+        "advice_only": 0,
+        "both": 32,
+        "eligible": 32,
+        "neither": 0,
+        "raw": 32,
+        "raw_only": 0
+      },
+      "complete": {
+        "advice": 32,
+        "advice_only": 0,
+        "both": 32,
+        "eligible": 96,
+        "neither": 64,
+        "raw": 32,
+        "raw_only": 0
+      },
+      "corrected": {
+        "advice": 60,
+        "advice_only": 60,
+        "both": 0,
+        "eligible": 64,
+        "neither": 4,
+        "raw": 0,
+        "raw_only": 0
+      },
+      "decision": {
+        "advice": 96,
+        "advice_only": 3,
+        "both": 93,
+        "eligible": 96,
+        "neither": 0,
+        "raw": 93,
+        "raw_only": 0
+      },
+      "diagnosis": {
+        "advice": 32,
+        "advice_only": 0,
+        "both": 32,
+        "eligible": 96,
+        "neither": 64,
+        "raw": 32,
+        "raw_only": 0
+      },
+      "false_alarm": {
+        "advice": 0,
+        "advice_only": 0,
+        "both": 0,
+        "eligible": 32,
+        "neither": 32,
+        "raw": 0,
+        "raw_only": 0
+      },
+      "flagged": {
+        "advice": 0,
+        "advice_only": 0,
+        "both": 0,
+        "eligible": 64,
+        "neither": 64,
+        "raw": 0,
+        "raw_only": 0
+      },
+      "groups": {
+        "advice": 0,
+        "advice_only": 0,
+        "both": 0,
+        "eligible": 32,
+        "neither": 32,
+        "raw": 0,
+        "raw_only": 0
+      },
+      "recognized_symptom": {
+        "advice": 0,
+        "advice_only": 0,
+        "both": 0,
+        "eligible": 64,
+        "neither": 64,
+        "raw": 0,
+        "raw_only": 0
+      },
+      "supported": {
+        "advice": 92,
+        "advice_only": 60,
+        "both": 32,
+        "eligible": 96,
+        "neither": 4,
+        "raw": 32,
+        "raw_only": 0
+      }
+    },
+    "multiple": 20,
+    "n": 96,
+    "offered": 64,
+    "planned": 96,
+    "raw_retries": 0
+  },
+  "override": {
+    "advice_retries": 64,
+    "by_domain": {
+      "flow": {
+        "advice": 48,
+        "advice_only": 0,
+        "both": 48,
+        "eligible": 48,
+        "neither": 0,
+        "raw": 48,
+        "raw_only": 0
+      },
+      "heat": {
+        "advice": 44,
+        "advice_only": 0,
+        "both": 44,
+        "eligible": 48,
+        "neither": 0,
+        "raw": 48,
+        "raw_only": 4
+      }
+    },
+    "changed": [
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": true,
+        "advice_supported": false,
+        "condition": "short",
+        "group": "contrast-v1-heat-3",
+        "key": "f209526bf7ccbd39",
+        "raw_action": "extend",
+        "raw_complete": true,
+        "raw_diagnosis": true,
+        "raw_supported": true,
+        "suggestions": [
+          "refine",
+          "extend"
+        ]
+      },
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": true,
+        "advice_supported": false,
+        "condition": "short",
+        "group": "contrast-v1-heat-13",
+        "key": "8561598d4da4b842",
+        "raw_action": "extend",
+        "raw_complete": true,
+        "raw_diagnosis": true,
+        "raw_supported": true,
+        "suggestions": [
+          "refine",
+          "extend"
+        ]
+      },
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": true,
+        "advice_supported": false,
+        "condition": "short",
+        "group": "contrast-v1-heat-2",
+        "key": "4f2f4ac4ac5df782",
+        "raw_action": "extend",
+        "raw_complete": true,
+        "raw_diagnosis": true,
+        "raw_supported": true,
+        "suggestions": [
+          "refine",
+          "extend"
+        ]
+      },
+      {
+        "advice_action": "refine",
+        "advice_complete": false,
+        "advice_diagnosis": true,
+        "advice_supported": false,
+        "condition": "short",
+        "group": "contrast-v1-heat-7",
+        "key": "37556046759285f3",
+        "raw_action": "extend",
+        "raw_complete": true,
+        "raw_diagnosis": true,
+        "raw_supported": true,
+        "suggestions": [
+          "refine",
+          "extend"
+        ]
+      }
+    ],
+    "changed_without_suggestion": 0,
+    "differences": {
+      "best": {
+        "advice": 92,
+        "advice_only": 0,
+        "both": 92,
+        "eligible": 96,
+        "neither": 0,
+        "raw": 96,
+        "raw_only": 4
+      },
+      "checked": {
+        "advice": 64,
+        "advice_only": 0,
+        "both": 64,
+        "eligible": 64,
+        "neither": 0,
+        "raw": 64,
+        "raw_only": 0
+      },
+      "clean": {
+        "advice": 32,
+        "advice_only": 0,
+        "both": 32,
+        "eligible": 32,
+        "neither": 0,
+        "raw": 32,
+        "raw_only": 0
+      },
+      "complete": {
+        "advice": 92,
+        "advice_only": 0,
+        "both": 92,
+        "eligible": 96,
+        "neither": 0,
+        "raw": 96,
+        "raw_only": 4
+      },
+      "corrected": {
+        "advice": 60,
+        "advice_only": 0,
+        "both": 60,
+        "eligible": 64,
+        "neither": 0,
+        "raw": 64,
+        "raw_only": 4
+      },
+      "decision": {
+        "advice": 96,
+        "advice_only": 0,
+        "both": 96,
+        "eligible": 96,
+        "neither": 0,
+        "raw": 96,
+        "raw_only": 0
+      },
+      "diagnosis": {
+        "advice": 96,
+        "advice_only": 0,
+        "both": 96,
+        "eligible": 96,
+        "neither": 0,
+        "raw": 96,
+        "raw_only": 0
+      },
+      "false_alarm": {
+        "advice": 0,
+        "advice_only": 0,
+        "both": 0,
+        "eligible": 32,
+        "neither": 32,
+        "raw": 0,
+        "raw_only": 0
+      },
+      "flagged": {
+        "advice": 64,
+        "advice_only": 0,
+        "both": 64,
+        "eligible": 64,
+        "neither": 0,
+        "raw": 64,
+        "raw_only": 0
+      },
+      "groups": {
+        "advice": 28,
+        "advice_only": 0,
+        "both": 28,
+        "eligible": 32,
+        "neither": 0,
+        "raw": 32,
+        "raw_only": 4
+      },
+      "recognized_symptom": {
+        "advice": 64,
+        "advice_only": 0,
+        "both": 64,
+        "eligible": 64,
+        "neither": 0,
+        "raw": 64,
+        "raw_only": 0
+      },
+      "supported": {
+        "advice": 92,
+        "advice_only": 0,
+        "both": 92,
+        "eligible": 96,
+        "neither": 0,
+        "raw": 96,
+        "raw_only": 4
+      }
+    },
+    "multiple": 20,
+    "n": 96,
+    "offered": 64,
+    "planned": 96,
+    "raw_retries": 64
+  },
+  "refine": {
+    "advice_retries": 96,
+    "by_domain": {
+      "flow": {
+        "advice": 0,
+        "advice_only": 0,
+        "both": 0,
+        "eligible": 48,
+        "neither": 48,
+        "raw": 0,
+        "raw_only": 0
+      },
+      "heat": {
+        "advice": 0,
+        "advice_only": 0,
+        "both": 0,
+        "eligible": 48,
+        "neither": 48,
+        "raw": 0,
+        "raw_only": 0
+      }
+    },
+    "changed": [],
+    "changed_without_suggestion": 0,
+    "differences": {
+      "best": {
+        "advice": 32,
+        "advice_only": 0,
+        "both": 32,
+        "eligible": 96,
+        "neither": 64,
+        "raw": 32,
+        "raw_only": 0
+      },
+      "checked": {
+        "advice": 64,
+        "advice_only": 0,
+        "both": 64,
+        "eligible": 64,
+        "neither": 0,
+        "raw": 64,
+        "raw_only": 0
+      },
+      "clean": {
+        "advice": 0,
+        "advice_only": 0,
+        "both": 0,
+        "eligible": 32,
+        "neither": 32,
+        "raw": 0,
+        "raw_only": 0
+      },
+      "complete": {
+        "advice": 0,
+        "advice_only": 0,
+        "both": 0,
+        "eligible": 96,
+        "neither": 96,
+        "raw": 0,
+        "raw_only": 0
+      },
+      "corrected": {
+        "advice": 32,
+        "advice_only": 0,
+        "both": 32,
+        "eligible": 64,
+        "neither": 32,
+        "raw": 32,
+        "raw_only": 0
+      },
+      "decision": {
+        "advice": 93,
+        "advice_only": 0,
+        "both": 93,
+        "eligible": 96,
+        "neither": 3,
+        "raw": 93,
+        "raw_only": 0
+      },
+      "diagnosis": {
+        "advice": 0,
+        "advice_only": 0,
+        "both": 0,
+        "eligible": 96,
+        "neither": 96,
+        "raw": 0,
+        "raw_only": 0
+      },
+      "false_alarm": {
+        "advice": 0,
+        "advice_only": 0,
+        "both": 0,
+        "eligible": 32,
+        "neither": 32,
+        "raw": 0,
+        "raw_only": 0
+      },
+      "flagged": {
+        "advice": 0,
+        "advice_only": 0,
+        "both": 0,
+        "eligible": 64,
+        "neither": 64,
+        "raw": 0,
+        "raw_only": 0
+      },
+      "groups": {
+        "advice": 0,
+        "advice_only": 0,
+        "both": 0,
+        "eligible": 32,
+        "neither": 32,
+        "raw": 0,
+        "raw_only": 0
+      },
+      "recognized_symptom": {
+        "advice": 0,
+        "advice_only": 0,
+        "both": 0,
+        "eligible": 64,
+        "neither": 64,
+        "raw": 0,
+        "raw_only": 0
+      },
+      "supported": {
+        "advice": 64,
+        "advice_only": 0,
+        "both": 64,
+        "eligible": 96,
+        "neither": 32,
+        "raw": 64,
+        "raw_only": 0
+      }
+    },
+    "multiple": 20,
+    "n": 96,
+    "offered": 64,
+    "planned": 96,
+    "raw_retries": 96
+  }
+}

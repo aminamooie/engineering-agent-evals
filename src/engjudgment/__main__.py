@@ -14,13 +14,14 @@ from .batch import recheck, run_all, summary
 from .challenge import score, trial
 from .comparison import fraction
 from .files import records, verify_receipt
+from .paired import matched, report
 from .systems import CONDITIONS, Problem
 
 
 def example() -> str:
     lines = [
         "Three calculations for the same reservoir. The physical question never changes.",
-        "Will the pressure drop at the producer stay at or below 10.111 bar?",
+        f"Will the pressure drop at the producer stay at or below {Problem('flow', 0, 'clean').case().limit} bar?",
         "A scripted rule sees the measurements without suggestions. It may make one change.",
     ]
     for i, condition in enumerate(CONDITIONS["flow"], start=1):
@@ -29,7 +30,8 @@ def example() -> str:
         grade = score(p, "plain", record)
         a, *later = record["lab"]["calls"]
         note = (
-            f"Cell 4 loses {-grade['measured']:.1%} of total production despite having no well. Rebuild the schedule."
+            f"Cell {grade['reading'].split('.')[-1]} loses {-grade['measured']:.1%} of total production despite having no well. "
+            "Rebuild the schedule."
             if grade["reason"] == "location"
             else f"The two pressure estimates differ by {grade['measured']:.2%}. Refine the time steps."
             if grade["reason"] == "resolution"
@@ -84,12 +86,20 @@ def main(argv: list[str] | None = None) -> int:
     check.add_argument("file", type=Path)
     for command in (run, check):
         command.add_argument("--side", choices=SIDES, default="plain")
+    compare = sub.add_parser("compare", help="replay matching raw and advice logs, then show both directions of change")
+    compare.add_argument("raw_file", type=Path)
+    compare.add_argument("advice_file", type=Path)
     practice = sub.add_parser("practice", help="reproduce decisions exported from the offline page")
     practice.add_argument("file", type=Path)
     args = parser.parse_args(argv)
     try:
         if args.mode is None:
             print(example())
+            return 0
+        if args.mode == "compare":
+            with args.raw_file.open("rb") as raw, args.advice_file.open("rb") as advice:
+                data = matched(recheck(records(raw), "plain"), recheck(records(advice), "advice"))
+            print(report(data))
             return 0
         if args.mode == "practice":
             with args.file.open("rb") as f:

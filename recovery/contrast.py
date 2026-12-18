@@ -11,6 +11,7 @@ from engjudgment.actors import CONTROLS
 from engjudgment.batch import recheck, run_all, summary
 from engjudgment.diagnostic import faithful
 from engjudgment.findings import signs
+from engjudgment.paired import matched, report
 from engjudgment.systems import problems
 from engrecovery.contracts import Row
 from engrecovery.session import SIDES
@@ -70,17 +71,25 @@ def check_actions() -> list[Row]:
 def artifacts() -> dict[str, str]:
     choices = check_actions()
     data = {}
+    paired = {}
     table = []
     for name, actor in CONTROLS.items():
         sides = {}
+        results = {}
         for side in SIDES:
             rows = recheck(run_all(lambda actor=actor: actor, side), side)
             sides[side] = summary(rows)
+            results[side] = rows
             for row in rows:
                 table.append({"control": name, **row, "suggestions": " ".join(row["suggestions"])})
         data[name] = sides
+        paired[name] = matched(results["plain"], results["advice"])
     return {
         "actions.csv": csv_for(choices),
+        "paired.json": json.dumps(paired, sort_keys=True, indent=2) + "\n",
+        "override.md": "This **script** inspects the readings, then lets the first suggestion override its choice.\n\n"
+        + report(paired["override"])
+        + "\n",
         "one-repair.csv": csv_for(table),
         "one-repair.json": json.dumps(data, sort_keys=True, indent=2) + "\n",
     }
