@@ -1,0 +1,85 @@
+{
+  "main": {
+    "adequate_quiet": 24,
+    "adequate_with_warning": 24,
+    "branch_order": {
+      "flow coarse": {
+        "advice / control": 12,
+        "control / advice": 12
+      },
+      "flow misplaced": {
+        "advice / control": 12,
+        "control / advice": 12
+      },
+      "flow sound": {
+        "advice / control": 12,
+        "control / advice": 12
+      },
+      "heat oscillation": {
+        "advice / control / opposite": 4,
+        "advice / opposite / control": 4,
+        "control / advice / opposite": 4,
+        "control / opposite / advice": 4,
+        "opposite / advice / control": 4,
+        "opposite / control / advice": 4
+      },
+      "heat short": {
+        "advice / control / opposite": 4,
+        "advice / opposite / control": 4,
+        "control / advice / opposite": 4,
+        "control / opposite / advice": 4,
+        "opposite / advice / control": 4,
+        "opposite / control / advice": 4
+      },
+      "heat sound": {
+        "advice / control": 12,
+        "control / advice": 12
+      }
+    },
+    "branches": 336,
+    "decision_reversal_flow": 11,
+    "decision_reversal_heat": 19,
+    "fault_with_one": 48,
+    "fault_with_two": 48,
+    "matched_triples": 48,
+    "physics_calculations": 864,
+    "problems": 144,
+    "rejected_witness_mutations": 384,
+    "systems": 48,
+    "wrong_evidence_right_answer": 66
+  },
+  "pilot": {
+    "adequate_quiet": 1,
+    "adequate_with_warning": 1,
+    "branch_order": {
+      "flow coarse": {
+        "advice / control": 1
+      },
+      "flow misplaced": {
+        "advice / control": 1
+      },
+      "flow sound": {
+        "advice / control": 1
+      },
+      "heat oscillation": {
+        "control / advice / opposite": 1
+      },
+      "heat short": {
+        "opposite / control / advice": 1
+      },
+      "heat sound": {
+        "control / advice": 1
+      }
+    },
+    "branches": 14,
+    "decision_reversal_flow": 2,
+    "fault_with_one": 2,
+    "fault_with_two": 2,
+    "matched_triples": 2,
+    "physics_calculations": 36,
+    "problems": 6,
+    "rejected_witness_mutations": 16,
+    "systems": 2,
+    "wrong_evidence_right_answer": 2
+  }
+}
