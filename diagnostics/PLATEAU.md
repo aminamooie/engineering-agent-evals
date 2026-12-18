@@ -18,3 +18,37 @@ The observed timing difference is a proxy for duration bias. It can be wrong if 
 4. Report total changes, extra changes, first repairs, final adequacy, new failures and total internal time steps including the initial computation. Count all paths where a suppressed warning occurred on an inadequate pair, even if the policy did not take that path. Retain unattainable cases. Do not tune the policy after observing the new sample or infer a model effect.
 
 This checks a laboratory-specific numerical warning. There is no significance test. Six related observations on one slab are not six independent physical systems.
+
+### Results after the design commit
+
+The two policies and populations were fixed in local commit `531d552` before either of these numerical replays. All prior policy paths matched. Both scripts achieved adequate final results on every thermal case. The measured rule avoided every previous unnecessary extension on these examples.
+
+| Thermal set | Duration check | Adequate | Unnecessary changes | Changes | Time steps |
+|---|---|---:|---:|---:|---:|
+| 24 earlier slabs × 6 | Endpoint | 144/144 | 9 | 115 | 1,057,773 |
+| 24 earlier slabs × 6 | Two crossings | 144/144 | 0 | 106 | 998,851 |
+| 32 fresh slabs × 6 | Endpoint | 192/192 | 19 | 177 | 2,025,458 |
+| 32 fresh slabs × 6 | Two crossings | 192/192 | 0 | 158 | 1,851,197 |
+
+On the fresh set, 74 initial traces were adequate. Either script fixed 78 of 118 faults on the first try. The two-crossing rule used 174,261 fewer time steps, a reduction of 8.6%. Counts sum the internal steps on both grids over the initial calculation and all changes. This is a numerical work measure. It does not quantify wall time or API cost.
+
+All 2,688 grids agreed with the separate audit. No suppressed warning appeared on any physically inadequate grid pair, including unchosen paths. The [earlier rows](plateau-earlier.csv) and [fresh rows](plateau-fresh.csv) include each initial measurement, chosen action sequence, step count and both final grades.
+
+### When the warning stays silent
+
+On fresh slab `2683d2b99eb31f7f595b`, stopping at 338.946 ms gives a final normalized rise of 0.98831 on the finer grid. The old cutoff of 0.99 calls for more time. The measured half-peak and half-plateau crossings differ by at most 0.8945% across the two grids. The independently calculated duration bias is 0.8942%. The complete calculation is already adequate.
+
+The [interactive report](../results/index.html#thermalTool) lets you try 62 end times on that same slab. These are illustrative calculations on a known record. They add no observations to the validation set. In the [demonstration](plateau_demo.py) a deliberately altered copy changes every early normalized value `0 < v < 0.32` to `v² / 0.32`. The slope changes before either time is measured. Both crossings and recommendations stay identical. At the initial slider position, the maximum curve error increases from 0.657% to 8.642%. The independent history test catches the edit. This is why an accurate timing check alone cannot certify an engineering conclusion.
+
+### Reproduce without model calls
+
+Run from the repository root with the pinned numerical dependencies. The table checks regenerate both CSVs in memory. The example sends only the sampled grids to the checker.
+
+```sh
+export PYTHONPATH=src:.
+python -m diagnostics.plateau_check earlier
+python -m diagnostics.plateau_check fresh
+python -m diagnostics.plateau_check fresh --example 0 | python -m diagnostics.plateau
+python -m diagnostics.plateau_demo
+python -m pytest diagnostics/test_plateau.py
+```

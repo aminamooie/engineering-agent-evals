@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from . import plateau, plateau_check
+from . import plateau, plateau_check, plateau_demo
 from .advice import Row
 
 
@@ -67,3 +67,15 @@ def test_original_sample_labels_and_separate_seeds():
 def test_a_missing_variant_cannot_enter_the_table():
     with pytest.raises(ValueError):
         plateau_check.counts([dict(system="unit", condition="clean")])
+
+
+def test_edited_early_signal_keeps_both_crossings_while_failing_full_history():
+    value = plateau_demo.generate()
+    rows = value["windows"]
+    assert len(rows) == 62
+    assert sum(int(w["adequate"]) for w in rows) == 23
+    assert all(w["curve_error"] < 0.01 < w["altered_error"] for w in rows)
+    example = rows[value["index"]]
+    assert example["adequate"] and example["old"] == ["extend"] and not example["new"]
+    assert example["altered"] != example["trace"]
+    assert example["actual"] < 0.01 and example["measured"] < 0.01 and example["rise"] < 0.99

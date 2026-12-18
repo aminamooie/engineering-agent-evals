@@ -28,7 +28,7 @@ We first tested [order and cutoffs](STUDY.md) on replayed records and 288 additi
 | Reordered with revised cutoffs | 162/192 | 96/126 | 56/126 | 166 | 0 |
 | Also checked grid dependence | 192/192 | 126/126 | 66/126 | 186 | 0 |
 
-The 30 avoided failures arose in ten reservoirs. Related variants share a physical system. The newer rule performed 20 more changes than the middle policy to finish the missing work. The original rule wasted time on 32 changes that returned identical calculations. The new rule returned none of those. The [earlier 144 reservoir cases](trend-earlier.csv) are development evidence. The [fresh cases](trend-fresh.csv) use disjoint seeds and vary the prescribed withdrawal separately from injection. The [nine unnecessary thermal extensions](FIRST.md) remain an explicit limitation.
+The 30 avoided failures arose in ten reservoirs. Related variants share a physical system. The newer rule performed 20 more changes than the middle policy to finish the missing work. The original rule wasted time on 32 changes that returned identical calculations. The new rule returned none of those. The [earlier 144 reservoir cases](trend-earlier.csv) are development evidence. The [fresh cases](trend-fresh.csv) use disjoint seeds and vary the prescribed withdrawal separately from injection. The [nine unnecessary thermal extensions](FIRST.md) motivated a [separate temperature check](PLATEAU.md). That check uses an extra measurement extracted from the same sampled curves. Under a fixed script it prevented all nine and saved 19 extensions in 192 fresh thermal calculations. It has not been tested on a live agent.
 
 ### Reproduce the checks
 

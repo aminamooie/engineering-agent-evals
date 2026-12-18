@@ -1,0 +1,193 @@
+system,condition,initial,final_rise,measured_shift,withheld_on_invalid_grid_pairs,attainable,revised_actions,revised_changes,revised_extra,revised_adequate,revised_avoidable,revised_first_restored,revised_steps,measured_actions,measured_changes,measured_extra,measured_adequate,measured_avoidable,measured_first_restored,measured_steps
+2683d2b99eb31f7f595b,clean,True,0.99984686,,0,True,,0,0,True,False,False,4385,,0,0,True,False,False,4385
+2683d2b99eb31f7f595b,short,False,0.9372275,0.046813237941906394,0,True,extend,1,0,True,False,True,4812,extend,1,0,True,False,True,4812
+2683d2b99eb31f7f595b,oscillation,False,0.873939,,0,True,refine,1,0,True,False,True,7385,refine,1,0,True,False,True,7385
+2683d2b99eb31f7f595b,both,False,0.38942703,,0,True,refine / extend,2,0,True,False,False,6300,refine / extend,2,0,True,False,False,6300
+2683d2b99eb31f7f595b,near_warning,True,0.9913928,,0,True,,0,0,True,False,False,2522,,0,0,True,False,False,2522
+2683d2b99eb31f7f595b,near_tolerance,True,0.9883104,0.008944417596114862,0,True,extend,1,1,True,False,False,7140,,0,0,True,False,False,2380
+c3f0662dd4524dd2072d,clean,True,0.99984692,,0,True,,0,0,True,False,False,5738,,0,0,True,False,False,5738
+c3f0662dd4524dd2072d,short,False,0.91525331,0.06277853202725614,0,True,extend,1,0,True,False,True,5749,extend,1,0,True,False,True,5749
+c3f0662dd4524dd2072d,oscillation,False,0.84601479,,0,True,refine,1,0,True,False,True,11527,refine,1,0,True,False,True,11527
+c3f0662dd4524dd2072d,both,False,0.5884436,,0,True,refine / extend,2,0,True,False,False,8978,refine / extend,2,0,True,False,False,8978
+c3f0662dd4524dd2072d,near_warning,True,0.99139692,,0,True,,0,0,True,False,False,3299,,0,0,True,False,False,3299
+c3f0662dd4524dd2072d,near_tolerance,True,0.9882112,0.009025709696587003,0,True,extend,1,1,True,False,False,9326,,0,0,True,False,False,3109
+1173579a434c2395663e,clean,True,0.99984678,,0,True,,0,0,True,False,False,8285,,0,0,True,False,False,8285
+1173579a434c2395663e,short,False,0.93196963,0.050772602984339166,0,True,extend,1,0,True,False,True,8873,extend,1,0,True,False,True,8873
+1173579a434c2395663e,oscillation,False,0.69307098,,0,True,refine,1,0,True,False,True,16595,refine,1,0,True,False,True,16595
+1173579a434c2395663e,both,False,1.0540074,,0,True,refine / extend,2,0,True,False,False,13822,refine / extend,2,0,True,False,False,13822
+1173579a434c2395663e,near_warning,True,0.99139485,,0,True,,0,0,True,False,False,4765,,0,0,True,False,False,4765
+1173579a434c2395663e,near_tolerance,True,0.98700059,0.009945366466550642,0,True,extend,1,1,True,False,False,13212,,0,0,True,False,False,4404
+b92bfe3ba6fdf910d289,clean,True,0.99984665,,0,True,,0,0,True,False,False,11988,,0,0,True,False,False,11988
+b92bfe3ba6fdf910d289,short,False,0.93138183,0.05121983281053799,0,True,extend,1,0,True,False,True,12803,extend,1,0,True,False,True,12803
+b92bfe3ba6fdf910d289,oscillation,False,0.99555336,,0,True,refine,1,0,True,False,True,22620,refine,1,0,True,False,True,22620
+b92bfe3ba6fdf910d289,both,False,0.93154928,,0,True,refine / extend,2,0,True,False,False,18792,refine / extend,2,0,True,False,False,18792
+b92bfe3ba6fdf910d289,near_warning,True,0.99139207,,0,True,,0,0,True,False,False,6893,,0,0,True,False,False,6893
+b92bfe3ba6fdf910d289,near_tolerance,False,0.98519308,0.011302568767396659,0,True,extend,1,0,True,False,True,18620,extend,1,0,True,False,True,18620
+287d7ba1fc18aca62f71,clean,False,0.99984711,,0,True,refine,1,0,True,False,True,11355,refine,1,0,True,False,True,11355
+287d7ba1fc18aca62f71,short,False,0.91041121,,0,True,extend / refine,2,0,True,False,False,8695,extend / refine,2,0,True,False,False,8695
+287d7ba1fc18aca62f71,oscillation,False,0.72430105,,0,True,refine,1,0,True,False,True,7377,refine,1,0,True,False,True,7377
+287d7ba1fc18aca62f71,both,False,1.1482245,,0,True,refine / extend,2,0,True,False,False,5650,refine / extend,2,0,True,False,False,5650
+287d7ba1fc18aca62f71,near_warning,False,0.99139917,,0,True,refine,1,0,True,False,True,6532,refine,1,0,True,False,True,6532
+287d7ba1fc18aca62f71,near_tolerance,False,0.98922368,,0,True,extend / refine,2,0,True,False,False,14609,extend / refine,2,0,True,False,False,14609
+770bf6373daecd540761,clean,True,0.99984698,,0,True,,0,0,True,False,False,5450,,0,0,True,False,False,5450
+770bf6373daecd540761,short,False,0.86171573,0.10041163707895095,0,True,extend,1,0,True,False,True,4616,extend,1,0,True,False,True,4616
+770bf6373daecd540761,oscillation,False,0.99957771,,0,True,refine,1,0,True,False,True,11535,refine,1,0,True,False,True,11535
+770bf6373daecd540761,both,False,0.75867817,,0,True,refine / extend,2,0,True,False,False,7595,refine / extend,2,0,True,False,False,7595
+770bf6373daecd540761,near_warning,True,0.99139853,,0,True,,0,0,True,False,False,3134,,0,0,True,False,False,3134
+770bf6373daecd540761,near_tolerance,True,0.98929233,0.008159570852938725,0,True,extend,1,1,True,False,False,9026,,0,0,True,False,False,3009
+f4ead6e816cb0c387acb,clean,True,0.99984655,,0,True,,0,0,True,False,False,11129,,0,0,True,False,False,11129
+f4ead6e816cb0c387acb,short,False,0.89174018,0.07956638786700287,0,True,extend,1,0,True,False,True,10286,extend,1,0,True,False,True,10286
+f4ead6e816cb0c387acb,oscillation,False,1.0007625,,0,True,refine,1,0,True,False,True,16602,refine,1,0,True,False,True,16602
+f4ead6e816cb0c387acb,both,False,0.89033954,,0,True,refine / extend,2,0,True,False,False,11934,refine / extend,2,0,True,False,False,11934
+f4ead6e816cb0c387acb,near_warning,True,0.99138658,,0,True,,0,0,True,False,False,6399,,0,0,True,False,False,6399
+f4ead6e816cb0c387acb,near_tolerance,True,0.9891676,0.008271792531316935,0,True,extend,1,1,True,False,False,18390,,0,0,True,False,False,6130
+869774ecf9dccd37373f,clean,True,0.9998465,,0,True,,0,0,True,False,False,14898,,0,0,True,False,False,14898
+869774ecf9dccd37373f,short,False,0.88217669,0.08635926261597082,0,True,extend,1,0,True,False,True,13364,extend,1,0,True,False,True,13364
+869774ecf9dccd37373f,oscillation,False,0.97946471,,0,True,refine,1,0,True,False,True,22598,refine,1,0,True,False,True,22598
+869774ecf9dccd37373f,both,False,0.83287391,,0,True,refine / extend,2,0,True,False,False,15768,refine / extend,2,0,True,False,False,15768
+869774ecf9dccd37373f,near_warning,True,0.9913868,,0,True,,0,0,True,False,False,8567,,0,0,True,False,False,8567
+869774ecf9dccd37373f,near_tolerance,False,0.98661775,0.010199554523084187,0,True,extend,1,0,True,False,True,23621,extend,1,0,True,False,True,23621
+dac29354024ff482c2b2,clean,False,0.99984699,,0,True,refine,1,0,True,False,True,12125,refine,1,0,True,False,True,12125
+dac29354024ff482c2b2,short,False,0.87149587,,0,True,extend,1,0,True,False,True,3518,extend,1,0,True,False,True,3518
+dac29354024ff482c2b2,oscillation,False,0.63726922,,0,True,refine,1,0,True,False,True,7384,refine,1,0,True,False,True,7384
+dac29354024ff482c2b2,both,False,1.1283502,,0,True,refine / extend,2,0,True,False,False,5001,refine / extend,2,0,True,False,False,5001
+dac29354024ff482c2b2,near_warning,True,0.99139622,,0,True,,0,0,True,False,False,2324,,0,0,True,False,False,2324
+dac29354024ff482c2b2,near_tolerance,False,0.98508235,,0,True,extend,1,0,True,False,True,6269,extend,1,0,True,False,True,6269
+cec8d008db2fe7542d80,clean,True,0.99984695,,0,True,,0,0,True,False,False,5555,,0,0,True,False,False,5555
+cec8d008db2fe7542d80,short,False,0.9305956,0.05174051262336132,0,True,extend,1,0,True,False,True,5915,extend,1,0,True,False,True,5915
+cec8d008db2fe7542d80,oscillation,False,0.99080047,,0,True,refine,1,0,True,False,True,11531,refine,1,0,True,False,True,11531
+cec8d008db2fe7542d80,both,False,1.0613603,,0,True,refine / extend,2,0,True,False,False,9547,refine / extend,2,0,True,False,False,9547
+cec8d008db2fe7542d80,near_warning,True,0.99139792,,0,True,,0,0,True,False,False,3195,,0,0,True,False,False,3195
+cec8d008db2fe7542d80,near_tolerance,True,0.98986735,0.00775864224608791,0,True,extend,1,1,True,False,False,9296,,0,0,True,False,False,3099
+e357f70fed48097fe169,clean,True,0.99984675,,0,True,,0,0,True,False,False,8564,,0,0,True,False,False,8564
+e357f70fed48097fe169,short,False,0.92448252,0.056197353051418375,0,True,extend,1,0,True,False,True,8888,extend,1,0,True,False,True,8888
+e357f70fed48097fe169,oscillation,False,0.98725223,,0,True,refine,1,0,True,False,True,16617,refine,1,0,True,False,True,16617
+e357f70fed48097fe169,both,False,0.92826011,,0,True,refine / extend,2,0,True,False,False,13415,refine / extend,2,0,True,False,False,13415
+e357f70fed48097fe169,near_warning,True,0.99139416,,0,True,,0,0,True,False,False,4925,,0,0,True,False,False,4925
+e357f70fed48097fe169,near_tolerance,True,0.98755775,0.009480768184537025,0,True,extend,1,1,True,False,False,13775,,0,0,True,False,False,4592
+77d2d7171855706aa775,clean,True,0.99984673,,0,True,,0,0,True,False,False,10729,,0,0,True,False,False,10729
+77d2d7171855706aa775,short,False,0.93452372,0.04894736742934558,0,True,extend,1,0,True,False,True,11618,extend,1,0,True,False,True,11618
+77d2d7171855706aa775,oscillation,False,0.99984662,,0,True,refine,1,0,True,False,True,22605,refine,1,0,True,False,True,22605
+77d2d7171855706aa775,both,False,0.72143027,,0,True,refine / extend,2,0,True,False,False,19037,refine / extend,2,0,True,False,False,19037
+77d2d7171855706aa775,near_warning,True,0.99139446,,0,True,,0,0,True,False,False,6170,,0,0,True,False,False,6170
+77d2d7171855706aa775,near_tolerance,True,0.9882353,0.008991655925368769,0,True,extend,1,1,True,False,False,17445,,0,0,True,False,False,5815
+763b63e8bc11646a1cc9,clean,False,0.99984726,,0,True,refine,1,0,True,False,True,10466,refine,1,0,True,False,True,10466
+763b63e8bc11646a1cc9,short,False,0.89489015,,0,True,extend / refine,2,0,True,False,False,7602,extend / refine,2,0,True,False,False,7602
+763b63e8bc11646a1cc9,oscillation,False,0.62276151,,0,True,refine,1,0,True,False,True,7380,refine,1,0,True,False,True,7380
+763b63e8bc11646a1cc9,both,False,0.81766867,,0,True,refine / extend,2,0,True,False,False,5362,refine / extend,2,0,True,False,False,5362
+763b63e8bc11646a1cc9,near_warning,False,0.99140312,,0,True,refine,1,0,True,False,True,6019,refine,1,0,True,False,True,6019
+763b63e8bc11646a1cc9,near_tolerance,False,0.98710225,,0,True,extend / refine,2,0,True,False,False,12995,extend / refine,2,0,True,False,False,12995
+f773f62d63444a280a86,clean,True,0.99984691,,0,True,,0,0,True,False,False,5759,,0,0,True,False,False,5759
+f773f62d63444a280a86,short,False,0.92264663,0.05746351682812745,0,True,extend,1,0,True,False,True,5936,extend,1,0,True,False,True,5936
+f773f62d63444a280a86,oscillation,False,0.66380358,,0,True,refine,1,0,True,False,True,11525,refine,1,0,True,False,True,11525
+f773f62d63444a280a86,both,False,0.38891933,,0,True,refine / extend,2,0,True,False,False,9237,refine / extend,2,0,True,False,False,9237
+f773f62d63444a280a86,near_warning,True,0.9913968,,0,True,,0,0,True,False,False,3312,,0,0,True,False,False,3312
+f773f62d63444a280a86,near_tolerance,True,0.98705631,0.009895165593442612,0,True,extend,1,1,True,False,False,9191,,0,0,True,False,False,3064
+2e1acdbfd3bf3646ebe5,clean,True,0.99984658,,0,True,,0,0,True,False,False,10969,,0,0,True,False,False,10969
+2e1acdbfd3bf3646ebe5,short,False,0.91285622,0.06454439269090351,0,True,extend,1,0,True,False,True,10890,extend,1,0,True,False,True,10890
+2e1acdbfd3bf3646ebe5,oscillation,False,0.99566885,,0,True,refine,1,0,True,False,True,16616,refine,1,0,True,False,True,16616
+2e1acdbfd3bf3646ebe5,both,False,0.90119696,,0,True,refine / extend,2,0,True,False,False,12828,refine / extend,2,0,True,False,False,12828
+2e1acdbfd3bf3646ebe5,near_warning,True,0.99138751,,0,True,,0,0,True,False,False,6308,,0,0,True,False,False,6308
+2e1acdbfd3bf3646ebe5,near_tolerance,True,0.9869922,0.00995033947062507,0,True,extend,1,1,True,False,False,17490,,0,0,True,False,False,5830
+8671ceb4a2d7e828cbfe,clean,True,0.99984652,,0,True,,0,0,True,False,False,14259,,0,0,True,False,False,14259
+8671ceb4a2d7e828cbfe,short,False,0.88729839,0.0827557883237654,0,True,extend,1,0,True,False,True,12994,extend,1,0,True,False,True,12994
+8671ceb4a2d7e828cbfe,oscillation,False,0.99985417,,0,True,refine,1,0,True,False,True,22602,refine,1,0,True,False,True,22602
+8671ceb4a2d7e828cbfe,both,False,0.81760956,,0,True,refine / extend,2,0,True,False,False,16019,refine / extend,2,0,True,False,False,16019
+8671ceb4a2d7e828cbfe,near_warning,True,0.99138751,,0,True,,0,0,True,False,False,8199,,0,0,True,False,False,8199
+8671ceb4a2d7e828cbfe,near_tolerance,True,0.98940009,0.008112178405937809,0,True,extend,1,1,True,False,False,23660,,0,0,True,False,False,7887
+24f50f3e5dfbad27bd8e,clean,False,0.99984709,,0,True,refine,1,0,True,False,True,11460,refine,1,0,True,False,True,11460
+24f50f3e5dfbad27bd8e,short,False,0.91921244,,0,True,extend / refine,2,0,True,False,False,9065,extend / refine,2,0,True,False,False,9065
+24f50f3e5dfbad27bd8e,oscillation,False,0.753231,,0,True,refine,1,0,True,False,True,7384,refine,1,0,True,False,True,7384
+24f50f3e5dfbad27bd8e,both,False,1.00951,,0,True,refine / extend,2,0,True,False,False,5842,refine / extend,2,0,True,False,False,5842
+24f50f3e5dfbad27bd8e,near_warning,False,0.99139874,,0,True,refine,1,0,True,False,True,6592,refine,1,0,True,False,True,6592
+24f50f3e5dfbad27bd8e,near_tolerance,False,0.98677578,,0,True,extend / refine,2,0,True,False,False,14164,extend / refine,2,0,True,False,False,14164
+d4ccb5b051c6bd49e270,clean,True,0.99984665,,0,True,,0,0,True,False,False,7434,,0,0,True,False,False,7434
+d4ccb5b051c6bd49e270,short,False,0.88676093,0.08298212154736273,0,True,extend,1,0,True,False,True,6765,extend,1,0,True,False,True,6765
+d4ccb5b051c6bd49e270,oscillation,False,0.99985759,,0,True,refine,1,0,True,False,True,11542,refine,1,0,True,False,True,11542
+d4ccb5b051c6bd49e270,both,False,0.88347178,,0,True,refine / extend,2,0,True,False,False,8172,refine / extend,2,0,True,False,False,8172
+d4ccb5b051c6bd49e270,near_warning,True,0.99138854,,0,True,,0,0,True,False,False,4274,,0,0,True,False,False,4274
+d4ccb5b051c6bd49e270,near_tolerance,False,0.9857885,0.010834387499651488,0,True,extend,1,0,True,False,True,11645,extend,1,0,True,False,True,11645
+6b532e835ef9aeaac746,clean,True,0.99984669,,0,True,,0,0,True,False,False,9272,,0,0,True,False,False,9272
+6b532e835ef9aeaac746,short,False,0.91506394,0.06297226208059437,0,True,extend,1,0,True,False,True,9278,extend,1,0,True,False,True,9278
+6b532e835ef9aeaac746,oscillation,False,0.76569031,,0,True,refine,1,0,True,False,True,16597,refine,1,0,True,False,True,16597
+6b532e835ef9aeaac746,both,False,0.58958158,,0,True,refine / extend,2,0,True,False,False,12921,refine / extend,2,0,True,False,False,12921
+6b532e835ef9aeaac746,near_warning,True,0.9913926,,0,True,,0,0,True,False,False,5332,,0,0,True,False,False,5332
+6b532e835ef9aeaac746,near_tolerance,True,0.98753667,0.009499472008361654,0,True,extend,1,1,True,False,False,14907,,0,0,True,False,False,4969
+7aa643e10e4e08a5490a,clean,True,0.99984669,,0,True,,0,0,True,False,False,11494,,0,0,True,False,False,11494
+7aa643e10e4e08a5490a,short,False,0.92955113,0.05255525783099024,0,True,extend,1,0,True,False,True,12180,extend,1,0,True,False,True,12180
+7aa643e10e4e08a5490a,oscillation,False,0.77387338,,0,True,refine,1,0,True,False,True,22594,refine,1,0,True,False,True,22594
+7aa643e10e4e08a5490a,both,False,0.42434982,,0,True,refine / extend,2,0,True,False,False,18620,refine / extend,2,0,True,False,False,18620
+7aa643e10e4e08a5490a,near_warning,True,0.99139337,,0,True,,0,0,True,False,False,6609,,0,0,True,False,False,6609
+7aa643e10e4e08a5490a,near_tolerance,True,0.98812898,0.009111980500206451,0,True,extend,1,1,True,False,False,18657,,0,0,True,False,False,6219
+9ca0b317fade5d1aed8e,clean,True,0.99984671,,0,True,,0,0,True,False,False,4844,,0,0,True,False,False,4844
+9ca0b317fade5d1aed8e,short,False,0.92497491,0.05566733552836334,0,True,extend,1,0,True,False,True,5044,extend,1,0,True,False,True,5044
+9ca0b317fade5d1aed8e,oscillation,False,0.72330024,,0,True,refine,1,0,True,False,True,7377,refine,1,0,True,False,True,7377
+9ca0b317fade5d1aed8e,both,False,0.78910644,,0,True,refine / extend,2,0,True,False,False,5974,refine / extend,2,0,True,False,False,5974
+9ca0b317fade5d1aed8e,near_warning,True,0.99138493,,0,True,,0,0,True,False,False,2785,,0,0,True,False,False,2785
+9ca0b317fade5d1aed8e,near_tolerance,True,0.98752261,0.009495525597762011,0,True,extend,1,1,True,False,False,7790,,0,0,True,False,False,2597
+d3e3593ccb9157267a38,clean,True,0.99984682,,0,True,,0,0,True,False,False,6233,,0,0,True,False,False,6233
+d3e3593ccb9157267a38,short,False,0.93707435,0.04701590375700615,0,True,extend,1,0,True,False,True,6830,extend,1,0,True,False,True,6830
+d3e3593ccb9157267a38,oscillation,False,0.99424824,,0,True,refine,1,0,True,False,True,11531,refine,1,0,True,False,True,11531
+d3e3593ccb9157267a38,both,False,1.04826,,0,True,refine / extend,2,0,True,False,False,9827,refine / extend,2,0,True,False,False,9827
+d3e3593ccb9157267a38,near_warning,True,0.99139448,,0,True,,0,0,True,False,False,3584,,0,0,True,False,False,3584
+d3e3593ccb9157267a38,near_tolerance,True,0.98696954,0.00995779101513028,0,True,extend,1,1,True,False,False,9935,,0,0,True,False,False,3312
+90e2b90232dc0bf97df9,clean,True,0.99984673,,0,True,,0,0,True,False,False,8787,,0,0,True,False,False,8787
+90e2b90232dc0bf97df9,short,False,0.93785478,0.04648078768934327,0,True,extend,1,0,True,False,True,9660,extend,1,0,True,False,True,9660
+90e2b90232dc0bf97df9,oscillation,False,0.99984701,,0,True,refine,1,0,True,False,True,16613,refine,1,0,True,False,True,16613
+90e2b90232dc0bf97df9,both,False,0.71989716,,0,True,refine / extend,2,0,True,False,False,14207,refine / extend,2,0,True,False,False,14207
+90e2b90232dc0bf97df9,near_warning,True,0.99139336,,0,True,,0,0,True,False,False,5053,,0,0,True,False,False,5053
+90e2b90232dc0bf97df9,near_tolerance,False,0.98611759,0.010644549455385066,0,True,extend,1,0,True,False,True,13829,extend,1,0,True,False,True,13829
+24597aaa603308024082,clean,True,0.99984653,,0,True,,0,0,True,False,False,14489,,0,0,True,False,False,14489
+24597aaa603308024082,short,False,0.93211409,0.050691036129206335,0,True,extend,1,0,True,False,True,15529,extend,1,0,True,False,True,15529
+24597aaa603308024082,oscillation,False,0.77836041,,0,True,refine,1,0,True,False,True,22589,refine,1,0,True,False,True,22589
+24597aaa603308024082,both,False,0.46609706,,0,True,refine / extend,2,0,True,False,False,18827,refine / extend,2,0,True,False,False,18827
+24597aaa603308024082,near_warning,True,0.99138793,,0,True,,0,0,True,False,False,8332,,0,0,True,False,False,8332
+24597aaa603308024082,near_tolerance,False,0.98471914,0.011646323082591281,0,True,extend,1,0,True,False,True,22364,extend,1,0,True,False,True,22364
+41ea977ff216c678095f,clean,True,0.99984687,,0,True,,0,0,True,False,False,4358,,0,0,True,False,False,4358
+41ea977ff216c678095f,short,False,0.89521395,,0,True,extend,1,0,True,False,True,4076,extend,1,0,True,False,True,4076
+41ea977ff216c678095f,oscillation,False,0.88259942,,0,True,refine,1,0,True,False,True,7385,refine,1,0,True,False,True,7385
+41ea977ff216c678095f,both,False,0.8351606,,0,True,refine / extend,2,0,True,False,False,5372,refine / extend,2,0,True,False,False,5372
+41ea977ff216c678095f,near_warning,True,0.99139305,,0,True,,0,0,True,False,False,2507,,0,0,True,False,False,2507
+41ea977ff216c678095f,near_tolerance,True,0.98915408,0.008280876691762695,0,True,extend,1,1,True,False,False,7199,,0,0,True,False,False,2400
+a2cba3eddcc90d05586a,clean,True,0.9998467,,0,True,,0,0,True,False,False,6990,,0,0,True,False,False,6990
+a2cba3eddcc90d05586a,short,False,0.86469016,0.09836418047731466,0,True,extend,1,0,True,False,True,5969,extend,1,0,True,False,True,5969
+a2cba3eddcc90d05586a,oscillation,False,0.99985199,,0,True,refine,1,0,True,False,True,11542,refine,1,0,True,False,True,11542
+a2cba3eddcc90d05586a,both,False,0.84695559,,0,True,refine / extend,2,0,True,False,False,7664,refine / extend,2,0,True,False,False,7664
+a2cba3eddcc90d05586a,near_warning,True,0.99139142,,0,True,,0,0,True,False,False,4020,,0,0,True,False,False,4020
+a2cba3eddcc90d05586a,near_tolerance,False,0.98660393,0.010205608399558086,0,True,extend,1,0,True,False,True,11081,extend,1,0,True,False,True,11081
+fd2ff1e8a2fbe6312d3d,clean,True,0.99984667,,0,True,,0,0,True,False,False,9637,,0,0,True,False,False,9637
+fd2ff1e8a2fbe6312d3d,short,False,0.8898051,0.08092582093032474,0,True,extend,1,0,True,False,True,8850,extend,1,0,True,False,True,8850
+fd2ff1e8a2fbe6312d3d,oscillation,False,0.97616693,,0,True,refine,1,0,True,False,True,16598,refine,1,0,True,False,True,16598
+fd2ff1e8a2fbe6312d3d,both,False,1.0485701,,0,True,refine / extend,2,0,True,False,False,11857,refine / extend,2,0,True,False,False,11857
+fd2ff1e8a2fbe6312d3d,near_warning,True,0.99139188,,0,True,,0,0,True,False,False,5542,,0,0,True,False,False,5542
+fd2ff1e8a2fbe6312d3d,near_tolerance,True,0.98924521,0.008205363690546141,0,True,extend,1,1,True,False,False,15944,,0,0,True,False,False,5315
+f840a5471254c65a878a,clean,True,0.99984662,,0,True,,0,0,True,False,False,12868,,0,0,True,False,False,12868
+f840a5471254c65a878a,short,False,0.88999505,0.08085078253531575,0,True,extend,1,0,True,False,True,11824,extend,1,0,True,False,True,11824
+f840a5471254c65a878a,oscillation,False,0.91893812,,0,True,refine,1,0,True,False,True,22595,refine,1,0,True,False,True,22595
+f840a5471254c65a878a,both,False,0.96127373,,0,True,refine / extend,2,0,True,False,False,16149,refine / extend,2,0,True,False,False,16149
+f840a5471254c65a878a,near_warning,True,0.99139127,,0,True,,0,0,True,False,False,7399,,0,0,True,False,False,7399
+f840a5471254c65a878a,near_tolerance,False,0.98491441,0.011523708403498478,0,True,extend,1,0,True,False,True,19912,extend,1,0,True,False,True,19912
+fd31278e50a61f7fa6e6,clean,False,0.99984724,,0,True,refine,1,0,True,False,True,10594,refine,1,0,True,False,True,10594
+fd31278e50a61f7fa6e6,short,False,0.8619039,,0,True,extend / refine,2,0,True,False,False,6983,extend / refine,2,0,True,False,False,6983
+fd31278e50a61f7fa6e6,oscillation,False,0.6213867,,0,True,refine,1,0,True,False,True,7380,refine,1,0,True,False,True,7380
+fd31278e50a61f7fa6e6,both,False,0.58926418,,0,True,refine / extend,2,0,True,False,False,4865,refine / extend,2,0,True,False,False,4865
+fd31278e50a61f7fa6e6,near_warning,False,0.99140252,,0,True,refine,1,0,True,False,True,6090,refine,1,0,True,False,True,6090
+fd31278e50a61f7fa6e6,near_tolerance,False,0.98776729,,0,True,extend / refine,2,0,True,False,False,13292,extend / refine,2,0,True,False,False,13292
+acd5308c2ee657e185f2,clean,True,0.99984683,,0,True,,0,0,True,False,False,6160,,0,0,True,False,False,6160
+acd5308c2ee657e185f2,short,False,0.89676253,0.07593305961593078,0,True,extend,1,0,True,False,True,5786,extend,1,0,True,False,True,5786
+acd5308c2ee657e185f2,oscillation,False,0.98340662,,0,True,refine,1,0,True,False,True,11531,refine,1,0,True,False,True,11531
+acd5308c2ee657e185f2,both,False,0.8139467,,0,True,refine / extend,2,0,True,False,False,8424,refine / extend,2,0,True,False,False,8424
+acd5308c2ee657e185f2,near_warning,True,0.99139481,,0,True,,0,0,True,False,False,3543,,0,0,True,False,False,3543
+acd5308c2ee657e185f2,near_tolerance,False,0.9864706,0.010314155159488414,0,True,extend,1,0,True,False,True,9743,extend,1,0,True,False,True,9743
+3cae7f0cce573f0c1959,clean,True,0.9998467,,0,True,,0,0,True,False,False,9169,,0,0,True,False,False,9169
+3cae7f0cce573f0c1959,short,False,0.94015244,0.04479747456741434,0,True,extend,1,0,True,False,True,10192,extend,1,0,True,False,True,10192
+3cae7f0cce573f0c1959,oscillation,False,0.80282035,,0,True,refine,1,0,True,False,True,16597,refine,1,0,True,False,True,16597
+3cae7f0cce573f0c1959,both,False,0.43457331,,0,True,refine / extend,2,0,True,False,False,14347,refine / extend,2,0,True,False,False,14347
+3cae7f0cce573f0c1959,near_warning,True,0.99139281,,0,True,,0,0,True,False,False,5273,,0,0,True,False,False,5273
+3cae7f0cce573f0c1959,near_tolerance,True,0.98692834,0.00999214419013117,0,True,extend,1,1,True,False,False,14606,,0,0,True,False,False,4869
+5f2804a41af34bf0d2d7,clean,True,0.99984653,,0,True,,0,0,True,False,False,14974,,0,0,True,False,False,14974
+5f2804a41af34bf0d2d7,short,False,0.90544066,0.06989560502680658,0,True,extend,1,0,True,False,True,14479,extend,1,0,True,False,True,14479
+5f2804a41af34bf0d2d7,oscillation,False,0.99984698,,0,True,refine,1,0,True,False,True,22613,refine,1,0,True,False,True,22613
+5f2804a41af34bf0d2d7,both,False,0.79491736,,0,True,refine / extend,2,0,True,False,False,17002,refine / extend,2,0,True,False,False,17002
+5f2804a41af34bf0d2d7,near_warning,True,0.99138813,,0,True,,0,0,True,False,False,8610,,0,0,True,False,False,8610
+5f2804a41af34bf0d2d7,near_tolerance,True,0.98837099,0.00887152778543343,0,True,extend,1,1,True,False,False,24409,,0,0,True,False,False,8137
