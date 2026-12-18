@@ -2031,3 +2031,30 @@ reviewed pilot, confirmed forecast, deterministic replay and independent
 physical checks before proceeding.
 
 `prereg/triage-69.json SHA-256 = 50c5d9c809e8374d6a0d6330fd2f57ae615c1edd4e8d75556e99732167f06eee`.
+
+## 70. 2026-12-18 UTC, after the Haiku main and before any Sonnet responses
+
+An earlier, discarded pair in Haiku's plain unit_trap-01 repeat 1 stopped at
+0.8 ms. At this scale the modal reference intentionally treats the whole
+temperature record as zero within its absolute tolerance. This makes a time
+defined relative to its own peak indeterminate. The supplementary reference
+check stopped on that disagreement. Calls 9 and 10, cited in the final
+report, used 400 ms and are unaffected.
+
+Add a read-only replay command in results/flash.py. When the two references
+disagree on an insulated record, require an entirely suppressed modal endpoint
+and Fourier end time between 0.001 and 0.008. Compute the fractional rise by
+integrating the first pair of reflected sources in closed form. Bound the
+relative tail by exp(−2/Fo)/(1−exp(−2/Fo)), below 3 × 10⁻¹⁰⁹ here.
+Bisect for half the peak and require agreement within a relative 10⁻⁸
+with the 32- and 64-point image integrals. Independently require the whole
+window to be shorter than 99% of the independently checked full half-rise.
+Apply the same rule to every participant. Stop on any other disagreement.
+Record this check as retrospective on the observed Haiku pair.
+
+Keep all registered model runs, scores, admissions, test families, comparisons,
+budgets, tool code and original references unchanged. No new model request
+is needed to resolve an observational check. The diagnostic is only used in
+the standalone offline replay. Also report simulator errors separately from
+injected service outages. Counts following an earlier failed calculation are
+descriptive, with no new hypothesis tests.
