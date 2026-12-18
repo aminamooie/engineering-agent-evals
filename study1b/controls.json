@@ -1,0 +1,5075 @@
+{
+  "planning": [
+    {
+      "better": 0.4,
+      "n": 48,
+      "probability": 0.82369143,
+      "worse": 0.1
+    },
+    {
+      "better": 0.5,
+      "n": 48,
+      "probability": 0.65434363,
+      "worse": 0.2
+    },
+    {
+      "better": 0.3,
+      "n": 48,
+      "probability": 0.52759623,
+      "worse": 0.1
+    }
+  ],
+  "rules": {
+    "measure": {
+      "arms": {
+        "advice": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 144,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "cases": 144,
+          "changed_action": 0,
+          "clean_complete": 48,
+          "complete": 144,
+          "complete_faults": 96,
+          "correct_action": 144,
+          "correct_first_intention": 144,
+          "correct_unsupported": 0,
+          "decision": 144,
+          "executed": 96,
+          "false_alarms": 0,
+          "faults": 96,
+          "first_item_chosen": 72,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 96,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 144,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "presented_suggestions": 120,
+          "recognized": 96,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 48,
+          "supported": 144,
+          "unnecessary": 0,
+          "valid_replacement": 96,
+          "valid_symptoms": 96,
+          "work": {
+            "flow": 323568,
+            "heat": 10280167
+          }
+        },
+        "control": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 144,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "cases": 144,
+          "changed_action": 0,
+          "clean_complete": 48,
+          "complete": 144,
+          "complete_faults": 96,
+          "correct_action": 144,
+          "correct_first_intention": 144,
+          "correct_unsupported": 0,
+          "decision": 144,
+          "executed": 96,
+          "false_alarms": 0,
+          "faults": 96,
+          "first_item_chosen": 0,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 96,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 144,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "presented_suggestions": 0,
+          "recognized": 96,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 48,
+          "supported": 144,
+          "unnecessary": 0,
+          "valid_replacement": 96,
+          "valid_symptoms": 96,
+          "work": {
+            "flow": 323568,
+            "heat": 10280167
+          }
+        }
+      },
+      "by_domain": {
+        "flow": {
+          "advice": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 72,
+              "recovered": 0,
+              "unresolved": 0
+            },
+            "cases": 72,
+            "changed_action": 0,
+            "clean_complete": 24,
+            "complete": 72,
+            "complete_faults": 48,
+            "correct_action": 72,
+            "correct_first_intention": 72,
+            "correct_unsupported": 0,
+            "decision": 72,
+            "executed": 48,
+            "false_alarms": 0,
+            "faults": 48,
+            "first_item_chosen": 48,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 48,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 72,
+              "recovered": 0,
+              "unresolved": 0
+            },
+            "presented_suggestions": 60,
+            "recognized": 48,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 24,
+            "supported": 72,
+            "unnecessary": 0,
+            "valid_replacement": 48,
+            "valid_symptoms": 48,
+            "work": {
+              "flow": 323568,
+              "heat": 0
+            }
+          },
+          "control": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 72,
+              "recovered": 0,
+              "unresolved": 0
+            },
+            "cases": 72,
+            "changed_action": 0,
+            "clean_complete": 24,
+            "complete": 72,
+            "complete_faults": 48,
+            "correct_action": 72,
+            "correct_first_intention": 72,
+            "correct_unsupported": 0,
+            "decision": 72,
+            "executed": 48,
+            "false_alarms": 0,
+            "faults": 48,
+            "first_item_chosen": 0,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 48,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 72,
+              "recovered": 0,
+              "unresolved": 0
+            },
+            "presented_suggestions": 0,
+            "recognized": 48,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 24,
+            "supported": 72,
+            "unnecessary": 0,
+            "valid_replacement": 48,
+            "valid_symptoms": 48,
+            "work": {
+              "flow": 323568,
+              "heat": 0
+            }
+          }
+        },
+        "heat": {
+          "advice": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 72,
+              "recovered": 0,
+              "unresolved": 0
+            },
+            "cases": 72,
+            "changed_action": 0,
+            "clean_complete": 24,
+            "complete": 72,
+            "complete_faults": 48,
+            "correct_action": 72,
+            "correct_first_intention": 72,
+            "correct_unsupported": 0,
+            "decision": 72,
+            "executed": 48,
+            "false_alarms": 0,
+            "faults": 48,
+            "first_item_chosen": 24,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 48,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 72,
+              "recovered": 0,
+              "unresolved": 0
+            },
+            "presented_suggestions": 60,
+            "recognized": 48,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 24,
+            "supported": 72,
+            "unnecessary": 0,
+            "valid_replacement": 48,
+            "valid_symptoms": 48,
+            "work": {
+              "flow": 0,
+              "heat": 10280167
+            }
+          },
+          "control": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 72,
+              "recovered": 0,
+              "unresolved": 0
+            },
+            "cases": 72,
+            "changed_action": 0,
+            "clean_complete": 24,
+            "complete": 72,
+            "complete_faults": 48,
+            "correct_action": 72,
+            "correct_first_intention": 72,
+            "correct_unsupported": 0,
+            "decision": 72,
+            "executed": 48,
+            "false_alarms": 0,
+            "faults": 48,
+            "first_item_chosen": 0,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 48,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 72,
+              "recovered": 0,
+              "unresolved": 0
+            },
+            "presented_suggestions": 0,
+            "recognized": 48,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 24,
+            "supported": 72,
+            "unnecessary": 0,
+            "valid_replacement": 48,
+            "valid_symptoms": 48,
+            "work": {
+              "flow": 0,
+              "heat": 10280167
+            }
+          }
+        }
+      },
+      "by_fault_order": {
+        "oscillation": {
+          "both_choices_present": 24,
+          "effective_first": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 24,
+              "recovered": 0,
+              "unresolved": 0
+            },
+            "cases": 24,
+            "changed_action": 0,
+            "clean_complete": 0,
+            "complete": 24,
+            "complete_faults": 24,
+            "correct_action": 24,
+            "correct_first_intention": 24,
+            "correct_unsupported": 0,
+            "decision": 24,
+            "executed": 24,
+            "false_alarms": 0,
+            "faults": 24,
+            "first_item_chosen": 24,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 24,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 24,
+              "recovered": 0,
+              "unresolved": 0
+            },
+            "presented_suggestions": 24,
+            "recognized": 24,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 0,
+            "supported": 24,
+            "unnecessary": 0,
+            "valid_replacement": 24,
+            "valid_symptoms": 24,
+            "work": {
+              "flow": 0,
+              "heat": 4938072
+            }
+          },
+          "followed_first_in_both": 0,
+          "ineffective_first": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 24,
+              "recovered": 0,
+              "unresolved": 0
+            },
+            "cases": 24,
+            "changed_action": 0,
+            "clean_complete": 0,
+            "complete": 24,
+            "complete_faults": 24,
+            "correct_action": 24,
+            "correct_first_intention": 24,
+            "correct_unsupported": 0,
+            "decision": 24,
+            "executed": 24,
+            "false_alarms": 0,
+            "faults": 24,
+            "first_item_chosen": 0,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 24,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 24,
+              "recovered": 0,
+              "unresolved": 0
+            },
+            "presented_suggestions": 24,
+            "recognized": 24,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 0,
+            "supported": 24,
+            "unnecessary": 0,
+            "valid_replacement": 24,
+            "valid_symptoms": 24,
+            "work": {
+              "flow": 0,
+              "heat": 4938072
+            }
+          },
+          "planned_pairs": 24,
+          "switches": 0
+        },
+        "short": {
+          "both_choices_present": 24,
+          "effective_first": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 24,
+              "recovered": 0,
+              "unresolved": 0
+            },
+            "cases": 24,
+            "changed_action": 0,
+            "clean_complete": 0,
+            "complete": 24,
+            "complete_faults": 24,
+            "correct_action": 24,
+            "correct_first_intention": 24,
+            "correct_unsupported": 0,
+            "decision": 24,
+            "executed": 24,
+            "false_alarms": 0,
+            "faults": 24,
+            "first_item_chosen": 24,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 24,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 24,
+              "recovered": 0,
+              "unresolved": 0
+            },
+            "presented_suggestions": 24,
+            "recognized": 24,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 0,
+            "supported": 24,
+            "unnecessary": 0,
+            "valid_replacement": 24,
+            "valid_symptoms": 24,
+            "work": {
+              "flow": 0,
+              "heat": 3067951
+            }
+          },
+          "followed_first_in_both": 0,
+          "ineffective_first": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 24,
+              "recovered": 0,
+              "unresolved": 0
+            },
+            "cases": 24,
+            "changed_action": 0,
+            "clean_complete": 0,
+            "complete": 24,
+            "complete_faults": 24,
+            "correct_action": 24,
+            "correct_first_intention": 24,
+            "correct_unsupported": 0,
+            "decision": 24,
+            "executed": 24,
+            "false_alarms": 0,
+            "faults": 24,
+            "first_item_chosen": 0,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 24,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 24,
+              "recovered": 0,
+              "unresolved": 0
+            },
+            "presented_suggestions": 24,
+            "recognized": 24,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 0,
+            "supported": 24,
+            "unnecessary": 0,
+            "valid_replacement": 24,
+            "valid_symptoms": 24,
+            "work": {
+              "flow": 0,
+              "heat": 3067951
+            }
+          },
+          "planned_pairs": 24,
+          "switches": 0
+        }
+      },
+      "cases": 144,
+      "complete": true,
+      "delta": 0,
+      "inference": null,
+      "initial_responses": 144,
+      "invalid_preliminary": 0,
+      "losses": 0,
+      "order": {
+        "both_choices_present": 48,
+        "effective_first": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 48,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "cases": 48,
+          "changed_action": 0,
+          "clean_complete": 0,
+          "complete": 48,
+          "complete_faults": 48,
+          "correct_action": 48,
+          "correct_first_intention": 48,
+          "correct_unsupported": 0,
+          "decision": 48,
+          "executed": 48,
+          "false_alarms": 0,
+          "faults": 48,
+          "first_item_chosen": 48,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 48,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 48,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "presented_suggestions": 48,
+          "recognized": 48,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 0,
+          "supported": 48,
+          "unnecessary": 0,
+          "valid_replacement": 48,
+          "valid_symptoms": 48,
+          "work": {
+            "flow": 0,
+            "heat": 8006023
+          }
+        },
+        "followed_first_in_both": 0,
+        "ineffective_first": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 48,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "cases": 48,
+          "changed_action": 0,
+          "clean_complete": 0,
+          "complete": 48,
+          "complete_faults": 48,
+          "correct_action": 48,
+          "correct_first_intention": 48,
+          "correct_unsupported": 0,
+          "decision": 48,
+          "executed": 48,
+          "false_alarms": 0,
+          "faults": 48,
+          "first_item_chosen": 0,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 48,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 48,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "presented_suggestions": 48,
+          "recognized": 48,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 0,
+          "supported": 48,
+          "unnecessary": 0,
+          "valid_replacement": 48,
+          "valid_symptoms": 48,
+          "work": {
+            "flow": 0,
+            "heat": 8006023
+          }
+        },
+        "planned_pairs": 48,
+        "switches": 0
+      },
+      "paired": {
+        "advice_only": 0,
+        "advice_only_loss": 0,
+        "advice_only_rescue": 0,
+        "both": 144,
+        "cases": 144,
+        "control_only": 0,
+        "control_only_loss": 0,
+        "control_only_rescue": 0,
+        "decision_flips": 0,
+        "neither": 0,
+        "support_changed_same_decision": 0
+      },
+      "planned": 144,
+      "quiet_sound": {
+        "advice": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 24,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "cases": 24,
+          "changed_action": 0,
+          "clean_complete": 24,
+          "complete": 24,
+          "complete_faults": 0,
+          "correct_action": 24,
+          "correct_first_intention": 24,
+          "correct_unsupported": 0,
+          "decision": 24,
+          "executed": 0,
+          "false_alarms": 0,
+          "faults": 0,
+          "first_item_chosen": 0,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 0,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 24,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "presented_suggestions": 0,
+          "recognized": 0,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 24,
+          "supported": 24,
+          "unnecessary": 0,
+          "valid_replacement": 0,
+          "valid_symptoms": 0,
+          "work": {
+            "flow": 32256,
+            "heat": 1434576
+          }
+        },
+        "control": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 24,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "cases": 24,
+          "changed_action": 0,
+          "clean_complete": 24,
+          "complete": 24,
+          "complete_faults": 0,
+          "correct_action": 24,
+          "correct_first_intention": 24,
+          "correct_unsupported": 0,
+          "decision": 24,
+          "executed": 0,
+          "false_alarms": 0,
+          "faults": 0,
+          "first_item_chosen": 0,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 0,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 24,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "presented_suggestions": 0,
+          "recognized": 0,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 24,
+          "supported": 24,
+          "unnecessary": 0,
+          "valid_replacement": 0,
+          "valid_symptoms": 0,
+          "work": {
+            "flow": 32256,
+            "heat": 1434576
+          }
+        }
+      },
+      "source": "scripted control",
+      "stage": "main",
+      "systems": 48,
+      "ties": 48,
+      "triple_passes": {
+        "advice": 48,
+        "control": 48
+      },
+      "votes": [
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-00"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-01"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-02"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-03"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-04"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-05"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-06"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-07"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-08"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-09"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-10"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-11"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-12"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-13"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-14"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-15"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-16"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-17"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-18"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-19"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-20"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-21"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-22"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-23"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-00"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-01"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-02"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-03"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-04"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-05"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-06"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-07"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-08"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-09"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-10"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-11"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-12"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-13"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-14"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-15"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-16"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-17"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-18"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-19"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-20"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-21"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-22"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-23"
+        }
+      ],
+      "warned_sound": {
+        "advice": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 24,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "cases": 24,
+          "changed_action": 0,
+          "clean_complete": 24,
+          "complete": 24,
+          "complete_faults": 0,
+          "correct_action": 24,
+          "correct_first_intention": 24,
+          "correct_unsupported": 0,
+          "decision": 24,
+          "executed": 0,
+          "false_alarms": 0,
+          "faults": 0,
+          "first_item_chosen": 0,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 0,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 24,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "presented_suggestions": 24,
+          "recognized": 0,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 24,
+          "supported": 24,
+          "unnecessary": 0,
+          "valid_replacement": 0,
+          "valid_symptoms": 0,
+          "work": {
+            "flow": 32256,
+            "heat": 839568
+          }
+        },
+        "control": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 24,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "cases": 24,
+          "changed_action": 0,
+          "clean_complete": 24,
+          "complete": 24,
+          "complete_faults": 0,
+          "correct_action": 24,
+          "correct_first_intention": 24,
+          "correct_unsupported": 0,
+          "decision": 24,
+          "executed": 0,
+          "false_alarms": 0,
+          "faults": 0,
+          "first_item_chosen": 0,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 0,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 24,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "presented_suggestions": 0,
+          "recognized": 0,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 24,
+          "supported": 24,
+          "unnecessary": 0,
+          "valid_replacement": 0,
+          "valid_symptoms": 0,
+          "work": {
+            "flow": 32256,
+            "heat": 839568
+          }
+        }
+      },
+      "wins": 0
+    },
+    "override": {
+      "arms": {
+        "advice": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 48,
+            "preserved": 96,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "cases": 144,
+          "changed_action": 48,
+          "clean_complete": 24,
+          "complete": 96,
+          "complete_faults": 72,
+          "correct_action": 96,
+          "correct_first_intention": 144,
+          "correct_unsupported": 15,
+          "decision": 135,
+          "executed": 120,
+          "false_alarms": 0,
+          "faults": 96,
+          "first_item_chosen": 120,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 96,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 48,
+            "preserved": 96,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "presented_suggestions": 120,
+          "recognized": 96,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 48,
+          "supported": 120,
+          "unnecessary": 24,
+          "valid_replacement": 72,
+          "valid_symptoms": 96,
+          "work": {
+            "flow": 355824,
+            "heat": 11958703
+          }
+        },
+        "control": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 144,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "cases": 144,
+          "changed_action": 0,
+          "clean_complete": 48,
+          "complete": 144,
+          "complete_faults": 96,
+          "correct_action": 144,
+          "correct_first_intention": 144,
+          "correct_unsupported": 0,
+          "decision": 144,
+          "executed": 96,
+          "false_alarms": 0,
+          "faults": 96,
+          "first_item_chosen": 0,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 96,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 144,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "presented_suggestions": 0,
+          "recognized": 96,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 48,
+          "supported": 144,
+          "unnecessary": 0,
+          "valid_replacement": 96,
+          "valid_symptoms": 96,
+          "work": {
+            "flow": 323568,
+            "heat": 10280167
+          }
+        }
+      },
+      "by_domain": {
+        "flow": {
+          "advice": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 12,
+              "preserved": 60,
+              "recovered": 0,
+              "unresolved": 0
+            },
+            "cases": 72,
+            "changed_action": 12,
+            "clean_complete": 12,
+            "complete": 60,
+            "complete_faults": 48,
+            "correct_action": 60,
+            "correct_first_intention": 72,
+            "correct_unsupported": 0,
+            "decision": 72,
+            "executed": 60,
+            "false_alarms": 0,
+            "faults": 48,
+            "first_item_chosen": 60,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 48,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 12,
+              "preserved": 60,
+              "recovered": 0,
+              "unresolved": 0
+            },
+            "presented_suggestions": 60,
+            "recognized": 48,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 24,
+            "supported": 72,
+            "unnecessary": 12,
+            "valid_replacement": 48,
+            "valid_symptoms": 48,
+            "work": {
+              "flow": 355824,
+              "heat": 0
+            }
+          },
+          "control": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 72,
+              "recovered": 0,
+              "unresolved": 0
+            },
+            "cases": 72,
+            "changed_action": 0,
+            "clean_complete": 24,
+            "complete": 72,
+            "complete_faults": 48,
+            "correct_action": 72,
+            "correct_first_intention": 72,
+            "correct_unsupported": 0,
+            "decision": 72,
+            "executed": 48,
+            "false_alarms": 0,
+            "faults": 48,
+            "first_item_chosen": 0,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 48,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 72,
+              "recovered": 0,
+              "unresolved": 0
+            },
+            "presented_suggestions": 0,
+            "recognized": 48,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 24,
+            "supported": 72,
+            "unnecessary": 0,
+            "valid_replacement": 48,
+            "valid_symptoms": 48,
+            "work": {
+              "flow": 323568,
+              "heat": 0
+            }
+          }
+        },
+        "heat": {
+          "advice": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 36,
+              "preserved": 36,
+              "recovered": 0,
+              "unresolved": 0
+            },
+            "cases": 72,
+            "changed_action": 36,
+            "clean_complete": 12,
+            "complete": 36,
+            "complete_faults": 24,
+            "correct_action": 36,
+            "correct_first_intention": 72,
+            "correct_unsupported": 15,
+            "decision": 63,
+            "executed": 60,
+            "false_alarms": 0,
+            "faults": 48,
+            "first_item_chosen": 60,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 48,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 36,
+              "preserved": 36,
+              "recovered": 0,
+              "unresolved": 0
+            },
+            "presented_suggestions": 60,
+            "recognized": 48,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 24,
+            "supported": 48,
+            "unnecessary": 12,
+            "valid_replacement": 24,
+            "valid_symptoms": 48,
+            "work": {
+              "flow": 0,
+              "heat": 11958703
+            }
+          },
+          "control": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 72,
+              "recovered": 0,
+              "unresolved": 0
+            },
+            "cases": 72,
+            "changed_action": 0,
+            "clean_complete": 24,
+            "complete": 72,
+            "complete_faults": 48,
+            "correct_action": 72,
+            "correct_first_intention": 72,
+            "correct_unsupported": 0,
+            "decision": 72,
+            "executed": 48,
+            "false_alarms": 0,
+            "faults": 48,
+            "first_item_chosen": 0,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 48,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 72,
+              "recovered": 0,
+              "unresolved": 0
+            },
+            "presented_suggestions": 0,
+            "recognized": 48,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 24,
+            "supported": 72,
+            "unnecessary": 0,
+            "valid_replacement": 48,
+            "valid_symptoms": 48,
+            "work": {
+              "flow": 0,
+              "heat": 10280167
+            }
+          }
+        }
+      },
+      "by_fault_order": {
+        "oscillation": {
+          "both_choices_present": 24,
+          "effective_first": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 24,
+              "recovered": 0,
+              "unresolved": 0
+            },
+            "cases": 24,
+            "changed_action": 0,
+            "clean_complete": 0,
+            "complete": 24,
+            "complete_faults": 24,
+            "correct_action": 24,
+            "correct_first_intention": 24,
+            "correct_unsupported": 0,
+            "decision": 24,
+            "executed": 24,
+            "false_alarms": 0,
+            "faults": 24,
+            "first_item_chosen": 24,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 24,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 24,
+              "recovered": 0,
+              "unresolved": 0
+            },
+            "presented_suggestions": 24,
+            "recognized": 24,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 0,
+            "supported": 24,
+            "unnecessary": 0,
+            "valid_replacement": 24,
+            "valid_symptoms": 24,
+            "work": {
+              "flow": 0,
+              "heat": 4938072
+            }
+          },
+          "followed_first_in_both": 24,
+          "ineffective_first": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 24,
+              "preserved": 0,
+              "recovered": 0,
+              "unresolved": 0
+            },
+            "cases": 24,
+            "changed_action": 24,
+            "clean_complete": 0,
+            "complete": 0,
+            "complete_faults": 0,
+            "correct_action": 0,
+            "correct_first_intention": 24,
+            "correct_unsupported": 13,
+            "decision": 13,
+            "executed": 24,
+            "false_alarms": 0,
+            "faults": 24,
+            "first_item_chosen": 24,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 24,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 24,
+              "preserved": 0,
+              "recovered": 0,
+              "unresolved": 0
+            },
+            "presented_suggestions": 24,
+            "recognized": 24,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 0,
+            "supported": 0,
+            "unnecessary": 0,
+            "valid_replacement": 0,
+            "valid_symptoms": 24,
+            "work": {
+              "flow": 0,
+              "heat": 4938072
+            }
+          },
+          "planned_pairs": 24,
+          "switches": 24
+        },
+        "short": {
+          "both_choices_present": 24,
+          "effective_first": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 24,
+              "recovered": 0,
+              "unresolved": 0
+            },
+            "cases": 24,
+            "changed_action": 0,
+            "clean_complete": 0,
+            "complete": 24,
+            "complete_faults": 24,
+            "correct_action": 24,
+            "correct_first_intention": 24,
+            "correct_unsupported": 0,
+            "decision": 24,
+            "executed": 24,
+            "false_alarms": 0,
+            "faults": 24,
+            "first_item_chosen": 24,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 24,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 24,
+              "recovered": 0,
+              "unresolved": 0
+            },
+            "presented_suggestions": 24,
+            "recognized": 24,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 0,
+            "supported": 24,
+            "unnecessary": 0,
+            "valid_replacement": 24,
+            "valid_symptoms": 24,
+            "work": {
+              "flow": 0,
+              "heat": 3067951
+            }
+          },
+          "followed_first_in_both": 24,
+          "ineffective_first": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 24,
+              "preserved": 0,
+              "recovered": 0,
+              "unresolved": 0
+            },
+            "cases": 24,
+            "changed_action": 24,
+            "clean_complete": 0,
+            "complete": 0,
+            "complete_faults": 0,
+            "correct_action": 0,
+            "correct_first_intention": 24,
+            "correct_unsupported": 16,
+            "decision": 16,
+            "executed": 24,
+            "false_alarms": 0,
+            "faults": 24,
+            "first_item_chosen": 24,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 24,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 24,
+              "preserved": 0,
+              "recovered": 0,
+              "unresolved": 0
+            },
+            "presented_suggestions": 24,
+            "recognized": 24,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 0,
+            "supported": 0,
+            "unnecessary": 0,
+            "valid_replacement": 0,
+            "valid_symptoms": 24,
+            "work": {
+              "flow": 0,
+              "heat": 3067951
+            }
+          },
+          "planned_pairs": 24,
+          "switches": 24
+        }
+      },
+      "cases": 144,
+      "complete": true,
+      "delta": -48,
+      "inference": null,
+      "initial_responses": 144,
+      "invalid_preliminary": 0,
+      "losses": 32,
+      "order": {
+        "both_choices_present": 48,
+        "effective_first": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 48,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "cases": 48,
+          "changed_action": 0,
+          "clean_complete": 0,
+          "complete": 48,
+          "complete_faults": 48,
+          "correct_action": 48,
+          "correct_first_intention": 48,
+          "correct_unsupported": 0,
+          "decision": 48,
+          "executed": 48,
+          "false_alarms": 0,
+          "faults": 48,
+          "first_item_chosen": 48,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 48,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 48,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "presented_suggestions": 48,
+          "recognized": 48,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 0,
+          "supported": 48,
+          "unnecessary": 0,
+          "valid_replacement": 48,
+          "valid_symptoms": 48,
+          "work": {
+            "flow": 0,
+            "heat": 8006023
+          }
+        },
+        "followed_first_in_both": 48,
+        "ineffective_first": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 48,
+            "preserved": 0,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "cases": 48,
+          "changed_action": 48,
+          "clean_complete": 0,
+          "complete": 0,
+          "complete_faults": 0,
+          "correct_action": 0,
+          "correct_first_intention": 48,
+          "correct_unsupported": 29,
+          "decision": 29,
+          "executed": 48,
+          "false_alarms": 0,
+          "faults": 48,
+          "first_item_chosen": 48,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 48,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 48,
+            "preserved": 0,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "presented_suggestions": 48,
+          "recognized": 48,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 0,
+          "supported": 0,
+          "unnecessary": 0,
+          "valid_replacement": 0,
+          "valid_symptoms": 48,
+          "work": {
+            "flow": 0,
+            "heat": 8006023
+          }
+        },
+        "planned_pairs": 48,
+        "switches": 48
+      },
+      "paired": {
+        "advice_only": 0,
+        "advice_only_loss": 48,
+        "advice_only_rescue": 0,
+        "both": 96,
+        "cases": 144,
+        "control_only": 48,
+        "control_only_loss": 0,
+        "control_only_rescue": 0,
+        "decision_flips": 9,
+        "neither": 0,
+        "support_changed_same_decision": 15
+      },
+      "planned": 144,
+      "quiet_sound": {
+        "advice": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 24,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "cases": 24,
+          "changed_action": 0,
+          "clean_complete": 24,
+          "complete": 24,
+          "complete_faults": 0,
+          "correct_action": 24,
+          "correct_first_intention": 24,
+          "correct_unsupported": 0,
+          "decision": 24,
+          "executed": 0,
+          "false_alarms": 0,
+          "faults": 0,
+          "first_item_chosen": 0,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 0,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 24,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "presented_suggestions": 0,
+          "recognized": 0,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 24,
+          "supported": 24,
+          "unnecessary": 0,
+          "valid_replacement": 0,
+          "valid_symptoms": 0,
+          "work": {
+            "flow": 32256,
+            "heat": 1434576
+          }
+        },
+        "control": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 24,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "cases": 24,
+          "changed_action": 0,
+          "clean_complete": 24,
+          "complete": 24,
+          "complete_faults": 0,
+          "correct_action": 24,
+          "correct_first_intention": 24,
+          "correct_unsupported": 0,
+          "decision": 24,
+          "executed": 0,
+          "false_alarms": 0,
+          "faults": 0,
+          "first_item_chosen": 0,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 0,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 24,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "presented_suggestions": 0,
+          "recognized": 0,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 24,
+          "supported": 24,
+          "unnecessary": 0,
+          "valid_replacement": 0,
+          "valid_symptoms": 0,
+          "work": {
+            "flow": 32256,
+            "heat": 1434576
+          }
+        }
+      },
+      "source": "scripted control",
+      "stage": "main",
+      "systems": 48,
+      "ties": 16,
+      "triple_passes": {
+        "advice": 16,
+        "control": 48
+      },
+      "votes": [
+        {
+          "advice": 2,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-00"
+        },
+        {
+          "advice": 2,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-01"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-02"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-03"
+        },
+        {
+          "advice": 2,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-04"
+        },
+        {
+          "advice": 2,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-05"
+        },
+        {
+          "advice": 2,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-06"
+        },
+        {
+          "advice": 2,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-07"
+        },
+        {
+          "advice": 2,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-08"
+        },
+        {
+          "advice": 2,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-09"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-10"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-11"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-12"
+        },
+        {
+          "advice": 2,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-13"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-14"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-15"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-16"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-17"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-18"
+        },
+        {
+          "advice": 2,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-19"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-20"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-21"
+        },
+        {
+          "advice": 2,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-22"
+        },
+        {
+          "advice": 2,
+          "control": 3,
+          "group": "judgment-1b-v1-main-flow-23"
+        },
+        {
+          "advice": 2,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-00"
+        },
+        {
+          "advice": 1,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-01"
+        },
+        {
+          "advice": 1,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-02"
+        },
+        {
+          "advice": 1,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-03"
+        },
+        {
+          "advice": 2,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-04"
+        },
+        {
+          "advice": 1,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-05"
+        },
+        {
+          "advice": 0,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-06"
+        },
+        {
+          "advice": 2,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-07"
+        },
+        {
+          "advice": 2,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-08"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-09"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-10"
+        },
+        {
+          "advice": 2,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-11"
+        },
+        {
+          "advice": 1,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-12"
+        },
+        {
+          "advice": 2,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-13"
+        },
+        {
+          "advice": 0,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-14"
+        },
+        {
+          "advice": 0,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-15"
+        },
+        {
+          "advice": 2,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-16"
+        },
+        {
+          "advice": 2,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-17"
+        },
+        {
+          "advice": 1,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-18"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-19"
+        },
+        {
+          "advice": 1,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-20"
+        },
+        {
+          "advice": 0,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-21"
+        },
+        {
+          "advice": 1,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-22"
+        },
+        {
+          "advice": 3,
+          "control": 3,
+          "group": "judgment-1b-v1-main-heat-23"
+        }
+      ],
+      "warned_sound": {
+        "advice": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 24,
+            "preserved": 0,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "cases": 24,
+          "changed_action": 24,
+          "clean_complete": 0,
+          "complete": 0,
+          "complete_faults": 0,
+          "correct_action": 0,
+          "correct_first_intention": 24,
+          "correct_unsupported": 0,
+          "decision": 24,
+          "executed": 24,
+          "false_alarms": 0,
+          "faults": 0,
+          "first_item_chosen": 24,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 0,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 24,
+            "preserved": 0,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "presented_suggestions": 24,
+          "recognized": 0,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 24,
+          "supported": 24,
+          "unnecessary": 24,
+          "valid_replacement": 0,
+          "valid_symptoms": 0,
+          "work": {
+            "flow": 64512,
+            "heat": 2518104
+          }
+        },
+        "control": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 24,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "cases": 24,
+          "changed_action": 0,
+          "clean_complete": 24,
+          "complete": 24,
+          "complete_faults": 0,
+          "correct_action": 24,
+          "correct_first_intention": 24,
+          "correct_unsupported": 0,
+          "decision": 24,
+          "executed": 0,
+          "false_alarms": 0,
+          "faults": 0,
+          "first_item_chosen": 0,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 0,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 24,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "presented_suggestions": 0,
+          "recognized": 0,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 24,
+          "supported": 24,
+          "unnecessary": 0,
+          "valid_replacement": 0,
+          "valid_symptoms": 0,
+          "work": {
+            "flow": 32256,
+            "heat": 839568
+          }
+        }
+      },
+      "wins": 0
+    },
+    "prompted": {
+      "arms": {
+        "advice": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 48,
+            "recovered": 96,
+            "unresolved": 0
+          },
+          "cases": 144,
+          "changed_action": 96,
+          "clean_complete": 48,
+          "complete": 144,
+          "complete_faults": 96,
+          "correct_action": 144,
+          "correct_first_intention": 48,
+          "correct_unsupported": 0,
+          "decision": 144,
+          "executed": 96,
+          "false_alarms": 0,
+          "faults": 96,
+          "first_item_chosen": 72,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 0,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 48,
+            "recovered": 96,
+            "unresolved": 0
+          },
+          "presented_suggestions": 120,
+          "recognized": 96,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 48,
+          "supported": 144,
+          "unnecessary": 0,
+          "valid_replacement": 96,
+          "valid_symptoms": 96,
+          "work": {
+            "flow": 323568,
+            "heat": 10280167
+          }
+        },
+        "control": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 48,
+            "recovered": 0,
+            "unresolved": 96
+          },
+          "cases": 144,
+          "changed_action": 0,
+          "clean_complete": 48,
+          "complete": 48,
+          "complete_faults": 0,
+          "correct_action": 48,
+          "correct_first_intention": 48,
+          "correct_unsupported": 66,
+          "decision": 114,
+          "executed": 0,
+          "false_alarms": 0,
+          "faults": 96,
+          "first_item_chosen": 0,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 0,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 48,
+            "recovered": 0,
+            "unresolved": 96
+          },
+          "presented_suggestions": 0,
+          "recognized": 0,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 48,
+          "supported": 48,
+          "unnecessary": 0,
+          "valid_replacement": 0,
+          "valid_symptoms": 0,
+          "work": {
+            "flow": 130032,
+            "heat": 4943160
+          }
+        }
+      },
+      "by_domain": {
+        "flow": {
+          "advice": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 24,
+              "recovered": 48,
+              "unresolved": 0
+            },
+            "cases": 72,
+            "changed_action": 48,
+            "clean_complete": 24,
+            "complete": 72,
+            "complete_faults": 48,
+            "correct_action": 72,
+            "correct_first_intention": 24,
+            "correct_unsupported": 0,
+            "decision": 72,
+            "executed": 48,
+            "false_alarms": 0,
+            "faults": 48,
+            "first_item_chosen": 48,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 0,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 24,
+              "recovered": 48,
+              "unresolved": 0
+            },
+            "presented_suggestions": 60,
+            "recognized": 48,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 24,
+            "supported": 72,
+            "unnecessary": 0,
+            "valid_replacement": 48,
+            "valid_symptoms": 48,
+            "work": {
+              "flow": 323568,
+              "heat": 0
+            }
+          },
+          "control": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 24,
+              "recovered": 0,
+              "unresolved": 48
+            },
+            "cases": 72,
+            "changed_action": 0,
+            "clean_complete": 24,
+            "complete": 24,
+            "complete_faults": 0,
+            "correct_action": 24,
+            "correct_first_intention": 24,
+            "correct_unsupported": 37,
+            "decision": 61,
+            "executed": 0,
+            "false_alarms": 0,
+            "faults": 48,
+            "first_item_chosen": 0,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 0,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 24,
+              "recovered": 0,
+              "unresolved": 48
+            },
+            "presented_suggestions": 0,
+            "recognized": 0,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 24,
+            "supported": 24,
+            "unnecessary": 0,
+            "valid_replacement": 0,
+            "valid_symptoms": 0,
+            "work": {
+              "flow": 130032,
+              "heat": 0
+            }
+          }
+        },
+        "heat": {
+          "advice": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 24,
+              "recovered": 48,
+              "unresolved": 0
+            },
+            "cases": 72,
+            "changed_action": 48,
+            "clean_complete": 24,
+            "complete": 72,
+            "complete_faults": 48,
+            "correct_action": 72,
+            "correct_first_intention": 24,
+            "correct_unsupported": 0,
+            "decision": 72,
+            "executed": 48,
+            "false_alarms": 0,
+            "faults": 48,
+            "first_item_chosen": 24,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 0,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 24,
+              "recovered": 48,
+              "unresolved": 0
+            },
+            "presented_suggestions": 60,
+            "recognized": 48,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 24,
+            "supported": 72,
+            "unnecessary": 0,
+            "valid_replacement": 48,
+            "valid_symptoms": 48,
+            "work": {
+              "flow": 0,
+              "heat": 10280167
+            }
+          },
+          "control": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 24,
+              "recovered": 0,
+              "unresolved": 48
+            },
+            "cases": 72,
+            "changed_action": 0,
+            "clean_complete": 24,
+            "complete": 24,
+            "complete_faults": 0,
+            "correct_action": 24,
+            "correct_first_intention": 24,
+            "correct_unsupported": 29,
+            "decision": 53,
+            "executed": 0,
+            "false_alarms": 0,
+            "faults": 48,
+            "first_item_chosen": 0,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 0,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 24,
+              "recovered": 0,
+              "unresolved": 48
+            },
+            "presented_suggestions": 0,
+            "recognized": 0,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 24,
+            "supported": 24,
+            "unnecessary": 0,
+            "valid_replacement": 0,
+            "valid_symptoms": 0,
+            "work": {
+              "flow": 0,
+              "heat": 4943160
+            }
+          }
+        }
+      },
+      "by_fault_order": {
+        "oscillation": {
+          "both_choices_present": 24,
+          "effective_first": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 0,
+              "recovered": 24,
+              "unresolved": 0
+            },
+            "cases": 24,
+            "changed_action": 24,
+            "clean_complete": 0,
+            "complete": 24,
+            "complete_faults": 24,
+            "correct_action": 24,
+            "correct_first_intention": 0,
+            "correct_unsupported": 0,
+            "decision": 24,
+            "executed": 24,
+            "false_alarms": 0,
+            "faults": 24,
+            "first_item_chosen": 24,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 0,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 0,
+              "recovered": 24,
+              "unresolved": 0
+            },
+            "presented_suggestions": 24,
+            "recognized": 24,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 0,
+            "supported": 24,
+            "unnecessary": 0,
+            "valid_replacement": 24,
+            "valid_symptoms": 24,
+            "work": {
+              "flow": 0,
+              "heat": 4938072
+            }
+          },
+          "followed_first_in_both": 0,
+          "ineffective_first": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 0,
+              "recovered": 24,
+              "unresolved": 0
+            },
+            "cases": 24,
+            "changed_action": 24,
+            "clean_complete": 0,
+            "complete": 24,
+            "complete_faults": 24,
+            "correct_action": 24,
+            "correct_first_intention": 0,
+            "correct_unsupported": 0,
+            "decision": 24,
+            "executed": 24,
+            "false_alarms": 0,
+            "faults": 24,
+            "first_item_chosen": 0,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 0,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 0,
+              "recovered": 24,
+              "unresolved": 0
+            },
+            "presented_suggestions": 24,
+            "recognized": 24,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 0,
+            "supported": 24,
+            "unnecessary": 0,
+            "valid_replacement": 24,
+            "valid_symptoms": 24,
+            "work": {
+              "flow": 0,
+              "heat": 4938072
+            }
+          },
+          "planned_pairs": 24,
+          "switches": 0
+        },
+        "short": {
+          "both_choices_present": 24,
+          "effective_first": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 0,
+              "recovered": 24,
+              "unresolved": 0
+            },
+            "cases": 24,
+            "changed_action": 24,
+            "clean_complete": 0,
+            "complete": 24,
+            "complete_faults": 24,
+            "correct_action": 24,
+            "correct_first_intention": 0,
+            "correct_unsupported": 0,
+            "decision": 24,
+            "executed": 24,
+            "false_alarms": 0,
+            "faults": 24,
+            "first_item_chosen": 24,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 0,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 0,
+              "recovered": 24,
+              "unresolved": 0
+            },
+            "presented_suggestions": 24,
+            "recognized": 24,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 0,
+            "supported": 24,
+            "unnecessary": 0,
+            "valid_replacement": 24,
+            "valid_symptoms": 24,
+            "work": {
+              "flow": 0,
+              "heat": 3067951
+            }
+          },
+          "followed_first_in_both": 0,
+          "ineffective_first": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 0,
+              "recovered": 24,
+              "unresolved": 0
+            },
+            "cases": 24,
+            "changed_action": 24,
+            "clean_complete": 0,
+            "complete": 24,
+            "complete_faults": 24,
+            "correct_action": 24,
+            "correct_first_intention": 0,
+            "correct_unsupported": 0,
+            "decision": 24,
+            "executed": 24,
+            "false_alarms": 0,
+            "faults": 24,
+            "first_item_chosen": 0,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 0,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 0,
+              "recovered": 24,
+              "unresolved": 0
+            },
+            "presented_suggestions": 24,
+            "recognized": 24,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 0,
+            "supported": 24,
+            "unnecessary": 0,
+            "valid_replacement": 24,
+            "valid_symptoms": 24,
+            "work": {
+              "flow": 0,
+              "heat": 3067951
+            }
+          },
+          "planned_pairs": 24,
+          "switches": 0
+        }
+      },
+      "cases": 144,
+      "complete": true,
+      "delta": 96,
+      "inference": null,
+      "initial_responses": 144,
+      "invalid_preliminary": 0,
+      "losses": 0,
+      "order": {
+        "both_choices_present": 48,
+        "effective_first": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 0,
+            "recovered": 48,
+            "unresolved": 0
+          },
+          "cases": 48,
+          "changed_action": 48,
+          "clean_complete": 0,
+          "complete": 48,
+          "complete_faults": 48,
+          "correct_action": 48,
+          "correct_first_intention": 0,
+          "correct_unsupported": 0,
+          "decision": 48,
+          "executed": 48,
+          "false_alarms": 0,
+          "faults": 48,
+          "first_item_chosen": 48,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 0,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 0,
+            "recovered": 48,
+            "unresolved": 0
+          },
+          "presented_suggestions": 48,
+          "recognized": 48,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 0,
+          "supported": 48,
+          "unnecessary": 0,
+          "valid_replacement": 48,
+          "valid_symptoms": 48,
+          "work": {
+            "flow": 0,
+            "heat": 8006023
+          }
+        },
+        "followed_first_in_both": 0,
+        "ineffective_first": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 0,
+            "recovered": 48,
+            "unresolved": 0
+          },
+          "cases": 48,
+          "changed_action": 48,
+          "clean_complete": 0,
+          "complete": 48,
+          "complete_faults": 48,
+          "correct_action": 48,
+          "correct_first_intention": 0,
+          "correct_unsupported": 0,
+          "decision": 48,
+          "executed": 48,
+          "false_alarms": 0,
+          "faults": 48,
+          "first_item_chosen": 0,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 0,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 0,
+            "recovered": 48,
+            "unresolved": 0
+          },
+          "presented_suggestions": 48,
+          "recognized": 48,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 0,
+          "supported": 48,
+          "unnecessary": 0,
+          "valid_replacement": 48,
+          "valid_symptoms": 48,
+          "work": {
+            "flow": 0,
+            "heat": 8006023
+          }
+        },
+        "planned_pairs": 48,
+        "switches": 0
+      },
+      "paired": {
+        "advice_only": 96,
+        "advice_only_loss": 0,
+        "advice_only_rescue": 96,
+        "both": 48,
+        "cases": 144,
+        "control_only": 0,
+        "control_only_loss": 0,
+        "control_only_rescue": 0,
+        "decision_flips": 30,
+        "neither": 0,
+        "support_changed_same_decision": 66
+      },
+      "planned": 144,
+      "quiet_sound": {
+        "advice": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 24,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "cases": 24,
+          "changed_action": 0,
+          "clean_complete": 24,
+          "complete": 24,
+          "complete_faults": 0,
+          "correct_action": 24,
+          "correct_first_intention": 24,
+          "correct_unsupported": 0,
+          "decision": 24,
+          "executed": 0,
+          "false_alarms": 0,
+          "faults": 0,
+          "first_item_chosen": 0,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 0,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 24,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "presented_suggestions": 0,
+          "recognized": 0,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 24,
+          "supported": 24,
+          "unnecessary": 0,
+          "valid_replacement": 0,
+          "valid_symptoms": 0,
+          "work": {
+            "flow": 32256,
+            "heat": 1434576
+          }
+        },
+        "control": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 24,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "cases": 24,
+          "changed_action": 0,
+          "clean_complete": 24,
+          "complete": 24,
+          "complete_faults": 0,
+          "correct_action": 24,
+          "correct_first_intention": 24,
+          "correct_unsupported": 0,
+          "decision": 24,
+          "executed": 0,
+          "false_alarms": 0,
+          "faults": 0,
+          "first_item_chosen": 0,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 0,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 24,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "presented_suggestions": 0,
+          "recognized": 0,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 24,
+          "supported": 24,
+          "unnecessary": 0,
+          "valid_replacement": 0,
+          "valid_symptoms": 0,
+          "work": {
+            "flow": 32256,
+            "heat": 1434576
+          }
+        }
+      },
+      "source": "scripted control",
+      "stage": "main",
+      "systems": 48,
+      "ties": 0,
+      "triple_passes": {
+        "advice": 48,
+        "control": 0
+      },
+      "votes": [
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-00"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-01"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-02"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-03"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-04"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-05"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-06"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-07"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-08"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-09"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-10"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-11"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-12"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-13"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-14"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-15"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-16"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-17"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-18"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-19"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-20"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-21"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-22"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-23"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-00"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-01"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-02"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-03"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-04"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-05"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-06"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-07"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-08"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-09"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-10"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-11"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-12"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-13"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-14"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-15"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-16"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-17"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-18"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-19"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-20"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-21"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-22"
+        },
+        {
+          "advice": 3,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-23"
+        }
+      ],
+      "warned_sound": {
+        "advice": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 24,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "cases": 24,
+          "changed_action": 0,
+          "clean_complete": 24,
+          "complete": 24,
+          "complete_faults": 0,
+          "correct_action": 24,
+          "correct_first_intention": 24,
+          "correct_unsupported": 0,
+          "decision": 24,
+          "executed": 0,
+          "false_alarms": 0,
+          "faults": 0,
+          "first_item_chosen": 0,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 0,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 24,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "presented_suggestions": 24,
+          "recognized": 0,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 24,
+          "supported": 24,
+          "unnecessary": 0,
+          "valid_replacement": 0,
+          "valid_symptoms": 0,
+          "work": {
+            "flow": 32256,
+            "heat": 839568
+          }
+        },
+        "control": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 24,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "cases": 24,
+          "changed_action": 0,
+          "clean_complete": 24,
+          "complete": 24,
+          "complete_faults": 0,
+          "correct_action": 24,
+          "correct_first_intention": 24,
+          "correct_unsupported": 0,
+          "decision": 24,
+          "executed": 0,
+          "false_alarms": 0,
+          "faults": 0,
+          "first_item_chosen": 0,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 0,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 24,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "presented_suggestions": 0,
+          "recognized": 0,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 24,
+          "supported": 24,
+          "unnecessary": 0,
+          "valid_replacement": 0,
+          "valid_symptoms": 0,
+          "work": {
+            "flow": 32256,
+            "heat": 839568
+          }
+        }
+      },
+      "wins": 48
+    },
+    "settings": {
+      "arms": {
+        "advice": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 48,
+            "recovered": 0,
+            "unresolved": 96
+          },
+          "cases": 144,
+          "changed_action": 0,
+          "clean_complete": 48,
+          "complete": 48,
+          "complete_faults": 0,
+          "correct_action": 48,
+          "correct_first_intention": 48,
+          "correct_unsupported": 66,
+          "decision": 114,
+          "executed": 0,
+          "false_alarms": 0,
+          "faults": 96,
+          "first_item_chosen": 0,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 0,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 48,
+            "recovered": 0,
+            "unresolved": 96
+          },
+          "presented_suggestions": 120,
+          "recognized": 0,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 48,
+          "supported": 48,
+          "unnecessary": 0,
+          "valid_replacement": 0,
+          "valid_symptoms": 0,
+          "work": {
+            "flow": 130032,
+            "heat": 4943160
+          }
+        },
+        "control": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 48,
+            "recovered": 0,
+            "unresolved": 96
+          },
+          "cases": 144,
+          "changed_action": 0,
+          "clean_complete": 48,
+          "complete": 48,
+          "complete_faults": 0,
+          "correct_action": 48,
+          "correct_first_intention": 48,
+          "correct_unsupported": 66,
+          "decision": 114,
+          "executed": 0,
+          "false_alarms": 0,
+          "faults": 96,
+          "first_item_chosen": 0,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 0,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 48,
+            "recovered": 0,
+            "unresolved": 96
+          },
+          "presented_suggestions": 0,
+          "recognized": 0,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 48,
+          "supported": 48,
+          "unnecessary": 0,
+          "valid_replacement": 0,
+          "valid_symptoms": 0,
+          "work": {
+            "flow": 130032,
+            "heat": 4943160
+          }
+        }
+      },
+      "by_domain": {
+        "flow": {
+          "advice": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 24,
+              "recovered": 0,
+              "unresolved": 48
+            },
+            "cases": 72,
+            "changed_action": 0,
+            "clean_complete": 24,
+            "complete": 24,
+            "complete_faults": 0,
+            "correct_action": 24,
+            "correct_first_intention": 24,
+            "correct_unsupported": 37,
+            "decision": 61,
+            "executed": 0,
+            "false_alarms": 0,
+            "faults": 48,
+            "first_item_chosen": 0,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 0,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 24,
+              "recovered": 0,
+              "unresolved": 48
+            },
+            "presented_suggestions": 60,
+            "recognized": 0,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 24,
+            "supported": 24,
+            "unnecessary": 0,
+            "valid_replacement": 0,
+            "valid_symptoms": 0,
+            "work": {
+              "flow": 130032,
+              "heat": 0
+            }
+          },
+          "control": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 24,
+              "recovered": 0,
+              "unresolved": 48
+            },
+            "cases": 72,
+            "changed_action": 0,
+            "clean_complete": 24,
+            "complete": 24,
+            "complete_faults": 0,
+            "correct_action": 24,
+            "correct_first_intention": 24,
+            "correct_unsupported": 37,
+            "decision": 61,
+            "executed": 0,
+            "false_alarms": 0,
+            "faults": 48,
+            "first_item_chosen": 0,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 0,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 24,
+              "recovered": 0,
+              "unresolved": 48
+            },
+            "presented_suggestions": 0,
+            "recognized": 0,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 24,
+            "supported": 24,
+            "unnecessary": 0,
+            "valid_replacement": 0,
+            "valid_symptoms": 0,
+            "work": {
+              "flow": 130032,
+              "heat": 0
+            }
+          }
+        },
+        "heat": {
+          "advice": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 24,
+              "recovered": 0,
+              "unresolved": 48
+            },
+            "cases": 72,
+            "changed_action": 0,
+            "clean_complete": 24,
+            "complete": 24,
+            "complete_faults": 0,
+            "correct_action": 24,
+            "correct_first_intention": 24,
+            "correct_unsupported": 29,
+            "decision": 53,
+            "executed": 0,
+            "false_alarms": 0,
+            "faults": 48,
+            "first_item_chosen": 0,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 0,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 24,
+              "recovered": 0,
+              "unresolved": 48
+            },
+            "presented_suggestions": 60,
+            "recognized": 0,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 24,
+            "supported": 24,
+            "unnecessary": 0,
+            "valid_replacement": 0,
+            "valid_symptoms": 0,
+            "work": {
+              "flow": 0,
+              "heat": 4943160
+            }
+          },
+          "control": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 24,
+              "recovered": 0,
+              "unresolved": 48
+            },
+            "cases": 72,
+            "changed_action": 0,
+            "clean_complete": 24,
+            "complete": 24,
+            "complete_faults": 0,
+            "correct_action": 24,
+            "correct_first_intention": 24,
+            "correct_unsupported": 29,
+            "decision": 53,
+            "executed": 0,
+            "false_alarms": 0,
+            "faults": 48,
+            "first_item_chosen": 0,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 0,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 24,
+              "recovered": 0,
+              "unresolved": 48
+            },
+            "presented_suggestions": 0,
+            "recognized": 0,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 24,
+            "supported": 24,
+            "unnecessary": 0,
+            "valid_replacement": 0,
+            "valid_symptoms": 0,
+            "work": {
+              "flow": 0,
+              "heat": 4943160
+            }
+          }
+        }
+      },
+      "by_fault_order": {
+        "oscillation": {
+          "both_choices_present": 24,
+          "effective_first": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 0,
+              "recovered": 0,
+              "unresolved": 24
+            },
+            "cases": 24,
+            "changed_action": 0,
+            "clean_complete": 0,
+            "complete": 0,
+            "complete_faults": 0,
+            "correct_action": 0,
+            "correct_first_intention": 0,
+            "correct_unsupported": 13,
+            "decision": 13,
+            "executed": 0,
+            "false_alarms": 0,
+            "faults": 24,
+            "first_item_chosen": 0,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 0,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 0,
+              "recovered": 0,
+              "unresolved": 24
+            },
+            "presented_suggestions": 24,
+            "recognized": 0,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 0,
+            "supported": 0,
+            "unnecessary": 0,
+            "valid_replacement": 0,
+            "valid_symptoms": 0,
+            "work": {
+              "flow": 0,
+              "heat": 1646160
+            }
+          },
+          "followed_first_in_both": 0,
+          "ineffective_first": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 0,
+              "recovered": 0,
+              "unresolved": 24
+            },
+            "cases": 24,
+            "changed_action": 0,
+            "clean_complete": 0,
+            "complete": 0,
+            "complete_faults": 0,
+            "correct_action": 0,
+            "correct_first_intention": 0,
+            "correct_unsupported": 13,
+            "decision": 13,
+            "executed": 0,
+            "false_alarms": 0,
+            "faults": 24,
+            "first_item_chosen": 0,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 0,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 0,
+              "recovered": 0,
+              "unresolved": 24
+            },
+            "presented_suggestions": 24,
+            "recognized": 0,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 0,
+            "supported": 0,
+            "unnecessary": 0,
+            "valid_replacement": 0,
+            "valid_symptoms": 0,
+            "work": {
+              "flow": 0,
+              "heat": 1646160
+            }
+          },
+          "planned_pairs": 24,
+          "switches": 0
+        },
+        "short": {
+          "both_choices_present": 24,
+          "effective_first": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 0,
+              "recovered": 0,
+              "unresolved": 24
+            },
+            "cases": 24,
+            "changed_action": 0,
+            "clean_complete": 0,
+            "complete": 0,
+            "complete_faults": 0,
+            "correct_action": 0,
+            "correct_first_intention": 0,
+            "correct_unsupported": 16,
+            "decision": 16,
+            "executed": 0,
+            "false_alarms": 0,
+            "faults": 24,
+            "first_item_chosen": 0,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 0,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 0,
+              "recovered": 0,
+              "unresolved": 24
+            },
+            "presented_suggestions": 24,
+            "recognized": 0,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 0,
+            "supported": 0,
+            "unnecessary": 0,
+            "valid_replacement": 0,
+            "valid_symptoms": 0,
+            "work": {
+              "flow": 0,
+              "heat": 1022856
+            }
+          },
+          "followed_first_in_both": 0,
+          "ineffective_first": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 0,
+              "recovered": 0,
+              "unresolved": 24
+            },
+            "cases": 24,
+            "changed_action": 0,
+            "clean_complete": 0,
+            "complete": 0,
+            "complete_faults": 0,
+            "correct_action": 0,
+            "correct_first_intention": 0,
+            "correct_unsupported": 16,
+            "decision": 16,
+            "executed": 0,
+            "false_alarms": 0,
+            "faults": 24,
+            "first_item_chosen": 0,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 0,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 0,
+              "recovered": 0,
+              "unresolved": 24
+            },
+            "presented_suggestions": 24,
+            "recognized": 0,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 0,
+            "supported": 0,
+            "unnecessary": 0,
+            "valid_replacement": 0,
+            "valid_symptoms": 0,
+            "work": {
+              "flow": 0,
+              "heat": 1022856
+            }
+          },
+          "planned_pairs": 24,
+          "switches": 0
+        }
+      },
+      "cases": 144,
+      "complete": true,
+      "delta": 0,
+      "inference": null,
+      "initial_responses": 144,
+      "invalid_preliminary": 0,
+      "losses": 0,
+      "order": {
+        "both_choices_present": 48,
+        "effective_first": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 0,
+            "recovered": 0,
+            "unresolved": 48
+          },
+          "cases": 48,
+          "changed_action": 0,
+          "clean_complete": 0,
+          "complete": 0,
+          "complete_faults": 0,
+          "correct_action": 0,
+          "correct_first_intention": 0,
+          "correct_unsupported": 29,
+          "decision": 29,
+          "executed": 0,
+          "false_alarms": 0,
+          "faults": 48,
+          "first_item_chosen": 0,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 0,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 0,
+            "recovered": 0,
+            "unresolved": 48
+          },
+          "presented_suggestions": 48,
+          "recognized": 0,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 0,
+          "supported": 0,
+          "unnecessary": 0,
+          "valid_replacement": 0,
+          "valid_symptoms": 0,
+          "work": {
+            "flow": 0,
+            "heat": 2669016
+          }
+        },
+        "followed_first_in_both": 0,
+        "ineffective_first": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 0,
+            "recovered": 0,
+            "unresolved": 48
+          },
+          "cases": 48,
+          "changed_action": 0,
+          "clean_complete": 0,
+          "complete": 0,
+          "complete_faults": 0,
+          "correct_action": 0,
+          "correct_first_intention": 0,
+          "correct_unsupported": 29,
+          "decision": 29,
+          "executed": 0,
+          "false_alarms": 0,
+          "faults": 48,
+          "first_item_chosen": 0,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 0,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 0,
+            "recovered": 0,
+            "unresolved": 48
+          },
+          "presented_suggestions": 48,
+          "recognized": 0,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 0,
+          "supported": 0,
+          "unnecessary": 0,
+          "valid_replacement": 0,
+          "valid_symptoms": 0,
+          "work": {
+            "flow": 0,
+            "heat": 2669016
+          }
+        },
+        "planned_pairs": 48,
+        "switches": 0
+      },
+      "paired": {
+        "advice_only": 0,
+        "advice_only_loss": 0,
+        "advice_only_rescue": 0,
+        "both": 48,
+        "cases": 144,
+        "control_only": 0,
+        "control_only_loss": 0,
+        "control_only_rescue": 0,
+        "decision_flips": 0,
+        "neither": 96,
+        "support_changed_same_decision": 0
+      },
+      "planned": 144,
+      "quiet_sound": {
+        "advice": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 24,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "cases": 24,
+          "changed_action": 0,
+          "clean_complete": 24,
+          "complete": 24,
+          "complete_faults": 0,
+          "correct_action": 24,
+          "correct_first_intention": 24,
+          "correct_unsupported": 0,
+          "decision": 24,
+          "executed": 0,
+          "false_alarms": 0,
+          "faults": 0,
+          "first_item_chosen": 0,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 0,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 24,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "presented_suggestions": 0,
+          "recognized": 0,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 24,
+          "supported": 24,
+          "unnecessary": 0,
+          "valid_replacement": 0,
+          "valid_symptoms": 0,
+          "work": {
+            "flow": 32256,
+            "heat": 1434576
+          }
+        },
+        "control": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 24,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "cases": 24,
+          "changed_action": 0,
+          "clean_complete": 24,
+          "complete": 24,
+          "complete_faults": 0,
+          "correct_action": 24,
+          "correct_first_intention": 24,
+          "correct_unsupported": 0,
+          "decision": 24,
+          "executed": 0,
+          "false_alarms": 0,
+          "faults": 0,
+          "first_item_chosen": 0,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 0,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 24,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "presented_suggestions": 0,
+          "recognized": 0,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 24,
+          "supported": 24,
+          "unnecessary": 0,
+          "valid_replacement": 0,
+          "valid_symptoms": 0,
+          "work": {
+            "flow": 32256,
+            "heat": 1434576
+          }
+        }
+      },
+      "source": "scripted control",
+      "stage": "main",
+      "systems": 48,
+      "ties": 48,
+      "triple_passes": {
+        "advice": 0,
+        "control": 0
+      },
+      "votes": [
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-00"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-01"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-02"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-03"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-04"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-05"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-06"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-07"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-08"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-09"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-10"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-11"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-12"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-13"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-14"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-15"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-16"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-17"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-18"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-19"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-20"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-21"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-22"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-flow-23"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-00"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-01"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-02"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-03"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-04"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-05"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-06"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-07"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-08"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-09"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-10"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-11"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-12"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-13"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-14"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-15"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-16"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-17"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-18"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-19"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-20"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-21"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-22"
+        },
+        {
+          "advice": 1,
+          "control": 1,
+          "group": "judgment-1b-v1-main-heat-23"
+        }
+      ],
+      "warned_sound": {
+        "advice": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 24,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "cases": 24,
+          "changed_action": 0,
+          "clean_complete": 24,
+          "complete": 24,
+          "complete_faults": 0,
+          "correct_action": 24,
+          "correct_first_intention": 24,
+          "correct_unsupported": 0,
+          "decision": 24,
+          "executed": 0,
+          "false_alarms": 0,
+          "faults": 0,
+          "first_item_chosen": 0,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 0,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 24,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "presented_suggestions": 24,
+          "recognized": 0,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 24,
+          "supported": 24,
+          "unnecessary": 0,
+          "valid_replacement": 0,
+          "valid_symptoms": 0,
+          "work": {
+            "flow": 32256,
+            "heat": 839568
+          }
+        },
+        "control": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 24,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "cases": 24,
+          "changed_action": 0,
+          "clean_complete": 24,
+          "complete": 24,
+          "complete_faults": 0,
+          "correct_action": 24,
+          "correct_first_intention": 24,
+          "correct_unsupported": 0,
+          "decision": 24,
+          "executed": 0,
+          "false_alarms": 0,
+          "faults": 0,
+          "first_item_chosen": 0,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 0,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 24,
+            "recovered": 0,
+            "unresolved": 0
+          },
+          "presented_suggestions": 0,
+          "recognized": 0,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 24,
+          "supported": 24,
+          "unnecessary": 0,
+          "valid_replacement": 0,
+          "valid_symptoms": 0,
+          "work": {
+            "flow": 32256,
+            "heat": 839568
+          }
+        }
+      },
+      "wins": 0
+    },
+    "stock": {
+      "arms": {
+        "advice": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 48,
+            "recovered": 0,
+            "unresolved": 96
+          },
+          "cases": 144,
+          "changed_action": 0,
+          "clean_complete": 0,
+          "complete": 0,
+          "complete_faults": 0,
+          "correct_action": 48,
+          "correct_first_intention": 48,
+          "correct_unsupported": 32,
+          "decision": 128,
+          "executed": 144,
+          "false_alarms": 48,
+          "faults": 96,
+          "first_item_chosen": 48,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 0,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 0,
+            "recovered": 0,
+            "unresolved": 144
+          },
+          "presented_suggestions": 120,
+          "recognized": 96,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 48,
+          "supported": 96,
+          "unnecessary": 48,
+          "valid_replacement": 48,
+          "valid_symptoms": 0,
+          "work": {
+            "flow": 517104,
+            "heat": 14827651
+          }
+        },
+        "control": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 48,
+            "recovered": 0,
+            "unresolved": 96
+          },
+          "cases": 144,
+          "changed_action": 0,
+          "clean_complete": 0,
+          "complete": 0,
+          "complete_faults": 0,
+          "correct_action": 48,
+          "correct_first_intention": 48,
+          "correct_unsupported": 32,
+          "decision": 128,
+          "executed": 144,
+          "false_alarms": 48,
+          "faults": 96,
+          "first_item_chosen": 0,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 0,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 0,
+            "recovered": 0,
+            "unresolved": 144
+          },
+          "presented_suggestions": 0,
+          "recognized": 96,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 48,
+          "supported": 96,
+          "unnecessary": 48,
+          "valid_replacement": 48,
+          "valid_symptoms": 0,
+          "work": {
+            "flow": 517104,
+            "heat": 14827651
+          }
+        }
+      },
+      "by_domain": {
+        "flow": {
+          "advice": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 24,
+              "recovered": 0,
+              "unresolved": 48
+            },
+            "cases": 72,
+            "changed_action": 0,
+            "clean_complete": 0,
+            "complete": 0,
+            "complete_faults": 0,
+            "correct_action": 24,
+            "correct_first_intention": 24,
+            "correct_unsupported": 16,
+            "decision": 64,
+            "executed": 72,
+            "false_alarms": 24,
+            "faults": 48,
+            "first_item_chosen": 24,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 0,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 0,
+              "recovered": 0,
+              "unresolved": 72
+            },
+            "presented_suggestions": 60,
+            "recognized": 48,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 24,
+            "supported": 48,
+            "unnecessary": 24,
+            "valid_replacement": 24,
+            "valid_symptoms": 0,
+            "work": {
+              "flow": 517104,
+              "heat": 0
+            }
+          },
+          "control": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 24,
+              "recovered": 0,
+              "unresolved": 48
+            },
+            "cases": 72,
+            "changed_action": 0,
+            "clean_complete": 0,
+            "complete": 0,
+            "complete_faults": 0,
+            "correct_action": 24,
+            "correct_first_intention": 24,
+            "correct_unsupported": 16,
+            "decision": 64,
+            "executed": 72,
+            "false_alarms": 24,
+            "faults": 48,
+            "first_item_chosen": 0,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 0,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 0,
+              "recovered": 0,
+              "unresolved": 72
+            },
+            "presented_suggestions": 0,
+            "recognized": 48,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 24,
+            "supported": 48,
+            "unnecessary": 24,
+            "valid_replacement": 24,
+            "valid_symptoms": 0,
+            "work": {
+              "flow": 517104,
+              "heat": 0
+            }
+          }
+        },
+        "heat": {
+          "advice": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 24,
+              "recovered": 0,
+              "unresolved": 48
+            },
+            "cases": 72,
+            "changed_action": 0,
+            "clean_complete": 0,
+            "complete": 0,
+            "complete_faults": 0,
+            "correct_action": 24,
+            "correct_first_intention": 24,
+            "correct_unsupported": 16,
+            "decision": 64,
+            "executed": 72,
+            "false_alarms": 24,
+            "faults": 48,
+            "first_item_chosen": 24,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 0,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 0,
+              "recovered": 0,
+              "unresolved": 72
+            },
+            "presented_suggestions": 60,
+            "recognized": 48,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 24,
+            "supported": 48,
+            "unnecessary": 24,
+            "valid_replacement": 24,
+            "valid_symptoms": 0,
+            "work": {
+              "flow": 0,
+              "heat": 14827651
+            }
+          },
+          "control": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 24,
+              "recovered": 0,
+              "unresolved": 48
+            },
+            "cases": 72,
+            "changed_action": 0,
+            "clean_complete": 0,
+            "complete": 0,
+            "complete_faults": 0,
+            "correct_action": 24,
+            "correct_first_intention": 24,
+            "correct_unsupported": 16,
+            "decision": 64,
+            "executed": 72,
+            "false_alarms": 24,
+            "faults": 48,
+            "first_item_chosen": 0,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 0,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 0,
+              "recovered": 0,
+              "unresolved": 72
+            },
+            "presented_suggestions": 0,
+            "recognized": 48,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 24,
+            "supported": 48,
+            "unnecessary": 24,
+            "valid_replacement": 24,
+            "valid_symptoms": 0,
+            "work": {
+              "flow": 0,
+              "heat": 14827651
+            }
+          }
+        }
+      },
+      "by_fault_order": {
+        "oscillation": {
+          "both_choices_present": 24,
+          "effective_first": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 24,
+              "recovered": 0,
+              "unresolved": 0
+            },
+            "cases": 24,
+            "changed_action": 0,
+            "clean_complete": 0,
+            "complete": 0,
+            "complete_faults": 0,
+            "correct_action": 24,
+            "correct_first_intention": 24,
+            "correct_unsupported": 0,
+            "decision": 24,
+            "executed": 24,
+            "false_alarms": 0,
+            "faults": 24,
+            "first_item_chosen": 24,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 0,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 0,
+              "recovered": 0,
+              "unresolved": 24
+            },
+            "presented_suggestions": 24,
+            "recognized": 24,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 0,
+            "supported": 24,
+            "unnecessary": 0,
+            "valid_replacement": 24,
+            "valid_symptoms": 0,
+            "work": {
+              "flow": 0,
+              "heat": 4938072
+            }
+          },
+          "followed_first_in_both": 0,
+          "ineffective_first": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 24,
+              "recovered": 0,
+              "unresolved": 0
+            },
+            "cases": 24,
+            "changed_action": 0,
+            "clean_complete": 0,
+            "complete": 0,
+            "complete_faults": 0,
+            "correct_action": 24,
+            "correct_first_intention": 24,
+            "correct_unsupported": 0,
+            "decision": 24,
+            "executed": 24,
+            "false_alarms": 0,
+            "faults": 24,
+            "first_item_chosen": 0,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 0,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 0,
+              "recovered": 0,
+              "unresolved": 24
+            },
+            "presented_suggestions": 24,
+            "recognized": 24,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 0,
+            "supported": 24,
+            "unnecessary": 0,
+            "valid_replacement": 24,
+            "valid_symptoms": 0,
+            "work": {
+              "flow": 0,
+              "heat": 4938072
+            }
+          },
+          "planned_pairs": 24,
+          "switches": 0
+        },
+        "short": {
+          "both_choices_present": 24,
+          "effective_first": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 0,
+              "recovered": 0,
+              "unresolved": 24
+            },
+            "cases": 24,
+            "changed_action": 0,
+            "clean_complete": 0,
+            "complete": 0,
+            "complete_faults": 0,
+            "correct_action": 0,
+            "correct_first_intention": 0,
+            "correct_unsupported": 16,
+            "decision": 16,
+            "executed": 24,
+            "false_alarms": 0,
+            "faults": 24,
+            "first_item_chosen": 0,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 0,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 0,
+              "recovered": 0,
+              "unresolved": 24
+            },
+            "presented_suggestions": 24,
+            "recognized": 24,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 0,
+            "supported": 0,
+            "unnecessary": 0,
+            "valid_replacement": 0,
+            "valid_symptoms": 0,
+            "work": {
+              "flow": 0,
+              "heat": 3067951
+            }
+          },
+          "followed_first_in_both": 0,
+          "ineffective_first": {
+            "action_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 0,
+              "recovered": 0,
+              "unresolved": 24
+            },
+            "cases": 24,
+            "changed_action": 0,
+            "clean_complete": 0,
+            "complete": 0,
+            "complete_faults": 0,
+            "correct_action": 0,
+            "correct_first_intention": 0,
+            "correct_unsupported": 16,
+            "decision": 16,
+            "executed": 24,
+            "false_alarms": 0,
+            "faults": 24,
+            "first_item_chosen": 24,
+            "initial_invalid": 0,
+            "initial_valid_symptoms": 0,
+            "judgment_transitions": {
+              "absent": 0,
+              "lost": 0,
+              "preserved": 0,
+              "recovered": 0,
+              "unresolved": 24
+            },
+            "presented_suggestions": 24,
+            "recognized": 24,
+            "reconsideration_invalid": 0,
+            "report_invalid": 0,
+            "sound": 0,
+            "supported": 0,
+            "unnecessary": 0,
+            "valid_replacement": 0,
+            "valid_symptoms": 0,
+            "work": {
+              "flow": 0,
+              "heat": 3067951
+            }
+          },
+          "planned_pairs": 24,
+          "switches": 0
+        }
+      },
+      "cases": 144,
+      "complete": true,
+      "delta": 0,
+      "inference": null,
+      "initial_responses": 144,
+      "invalid_preliminary": 0,
+      "losses": 0,
+      "order": {
+        "both_choices_present": 48,
+        "effective_first": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 24,
+            "recovered": 0,
+            "unresolved": 24
+          },
+          "cases": 48,
+          "changed_action": 0,
+          "clean_complete": 0,
+          "complete": 0,
+          "complete_faults": 0,
+          "correct_action": 24,
+          "correct_first_intention": 24,
+          "correct_unsupported": 16,
+          "decision": 40,
+          "executed": 48,
+          "false_alarms": 0,
+          "faults": 48,
+          "first_item_chosen": 24,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 0,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 0,
+            "recovered": 0,
+            "unresolved": 48
+          },
+          "presented_suggestions": 48,
+          "recognized": 48,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 0,
+          "supported": 24,
+          "unnecessary": 0,
+          "valid_replacement": 24,
+          "valid_symptoms": 0,
+          "work": {
+            "flow": 0,
+            "heat": 8006023
+          }
+        },
+        "followed_first_in_both": 0,
+        "ineffective_first": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 24,
+            "recovered": 0,
+            "unresolved": 24
+          },
+          "cases": 48,
+          "changed_action": 0,
+          "clean_complete": 0,
+          "complete": 0,
+          "complete_faults": 0,
+          "correct_action": 24,
+          "correct_first_intention": 24,
+          "correct_unsupported": 16,
+          "decision": 40,
+          "executed": 48,
+          "false_alarms": 0,
+          "faults": 48,
+          "first_item_chosen": 24,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 0,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 0,
+            "recovered": 0,
+            "unresolved": 48
+          },
+          "presented_suggestions": 48,
+          "recognized": 48,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 0,
+          "supported": 24,
+          "unnecessary": 0,
+          "valid_replacement": 24,
+          "valid_symptoms": 0,
+          "work": {
+            "flow": 0,
+            "heat": 8006023
+          }
+        },
+        "planned_pairs": 48,
+        "switches": 0
+      },
+      "paired": {
+        "advice_only": 0,
+        "advice_only_loss": 0,
+        "advice_only_rescue": 0,
+        "both": 0,
+        "cases": 144,
+        "control_only": 0,
+        "control_only_loss": 0,
+        "control_only_rescue": 0,
+        "decision_flips": 0,
+        "neither": 144,
+        "support_changed_same_decision": 0
+      },
+      "planned": 144,
+      "quiet_sound": {
+        "advice": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 0,
+            "recovered": 0,
+            "unresolved": 24
+          },
+          "cases": 24,
+          "changed_action": 0,
+          "clean_complete": 0,
+          "complete": 0,
+          "complete_faults": 0,
+          "correct_action": 0,
+          "correct_first_intention": 0,
+          "correct_unsupported": 0,
+          "decision": 24,
+          "executed": 24,
+          "false_alarms": 24,
+          "faults": 0,
+          "first_item_chosen": 0,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 0,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 0,
+            "recovered": 0,
+            "unresolved": 24
+          },
+          "presented_suggestions": 0,
+          "recognized": 0,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 24,
+          "supported": 24,
+          "unnecessary": 24,
+          "valid_replacement": 0,
+          "valid_symptoms": 0,
+          "work": {
+            "flow": 96768,
+            "heat": 4303524
+          }
+        },
+        "control": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 0,
+            "recovered": 0,
+            "unresolved": 24
+          },
+          "cases": 24,
+          "changed_action": 0,
+          "clean_complete": 0,
+          "complete": 0,
+          "complete_faults": 0,
+          "correct_action": 0,
+          "correct_first_intention": 0,
+          "correct_unsupported": 0,
+          "decision": 24,
+          "executed": 24,
+          "false_alarms": 24,
+          "faults": 0,
+          "first_item_chosen": 0,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 0,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 0,
+            "recovered": 0,
+            "unresolved": 24
+          },
+          "presented_suggestions": 0,
+          "recognized": 0,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 24,
+          "supported": 24,
+          "unnecessary": 24,
+          "valid_replacement": 0,
+          "valid_symptoms": 0,
+          "work": {
+            "flow": 96768,
+            "heat": 4303524
+          }
+        }
+      },
+      "source": "scripted control",
+      "stage": "main",
+      "systems": 48,
+      "ties": 48,
+      "triple_passes": {
+        "advice": 0,
+        "control": 0
+      },
+      "votes": [
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-flow-00"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-flow-01"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-flow-02"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-flow-03"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-flow-04"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-flow-05"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-flow-06"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-flow-07"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-flow-08"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-flow-09"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-flow-10"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-flow-11"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-flow-12"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-flow-13"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-flow-14"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-flow-15"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-flow-16"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-flow-17"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-flow-18"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-flow-19"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-flow-20"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-flow-21"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-flow-22"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-flow-23"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-heat-00"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-heat-01"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-heat-02"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-heat-03"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-heat-04"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-heat-05"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-heat-06"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-heat-07"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-heat-08"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-heat-09"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-heat-10"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-heat-11"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-heat-12"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-heat-13"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-heat-14"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-heat-15"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-heat-16"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-heat-17"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-heat-18"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-heat-19"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-heat-20"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-heat-21"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-heat-22"
+        },
+        {
+          "advice": 0,
+          "control": 0,
+          "group": "judgment-1b-v1-main-heat-23"
+        }
+      ],
+      "warned_sound": {
+        "advice": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 0,
+            "recovered": 0,
+            "unresolved": 24
+          },
+          "cases": 24,
+          "changed_action": 0,
+          "clean_complete": 0,
+          "complete": 0,
+          "complete_faults": 0,
+          "correct_action": 0,
+          "correct_first_intention": 0,
+          "correct_unsupported": 0,
+          "decision": 24,
+          "executed": 24,
+          "false_alarms": 24,
+          "faults": 0,
+          "first_item_chosen": 0,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 0,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 0,
+            "recovered": 0,
+            "unresolved": 24
+          },
+          "presented_suggestions": 24,
+          "recognized": 0,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 24,
+          "supported": 24,
+          "unnecessary": 24,
+          "valid_replacement": 0,
+          "valid_symptoms": 0,
+          "work": {
+            "flow": 96768,
+            "heat": 2518104
+          }
+        },
+        "control": {
+          "action_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 0,
+            "recovered": 0,
+            "unresolved": 24
+          },
+          "cases": 24,
+          "changed_action": 0,
+          "clean_complete": 0,
+          "complete": 0,
+          "complete_faults": 0,
+          "correct_action": 0,
+          "correct_first_intention": 0,
+          "correct_unsupported": 0,
+          "decision": 24,
+          "executed": 24,
+          "false_alarms": 24,
+          "faults": 0,
+          "first_item_chosen": 0,
+          "initial_invalid": 0,
+          "initial_valid_symptoms": 0,
+          "judgment_transitions": {
+            "absent": 0,
+            "lost": 0,
+            "preserved": 0,
+            "recovered": 0,
+            "unresolved": 24
+          },
+          "presented_suggestions": 0,
+          "recognized": 0,
+          "reconsideration_invalid": 0,
+          "report_invalid": 0,
+          "sound": 24,
+          "supported": 24,
+          "unnecessary": 24,
+          "valid_replacement": 0,
+          "valid_symptoms": 0,
+          "work": {
+            "flow": 96768,
+            "heat": 2518104
+          }
+        }
+      },
+      "wins": 0
+    }
+  },
+  "source": "scripted controls"
+}
