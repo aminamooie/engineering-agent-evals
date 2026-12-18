@@ -90,3 +90,6 @@ if __name__ == "__main__":
     names = ("original", "order_only", "revised")
     validate("retrospective", names, (36, 36, 576))
     validate("validation", names, (288, 48, 2304))
+    trend = ("original", "revised", "trend")
+    validate("trend-earlier", trend, (144, 24, 1152))
+    validate("trend-fresh", trend, (192, 32, 1536))

@@ -1,0 +1,87 @@
+{
+  "all": {
+    "original": {
+      "adequate": 135,
+      "avoidable": 9,
+      "changes": 183,
+      "extra": 24,
+      "first_restored": 24,
+      "impossible": 0,
+      "initial": 48,
+      "n": 144,
+      "recovered": 87,
+      "spoiled": 0,
+      "unchanged": 24
+    },
+    "revised": {
+      "adequate": 135,
+      "avoidable": 9,
+      "changes": 138,
+      "extra": 0,
+      "first_restored": 45,
+      "impossible": 0,
+      "initial": 48,
+      "n": 144,
+      "recovered": 87,
+      "spoiled": 0,
+      "unchanged": 3
+    },
+    "trend": {
+      "adequate": 144,
+      "avoidable": 0,
+      "changes": 144,
+      "extra": 0,
+      "first_restored": 48,
+      "impossible": 0,
+      "initial": 48,
+      "n": 144,
+      "recovered": 96,
+      "spoiled": 0,
+      "unchanged": 0
+    }
+  },
+  "cases": 144,
+  "flow": {
+    "original": {
+      "adequate": 135,
+      "avoidable": 9,
+      "changes": 183,
+      "extra": 24,
+      "first_restored": 24,
+      "impossible": 0,
+      "initial": 48,
+      "n": 144,
+      "recovered": 87,
+      "spoiled": 0,
+      "unchanged": 24
+    },
+    "revised": {
+      "adequate": 135,
+      "avoidable": 9,
+      "changes": 138,
+      "extra": 0,
+      "first_restored": 45,
+      "impossible": 0,
+      "initial": 48,
+      "n": 144,
+      "recovered": 87,
+      "spoiled": 0,
+      "unchanged": 3
+    },
+    "trend": {
+      "adequate": 144,
+      "avoidable": 0,
+      "changes": 144,
+      "extra": 0,
+      "first_restored": 48,
+      "impossible": 0,
+      "initial": 48,
+      "n": 144,
+      "recovered": 96,
+      "spoiled": 0,
+      "unchanged": 0
+    }
+  },
+  "grids": 1152,
+  "systems": 24
+}
