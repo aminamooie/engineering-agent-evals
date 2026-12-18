@@ -22,7 +22,7 @@ ARMS = ("python", "tools", "advice")
 ORDERS = tuple(permutations(ARMS))
 STRATA = (("heat", "sound"), ("heat", "short"), ("heat", "oscillation"), ("flow", "sound"), ("flow", "coarse"), ("flow", "misplaced"))
 REPAIR = {"sound": "accept", "short": "extend", "oscillation": "refine", "coarse": "refine", "misplaced": "rebuild"}
-SIZES = {"pilot": 1, "main": 6}
+SIZES = {"pilot": 2, "main": 6}
 
 
 @dataclass(frozen=True)
@@ -140,7 +140,8 @@ def problems(stage: str) -> list[Problem]:
     if stage not in SIZES:
         raise ValueError("unknown stage")
     rows = [Problem(stage, i, j) for i in range(len(STRATA)) for j in range(SIZES[stage])]
-    return sorted(rows, key=lambda p: digest("environment-order/" + p.key))
+    # The first 18 sessions must replay in their original order before any new request.
+    return sorted(rows, key=lambda p: (p.i if stage == "pilot" else 0, digest("environment-order/" + p.key)))
 
 
 def schedule(stage: str) -> list[Job]:

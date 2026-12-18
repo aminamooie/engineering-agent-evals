@@ -26,8 +26,8 @@ REG = "a" * 64
 
 def test_no_inference_and_replay_at_both_stages() -> None:
     rows = trial.rehearse("2", REG, all_cases=True)
-    assert [r["completed"] for r in rows] == [18, 108]
-    assert [r["mock_calls"] for r in rows] == [30, 180]
+    assert [r["completed"] for r in rows] == [36, 108]
+    assert [r["mock_calls"] for r in rows] == [60, 180]
     assert all(r["usd"] == 0 and r["inference"] is None and r["reopened"] for r in rows)
 
 
@@ -41,11 +41,11 @@ def pilot(tmp_path_factory: pytest.TempPathFactory) -> Row:
 
 
 def test_scripted_control_passes_and_checks_every_program(pilot: Row) -> None:
-    assert all(pilot["summary"]["arms"][arm]["success"] == 6 for arm in ARMS)
-    assert len(list(review.programs("pilot", pilot["records"]))) == 8
+    assert all(pilot["summary"]["arms"][arm]["success"] == 12 for arm in ARMS)
+    assert len(list(review.programs("pilot", pilot["records"]))) == 16
     checked = review.check_records("pilot", pilot["records"])
-    assert len(checked) == 18
-    assert sum(x["recovered"] for x in checked) == 12
+    assert len(checked) == 36
+    assert sum(x["recovered"] for x in checked) == 24
     with pytest.raises(ValueError, match="live"):
         review.manifest(pilot)
     with pytest.raises(ValueError, match="repeat"):
@@ -54,7 +54,7 @@ def test_scripted_control_passes_and_checks_every_program(pilot: Row) -> None:
 
 def test_clipping_or_duplicating_cannot_change_pair_counts(pilot: Row) -> None:
     r = pilot["records"]
-    assert analysis.summarize("pilot", r[:-1], True)["complete_triples"] == 5
+    assert analysis.summarize("pilot", r[:-1], True)["complete_triples"] == 11
     assert analysis.summarize("pilot", r, True)["inference"] is None
     with pytest.raises(ValueError):
         analysis.summarize("pilot", r + r[:1], True)
@@ -193,7 +193,7 @@ def test_independent_review_needs_matching_executions(pilot: Row, monkeypatch: p
     monkeypatch.setattr(isolation, "proven", lambda: deterministic)
     with pytest.raises(ValueError):
         review.require_replay(packet)
-    assert review.repeat_programs(packet)["reproduced"] == 8
+    assert review.repeat_programs(packet)["reproduced"] == 16
     review.require_replay(packet)
     altered = deepcopy(packet)
     altered["review_sha256"] = "x" * 64

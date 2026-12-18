@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from collections import Counter
 from copy import deepcopy
 from pathlib import Path
@@ -14,13 +15,28 @@ from recovery.paired import EFFORT, MODEL, ROOT, hashed
 from engrecovery.contracts import Row
 from engrecovery.session import canonical
 
-from . import independent, isolation, physics, scripted
+from . import calibration, independent, isolation, physics, scripted
 from .analysis import PAIRS
 from .cases import ARMS, ORDERS, REPAIR, SCHEMA, SIZES, Job, problems, shadow, supplied
 from .experiment import initial, inputs, view
 
 HERE = Path(__file__).resolve().parent
 INDEX = HERE / "registry.json"
+REVISION = ROOT / "prereg" / "environments-68.json"
+MODIFIED = {
+    "environments/" + f
+    for f in (
+        "README.md",
+        "cases.py",
+        "experiment.py",
+        "review.py",
+        "calibration.py",
+        "registration.py",
+        "test_evidence.py",
+        "test_runner.py",
+        "test_calibration.py",
+    )
+}
 
 
 def inventory(prior: str) -> Row:
@@ -48,10 +64,35 @@ def inventory(prior: str) -> Row:
     )
 
 
+def addendum(prior: str) -> Row:
+    first = json.loads(INDEX.read_bytes())
+    if base.verify_index(INDEX, first) != calibration.STUDY:
+        raise ValueError("unknown initial registration")
+    current = json.loads(base.encoded(inventory(prior)))
+    left = first.pop("files")
+    right = current.pop("files")
+    changes = {f for f in set(left) | set(right) if left.get(f) != right.get(f)}
+    old = first["schedules"].pop("pilot")
+    new = current["schedules"].pop("pilot")
+    pilot = problems("pilot")
+    n = old["problems"]
+    if changes != MODIFIED or first != current or len(pilot) != 2 * n or hashed([p.spec() for p in pilot[:n]]) != old["ordered_sha256"]:
+        raise ValueError("unapproved change to the matched study")
+    return dict(
+        amendment=68,
+        original=calibration.STUDY,
+        first=calibration.FIRST,
+        extended_pilot=new,
+        next_six=hashed([p.spec() for p in pilot[n:]]),
+        files={f: right[f] for f in sorted(MODIFIED)},
+    )
+
+
 def check_extension(prior: str) -> str:
     if HERE != ROOT / "environments":
         raise ValueError("wrong environment checkout")
-    return base.verify_index(INDEX, inventory(prior))
+    base.verify_index(REVISION, addendum(prior))
+    return calibration.STUDY
 
 
 def verify() -> Row:

@@ -56,6 +56,11 @@ OUTPUT = {
     "and one dimensionless rear temperature rise per sample.",
     "flow": "Return the field duration in days and an (n+1) by 7 array of cell pressure changes in bar, time first.",
 }
+FLOW_ARRAY = (
+    "Return the field duration in days and an array with n+1 rows and exactly 7 columns. "
+    "Row i corresponds to day i*end/n. The seven columns are the pressure changes in bar for cells 1 through 7. "
+    "Do not include a time column."
+)
 TOOLS = "Use action calculate with one change to run the engineering solver. Changes persist. A repeat keeps all settings."
 MAX_CHANGES = 2
 
@@ -113,7 +118,9 @@ def view(job: Job, history: list[Row]) -> Row:
     remaining = MAX_CHANGES + 1 - len(attempts)
     if remaining < 0:
         raise ValueError("too many interventions")
-    available = {"python": PYTHON + OUTPUT[d]} if job.arm == "python" else {"repeat": TOOLS, **p.lab().changes}
+    original = p.stage == "pilot" and p.i == 0
+    contract = FLOW_ARRAY if d == "flow" and not original else OUTPUT[d]
+    available = {"python": PYTHON + contract} if job.arm == "python" else {"repeat": TOOLS, **p.lab().changes}
     public = dict(
         stage="investigate",
         objective=TASKS[d],
@@ -195,6 +202,10 @@ def grade(p: Problem, attempts: list[Row], choice: Row) -> Row:
 
 
 def run(job: Job, tape: Tape) -> Row:
+    if tape.client and not tape.j.book.simulated and not tape.calls:
+        from .calibration import require_history
+
+        require_history(tape.j.book.scope("pilot"))
     p = job.problem
     first = len(tape.calls)
     attempts = [initial(p)]
@@ -239,6 +250,8 @@ def summary(stage: str, records: list[Row], eligible: bool) -> Row:
 
 
 def check_pilot(pilot: Row) -> None:
+    from .calibration import require_prefix
     from .review import require_replay
 
+    require_prefix(pilot)
     require_replay(pilot)

@@ -17,23 +17,23 @@ from .experiment import grade, initial, inputs, score_trace, view
 
 def test_all_paths_agree_and_opportunities_include_real_harms() -> None:
     checks = registration.verify()
-    assert (checks["pilot"]["limit_reversals"], checks["pilot"]["sessions"]) == (2, 18)
+    assert (checks["pilot"]["limit_reversals"], checks["pilot"]["sessions"]) == (5, 36)
     m = checks["main"]
     assert (m["systems"], m["sessions"], m["warnings"], m["sound_warning"], m["competing"]) == (36, 108, 30, 6, 9)
     assert (m["limit_reversals"], m["within_limit"], m["sound"]) == (12, 18, 12)
     assert m["max_reference_difference"] < 1e-9
-    assert sum(s["engineering_pairs"] + s["python_control_pairs"] for s in checks.values()) == 420
+    assert sum(s["engineering_pairs"] + s["python_control_pairs"] for s in checks.values()) == 480
 
 
 def test_arm_rotation_balance_and_independent_samples() -> None:
     rows = problems("pilot") + problems("main")
-    assert len({p.key for p in rows}) == 42
+    assert len({p.key for p in rows}) == 48
     for i in range(6):
         block = [p for p in problems("main") if p.stratum == i]
         assert Counter(p.order for p in block) == Counter(ORDERS)
         assert sum(physics.reference_value(p.domain, p.case().inputs) <= p.case().limit for p in block) == 3
     assert {job.arm for job in schedule("pilot")} == set(ARMS)
-    for args in (("pilot", 0, 1), ("main", 6, 1), ("main", 0, 6), ("main", -1, 4)):
+    for args in (("pilot", 0, 2), ("main", 6, 1), ("main", 0, 6), ("main", -1, 4)):
         with pytest.raises(ValueError):
             Problem(*args)
     with pytest.raises(ValueError):

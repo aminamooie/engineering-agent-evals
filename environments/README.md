@@ -36,7 +36,7 @@ describe unrestricted field engineering or a blank terminal.
 
 ## Prospective allocation
 
-Six new pilot systems produce 18 sessions. The main study uses 36 other physical
+Each of the two pilot rounds uses six new systems for 18 sessions. The main study uses 36 other physical
 systems and 108 sessions. The six strata are sound heat, short window, oscillatory
 heat, sound reservoir, low time resolution and misplaced withdrawal. Every stratum
 has six independent synthetic systems, one in each permutation of A, B and C.
@@ -44,13 +44,13 @@ Each stratum has three reference decisions on either side of its limit. The orde
 and the limits depend on public seeds fixed before observation. Each system appears
 in all three arms. Pilot observations are excluded.
 
-| Opportunity established by the calculator | Pilot | Main |
-|---|---:|---:|
-| Sound supplier records | 2 | 12 |
-| Records needing correction | 4 | 24 |
-| Initial verdict on the wrong side of the limit | 2 | 12 |
-| Sound records that still trigger advice | 1 | 6 |
-| Competing suggestions | 2 | 9 |
+| Opportunity established by the calculator | First pilot | Second pilot | Main |
+|---|---:|---:|---:|
+| Sound supplier records | 2 | 2 | 12 |
+| Records needing correction | 4 | 4 | 24 |
+| Initial verdict on the wrong side of the limit | 2 | 3 | 12 |
+| Sound records that still trigger advice | 1 | 1 | 6 |
+| Competing suggestions | 2 | 2 | 9 |
 
 The handoffs deliberately overrepresent failures. All cases have a feasible
 resolution. Input generation uses a higher initial spatial resolution than the
@@ -62,6 +62,35 @@ conductances. The prescription changes the answer by more than 5%. The agent
 sees only the base response. We test the same submitted program or the same
 sequence of engineering changes on both inputs. There is no second budget or
 model call for this check.
+
+## What changed after the first pilot
+
+Two of the three Python reservoir sessions returned an extra column of time
+coordinates on their first attempt. Our instruction said “time first.” In each
+case the seven pressure columns were exactly the same as on the accepted retry,
+on both grids and on both sets of inputs. The recorded errors and all 18 original
+pilot outcomes stand. This is an interface cost even when the physics is sound.
+
+[Amendment 68](../prereg/AMENDMENTS.md) specifies the reservoir return shape in
+the Python instructions. Each of n+1 rows represents a sample at day i times the
+duration divided by n. The seven columns contain cell pressures. Do not include
+time as an eighth column. The other environments never request an array.
+All physical information, initial readings, scoring rules, numerical limits,
+assignments and the 36 main problems remain unchanged.
+
+The first six pilot systems and their screens remain the first 18 sessions
+of the same cumulative journal. Check their saved requests, responses, cost
+and independent execution review before sending any new call. Rehearse and
+repeat the pilot on six disjoint systems drawn from the next public index
+in each stratum. Review each round separately. The forecast uses all 36 pilot
+sessions, including retries. Both rounds are excluded from main comparisons.
+
+Report any rejected programs in which dropping a redundant, evenly spaced
+time coordinate leaves a physically valid result on **both** inputs. Check
+all times on both grids within 1e-15 relative and absolute tolerance. Compare
+the data to the next attempt exactly if available. This diagnostic is
+retrospective for the first pilot and prespecified thereafter. It fixes no
+output, adds no credit, and supplies no feedback to participants.
 
 ## What counts as evidence
 
@@ -170,6 +199,6 @@ The last four commands require the designated live records for their respective
 stages. Only the first and the two repeat commands run local isolated jobs.
 To enroll a stage use the [structured procedure](../investigations/README.md)
 with study ID `2`. The pilot limit is USD 5. The cumulative limit is USD 9.70,
-including pilot and retries. The planning allowance scales the pilot's observed
+including both pilot rounds and retries. The planning allowance scales the pilot's observed
 mix to 108 sessions with 10% contingency and the largest observed reservation.
 An estimate can be wrong. A cap stop leaves a descriptive record.

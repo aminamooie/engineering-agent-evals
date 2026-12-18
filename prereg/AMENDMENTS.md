@@ -1979,3 +1979,28 @@ support an inference, and neither adjusted result is released while a model
 remains open. Add offline tests and a link from the overview.
 
 `modelcost/registry.json SHA-256 = a20be3f253b1dfcb129903c5a5249bc505540a2287cbb63a339f8f67b1629ec2`.
+
+## 68. 2026-12-18 UTC, after the first environment pilot and before the main or second pilot
+
+The opening pilot used USD 0.687756 on 37 responses. Two Python submissions
+returned time followed by seven pressure columns. On both inputs and grids all
+pressures exactly matched the accepted retries. The old text said “time first.”
+Clarify this array contract only. Rows sample the clock, the seven columns
+represent cells and there is no separate time column. Preserve the error
+receipts and every grade. No changes to the main sample, model, physics,
+measurements, menu actions, stopping rules, allocation, score or contrasts.
+
+Append six disjoint pilot systems, one per stratum at index one. Retain all
+91 initial journal events, the 18 sessions and their independent execution
+proof. Reproduce the original prefix without paid re-dispatch. A new journal
+cannot admit these calls. Report each round separately and exclude both
+from inference. Repeat isolated executions, now for both rounds. Use the
+two rounds for the forecast. Continue the same cumulative ledger with the
+original USD 5 pilot ceiling and USD 9.70 total ceiling, including all prior
+costs. Keep the stable study ID and verify this supplemental registration.
+
+Record as a secondary diagnostic any rejection explained solely by a valid
+redundant clock as defined in environments/README.md. This never changes
+the returned data or scoring. It is retrospective on the opening pilot.
+
+`prereg/environments-68.json SHA-256 = 6f773c9b83a36bd6152a1c5956c0ca8ab4617d550922127ff5c97ff20a571000`.

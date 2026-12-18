@@ -160,6 +160,8 @@ def manifest(packet: Row, *, repeat: bool = False) -> Row:
 def path_for(stage: str) -> Path:
     if stage not in ("pilot", "main"):
         raise ValueError("unknown stage")
+    if stage == "pilot":
+        return trial.LIVE / "2-pilot-amended-executions.json"
     return trial.LIVE / f"2-{stage}-executions.json"
 
 

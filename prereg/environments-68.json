@@ -1,0 +1,32 @@
+{
+  "amendment": 68,
+  "extended_pilot": {
+    "max_messages": 108,
+    "ordered_sha256": "77a3d529b57ed0e70b28bf8e4a460b8445bbbf1349f4df47a4ff1ed64bf5e038",
+    "problems": 12
+  },
+  "files": {
+    "environments/README.md": "008f58ddb0eaaa7679adbfc7fb1385a016903053b96ccee4e6b4d0d295573459",
+    "environments/calibration.py": "c1b8c45d02ecf8442de39d2b5bac113e7db6558888edf83b5747c8129f26d11b",
+    "environments/cases.py": "503451a7b068bd1ca7fde1e04024e48b36c37133e36e4df07d660d0f272038b0",
+    "environments/experiment.py": "3bb0d56d4199f8d09fd7915fd5a7a08d70229c1e376227652ba41d6f42d0e2c8",
+    "environments/registration.py": "21edcc596ce9cca4919fe558c131e85e635000853148218f52e40468d6387c50",
+    "environments/review.py": "dbb89fdb4c647a801414cb3e311063d8d261cb74307da9e64e2973709f7e8475",
+    "environments/test_calibration.py": "781fb7d531a83c7533aafe82bd057fb15fdc15137e4b217a15b978b253edab2c",
+    "environments/test_evidence.py": "872740961f226189c98fdd0535663fa0453aa07ac878cb672d2337b3b9785bf0",
+    "environments/test_runner.py": "f610e797bdd1deb0799adede85d727a223ca31aa19f2696f2737179500be78f8"
+  },
+  "first": {
+    "calls": 37,
+    "events": 91,
+    "events_sha256": "9fa0dd5022039845ff66fd8aa5a5bb9568f593a1f890b454f0a7c2e0e381efa6",
+    "executions_sha256": "9f4df12650221b9b65a127d27be23ec5e3051332f76cd4d72a83ff9fc67afc36",
+    "messages_sha256": "b1324e3140e8c716a7b80a0caba0d90a0c63ea2fdd6573b173a9cf45d2d2dbe4",
+    "records_sha256": "067c873dab28cc573f016cf4c988a44960c7c877096ea742f109f9b68d4ab4a1",
+    "review_sha256": "f1f05e74dbf2b98e65f28599265f2aeb3cf790fefb9aeb363f458833d40a2e3f",
+    "sessions": 18,
+    "usd": 0.687756
+  },
+  "next_six": "044c8c8e70145dad66d598587b26ef80a5c5ea29e8093c6a7c372156a7bf5799",
+  "original": "d3d59cd84a94fee45cc37a4c9d3dd8e0226326d3e4afa2b2cfcf429297732e11"
+}
