@@ -5,13 +5,14 @@ questions left. Each needs its own comparison and spending decision.
 
 | Priority | Change one thing | What would settle the question here? |
 |---|---|---|
-| 1. Can warnings improve decisions? | Show or hide suggestions on exactly the same readings. | One fresh model session per side on 64 paired cases in two domains. Require a correct decision with current evidence or a justified deferral. [Design](../recovery/DESIGN.md) · [Operating instructions](../recovery/STUDY.md) |
+| 1A. Can warnings improve decisions? | Show or hide suggestions on exactly the same readings. | One fresh model session per side on 64 paired cases in two domains. Require a correct decision with current evidence or a justified deferral. [Design](../recovery/DESIGN.md) · [Operating instructions](../recovery/STUDY.md) |
+| 1B. Can recommendations change an independent diagnosis? | First save the same unaided assessment for both branches. Compare advice with a second look, allowing one change. | Check the numerical observation, actual intervention, evidence and decision across 48 new systems. Reverse competing thermal recommendations as a separate diagnostic. [Design](../study1b/DESIGN.md) · [Procedure](../study1b/OPERATIONS.md) |
 | 2. Are the engineering tools worth building? | Give the same Opus model the study's tools or a general Python environment. | Two fresh attempts per side on 40 flash records. Check the answer separately from the work. A reviewer also reads potentially successful Python scripts without seeing their grades. [Protocol and runner](general.py) · [Checks](evidence.py) |
 | 3. Is a cheaper model sufficient? | Run the original two tool versions with Haiku and Sonnet. | Compare each model with the fixed Opus record. This design can detect a shortfall. Matching a perfect score does not establish equivalence. [Design and runner](models.py) |
 
 The first study used two versions of the same engineering tools. It never gave
 a general Python agent these tasks. The general comparison changes the entire
-environment. Only the first row above isolates the added suggestions.
+environment. Experiments 1A and 1B isolate suggestions under different rules.
 
 ## The already completed pilot
 
@@ -20,10 +21,11 @@ Haiku pilot runs preceded the new order. The main runs had not started.
 This is the decision point at which amendment 59 permits a change of queue.
 There is no switch after seeing main results.
 
-The standalone paired trial has its own journal. Keep its pilot and main
-separate from the three earlier batches. Finish or explicitly set aside that
-trial before using the same funding pool for any other work. No shared
-provider balance can be inferred from any of the local files.
+Experiments 1A and 1B have separate journals. Run 1A first, followed by 1B.
+Keep both studies separate from the three earlier batches. Finish or explicitly
+set aside one study before using the same funding pool for another. No shared
+provider balance can be inferred from the local files. The queue choice below
+applies only to the earlier Python and cheaper-model batches.
 
 ## One deliberate change of queue
 

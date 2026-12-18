@@ -20,16 +20,18 @@ from the wrong cell. Correcting the well schedule reverses the decision.
 
 ## Try it
 
-**[Try the one-repair challenge](recovery/judgment.html)** · [Read the one-page example](recovery/Choosing-a-repair.pdf)
+**[Would you trust this simulation?](study1b/decision.html)** · [One-page brief](study1b/A-second-opinion.pdf) · [How it works](study1b/README.md)
 
-You get three versions of the same physical system. One calculation is sound.
-The other two need different repairs. Point to a reading, choose your action
-and see whether the evidence supports your decision. To use the page offline,
-download the HTML file from GitHub and open it locally.
+Make your own call before you see the checker's advice. Change one thing
+or leave the calculation alone. Then compare your verdict with the physical
+solution. Download the HTML file and open it locally. The six-case tour
+uses precomputed results from the same 144 cases as Experiment 1B.
 
-The [original walkthrough](recovery/index.html) also lets you compare two saved
-model reports, change the well schedule or investigate one of 17 practice
-problems. Both pages can save your decisions for independent replay.
+The [original walkthrough](recovery/index.html) and [earlier one-repair
+exercise](recovery/judgment.html) can also save your decisions for independent
+replay. A review of the earlier exercise found a shortcut. Solver settings
+gave away the thermal faults. The new experiment hides them and requires
+the model to supply the numerical evidence for its diagnosis.
 
 ### Quick start
 
@@ -58,13 +60,20 @@ accepts the bad schedule. With diagnostic advice it asks for a new calculation.
 | Could passing work still be misleading? | **Yes.** A later check found two reports with inaccurate temperature curves. A third simulation ended too early. The agent had extended a similar simulation on the very same sample in another run. [Compare the two submissions](recovery/HISTORY.md). |
 | Can the same evaluation method work in another field? | In a [separate solver test](recovery/BALANCE.md), local conservation checks detected all 32 misplaced withdrawals that field totals missed. Four changed the engineering decision. No model took this test. |
 
-What happens when the lab offers advice? In [64 development problems](recovery/RESULTS.md)
-a script that followed the suggestions succeeded on 13 more problems and
-repeated seven sound calculations. In the separate one-repair exercise,
-[following the first suggestion](recovery/behavior/override.md) overrode four
-correct diagnoses. Both are scripted results. The [paired model study](recovery/DESIGN.md)
-has an offline rehearsal and a [scorecard for actual repairs](recovery/SCORECARD.md).
-Whether advice helps a language model remains open.
+### What if the checker changes a good decision?
+
+In [64 development problems](recovery/RESULTS.md), following suggestions
+helped a script solve 13 more problems and led it to repeat seven sound
+calculations. A [different script](study1b/CONTROLS.md) inspected the evidence
+correctly, then let the first recommendation override its judgment. It got
+**135 of 144** final verdicts right. Only **96** investigations held up.
+Fifteen correct answers relied on weak evidence. Another 24 involved needless work.
+
+Whether advice helps an actual model remains open. [Experiment 1A](recovery/DESIGN.md)
+offers advice from the start and [checks actual repairs](recovery/SCORECARD.md).
+[Experiment 1B](study1b/DESIGN.md) first records an independent diagnosis,
+then compares advice with another look at the same measurements. Both have
+offline rehearsals. [Research sequence](followup/ORDER.md).
 
 ## What gets checked
 

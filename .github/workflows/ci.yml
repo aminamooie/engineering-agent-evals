@@ -83,3 +83,20 @@ jobs:
           python -m recovery.contrast --check
           python -m recovery.judgment_page --check
           python -m recovery.trial rehearse --all-cases
+      - name: Check the registered independent diagnosis experiment
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: |
+          python -m study1b check
+          python -m pytest study1b -q
+          python -I study1b/independent.py
+      - name: Reproduce the 1B controls and exercise the SDK against a memory-only provider
+        if: matrix.python-version == '3.12'
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: |
+          pyright study1b
+          python -m study1b verify
+          python -m study1b rehearse --all-cases

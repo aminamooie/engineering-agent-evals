@@ -1804,3 +1804,37 @@ This inventory binds the original registry, the secondary rules, tests and
 reporting code. The root guide, this record and the offline checks in CI
 receive updated freeze hashes. All original study inputs, scores, reports
 and the primary advice registry keep their earlier hashes.
+
+## 61. 2026-12-18 UTC, independent diagnosis before advice in Experiment 1B
+
+This is a separate prospective study, before any 1B model observations.
+A program could use solver settings to name the right thermal intervention
+and reading in the earlier one-change exercise without inspecting temperatures.
+Combined with a reservoir measurement check it completed all 96 examples.
+Reversing the recommendations changed another scripted result from 92 to
+80 completions. The earlier exercise and those exploratory controls remain
+development evidence. No original score, model run or 1A case is revised.
+
+The [1B design](../study1b/DESIGN.md) uses fresh matched systems. It hides
+the revealing fields, requires a quantitative observation for a fault and
+records an unaided finding and action before reconsideration. A second look
+and advice share that first assessment. The competing thermal lists are also
+shown in the opposite order. Only the two primary branches contribute to
+the planned two-sided comparison of system wins. One permitted change must
+actually be executed. All three possible paths in every case were checked
+offline before data collection. These synthetic cases have no naturally
+missed warning on the designated faults.
+
+The [local procedure](../study1b/OPERATIONS.md) binds the model and request
+format, pilot and main allocation, checks, analysis, scripted controls and
+proposed limits. Separate decisions are required for a pilot of two systems
+and the main set of 48 systems. Neither the registration nor its rehearsal
+confers spending authority. No live model result is reported here.
+
+The [research sequence](../followup/ORDER.md) puts 1B after 1A and before
+the general Python and lower-cost model comparisons. Amendment 59 still
+governs any change to the older queue. The root guide, this record and CI
+receive new freeze hashes. The original two-domain primary and secondary
+registrations remain unchanged.
+
+`study1b/registry.json SHA-256 = beec5adcaece755b8ab49ab6dfc59245d28c70a6d1a853bfc9ffedb3c9df9f6f`.
