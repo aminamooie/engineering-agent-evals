@@ -1955,3 +1955,27 @@ cumulatively under the owner's standing sub-ten policy. Enroll no main case
 without a complete reviewed pilot, independent replay and a fitting forecast.
 
 `environments/registry.json SHA-256 = d3d59cd84a94fee45cc37a4c9d3dd8e0226326d3e4afa2b2cfcf429297732e11`.
+
+## 67. 2026-12-18 UTC, after the Haiku pilot and before its main or any Sonnet observations
+
+The owner authorized the small experiments under USD 10 without further
+Console readings. Keep the original Haiku pilot, its review and every charge
+at the anchor in modelcost/registry.json. No Haiku pilot repeats. Use separate
+cumulative limits of USD 5 including the historical pilot for Haiku and
+USD 9.80 including a USD 2 pilot for Sonnet. The limits extend across
+attempts. Require a fresh, single-use admission, a closed ledger and a matching
+journal prefix. Preserve the four manual pilot reads, the historical ordering
+of Haiku then Sonnet and the costliest-pilot rule before each main. Use
+modelcost/authority.py to record the standing policy and render the new Sonnet
+pilot without inventing account balances. Supersede only the fresh Console
+reading requirements for these admissions. The original flash-only Python
+protocol stays separate. Its budget cannot be used for this comparison.
+
+Keep the original messages, sample, agent, runner, physics, grade, model
+settings, two-sided paired tests and common Holm family. The stricter
+evidence counts in modelcost/README.md are supplemental. They are retrospective
+for the original Opus work and Haiku pilot. Only a complete comparison can
+support an inference, and neither adjusted result is released while a model
+remains open. Add offline tests and a link from the overview.
+
+`modelcost/registry.json SHA-256 = a20be3f253b1dfcb129903c5a5249bc505540a2287cbb63a339f8f67b1629ec2`.

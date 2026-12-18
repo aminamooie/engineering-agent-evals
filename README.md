@@ -87,6 +87,14 @@ of physical inputs checks whether the computation still works when a dimension
 or a well rate changes. Twelve of the 36 new main problems begin on the wrong
 side of the decision limit. Six others warn about work that is already sufficient.
 
+### How much does the model matter?
+
+[Experiment 3](modelcost/README.md) returns to the original laser-flash
+cases. On the same task and tools, compare Haiku and Sonnet with the recorded
+Opus work. Report the historical grade alongside exact citation matching,
+temperature histories and duration checks. The supplementary checks were
+developed after seeing the original study and the Haiku pilot.
+
 ## What gets checked
 
 The thermal task compares a numerical temperature history with an analytical

@@ -1,0 +1,64 @@
+{
+  "files": {
+    "followup/citations.py": "f3c5be02eb787f37455647ed63a603347a9010dcf5cff1d57d5daed05286abe2",
+    "followup/compare.py": "17fb295957e9415cb49ba0b84a17879fdd1b46369d83a40ab1334cd97cce992d",
+    "followup/pair_audit.py": "472708e933f61a9d3f916de59ee355bd3df6a5fd8d223b2c94fd32d573bf04d0",
+    "investigations/registration.py": "9e9b5a70464effcc1479b8d5c6f0b6a1bd6ce80bf5ec5a0fad3e98f999fc2bdf",
+    "modelcost/README.md": "d11a1923dcb8e2149c39feacd4b5fc89fc111e0be38323ef7f672be22998843e",
+    "modelcost/__init__.py": "5cb1114a98b7a61b14158861813f266ebdaf3cb1d79ad595cb00422b17ecca1b",
+    "modelcost/__main__.py": "0b8acaacb87ed68c04b3b8d3b956d1662c9a4e53aa44089ac7105271dad7b5e6",
+    "modelcost/analysis.py": "60e7f15f6d29f9e2231028a9e4d81eb0cdac9a9a890493b3474fe3ebc445772e",
+    "modelcost/authority.py": "9027242ebd9844905407c245acdba3a8fa6d771fc3446fa2b415b5131fbe9c89",
+    "modelcost/test_continuation.py": "a998ff24ec56eea0361c2b8bb04759c612cebc174c2ebac741035284e41897f7",
+    "prereg/followup-code.json": "9e877e7511c44437d455cfa19bb3ab4b9eba8b71f8a69cefbdc23ade448d7fff",
+    "prereg/structured-65.json": "e8e1d147f5bb7d035b655add8367928915a4bc2af9a741d521e9f34dbd907ed7",
+    "recovery/history.py": "5db731e0974aeb12385ab1b1a6b98080227948c36adc11670e02316c56520a2e"
+  },
+  "limits_usd": {
+    "claude-haiku-5-5/main": 5.0,
+    "claude-sonnet-5-5/main": 9.8,
+    "claude-sonnet-5-5/pilot": 2.0
+  },
+  "original_haiku": {
+    "commit": "f76d6c32f7784231598d94961e92290149c26959",
+    "id": "0f361205c35be53727644681ec7910d13b468d65ddd0b2acf87c576d3d05b432"
+  },
+  "participants": [
+    {
+      "effort": "medium",
+      "long_prompt": {
+        "cache_read": 0.05,
+        "cache_write_1h": 1.0,
+        "cache_write_5m": 0.625,
+        "input": 0.5,
+        "output": 2.5
+      },
+      "model": "claude-haiku-5-5",
+      "price": {
+        "cache_read": 0.01,
+        "cache_write_1h": 0.2,
+        "cache_write_5m": 0.125,
+        "input": 0.1,
+        "output": 0.5
+      }
+    },
+    {
+      "effort": "high",
+      "long_prompt": null,
+      "model": "claude-sonnet-5-5",
+      "price": {
+        "cache_read": 0.1,
+        "cache_write_1h": 4.0,
+        "cache_write_5m": 2.5,
+        "input": 2.0,
+        "output": 10.0
+      }
+    }
+  ],
+  "policy": "standing-sub-ten-flash-v1",
+  "sample": {
+    "claude-haiku-5-5/main": "42c1c5715a03e3262f92c57746921d56142c5009001118b1a82588872e1eaa19",
+    "claude-sonnet-5-5/main": "42c1c5715a03e3262f92c57746921d56142c5009001118b1a82588872e1eaa19",
+    "claude-sonnet-5-5/pilot": "ac273169ffd1e79dee84875fc57fa2c8ec9139bd691aa356e767a38f8eac8adc"
+  }
+}

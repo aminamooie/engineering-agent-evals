@@ -120,3 +120,12 @@ jobs:
           python -m pytest environments
           python -m investigations verify 2
           python -m investigations rehearse 2 --all-cases
+      - name: Validate model comparison controls and cumulative budgets offline
+        if: matrix.python-version == '3.12'
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: |
+          pyright modelcost
+          python -m modelcost check
+          python -m pytest modelcost
