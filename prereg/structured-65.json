@@ -1,0 +1,17 @@
+{
+  "amendment": 65,
+  "applies": {
+    "cumulative_usd": 9.71,
+    "pilot": "3f11b60575399e2fabe7b8c9d72f3df9cb342e5278ddb708e7b601a7b667fec5",
+    "policy": "standing-sub-ten-v1-1b-65",
+    "stage": "main",
+    "study": "1b"
+  },
+  "files": {
+    "investigations/README.md": "0f19a38416f34252fed9364930a9d4eaa7f91d1ca37dc3d12f2c702e8de00f75",
+    "investigations/ledger.py": "890f23848ba01f8f087d64309ceb8ed3ae9db6a77d2ae62742e1f9b3d60b5ecb",
+    "investigations/registration.py": "9e9b5a70464effcc1479b8d5c6f0b6a1bd6ce80bf5ec5a0fad3e98f999fc2bdf",
+    "investigations/test_financing.py": "15bd6632285a25bf523bcbd5f6f25c28455370335d0d9e557a786eca78da8de4"
+  },
+  "original": "4c683a8903a8eb55627c6c995a883d68a2a2436f597e43b8ea02adcb60289d6b"
+}

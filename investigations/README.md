@@ -99,8 +99,11 @@ This version uses the operator's existing standing authorization for individual
 experiments under USD 10. There is no claim about the current account balance.
 The budget covers one complete study including its pilot, every branch and
 each interrupted attempt. The pilot limits are USD 2 for 1A and USD 3 for 1B.
-Each revised study has a USD 9.70 maximum, leaving room for the corresponding
-earlier pilot of USD 0.230276 or USD 0.249352. Never split a comparison or restart
+The initial maximum for each revised study was USD 9.70. Amendment 65 leaves 1A
+at USD 9.70 and raises the reviewed 1B main enrollment by one cent to USD 9.71.
+The earlier pilot amounts were USD 0.230276 and USD 0.249352, respectively.
+Even if both 1B stages consume their entire combined allowance, adding the first
+pilot brings the budget to USD 9.959352. The ledger caps estimated commitments. Never split a comparison or restart
 in an empty directory to fit a cap. The balance display is separate from usage.
 Prices use the registered Opus 5.5 global rates of USD 4 and 20 per million input
 and output tokens. Allow a 10% location premium unless global is reported.
@@ -125,6 +128,10 @@ It requires a private, one-use file with the following fields.
 
 Review **each** pilot response alongside its original observation, executed action,
 retained measurement and independent score. An interface failure prevents main admission.
+The 1B main admission alone uses policy standing-sub-ten-v1-1b-65, restricted to
+the exact revised pilot review in [the financing addendum](../prereg/structured-65.json).
+The original registry digest stays the study identifier for every journal. The
+addendum binds the changed files and rejects other changes to that registration.
 The forecast scales observed pilot usage by the planned ratio of main units to pilot
 units. The admission allowance adds 10% and the largest observed reservation. A
 separate stress figure applies the costliest 1A session or the costliest 1B message

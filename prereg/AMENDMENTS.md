@@ -1907,3 +1907,25 @@ No operator can pool approvals across studies. The optional environment
 extension requires its own subsequent registration.
 
 `investigations/registry.json SHA-256 = 4c683a8903a8eb55627c6c995a883d68a2a2436f597e43b8ea02adcb60289d6b`.
+
+## 65. 2026-12-18 UTC, administrative adjustment after the new pilots and before the 1B main study
+
+The revised 1B pilot settled at USD 0.352072 for 34 accepted responses.
+The predeclared allocation formula projects USD 8.449728 in main charges.
+With its 10% planning margin and largest hold, the required cumulative
+admission allowance is USD 9.7053478. The operator set USD 9.70 against
+the owner's standing authorization for each study under USD 10. Increase
+the revised 1B limit by USD 0.01 to USD 9.71 before main enrollment.
+This leaves USD 0.040648 below USD 10 even including the historical 1B
+pilot. Charges remain estimates based on returned usage and prices.
+The stress scenario exceeds the limit, so a stop with partial data remains
+possible. Do not add a second budget or use partial data for inference.
+
+This addendum applies only to the recorded 1B pilot digest and only to its
+live main stage. All previous records, their charges and the original
+registry ID remain in force. No sample, prompt, physical standard, outcome,
+forecast formula, stage order or statistical test changes. No change to the
+1A allowance. The verifier checks the prior index, every unmodified file,
+the exact four-file operational change and this additional dated digest.
+
+`prereg/structured-65.json SHA-256 = e8e1d147f5bb7d035b655add8367928915a4bc2af9a741d521e9f34dbd907ed7`.

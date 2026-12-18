@@ -14,7 +14,7 @@ from study1b.registration import sha
 from engrecovery.contracts import Row
 
 from . import paired
-from .ledger import LIMITS, OWNER_MAX, POLICY, STAGES, SUITE, UNIT
+from .ledger import B65, B65_MAX, B65_PILOT, LIMITS, OWNER_MAX, POLICY, STAGES, STUDY_ID, SUITE, UNIT
 from .trial import max_messages
 
 HERE = Path(__file__).resolve().parent
@@ -67,13 +67,36 @@ def verify_index(index: Path, current: Row) -> str:
     return digest
 
 
+OPERATIONS = ROOT / "prereg/structured-65.json"
+UPDATED = {"investigations/ledger.py", "investigations/registration.py", "investigations/README.md", "investigations/test_financing.py"}
+
+
+def administrative_inventory() -> Row:
+    """Bind a separate operational addendum to the stable study ID used by all existing receipts."""
+    old = json.loads(INDEX.read_bytes())
+    if verify_index(INDEX, old) != STUDY_ID:
+        raise ValueError("unknown predecessor")
+    new = inventory()
+    before, after = old.pop("files"), new.pop("files")
+    differences = {p for p in set(before) | set(after) if before.get(p) != after.get(p)}
+    if differences != UPDATED or new != old:
+        raise ValueError("the financing amendment cannot change the scientific protocol")
+    return dict(
+        amendment=65,
+        original=STUDY_ID,
+        applies=dict(study="1b", stage="main", pilot=B65_PILOT, policy=B65, cumulative_usd=B65_MAX / UNIT),
+        files={name: after[name] for name in sorted(UPDATED)},
+    )
+
+
 def check(study: str) -> str:
     if study not in LIMITS:
         raise ValueError("unknown study")
     errors = models.registered()
     if errors:
         raise ValueError("prior study integrity check failed: " + " / ".join(errors))
-    prior = verify_index(INDEX, inventory())
+    verify_index(OPERATIONS, administrative_inventory())
+    prior = STUDY_ID
     if study == "2":
         from environments.registration import check_extension
 

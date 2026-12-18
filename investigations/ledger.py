@@ -24,6 +24,11 @@ OWNER_MAX = 9_700_000_000  # leaves room for the earlier $0.230276 or $0.249352 
 STAGES = ("pilot", "main")
 POLICY = "standing-sub-ten-v1"
 SUITE = "engineering-structured-v2"
+# Amendment 65 is an explicit main-stage financing rule for exactly one reviewed pilot.
+B65 = "standing-sub-ten-v1-1b-65"
+B65_MAX = 9_710_000_000
+STUDY_ID = "4c683a8903a8eb55627c6c995a883d68a2a2436f597e43b8ea02adcb60289d6b"
+B65_PILOT = "3f11b60575399e2fabe7b8c9d72f3df9cb342e5278ddb708e7b601a7b667fec5"
 
 
 def units(x: Any) -> int:
@@ -69,18 +74,27 @@ def permissions(study: str, stage: str, reg: str, simulated: bool, approval: Row
         raise ValueError("unknown study")
     if set(approval) != {"mode", "study", "stage", "registration", "cap_usd", "policy", "review", "void", "admission_id"}:
         raise ValueError("stage-specific authority required")
+    amended = (
+        study == "1b"
+        and stage == "main"
+        and reg == STUDY_ID
+        and approval["policy"] == B65
+        and approval["review"] == B65_PILOT
+        and not simulated
+    )
     if (approval["study"], approval["stage"], approval["registration"], approval["policy"], approval["mode"]) != (
         study,
         stage,
         reg,
-        POLICY,
+        B65 if amended else POLICY,
         "fixture" if simulated else "live",
     ):
         raise ValueError("authority, study, stage or registration mismatch")
     if any(type(approval[k]) is not str for k in ("review", "void", "admission_id")) or not approval["admission_id"].strip():
         raise ValueError("admission needs an unused identifier")
     cap = units(approval["cap_usd"])
-    if cap > (LIMITS[study] * UNIT if stage == "pilot" else OWNER_MAX):
+    ceiling = B65_MAX if amended else OWNER_MAX
+    if cap > (LIMITS[study] * UNIT if stage == "pilot" else ceiling):
         raise ValueError("cumulative limit exceeded")
     if stage == "pilot" and approval["review"]:
         raise ValueError("pilot cannot supply a main review")
