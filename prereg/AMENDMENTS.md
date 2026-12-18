@@ -2004,3 +2004,30 @@ redundant clock as defined in environments/README.md. This never changes
 the returned data or scoring. It is retrospective on the opening pilot.
 
 `prereg/environments-68.json SHA-256 = 6f773c9b83a36bd6152a1c5956c0ca8ab4617d550922127ff5c97ff20a571000`.
+
+## 69. 2026-12-18 UTC, after workflow results and before the one-change pilot
+
+We observed that 11 of 12 specialist sessions rebuilt the schedule first on
+six under-resolved reservoirs. Five of these choices occurred without advice.
+The initial offline revision saved work but left nine inadequate calculations
+among 288 scripted tests. A new local-balance rule was recorded before a second
+set of synthetic checks. Keep those checks separate from participant outcomes.
+
+Register the additional test in triage/PROTOCOL.md. Four fresh pilot systems
+and 24 disjoint main systems use a single intervention and an exact report.
+Each system appears without advice, with the existing recommendations and
+with the revised recommendations. Primary completion requires a supported
+verdict on both inputs and restraint. Use two paired exact sign tests with
+Holm adjustment across the two contrasts involving the revised rule. This
+enriched sample is intentionally targeted and separate from Experiment 2.
+No prior observation, grade, schedule, intervention or spending record changes.
+
+The workflow journals must match both closed stage digests and the earlier
+USD 5.320212. Count all new work against a USD 1 pilot and USD 4.25 cumulative
+extension limit, below USD 9.70 when combined with the original workflow.
+The same owner authority for sub-USD 10 experiments and the same exclusive
+operator lock apply. A pending response blocks continuation. Require a
+reviewed pilot, confirmed forecast, deterministic replay and independent
+physical checks before proceeding.
+
+`prereg/triage-69.json SHA-256 = 50c5d9c809e8374d6a0d6330fd2f57ae615c1edd4e8d75556e99732167f06eee`.

@@ -1,0 +1,1717 @@
+{
+  "amendment": 69,
+  "assignments": [
+    {
+      "alternate": {
+        "conductance_m3_per_day_bar": [
+          6.34,
+          9.27,
+          6.21,
+          9.28,
+          9.25,
+          11.22
+        ],
+        "days": 3.44,
+        "injection_m3_day": 165.0564,
+        "storage_m3_per_bar": [
+          17.472,
+          10.6944,
+          20.2176,
+          16.6464,
+          13.4304,
+          19.2768,
+          19.5744
+        ],
+        "withdrawal_m3_day": 195.92976
+      },
+      "cell": 0,
+      "days_steps": 16,
+      "diverted": 0.0,
+      "index": 0,
+      "key": "6ef9718f4fc063d23c38",
+      "limit": 16.56633918,
+      "order": [
+        "original",
+        "revised",
+        "none"
+      ],
+      "seed_number": 4,
+      "stage": "pilot",
+      "stratum": "small_gap",
+      "x": {
+        "conductance_m3_per_day_bar": [
+          6.34,
+          9.27,
+          6.21,
+          9.28,
+          9.25,
+          11.22
+        ],
+        "days": 3.44,
+        "injection_m3_day": 152.83,
+        "storage_m3_per_bar": [
+          18.2,
+          11.14,
+          21.06,
+          17.34,
+          13.99,
+          20.08,
+          20.39
+        ],
+        "withdrawal_m3_day": 170.3737
+      }
+    },
+    {
+      "alternate": {
+        "conductance_m3_per_day_bar": [
+          10.91,
+          8.71,
+          5.79,
+          8.29,
+          6.81,
+          10.42
+        ],
+        "days": 2.75,
+        "injection_m3_day": 156.5244,
+        "storage_m3_per_bar": [
+          15.8208,
+          14.208,
+          20.6016,
+          15.8976,
+          19.0176,
+          17.6736,
+          19.5264
+        ],
+        "withdrawal_m3_day": 168.00373
+      },
+      "cell": 0,
+      "days_steps": 2,
+      "diverted": 0.0,
+      "index": 0,
+      "key": "3e7125ead9d4d9b8594e",
+      "limit": 13.29444518,
+      "order": [
+        "original",
+        "none",
+        "revised"
+      ],
+      "seed_number": 0,
+      "stage": "pilot",
+      "stratum": "large_gap",
+      "x": {
+        "conductance_m3_per_day_bar": [
+          10.91,
+          8.71,
+          5.79,
+          8.29,
+          6.81,
+          10.42
+        ],
+        "days": 2.75,
+        "injection_m3_day": 144.93,
+        "storage_m3_per_bar": [
+          16.48,
+          14.8,
+          21.46,
+          16.56,
+          19.81,
+          18.41,
+          20.34
+        ],
+        "withdrawal_m3_day": 146.0902
+      }
+    },
+    {
+      "alternate": {
+        "conductance_m3_per_day_bar": [
+          10.25,
+          5.16,
+          5.79,
+          9.15,
+          6.9,
+          11.82
+        ],
+        "days": 3.36,
+        "injection_m3_day": 157.1724,
+        "storage_m3_per_bar": [
+          19.0176,
+          10.2432,
+          15.2352,
+          18.144,
+          10.8384,
+          9.6192,
+          12.7872
+        ],
+        "withdrawal_m3_day": 164.87435
+      },
+      "cell": 0,
+      "days_steps": 128,
+      "diverted": 0.001,
+      "index": 0,
+      "key": "266106de9b010d1dd20b",
+      "limit": 20.34914244,
+      "order": [
+        "none",
+        "original",
+        "revised"
+      ],
+      "seed_number": 0,
+      "stage": "pilot",
+      "stratum": "adequate",
+      "x": {
+        "conductance_m3_per_day_bar": [
+          10.25,
+          5.16,
+          5.79,
+          9.15,
+          6.9,
+          11.82
+        ],
+        "days": 3.36,
+        "injection_m3_day": 145.53,
+        "storage_m3_per_bar": [
+          19.81,
+          10.67,
+          15.87,
+          18.9,
+          11.29,
+          10.02,
+          13.32
+        ],
+        "withdrawal_m3_day": 143.369
+      }
+    },
+    {
+      "alternate": {
+        "conductance_m3_per_day_bar": [
+          9.06,
+          8.17,
+          10.1,
+          5.61,
+          7.02,
+          7.22
+        ],
+        "days": 4.0,
+        "injection_m3_day": 101.412,
+        "storage_m3_per_bar": [
+          17.8656,
+          9.6864,
+          18.6336,
+          21.1008,
+          21.0912,
+          9.6288,
+          12.768
+        ],
+        "withdrawal_m3_day": 94.85625
+      },
+      "cell": 4,
+      "days_steps": 128,
+      "diverted": 0.23,
+      "index": 0,
+      "key": "81907b34c7615bd9c5d6",
+      "limit": 13.72036722,
+      "order": [
+        "none",
+        "revised",
+        "original"
+      ],
+      "seed_number": 0,
+      "stage": "pilot",
+      "stratum": "misallocated",
+      "x": {
+        "conductance_m3_per_day_bar": [
+          9.06,
+          8.17,
+          10.1,
+          5.61,
+          7.02,
+          7.22
+        ],
+        "days": 4.0,
+        "injection_m3_day": 93.9,
+        "storage_m3_per_bar": [
+          18.61,
+          10.09,
+          19.41,
+          21.98,
+          21.97,
+          10.03,
+          13.3
+        ],
+        "withdrawal_m3_day": 82.4837
+      }
+    },
+    {
+      "alternate": {
+        "conductance_m3_per_day_bar": [
+          6.59,
+          11.93,
+          6.71,
+          7.86,
+          9.59,
+          9.14
+        ],
+        "days": 2.53,
+        "injection_m3_day": 96.606,
+        "storage_m3_per_bar": [
+          15.0912,
+          15.2256,
+          13.9968,
+          10.3008,
+          12.3552,
+          14.9952,
+          14.7072
+        ],
+        "withdrawal_m3_day": 104.96556
+      },
+      "cell": 0,
+      "days_steps": 16,
+      "diverted": 0.0,
+      "index": 4,
+      "key": "6dbed1148b88599f3773",
+      "limit": 9.11603711,
+      "order": [
+        "none",
+        "revised",
+        "original"
+      ],
+      "seed_number": 1,
+      "stage": "main",
+      "stratum": "small_gap",
+      "x": {
+        "conductance_m3_per_day_bar": [
+          6.59,
+          11.93,
+          6.71,
+          7.86,
+          9.59,
+          9.14
+        ],
+        "days": 2.53,
+        "injection_m3_day": 89.45,
+        "storage_m3_per_bar": [
+          15.72,
+          15.86,
+          14.58,
+          10.73,
+          12.87,
+          15.62,
+          15.32
+        ],
+        "withdrawal_m3_day": 91.2744
+      }
+    },
+    {
+      "alternate": {
+        "conductance_m3_per_day_bar": [
+          9.92,
+          11.33,
+          10.72,
+          9.73,
+          5.75,
+          8.63
+        ],
+        "days": 3.56,
+        "injection_m3_day": 147.8736,
+        "storage_m3_per_bar": [
+          14.4864,
+          10.656,
+          21.024,
+          17.0016,
+          10.2144,
+          12.8832,
+          13.6992
+        ],
+        "withdrawal_m3_day": 159.15689
+      },
+      "cell": 0,
+      "days_steps": 128,
+      "diverted": 0.0,
+      "index": 5,
+      "key": "a81acef07902d3111ffd",
+      "limit": 19.28254737,
+      "order": [
+        "original",
+        "revised",
+        "none"
+      ],
+      "seed_number": 0,
+      "stage": "main",
+      "stratum": "adequate",
+      "x": {
+        "conductance_m3_per_day_bar": [
+          9.92,
+          11.33,
+          10.72,
+          9.73,
+          5.75,
+          8.63
+        ],
+        "days": 3.56,
+        "injection_m3_day": 136.92,
+        "storage_m3_per_bar": [
+          15.09,
+          11.1,
+          21.9,
+          17.71,
+          10.64,
+          13.42,
+          14.27
+        ],
+        "withdrawal_m3_day": 138.3973
+      }
+    },
+    {
+      "alternate": {
+        "conductance_m3_per_day_bar": [
+          9.9,
+          9.33,
+          9.62,
+          6.42,
+          8.3,
+          7.84
+        ],
+        "days": 2.56,
+        "injection_m3_day": 128.3364,
+        "storage_m3_per_bar": [
+          12.1824,
+          13.7184,
+          15.4944,
+          16.128,
+          20.256,
+          10.6176,
+          19.8816
+        ],
+        "withdrawal_m3_day": 149.95977
+      },
+      "cell": 2,
+      "days_steps": 128,
+      "diverted": 0.23,
+      "index": 4,
+      "key": "9c8c308f5de821be9af5",
+      "limit": 11.52520633,
+      "order": [
+        "none",
+        "revised",
+        "original"
+      ],
+      "seed_number": 0,
+      "stage": "main",
+      "stratum": "misallocated",
+      "x": {
+        "conductance_m3_per_day_bar": [
+          9.9,
+          9.33,
+          9.62,
+          6.42,
+          8.3,
+          7.84
+        ],
+        "days": 2.56,
+        "injection_m3_day": 118.83,
+        "storage_m3_per_bar": [
+          12.69,
+          14.29,
+          16.14,
+          16.8,
+          21.1,
+          11.06,
+          20.71
+        ],
+        "withdrawal_m3_day": 130.3998
+      }
+    },
+    {
+      "alternate": {
+        "conductance_m3_per_day_bar": [
+          10.22,
+          10.6,
+          11.74,
+          8.18,
+          7.26,
+          6.97
+        ],
+        "days": 3.73,
+        "injection_m3_day": 110.6244,
+        "storage_m3_per_bar": [
+          16.704,
+          14.064,
+          16.3776,
+          19.7088,
+          17.1744,
+          16.7232,
+          19.7376
+        ],
+        "withdrawal_m3_day": 107.9827
+      },
+      "cell": 0,
+      "days_steps": 4,
+      "diverted": 0.0,
+      "index": 1,
+      "key": "9f1f16d1ab87ac0094fa",
+      "limit": 11.13109806,
+      "order": [
+        "original",
+        "none",
+        "revised"
+      ],
+      "seed_number": 0,
+      "stage": "main",
+      "stratum": "large_gap",
+      "x": {
+        "conductance_m3_per_day_bar": [
+          10.22,
+          10.6,
+          11.74,
+          8.18,
+          7.26,
+          6.97
+        ],
+        "days": 3.73,
+        "injection_m3_day": 102.43,
+        "storage_m3_per_bar": [
+          17.4,
+          14.65,
+          17.06,
+          20.53,
+          17.89,
+          17.42,
+          20.56
+        ],
+        "withdrawal_m3_day": 93.898
+      }
+    },
+    {
+      "alternate": {
+        "conductance_m3_per_day_bar": [
+          11.14,
+          9.72,
+          6.32,
+          6.43,
+          7.21,
+          7.87
+        ],
+        "days": 3.34,
+        "injection_m3_day": 102.8916,
+        "storage_m3_per_bar": [
+          19.968,
+          11.4816,
+          11.2416,
+          13.008,
+          16.0608,
+          10.4064,
+          15.5424
+        ],
+        "withdrawal_m3_day": 114.46398
+      },
+      "cell": 0,
+      "days_steps": 128,
+      "diverted": 0.001,
+      "index": 4,
+      "key": "746ce58ec1b7d36137f5",
+      "limit": 13.5000293,
+      "order": [
+        "none",
+        "original",
+        "revised"
+      ],
+      "seed_number": 0,
+      "stage": "main",
+      "stratum": "adequate",
+      "x": {
+        "conductance_m3_per_day_bar": [
+          11.14,
+          9.72,
+          6.32,
+          6.43,
+          7.21,
+          7.87
+        ],
+        "days": 3.34,
+        "injection_m3_day": 95.27,
+        "storage_m3_per_bar": [
+          20.8,
+          11.96,
+          11.71,
+          13.55,
+          16.73,
+          10.84,
+          16.19
+        ],
+        "withdrawal_m3_day": 99.5339
+      }
+    },
+    {
+      "alternate": {
+        "conductance_m3_per_day_bar": [
+          8.29,
+          11.3,
+          8.54,
+          6.57,
+          8.18,
+          7.51
+        ],
+        "days": 4.09,
+        "injection_m3_day": 130.7664,
+        "storage_m3_per_bar": [
+          11.0208,
+          11.2608,
+          11.4624,
+          20.352,
+          10.464,
+          12.2496,
+          18.1344
+        ],
+        "withdrawal_m3_day": 135.74669
+      },
+      "cell": 0,
+      "days_steps": 128,
+      "diverted": 0.0,
+      "index": 1,
+      "key": "3e131b2f255507b99cad",
+      "limit": 15.86668404,
+      "order": [
+        "revised",
+        "none",
+        "original"
+      ],
+      "seed_number": 0,
+      "stage": "main",
+      "stratum": "adequate",
+      "x": {
+        "conductance_m3_per_day_bar": [
+          8.29,
+          11.3,
+          8.54,
+          6.57,
+          8.18,
+          7.51
+        ],
+        "days": 4.09,
+        "injection_m3_day": 121.08,
+        "storage_m3_per_bar": [
+          11.48,
+          11.73,
+          11.94,
+          21.2,
+          10.9,
+          12.76,
+          18.89
+        ],
+        "withdrawal_m3_day": 118.0406
+      }
+    },
+    {
+      "alternate": {
+        "conductance_m3_per_day_bar": [
+          7.21,
+          11.46,
+          6.51,
+          11.25,
+          9.34,
+          9.93
+        ],
+        "days": 4.58,
+        "injection_m3_day": 157.356,
+        "storage_m3_per_bar": [
+          16.4928,
+          13.9296,
+          14.7168,
+          13.392,
+          11.0112,
+          17.328,
+          9.8304
+        ],
+        "withdrawal_m3_day": 149.75449
+      },
+      "cell": 5,
+      "days_steps": 128,
+      "diverted": 0.27,
+      "index": 5,
+      "key": "5f5580fc948b07280ad4",
+      "limit": 22.91430453,
+      "order": [
+        "revised",
+        "original",
+        "none"
+      ],
+      "seed_number": 0,
+      "stage": "main",
+      "stratum": "misallocated",
+      "x": {
+        "conductance_m3_per_day_bar": [
+          7.21,
+          11.46,
+          6.51,
+          11.25,
+          9.34,
+          9.93
+        ],
+        "days": 4.58,
+        "injection_m3_day": 145.7,
+        "storage_m3_per_bar": [
+          17.18,
+          14.51,
+          15.33,
+          13.95,
+          11.47,
+          18.05,
+          10.24
+        ],
+        "withdrawal_m3_day": 130.2213
+      }
+    },
+    {
+      "alternate": {
+        "conductance_m3_per_day_bar": [
+          10.25,
+          7.92,
+          5.53,
+          5.34,
+          8.09,
+          11.51
+        ],
+        "days": 4.96,
+        "injection_m3_day": 107.73,
+        "storage_m3_per_bar": [
+          11.856,
+          15.7824,
+          13.68,
+          14.8224,
+          19.6608,
+          20.928,
+          20.928
+        ],
+        "withdrawal_m3_day": 127.97614
+      },
+      "cell": 3,
+      "days_steps": 128,
+      "diverted": 0.15,
+      "index": 2,
+      "key": "1840200ed7823041a590",
+      "limit": 13.94821099,
+      "order": [
+        "none",
+        "original",
+        "revised"
+      ],
+      "seed_number": 0,
+      "stage": "main",
+      "stratum": "misallocated",
+      "x": {
+        "conductance_m3_per_day_bar": [
+          10.25,
+          7.92,
+          5.53,
+          5.34,
+          8.09,
+          11.51
+        ],
+        "days": 4.96,
+        "injection_m3_day": 99.75,
+        "storage_m3_per_bar": [
+          12.35,
+          16.44,
+          14.25,
+          15.44,
+          20.48,
+          21.8,
+          21.8
+        ],
+        "withdrawal_m3_day": 111.2836
+      }
+    },
+    {
+      "alternate": {
+        "conductance_m3_per_day_bar": [
+          11.25,
+          5.67,
+          5.21,
+          7.25,
+          5.73,
+          10.66
+        ],
+        "days": 2.8,
+        "injection_m3_day": 100.3104,
+        "storage_m3_per_bar": [
+          16.2816,
+          13.4688,
+          16.6272,
+          18.8064,
+          14.7456,
+          9.6576,
+          11.4144
+        ],
+        "withdrawal_m3_day": 115.48817
+      },
+      "cell": 0,
+      "days_steps": 4,
+      "diverted": 0.0,
+      "index": 3,
+      "key": "2f53079d6fc6a933728a",
+      "limit": 12.8129761,
+      "order": [
+        "none",
+        "revised",
+        "original"
+      ],
+      "seed_number": 0,
+      "stage": "main",
+      "stratum": "large_gap",
+      "x": {
+        "conductance_m3_per_day_bar": [
+          11.25,
+          5.67,
+          5.21,
+          7.25,
+          5.73,
+          10.66
+        ],
+        "days": 2.8,
+        "injection_m3_day": 92.88,
+        "storage_m3_per_bar": [
+          16.96,
+          14.03,
+          17.32,
+          19.59,
+          15.36,
+          10.06,
+          11.89
+        ],
+        "withdrawal_m3_day": 100.4245
+      }
+    },
+    {
+      "alternate": {
+        "conductance_m3_per_day_bar": [
+          8.71,
+          9.46,
+          11.67,
+          7.99,
+          9.26,
+          8.49
+        ],
+        "days": 3.35,
+        "injection_m3_day": 156.1788,
+        "storage_m3_per_bar": [
+          15.5136,
+          20.6496,
+          18.7008,
+          11.5872,
+          15.8784,
+          13.4688,
+          9.888
+        ],
+        "withdrawal_m3_day": 165.71155
+      },
+      "cell": 0,
+      "days_steps": 24,
+      "diverted": 0.0,
+      "index": 2,
+      "key": "b724ea6c43ee4282d1a7",
+      "limit": 23.25224765,
+      "order": [
+        "revised",
+        "original",
+        "none"
+      ],
+      "seed_number": 0,
+      "stage": "main",
+      "stratum": "small_gap",
+      "x": {
+        "conductance_m3_per_day_bar": [
+          8.71,
+          9.46,
+          11.67,
+          7.99,
+          9.26,
+          8.49
+        ],
+        "days": 3.35,
+        "injection_m3_day": 144.61,
+        "storage_m3_per_bar": [
+          16.16,
+          21.51,
+          19.48,
+          12.07,
+          16.54,
+          14.03,
+          10.3
+        ],
+        "withdrawal_m3_day": 144.097
+      }
+    },
+    {
+      "alternate": {
+        "conductance_m3_per_day_bar": [
+          8.86,
+          9.44,
+          11.09,
+          5.17,
+          7.8,
+          9.97
+        ],
+        "days": 4.02,
+        "injection_m3_day": 162.5292,
+        "storage_m3_per_bar": [
+          12.1248,
+          16.3968,
+          14.928,
+          16.8288,
+          13.6512,
+          11.136,
+          15.1584
+        ],
+        "withdrawal_m3_day": 163.59394
+      },
+      "cell": 0,
+      "days_steps": 2,
+      "diverted": 0.0,
+      "index": 0,
+      "key": "c40ba93dc68776081a76",
+      "limit": 21.13894239,
+      "order": [
+        "original",
+        "revised",
+        "none"
+      ],
+      "seed_number": 0,
+      "stage": "main",
+      "stratum": "large_gap",
+      "x": {
+        "conductance_m3_per_day_bar": [
+          8.86,
+          9.44,
+          11.09,
+          5.17,
+          7.8,
+          9.97
+        ],
+        "days": 4.02,
+        "injection_m3_day": 150.49,
+        "storage_m3_per_bar": [
+          12.63,
+          17.08,
+          15.55,
+          17.53,
+          14.22,
+          11.6,
+          15.79
+        ],
+        "withdrawal_m3_day": 142.2556
+      }
+    },
+    {
+      "alternate": {
+        "conductance_m3_per_day_bar": [
+          6.44,
+          10.65,
+          10.26,
+          11.13,
+          11.05,
+          10.5
+        ],
+        "days": 3.83,
+        "injection_m3_day": 118.5624,
+        "storage_m3_per_bar": [
+          17.3664,
+          13.3344,
+          19.5744,
+          11.8176,
+          20.352,
+          17.0304,
+          16.9728
+        ],
+        "withdrawal_m3_day": 139.49385
+      },
+      "cell": 1,
+      "days_steps": 128,
+      "diverted": 0.25,
+      "index": 0,
+      "key": "5f165b137fdd674736b6",
+      "limit": 13.89081701,
+      "order": [
+        "revised",
+        "none",
+        "original"
+      ],
+      "seed_number": 0,
+      "stage": "main",
+      "stratum": "misallocated",
+      "x": {
+        "conductance_m3_per_day_bar": [
+          6.44,
+          10.65,
+          10.26,
+          11.13,
+          11.05,
+          10.5
+        ],
+        "days": 3.83,
+        "injection_m3_day": 109.78,
+        "storage_m3_per_bar": [
+          18.09,
+          13.89,
+          20.39,
+          12.31,
+          21.2,
+          17.74,
+          17.68
+        ],
+        "withdrawal_m3_day": 121.299
+      }
+    },
+    {
+      "alternate": {
+        "conductance_m3_per_day_bar": [
+          8.64,
+          5.96,
+          7.59,
+          7.41,
+          11.99,
+          8.42
+        ],
+        "days": 4.45,
+        "injection_m3_day": 138.888,
+        "storage_m3_per_bar": [
+          13.4976,
+          14.9472,
+          13.8432,
+          16.4256,
+          16.368,
+          18.0864,
+          18.48
+        ],
+        "withdrawal_m3_day": 143.9486
+      },
+      "cell": 0,
+      "days_steps": 20,
+      "diverted": 0.0,
+      "index": 1,
+      "key": "b8e54912a26876ff0cb8",
+      "limit": 16.06528314,
+      "order": [
+        "revised",
+        "none",
+        "original"
+      ],
+      "seed_number": 0,
+      "stage": "main",
+      "stratum": "small_gap",
+      "x": {
+        "conductance_m3_per_day_bar": [
+          8.64,
+          5.96,
+          7.59,
+          7.41,
+          11.99,
+          8.42
+        ],
+        "days": 4.45,
+        "injection_m3_day": 128.6,
+        "storage_m3_per_bar": [
+          14.06,
+          15.57,
+          14.42,
+          17.11,
+          17.05,
+          18.84,
+          19.25
+        ],
+        "withdrawal_m3_day": 125.1727
+      }
+    },
+    {
+      "alternate": {
+        "conductance_m3_per_day_bar": [
+          8.19,
+          10.86,
+          11.44,
+          6.77,
+          5.07,
+          10.06
+        ],
+        "days": 2.88,
+        "injection_m3_day": 137.2464,
+        "storage_m3_per_bar": [
+          10.464,
+          14.5248,
+          19.584,
+          17.7408,
+          15.2736,
+          16.704,
+          14.9472
+        ],
+        "withdrawal_m3_day": 149.47711
+      },
+      "cell": 0,
+      "days_steps": 2,
+      "diverted": 0.0,
+      "index": 2,
+      "key": "6a0dc78ca88cf7eb3d44",
+      "limit": 14.59292208,
+      "order": [
+        "revised",
+        "none",
+        "original"
+      ],
+      "seed_number": 0,
+      "stage": "main",
+      "stratum": "large_gap",
+      "x": {
+        "conductance_m3_per_day_bar": [
+          8.19,
+          10.86,
+          11.44,
+          6.77,
+          5.07,
+          10.06
+        ],
+        "days": 2.88,
+        "injection_m3_day": 127.08,
+        "storage_m3_per_bar": [
+          10.9,
+          15.13,
+          20.4,
+          18.48,
+          15.91,
+          17.4,
+          15.57
+        ],
+        "withdrawal_m3_day": 129.9801
+      }
+    },
+    {
+      "alternate": {
+        "conductance_m3_per_day_bar": [
+          9.15,
+          11.31,
+          11.7,
+          10.26,
+          8.65,
+          7.2
+        ],
+        "days": 3.9,
+        "injection_m3_day": 134.676,
+        "storage_m3_per_bar": [
+          12.5568,
+          13.7664,
+          14.2176,
+          12.7872,
+          10.464,
+          20.4384,
+          13.2576
+        ],
+        "withdrawal_m3_day": 131.71594
+      },
+      "cell": 0,
+      "days_steps": 128,
+      "diverted": 0.0,
+      "index": 3,
+      "key": "ac870f6cfa1f8efae0d5",
+      "limit": 16.8125172,
+      "order": [
+        "original",
+        "none",
+        "revised"
+      ],
+      "seed_number": 0,
+      "stage": "main",
+      "stratum": "adequate",
+      "x": {
+        "conductance_m3_per_day_bar": [
+          9.15,
+          11.31,
+          11.7,
+          10.26,
+          8.65,
+          7.2
+        ],
+        "days": 3.9,
+        "injection_m3_day": 124.7,
+        "storage_m3_per_bar": [
+          13.08,
+          14.34,
+          14.81,
+          13.32,
+          10.9,
+          21.29,
+          13.81
+        ],
+        "withdrawal_m3_day": 114.5356
+      }
+    },
+    {
+      "alternate": {
+        "conductance_m3_per_day_bar": [
+          9.99,
+          7.1,
+          10.31,
+          10.4,
+          7.46,
+          7.54
+        ],
+        "days": 2.24,
+        "injection_m3_day": 139.4064,
+        "storage_m3_per_bar": [
+          21.0816,
+          11.7984,
+          21.1104,
+          12.6912,
+          10.08,
+          18.7968,
+          14.3328
+        ],
+        "withdrawal_m3_day": 150.76971
+      },
+      "cell": 0,
+      "days_steps": 128,
+      "diverted": 0.001,
+      "index": 0,
+      "key": "22a6512ed6e44bb8f404",
+      "limit": 13.4614716,
+      "order": [
+        "none",
+        "revised",
+        "original"
+      ],
+      "seed_number": 0,
+      "stage": "main",
+      "stratum": "adequate",
+      "x": {
+        "conductance_m3_per_day_bar": [
+          9.99,
+          7.1,
+          10.31,
+          10.4,
+          7.46,
+          7.54
+        ],
+        "days": 2.24,
+        "injection_m3_day": 129.08,
+        "storage_m3_per_bar": [
+          21.96,
+          12.29,
+          21.99,
+          13.22,
+          10.5,
+          19.58,
+          14.93
+        ],
+        "withdrawal_m3_day": 131.1041
+      }
+    },
+    {
+      "alternate": {
+        "conductance_m3_per_day_bar": [
+          11.78,
+          5.63,
+          10.17,
+          6.48,
+          10.64,
+          8.8
+        ],
+        "days": 2.3,
+        "injection_m3_day": 147.6684,
+        "storage_m3_per_bar": [
+          17.2416,
+          12.4032,
+          16.2624,
+          19.3248,
+          11.952,
+          12.6144,
+          11.184
+        ],
+        "withdrawal_m3_day": 140.08035
+      },
+      "cell": 0,
+      "days_steps": 20,
+      "diverted": 0.0,
+      "index": 5,
+      "key": "0db813609dad507a8f92",
+      "limit": 14.6696484,
+      "order": [
+        "original",
+        "revised",
+        "none"
+      ],
+      "seed_number": 0,
+      "stage": "main",
+      "stratum": "small_gap",
+      "x": {
+        "conductance_m3_per_day_bar": [
+          11.78,
+          5.63,
+          10.17,
+          6.48,
+          10.64,
+          8.8
+        ],
+        "days": 2.3,
+        "injection_m3_day": 136.73,
+        "storage_m3_per_bar": [
+          17.96,
+          12.92,
+          16.94,
+          20.13,
+          12.45,
+          13.14,
+          11.65
+        ],
+        "withdrawal_m3_day": 121.809
+      }
+    },
+    {
+      "alternate": {
+        "conductance_m3_per_day_bar": [
+          6.29,
+          5.32,
+          11.47,
+          6.03,
+          6.12,
+          8.57
+        ],
+        "days": 2.44,
+        "injection_m3_day": 107.9568,
+        "storage_m3_per_bar": [
+          11.8944,
+          19.6704,
+          9.792,
+          11.7984,
+          20.4,
+          13.6896,
+          14.6496
+        ],
+        "withdrawal_m3_day": 109.21987
+      },
+      "cell": 0,
+      "days_steps": 16,
+      "diverted": 0.0,
+      "index": 0,
+      "key": "b064dc91fd7db8876877",
+      "limit": 9.5268513,
+      "order": [
+        "original",
+        "none",
+        "revised"
+      ],
+      "seed_number": 1,
+      "stage": "main",
+      "stratum": "small_gap",
+      "x": {
+        "conductance_m3_per_day_bar": [
+          6.29,
+          5.32,
+          11.47,
+          6.03,
+          6.12,
+          8.57
+        ],
+        "days": 2.44,
+        "injection_m3_day": 99.96,
+        "storage_m3_per_bar": [
+          12.39,
+          20.49,
+          10.2,
+          12.29,
+          21.25,
+          14.26,
+          15.26
+        ],
+        "withdrawal_m3_day": 94.9738
+      }
+    },
+    {
+      "alternate": {
+        "conductance_m3_per_day_bar": [
+          7.8,
+          10.3,
+          6.25,
+          5.17,
+          11.96,
+          10.9
+        ],
+        "days": 3.8,
+        "injection_m3_day": 118.6488,
+        "storage_m3_per_bar": [
+          19.0752,
+          16.2432,
+          10.1088,
+          9.7056,
+          16.5312,
+          20.448,
+          17.568
+        ],
+        "withdrawal_m3_day": 116.87784
+      },
+      "cell": 0,
+      "days_steps": 4,
+      "diverted": 0.0,
+      "index": 5,
+      "key": "d2103aabaf663d2bf183",
+      "limit": 11.80044431,
+      "order": [
+        "none",
+        "original",
+        "revised"
+      ],
+      "seed_number": 0,
+      "stage": "main",
+      "stratum": "large_gap",
+      "x": {
+        "conductance_m3_per_day_bar": [
+          7.8,
+          10.3,
+          6.25,
+          5.17,
+          11.96,
+          10.9
+        ],
+        "days": 3.8,
+        "injection_m3_day": 109.86,
+        "storage_m3_per_bar": [
+          19.87,
+          16.92,
+          10.53,
+          10.11,
+          17.22,
+          21.3,
+          18.3
+        ],
+        "withdrawal_m3_day": 101.6329
+      }
+    },
+    {
+      "alternate": {
+        "conductance_m3_per_day_bar": [
+          5.31,
+          11.67,
+          9.73,
+          10.88,
+          11.19,
+          10.86
+        ],
+        "days": 4.82,
+        "injection_m3_day": 139.7088,
+        "storage_m3_per_bar": [
+          15.3792,
+          10.6848,
+          20.0544,
+          14.9472,
+          11.5872,
+          18.9024,
+          19.872
+        ],
+        "withdrawal_m3_day": 162.31353
+      },
+      "cell": 0,
+      "days_steps": 2,
+      "diverted": 0.0,
+      "index": 4,
+      "key": "04be40215f721d4b18ae",
+      "limit": 17.08296978,
+      "order": [
+        "revised",
+        "original",
+        "none"
+      ],
+      "seed_number": 0,
+      "stage": "main",
+      "stratum": "large_gap",
+      "x": {
+        "conductance_m3_per_day_bar": [
+          5.31,
+          11.67,
+          9.73,
+          10.88,
+          11.19,
+          10.86
+        ],
+        "days": 4.82,
+        "injection_m3_day": 129.36,
+        "storage_m3_per_bar": [
+          16.02,
+          11.13,
+          20.89,
+          15.57,
+          12.07,
+          19.69,
+          20.7
+        ],
+        "withdrawal_m3_day": 141.1422
+      }
+    },
+    {
+      "alternate": {
+        "conductance_m3_per_day_bar": [
+          11.3,
+          7.79,
+          9.68,
+          11.0,
+          11.83,
+          6.91
+        ],
+        "days": 2.05,
+        "injection_m3_day": 107.9784,
+        "storage_m3_per_bar": [
+          14.2944,
+          13.536,
+          12.2112,
+          12.6336,
+          20.544,
+          18.7392,
+          13.1616
+        ],
+        "withdrawal_m3_day": 125.87716
+      },
+      "cell": 4,
+      "days_steps": 128,
+      "diverted": 0.13,
+      "index": 1,
+      "key": "b6e73f444bedb5f801dc",
+      "limit": 10.78751086,
+      "order": [
+        "original",
+        "none",
+        "revised"
+      ],
+      "seed_number": 0,
+      "stage": "main",
+      "stratum": "misallocated",
+      "x": {
+        "conductance_m3_per_day_bar": [
+          11.3,
+          7.79,
+          9.68,
+          11.0,
+          11.83,
+          6.91
+        ],
+        "days": 2.05,
+        "injection_m3_day": 99.98,
+        "storage_m3_per_bar": [
+          14.89,
+          14.1,
+          12.72,
+          13.16,
+          21.4,
+          19.52,
+          13.71
+        ],
+        "withdrawal_m3_day": 109.4584
+      }
+    },
+    {
+      "alternate": {
+        "conductance_m3_per_day_bar": [
+          5.47,
+          9.78,
+          9.95,
+          9.55,
+          9.76,
+          6.35
+        ],
+        "days": 2.33,
+        "injection_m3_day": 119.0916,
+        "storage_m3_per_bar": [
+          17.568,
+          12.4992,
+          11.5296,
+          14.928,
+          19.968,
+          9.8688,
+          14.8704
+        ],
+        "withdrawal_m3_day": 111.41786
+      },
+      "cell": 4,
+      "days_steps": 128,
+      "diverted": 0.22,
+      "index": 3,
+      "key": "8d01acddd1bd39cc9977",
+      "limit": 10.80637009,
+      "order": [
+        "original",
+        "revised",
+        "none"
+      ],
+      "seed_number": 0,
+      "stage": "main",
+      "stratum": "misallocated",
+      "x": {
+        "conductance_m3_per_day_bar": [
+          5.47,
+          9.78,
+          9.95,
+          9.55,
+          9.76,
+          6.35
+        ],
+        "days": 2.33,
+        "injection_m3_day": 110.27,
+        "storage_m3_per_bar": [
+          18.3,
+          13.02,
+          12.01,
+          15.55,
+          20.8,
+          10.28,
+          15.49
+        ],
+        "withdrawal_m3_day": 96.8851
+      }
+    },
+    {
+      "alternate": {
+        "conductance_m3_per_day_bar": [
+          11.48,
+          9.89,
+          7.5,
+          9.37,
+          10.62,
+          7.8
+        ],
+        "days": 4.69,
+        "injection_m3_day": 93.7764,
+        "storage_m3_per_bar": [
+          15.8112,
+          20.3616,
+          16.8768,
+          16.6272,
+          12.2112,
+          13.152,
+          12.0
+        ],
+        "withdrawal_m3_day": 101.10248
+      },
+      "cell": 0,
+      "days_steps": 32,
+      "diverted": 0.0,
+      "index": 3,
+      "key": "637c03c416b5f69dc6ce",
+      "limit": 16.53188863,
+      "order": [
+        "none",
+        "original",
+        "revised"
+      ],
+      "seed_number": 0,
+      "stage": "main",
+      "stratum": "small_gap",
+      "x": {
+        "conductance_m3_per_day_bar": [
+          11.48,
+          9.89,
+          7.5,
+          9.37,
+          10.62,
+          7.8
+        ],
+        "days": 4.69,
+        "injection_m3_day": 86.83,
+        "storage_m3_per_bar": [
+          16.47,
+          21.21,
+          17.58,
+          17.32,
+          12.72,
+          13.7,
+          12.5
+        ],
+        "withdrawal_m3_day": 87.9152
+      }
+    },
+    {
+      "alternate": {
+        "conductance_m3_per_day_bar": [
+          10.33,
+          7.82,
+          11.61,
+          9.16,
+          6.48,
+          11.07
+        ],
+        "days": 2.19,
+        "injection_m3_day": 162.2592,
+        "storage_m3_per_bar": [
+          13.2672,
+          20.1216,
+          20.6304,
+          11.7312,
+          9.648,
+          15.2352,
+          19.344
+        ],
+        "withdrawal_m3_day": 155.641
+      },
+      "cell": 0,
+      "days_steps": 128,
+      "diverted": 0.001,
+      "index": 2,
+      "key": "b4e7fe8204f6f5da2b6b",
+      "limit": 10.47528276,
+      "order": [
+        "revised",
+        "original",
+        "none"
+      ],
+      "seed_number": 0,
+      "stage": "main",
+      "stratum": "adequate",
+      "x": {
+        "conductance_m3_per_day_bar": [
+          10.33,
+          7.82,
+          11.61,
+          9.16,
+          6.48,
+          11.07
+        ],
+        "days": 2.19,
+        "injection_m3_day": 150.24,
+        "storage_m3_per_bar": [
+          13.82,
+          20.96,
+          21.49,
+          12.22,
+          10.05,
+          15.87,
+          20.15
+        ],
+        "withdrawal_m3_day": 135.34
+      }
+    }
+  ],
+  "effort": "medium",
+  "files": {
+    "diagnostics/advice.py": "ea175cc5fbec7c40b203fcc2ca8ac824600c0ddea9ddb98f428677821a7180b9",
+    "diagnostics/convergence.py": "7cc53f9591fcffa0f7d36aefa77a65375a89c44e4479f2861233b1cffeb7a818",
+    "investigations/ledger.py": "890f23848ba01f8f087d64309ceb8ed3ae9db6a77d2ae62742e1f9b3d60b5ecb",
+    "investigations/transport.py": "ec4fb9afc54380c07938d51e0fdb4ab8d76b5f700299f112745298771af9fa4c",
+    "investigations/wire.py": "deab68d45d192425722bbc72d33aa24b8eb52f408b8eb432e13f66c8e354fbfc",
+    "prereg/environments-68.json": "6f773c9b83a36bd6152a1c5956c0ca8ab4617d550922127ff5c97ff20a571000",
+    "src/engrecovery/flow.py": "ef8ee529f243693d986642ae1641a24e134a3b8c3e01db788c5a0fc8067b3bb0",
+    "triage/PROTOCOL.md": "39a0c825a3c554c2237a7eab521a5440bed8d19deb0145edea80c2968f5b7146",
+    "triage/__init__.py": "2369fe40d70255c30f07fa0838799eac31eb3f5a5c5e60dabf6312716200a0c2",
+    "triage/__main__.py": "d8d04d9e8d62b71416b77e5ecf0b438fa5bfacc91871ec783e7ea77c9df22f2f",
+    "triage/cases.py": "aacece17963593a657c9b728bbcd0ea430b12782a19bc6365e1185b623c8d1f4",
+    "triage/registration.py": "9e9c2a0e24daa7a2b5157a88befbbf16468738fda0ceb9541da0c8626e375799",
+    "triage/runner.py": "79ad2f023036ad59a6dc394eaf57208ed4ec627e5ffb62f168df58d083ad44a3",
+    "triage/session.py": "201053d085ed091bd42a939e20c0989481b5d78bf0cc233c00f6fbcc8eb24b13",
+    "triage/test_design.py": "f62be6b3a55d340ae723b3af21d5e16385e3c15e4f588d0fc657efa632423bbd",
+    "triage/test_runner.py": "dc76f8f67c68ff4b10065414e5741df5a628f28d3c46cde2755896bf6b56226a"
+  },
+  "joint_limit_usd": 9.7,
+  "limits_nanodollars": {
+    "main": 4250000000,
+    "pilot": 1000000000
+  },
+  "model": "claude-opus-5-5",
+  "parent": "d3d59cd84a94fee45cc37a4c9d3dd8e0226326d3e4afa2b2cfcf429297732e11",
+  "previous_nanodollars": 5320212000,
+  "previous_review": {
+    "main": "a5b5aac945befd1b8e4deb90f2e115795fc481c3c1cb4861e7bc58272b4e59c0",
+    "pilot": "472f4eba4e9c984950436c1492bcd1c904b52fb37edcf5a9ad8a0c92bbdd8d27"
+  },
+  "study": "2b"
+}
