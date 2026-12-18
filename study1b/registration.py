@@ -46,7 +46,7 @@ def inventory() -> Row:
         *sorted(
             p
             for p in HERE.iterdir()
-            if p != INDEX and p.is_file() and p.suffix in (".py", ".md", ".json", ".jsonl", ".csv", ".in", ".html", ".svg")
+            if p != INDEX and p.is_file() and p.suffix in (".py", ".md", ".json", ".jsonl", ".csv", ".in", ".html", ".svg", ".pdf")
         ),
     ]
     return dict(

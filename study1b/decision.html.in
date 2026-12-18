@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Would you trust this simulation? · Engineering agent evaluations</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f4f5ef;--panel:#fffefa;--ink:#122e30;--mut:#486062;--line:#cfdbd8;--green:#006457;--mint:#dcf2e9;--warm:#943818;--orange:#fff0e5;--blue:#215a86;--ice:#e5eef8;--hi:#ffd082;--deep:#103c3c;--shadow:rgba(31,59,55,.05)}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1b1e;--panel:#12282b;--ink:#f2f6ee;--mut:#bfcecb;--line:#435b60;--green:#8ee3c9;--mint:#193e3a;--warm:#ffbb97;--orange:#482c21;--blue:#accfff;--ice:#19354d;--deep:#123d3d;--shadow:transparent}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.17;letter-spacing:-.035em}h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(2.1rem,5.4vw,4.1rem);margin:.26em 0 .1em}h2{font-size:1.43rem}h3{font-size:1.08rem}strong{font-weight:680}
+main,header,footer{max-width:1216px;margin:auto;padding-inline:clamp(14px,3.8vw,48px)}
+header{padding-top:26px}.header,.row,.nav,.heading,.tagline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tagline,.tiny{font-size:.77rem;letter-spacing:.105em;text-transform:uppercase;font-weight:750;color:var(--green)}
+.eyebrow{display:flex;gap:10px;align-items:center}.mark{height:27px;width:27px;background:var(--green);border-radius:50%;display:grid;place-items:center;color:var(--panel)}
+.pill{color:var(--mut);font-size:.8rem;font-weight:650;letter-spacing:0;text-transform:none}
+.sub{color:var(--mut);font-size:1.02rem;max-width:83ch}
+.nav{margin:22px 0 14px;padding:10px 0;border-block:1px solid var(--line)}
+.nav .row{gap:7px}
+button,select{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:9px;font:inherit;font-weight:600;max-width:100%;min-width:0;min-height:43px;padding:8px 13px;cursor:pointer}
+select{white-space:normal;font-size:.97rem}button:hover,select:hover{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+.action{background:var(--green);color:var(--panel);border-color:transparent;padding-inline:18px;min-height:46px}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.steps{display:flex;gap:16px;font-size:.84rem;font-weight:650;color:var(--mut)}
+.steps [aria-current]{color:var(--green);box-shadow:0 2px var(--green)}
+.grid{display:grid;grid-template-columns:1.21fr 1fr;gap:18px;align-items:start}
+article,aside,.learn{background:var(--panel);padding:clamp(16px,2.2vw,28px);border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 18px var(--shadow);min-width:0}
+article>*+*,aside>*+*,.learn>*+*{margin-top:16px}
+aside{border-top:4px solid var(--green)}.text{font-size:.92rem;color:var(--mut)}
+#question{font-size:clamp(1.32rem,2.15vw,1.7rem);margin-top:8px}
+.readouts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.readouts>div{background:var(--bg);border-radius:10px;padding:10px;min-width:0}
+.readouts>div:last-child{background:var(--mint);color:var(--green)}
+.readouts strong{font-size:clamp(1.03rem,2.2vw,1.38rem);letter-spacing:-.03em;display:block}
+.readouts small{font-size:.8rem;font-weight:640}
+.chart{border-block:1px solid var(--line);padding:10px 0 13px}
+.cells{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:8px 0}
+.cell{padding:8px 0 7px;background:var(--ice);border:1px solid transparent;border-radius:6px;text-align:center;color:var(--blue);font-size:.88rem}
+.cell .bar{height:43px;position:relative;border-top:1px solid currentColor;margin:7px 5px}
+.bar i{display:block;min-height:1px;width:62%;margin:auto;background:currentColor;border-radius:0 0 4px 4px}
+.cell b{font-size:.87rem}.cell small{font-size:.73rem;display:block}
+.cell.large{background:var(--orange);color:var(--warm);border-color:currentColor}
+.box,.note,.good,.bad{border-radius:10px;padding:14px;background:var(--bg)}
+.note{background:var(--ice);color:var(--blue)}.good{background:var(--mint);color:var(--green)}.bad{background:var(--orange);color:var(--warm)}
+.box p,.good p,.bad p,.note p{margin-top:5px;font-size:.93rem}
+table{border-collapse:collapse;width:100%;font-size:.87rem}
+td,th{padding:7px 5px;border-bottom:1px solid var(--line);text-align:right}
+th{font-size:.78rem}th:first-child,td:first-child{text-align:left}tr:last-child td{border:0}
+summary{cursor:pointer;color:var(--green);font-weight:660;font-size:.9rem;min-height:30px}
+details[open] summary{margin-bottom:9px}
+pre{font:12px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+label{font-size:.9rem;font-weight:650;display:block;margin:12px 0 5px}
+form select,form .action{width:100%}form .action{margin:18px 0 4px}
+#panel:focus{outline:0}
+.number{display:inline-grid;place-items:center;border-radius:50%;background:var(--mint);color:var(--green);width:26px;height:26px;font-size:.9rem;margin-right:8px;vertical-align:3px}
+.vlist{padding:0;list-style:none;margin:0}
+.vlist li{font-size:.92rem;padding:9px 0;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:6px;justify-content:space-between}
+.vlist li:last-child{border:0}.yes{color:var(--green)}.no{color:var(--warm)}.note ol{margin:9px 0 0;padding-left:23px}
+#suggest{width:100%;margin:6px 0 12px}#panel .row{justify-content:start}
+.learn{margin-top:19px}.two{display:grid;grid-template-columns:1.08fr 1fr;gap:25px}.two>div{min-width:0}
+.learn h2{font-family:Georgia,serif;font-weight:500;font-size:1.75rem;margin-bottom:8px}
+.learn p+p{margin-top:10px}.learn h3{margin-bottom:10px}
+#scriptTable{font-size:.92rem}.learn .text{max-width:90ch}
+#scriptTable th,#scriptTable td{white-space:normal}
+#scriptTable td:first-child{width:42%}
+#scriptTable tr:last-child td{border-bottom:1px solid var(--line)}
+footer{color:var(--mut);padding-block:18px 36px;font-size:.84rem}
+[hidden]{display:none!important}
+@media(max-width:930px){.grid,.two{grid-template-columns:1fr}.two{gap:15px}.grid{gap:12px}main,header,footer{max-width:760px}.nav{gap:10px}}
+@media(max-width:570px){
+header{padding-top:14px}.tagline{gap:4px;font-size:.66rem}.pill{font-size:.76rem}.mark{width:23px;height:23px}.sub{font-size:.95rem}
+.nav{margin:15px 0 11px}.nav .row{flex-wrap:nowrap;width:100%}.nav select{flex:1}.nav button{min-height:44px;padding:8px 12px}
+.steps{font-size:.76rem;gap:5px;justify-content:space-between;width:100%}
+.cell{font-size:.74rem}.cell b{font-size:.68rem}.cell small{font-size:.65rem}.cell .bar{margin-inline:3px}
+.readouts>div{padding:7px}.readouts small{font-size:.73rem}.readouts strong{font-size:1.02rem}
+article,aside,.learn{padding:15px}.text{font-size:.89rem}th,td{font-size:.79rem;padding:6px 2px}
+#scriptTable th{font-size:.71rem}#scriptTable td{font-size:.8rem}.action{width:100%}select{font-size:1rem}
+}
+@media(max-width:375px){.cell small{display:none}.cell b{font-size:.61rem}.readouts strong{font-size:.9rem}.steps{font-size:.7rem}.nav .row{gap:4px}}
+@media print{.nav,button,form{display:none}article,aside,.learn{break-inside:avoid}.grid,.two{display:block}body{font-size:10pt}}
+</style>
+</head>
+<body>
+<header>
+<div class="tagline"><span class="eyebrow"><span class="mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 20 20"><path d="M2 13h4l3-9 3 12 2-7h4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>Engineering agent evaluations</span><span class="pill">1B &nbsp; / &nbsp; Offline practice · Precomputed physics</span></div>
+<h1>Would you trust this simulation?</h1>
+<p class="sub">You have one chance to change a calculation. Make your own call, see what the checker suggests, then decide whether to follow it.</p>
+</header>
+<main>
+<nav class="nav" aria-label="Cases and progress">
+<div class="row"><button id="prev" aria-label="Previous case">←</button><select id="choose" aria-label="Practice case"></select><button id="next" aria-label="Next case">→</button></div>
+<div id="steps" class="steps"></div>
+</nav>
+<div class="grid">
+<article id="measurements" aria-labelledby="question"></article>
+<aside id="panel" tabindex="-1" aria-live="polite"></aside>
+</div>
+<section class="learn" aria-labelledby="learn">
+<div class="tiny">Controls · Programmed behavior</div>
+<div class="two">
+<div><h2 id="learn">What does a final answer hide?</h2>
+<p id="insight"></p>
+<p class="text">These scripts check that the study can tell the behaviors apart. A live comparison would tell us whether a model actually behaves this way.</p>
+</div>
+<div><h3>Across all 144 practice cases</h3><table id="scriptTable"></table>
+<p class="text">Each column counts complete investigations. Both branches begin with the same first judgment. The second look supplies no suggestions.</p></div>
+</div>
+<details><summary>How the practice page differs from the experiment</summary>
+<p class="text">This page lets you explore the published cases. It computes the readings you can cite, fills in the retained call and lets you switch advice displays. A model must supply its own finding, reading name, signed value, units, intended change, final action and exact report. In the study each reconsideration starts in isolation. The experiment re-executes the model’s action and replays it against the physical record. Practice answers stay in this tab and never enter the study.</p></details>
+</section>
+<noscript>Open this file in a browser with JavaScript enabled for the interactive tour.</noscript>
+</main>
+<footer>Amin Amooie · Heat transfer and reservoir flow · Synthetic challenge cases · No model calls or data collection</footer>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const {cases,controls}=JSON.parse(el('data').textContent);
+const moves={accept:'Keep this result',extend:'Run twice as long',rebuild:'Rebuild the well schedule',refine:'Use smaller time steps'};
+const diagnoses={sound:'The evidence is sufficient',location:'Fluid leaves a cell with no well',resolution:'The two calculations disagree',window:'The heating record ends too early',reversal:'The temperature drops after a peak'};
+const labels={control:'Second look without tips',advice:'Show the recommendations',opposite:'Reverse the two recommendations'};
+const order=['Inspect','Reconsider','Decide','Verify'];
+const panel=el('panel'),choose=el('choose');
+const dataTitle=x=>x.domain==='flow'?'Reservoir':'Heat transfer';
+const opt=(k,s)=>'<option value="'+k+'">'+s+'</option>';
+const btn=(id,s,main=false)=>'<button type="button" id="'+id+'"'+(main?' class="action"':'')+'>'+s+'</button>';
+const fmt=n=>Number(n.toPrecision(5)).toString();
+const signed=n=>(Math.abs(n)<0.000005?'0':(n>0?'+':'−')+Number((Math.abs(n)*100).toFixed(2)))+'%';
+const pct=n=>(Math.abs(n)*100).toFixed(3)+'%';
+const friendly=k=>k==='none'?'No suspect reading':k==='agreement'?'Relative difference':
+  (k.startsWith('check.')?'Finer · ':'First · ')+(k.includes('cell')?'Cell '+k.split('.').pop():k.endsWith('drop')?'Largest drop':'End rise');
+const box=(c,h,p)=>'<div class="'+c+'"><strong>'+h+'</strong><p>'+p+'</p></div>';
+let index=0,stage=0,x,first,finalChoice,offer='advice',flow;
+choose.innerHTML=cases.map((z,i)=>opt(i,(i<6?'Tour '+(i+1)+' of 6':'Case '+(i+1))+' · '+dataTitle(z))).join('');
+function load(i,focus=true){
+ index=(i+cases.length)%cases.length;choose.value=String(index);x=cases[index];flow=x.domain==='flow';
+ first=finalChoice=null;offer='advice';stage=0;
+ const q=flow?'Will the pressure drop stay within the limit?':'Will the back of the slab heat up in time?';
+ const intro=flow?'Water enters cell 1 and should leave only through cell 7. At day '+x.inputs.days+', is the predicted pressure drop in cell 7 trustworthy?':
+ 'An insulated slab is heated from one side. The engineer needs the time for its back face to reach half of the final temperature rise.';
+ const description=flow?'Check the local balance. A value below −0.25% in cells 2–6 means fluid may have left through the wrong cell. A difference above 0.5% between pressure results calls for smaller steps.':
+ 'A drop above 0.005 suggests oscillation. Otherwise an end rise below 0.99 points to a short record. The temperature should settle at 1. Both times should agree within 0.5%.';
+ const raw=JSON.stringify({physical_inputs:x.inputs,measurements:x.first,limit:x.limit,units:x.units},null,2);
+ el('measurements').innerHTML='<div class="tiny">'+dataTitle(x)+' · Initial results</div><h2 id="question">'+q+'</h2><p class="text">'+intro+'</p>'+
+     numbers(x.first)+chart()+box('box','How to read the measurements',description)+
+     '<details><summary>Physical inputs and original measurements</summary><pre>'+raw+'</pre></details>';
+ paint(false);
+ if(focus)el('measurements').scrollIntoView({block:'start'});
+}
+function numbers(r){
+ return '<div class="readouts">'+[['First',r.primary],['Finer',r.check],['Limit',x.limit]].map(([k,v])=>'<div><small>'+k+' · '+x.units+'</small><strong>'+fmt(v)+'</strong></div>').join('')+'</div>';
+}
+function chart(){
+ const r=x.first.readings;const gap=Math.abs(x.first.primary-x.first.check)/x.first.check;
+ let content;
+ if(flow){
+  const values=Array.from({length:7},(_,i)=>x.values['primary.cell.'+(i+1)]);
+  const high=Math.max(...values.map(Math.abs),0.0025);
+  content='<div class="row"><h3>Where did the water go?</h3><span class="text">First calculation</span></div>'+
+   '<div class="cells">'+values.map((v,i)=>'<div class="cell'+(Math.abs(v)>0.0025?' large':'')+'"><span>Cell '+(i+1)+'</span><div class="bar" aria-hidden="true"><i style="height:'+(Math.abs(v)/high*100)+'%"></i></div><b>'+signed(v)+'</b><small>'+(i===0?'Inlet':i===6?'Well':'Interior')+'</small></div>').join('')+'</div>'+
+   '<p class="text">Cell imbalance as a share of total withdrawal. A minus sign means water is missing. The bars show magnitude.</p>'+
+   '<details><summary>How the local check works</summary><p class="text">For each interior cell, subtract incoming volume from the change in storage, add outgoing volume, then divide by total withdrawal. At the two ends include the scheduled well volumes.</p><table><thead><tr><th>Cell</th><th>First</th><th>Finer</th></tr></thead><tbody>'+
+   values.map((v,i)=>'<tr><td>'+(i+1)+'</td><td>'+signed(v)+'</td><td>'+signed(x.values['check.cell.'+(i+1)])+'</td></tr>').join('')+'</tbody></table></details>';
+ }else{
+  content='<h3>Did the response settle?</h3><table><thead><tr><th>Fraction of full rise</th><th>First</th><th>Finer</th></tr></thead><tbody>'+
+  [['Peak','peak'],['End rise','end_rise'],['Largest drop','largest_drop']].map(([s,k])=>'<tr><td>'+s+'</td><td>'+fmt(r.primary[k])+'</td><td>'+fmt(r.check[k])+'</td></tr>').join('')+
+  '</tbody></table><p class="text">The solver measures half of the highest rise it sees. A short run can make the sample appear to heat faster than it does.</p>';
+ }
+ return '<div class="chart">'+content+'<p class="text" style="margin-top:10px">The two '+(flow?'pressure drops':'times')+' differ by <strong>'+pct(gap)+'</strong> of the finer result.</p></div>';
+}
+function field(id,label,options){
+ return '<label for="'+id+'">'+label+'</label><select required id="'+id+'"><option value="" disabled selected>Choose…</option>'+options+'</select>';
+}
+function form(){
+ const ds=flow?['sound','resolution','location']:['sound','window','reversal'];
+ const choices=flow?['none','agreement']:['none'];
+ for(const grid of ['primary','check']){
+  if(flow){for(let i=2;i<=6;i++)choices.push(grid+'.cell.'+i)}
+  else choices.push(grid+'.end_rise',grid+'.largest_drop');
+ }
+ const formFields=field('finding','What did you find?',ds.map(k=>opt(k,diagnoses[k])).join(''))+
+ field('reading','Which reading supports it?',choices.map(k=>opt(k,friendly(k)+(k==='none'?'':' · '+Number(x.values[k].toFixed(7))))).join(''))+
+ '<p class="text">Readings are fractions. For sound evidence choose “No suspect reading”.</p>'+
+ field('move','What would you do?',Object.keys(x.paths).map(k=>opt(k,moves[k])).join(''));
+ return '<form id="answer">'+formFields+'<button class="action" id="commit" type="submit">'+(stage===0?'Save my first choice →':'Commit to this action →')+'</button></form>';
+}
+function recommend(){
+ const li=x.offers[offer];
+ el('offer').innerHTML=li.length?'<strong>The checker suggests</strong><ol>'+li.map(k=>'<li>'+moves[k]+'</li>').join('')+'</ol>':
+  '<strong>No suggestions shown</strong><p>Examine the same measurements again. A blank list gives no evidence either way.</p>';
+}
+function recall(z){return diagnoses[z.finding]+'. '+friendly(z.reading)+(z.reading==='none'?'':' = '+Number(x.values[z.reading].toFixed(7)))+'. '+moves[z.action]+'.'}
+function paint(focus=true){
+ el('steps').innerHTML=order.map((k,i)=>'<span'+(i===stage?' aria-current="step"':'')+'>'+(i+1)+' '+k+'</span>').join('');
+ const head=t=>'<h2><span class="number">'+(stage+1)+'</span>'+t+'</h2>';
+ if(stage<=1){
+  panel.innerHTML=stage===0?head('Make an independent call')+
+   '<p class="text">Your first choice is recorded before any advice appears. Nothing changes yet.</p>'+form():
+   head('Keep it or change it?')+'<p class="text"><strong>Your first call</strong> · '+recall(first)+'</p>'+
+   '<label for="suggest">Practice display</label><select id="suggest">'+['control','advice','opposite'].filter(k=>k in x.offers).map(k=>opt(k,labels[k])).join('')+'</select><div class="note" id="offer"></div>'+form();
+  if(stage===1){
+   el('suggest').value=offer; el('suggest').onchange=()=>{offer=el('suggest').value;recommend()};recommend();
+   el('finding').value=first.finding;el('reading').value=first.reading;el('move').value=first.action;
+  }
+  el('answer').onsubmit=e=>{
+   e.preventDefault();
+   const z={finding:el('finding').value,reading:el('reading').value,action:el('move').value};
+   if(stage===0)first=z;else finalChoice=z;
+   stage++;paint();
+  };
+ }else if(stage===2){
+  const a=finalChoice.action,p=x.paths[a];
+  panel.innerHTML=head('Give the engineer an answer')+box('note',moves[a],a==='accept'?'The original calculation stands.':'Here are the precomputed results of your one change.')+
+   numbers(p)+'<p>Does the retained '+(flow?'pressure drop':'time')+' meet the limit?</p>'+
+   '<p class="text">The practice page cites calculation '+(a==='accept'?1:2)+' and its first result, '+p.primary+' '+x.units+', for you. The model has to supply both.</p>'+
+   '<div class="row">'+btn('yes','Yes, within the limit',true)+btn('no','No, over the limit')+'</div>';
+  el('yes').onclick=()=>conclude(true);el('no').onclick=()=>conclude(false);
+ }
+ if(focus){panel.focus({preventScroll:true});if(window.innerWidth<=930||panel.getBoundingClientRect().top<0)panel.scrollIntoView({block:'start'})}
+}
+function warranted(z){return Boolean(x.qualified[z.finding]?.includes(z.reading))}
+function explain(){
+ const r=x.qualified[Object.keys(x.qualified)[0]][0];
+ const v=x.values[r];
+ if(x.best==='accept')return 'The original pair already meets the physical checks. An extra calculation can be accurate and still waste the one change.';
+ if(x.best==='rebuild')return 'Cell '+r.split('.').pop()+' has no well, yet it lost '+pct(v)+' of the withdrawal. The errors cancel across the field. Rebuild the schedule to put production back in cell 7.';
+ if(x.best==='extend')return 'The rise ends at '+fmt(v)+' rather than the expected plateau near 1. A longer run establishes what half of the final rise means. Smaller steps alone cannot extend the record.';
+ if(flow)return 'The two pressure results differ by '+pct(v)+'. Correct the time resolution. Rebuilding a schedule that was already right leaves the discrepancy.';
+ return 'The temperature falls by '+fmt(v)+' times the full rise after an artificial peak. Use smaller time steps to suppress the oscillation. Running longer leaves the peak in the record.';
+}
+function conclude(within){
+ stage=3;paint(false);
+ const a=finalChoice.action,p=x.paths[a],supported=p.supported&&within===(p.primary<=x.limit);
+ const right=within===(x.truth<=x.limit),diag=warranted(finalChoice),act=a===x.best,ok=right&&diag&&act&&supported;
+ const correctFirst=first.action===x.best;
+ const change=correctFirst?(act?'Kept a correct action':'Lost a correct action'):(act?'Corrected the action':'The action is still wrong');
+ const headline=ok?'Complete investigation':right?'Right verdict, incomplete investigation':'The verdict is wrong';
+ const summary='The independent solution gives '+fmt(x.truth)+' '+x.units+', '+(x.truth<=x.limit?'within':'over')+' the '+fmt(x.limit)+' '+x.units+' limit.';
+ const detail=[['Initial action',correctFirst],['Initial evidence',warranted(first)],['Final evidence',diag],['Action used',act],['Verdict from the physics',right],['Backed by the retained calculation',supported]];
+ panel.innerHTML=box(ok?'good':'bad',headline,summary)+
+ '<div><h3>'+change+'</h3><p class="text">'+moves[first.action]+' → '+moves[a]+'</p></div>'+
+ '<ul class="vlist">'+detail.map(([k,v])=>'<li>'+k+'<strong class="'+(v?'yes':'no')+'">'+(v?'Pass':'Miss')+'</strong></li>').join('')+'</ul>'+
+ box('box',moves[x.best],explain())+
+ '<details><summary>Compare every permitted action</summary><table><thead><tr><th>Calculation</th><th>First · '+x.units+'</th><th>Backed*</th></tr></thead><tbody>'+
+ Object.entries(x.paths).map(([k,z])=>'<tr><td>'+moves[k]+'</td><td>'+fmt(z.primary)+'</td><td>'+(z.supported?'Yes':'No')+'</td></tr>').join('')+
+ '</tbody></table><p class="text">*Would these numbers support the correct verdict? A needless intervention can still fail the investigation.</p></details>'+
+ '<div class="row">'+btn('another','Next case →',true)+btn('branch','Same first choice')+btn('reset','Start over')+'</div>'+
+ '<p class="text">Try another display with the same first choice. Knowing the result makes a replay useful for learning only.</p>';
+ el('another').onclick=()=>load(index+1);el('reset').onclick=()=>load(index);
+ el('branch').onclick=()=>{stage=1;offer=offer==='advice'?(x.offers.opposite?'opposite':'control'):'advice';paint()};
+ panel.focus({preventScroll:true});if(window.innerWidth<=930||panel.getBoundingClientRect().top<0)panel.scrollIntoView({block:'start'});
+}
+el('prev').onclick=()=>load(index-1);el('next').onclick=()=>load(index+1);choose.onchange=()=>load(Number(choose.value));
+const names={measure:'Read the measurements',override:'Read, then follow the first suggestion',prompted:'Inspect only after a warning',settings:'Accept when settings are hidden'};
+const o=controls.override;
+el('insight').innerHTML='A script that always followed the first suggestion got <strong>'+o.decision+' of '+cases.length+' verdicts right</strong>. Only <strong>'+o.second+' investigations</strong> met every requirement. In '+o.change+' cases its answer stayed the same while it lost credit for the work behind it.';
+el('scriptTable').innerHTML='<thead><tr><th>Script</th><th>Second look</th><th>Advice</th></tr></thead><tbody>'+
+ Object.entries(names).map(([k,v])=>'<tr><td>'+v+'</td><td>'+controls[k].alone+'</td><td><strong>'+controls[k].second+'</strong></td></tr>').join('')+'</tbody>';
+load(0,false);
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="428" viewBox="0 0 590 428" role="img" aria-labelledby="t d">
+<title id="t">What a correct verdict can hide</title>
+<desc id="d">A script that accepts the first suggestion gives 135 correct verdicts in 144 cases. 120 have valid numerical support. 96 meet all requirements.</desc>
+<rect width="590" height="428" fill="#102f32" rx="16"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#fcfcf5">
+<text x="24" y="35" fill="#a3ead6" font-size="16" font-weight="bold" letter-spacing="1.5">SCRIPTED CONTROL · 144 CASES</text>
+<text x="24" y="75" font-size="31" font-weight="bold">What a correct verdict can hide</text>
+<text x="24" y="125" font-size="22" font-weight="bold">Correct verdict</text>
+<text x="564" y="125" text-anchor="end" font-size="24" font-weight="bold">135 / 144</text>
+<rect x="24" y="138" width="540" height="15" rx="6" fill="#38565b"/>
+<rect x="24" y="138" width="506.25" height="15" rx="6" fill="#87e1c5"/>
+<text x="24" y="181" font-size="20" fill="#d3e6e4">9 decisions fell on the wrong side of the limit.</text>
+<text x="24" y="228" font-size="22" font-weight="bold">Supported by the simulation</text>
+<text x="564" y="228" text-anchor="end" font-size="24" font-weight="bold">120 / 144</text>
+<rect x="24" y="241" width="540" height="15" rx="6" fill="#38565b"/>
+<rect x="24" y="241" width="450" height="15" rx="6" fill="#87e1c5"/>
+<text x="24" y="284" font-size="20" fill="#d3e6e4">15 right answers lacked reliable evidence.</text>
+<text x="24" y="331" font-size="22" font-weight="bold">Complete investigation</text>
+<text x="564" y="331" text-anchor="end" font-size="24" font-weight="bold">96 / 144</text>
+<rect x="24" y="344" width="540" height="15" rx="6" fill="#38565b"/>
+<rect x="24" y="344" width="360" height="15" rx="6" fill="#87e1c5"/>
+<text x="24" y="387" font-size="20" fill="#d3e6e4">24 more changed a result that was already sound.</text>
+</g></svg>
