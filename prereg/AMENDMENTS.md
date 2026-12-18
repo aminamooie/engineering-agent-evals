@@ -1862,3 +1862,20 @@ limit, order or admission rule changes. This entry stops no batch and
 authorizes no work. The 1A and 1B registrations remain unchanged.
 
 `prereg/followup-code.json` has sha256 `9e877e7511c44437d455cfa19bb3ab4b9eba8b71f8a69cefbdc23ade448d7fff`.
+
+## 63. 2026-12-18 UTC, vary the correct answers in the six-case practice tour
+
+A reader could answer “over the limit” for all six guided examples in the
+first tour. That shortcut earned no diagnosis or action credit. To teach
+both decisions, the revised tour features three examples on each side of
+the limit. Both disciplines include both answers. The fourth example shows
+how a faulty calculation can still give the right verdict. These examples
+are selected for teaching. They do not estimate a rate.
+
+Only the practice page, its generator and its test differ from the 1B
+inventory at `5ac72b0`. All 144 practice records are identical when sorted
+by case key. The order shown to a reader never controls the model schedule.
+No 1B model observation has been collected. Both studies' allocations,
+prompts, grading, controls, comparisons and operating limits are unchanged.
+
+`study1b/registry.json SHA-256 = c5e89391c91c0abf3d6fb85978e4a057d61c03b8158c3a4942e8b6ac7e73ced4`.

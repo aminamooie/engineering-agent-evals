@@ -3,7 +3,7 @@
  "sha256": {
   "prereg/criteria.json": "31d85cdf0bce21106d6f7345e6c4b4176b757be16382eaec3d05abe87ee9f5bc",
   "prereg/DRYRUN.md": "8ac96242dfd1fdfdf7e214074afdfa35d4f031dfa432a0a2055d4d783a8c0e92",
-  "prereg/AMENDMENTS.md": "5458aaad96fe309694bc292aee80d8219826258cb3873c12ae7dea27e135d41b",
+  "prereg/AMENDMENTS.md": "2f37892bc42d90d249183358a3c773d5ef7d58c9dfefdc4b9eda04fc6cc77a6f",
   "cases/flash-v1/cases.json": "8b14faca75af5df107f9b530062f0b15f220fd197e5596eb5b92da790bbe204d",
   "cases/flash-v1/SHA256": "5e9c4dfac23258d8d3c7e9f2ad878f637130bb934c1f5a33847b616c0b6dd917",
   "pyproject.toml": "a304df4f53da20f58b277c5280bc790fdc71c85f3c7228cad61ef38e112fcb3c",

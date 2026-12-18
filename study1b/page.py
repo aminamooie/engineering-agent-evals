@@ -18,10 +18,10 @@ PAGE = HERE / "decision.html"
 TOUR = (
     "1ca22e0150af2e520881",
     "c635030a61a20ab2678c",
-    "0a81a98d32c1a5e8b264",
-    "6973d1f4b4a2879a7c0d",
+    "a7aa70cb7565946fc8af",
+    "cac025c2cb8148475a9b",
     "334148623b7063b25cf8",
-    "1e598599cf8664ed7805",
+    "7404d824cc060d23029f",
 )
 
 
@@ -62,6 +62,10 @@ def payload() -> Row:
     cases = tour + [sample(r) for r in remaining.values()]
     if len(cases) != 144 or len({(t["domain"], t["best"]) for t in tour}) != 6:
         raise ValueError("missing a practice condition")
+    if sum(t["truth"] <= t["limit"] for t in tour) != 3:
+        raise ValueError("the guided tour needs three decisions on each side of the limit")
+    if any(len({t["truth"] <= t["limit"] for t in tour if t["domain"] == d}) != 2 for d in ("heat", "flow")):
+        raise ValueError("show both outcomes in each discipline")
     summaries = decode((HERE / "controls.json").read_text())["rules"]
     values = {}
     for name in ("measure", "override", "prompted", "settings"):

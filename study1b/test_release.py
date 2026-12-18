@@ -74,6 +74,13 @@ def test_offline_screen_uses_the_exact_computed_readings(tmp_path: Path, monkeyp
     html = page.PAGE.read_text()
     payload = decode(html.split('<script type="application/json" id="data">')[1].split("</script>")[0])
     assert len(payload["cases"]) == 144
+    tour = payload["cases"][:6]
+    assert sum(c["truth"] <= c["limit"] for c in tour) == 3
+    for domain in ("flow", "heat"):
+        assert {c["truth"] <= c["limit"] for c in tour if c["domain"] == domain} == {False, True}
+    # The heat example with oscillation should need a repair even when the verdict is already right.
+    fourth = tour[3]
+    assert fourth["best"] == "refine" and fourth["paths"]["extend"]["right_side"] and not fourth["paths"]["extend"]["supported"]
     assert {t["best"] for t in payload["cases"]} == {"accept", "extend", "refine", "rebuild"}
     assert sum(len(t["offers"]) for t in payload["cases"]) == 336
     assert "https:" not in html and "fetch(" not in html and "localStorage" not in html
