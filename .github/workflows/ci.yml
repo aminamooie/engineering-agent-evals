@@ -110,3 +110,13 @@ jobs:
           python -m investigations verify 1a
           python -m investigations rehearse 1a --all-cases
           python -m investigations rehearse 1b --all-cases
+      - name: Reproduce the three-environment experiment without a provider or Docker
+        if: matrix.python-version == '3.12'
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: |
+          pyright investigations environments
+          python -m pytest environments
+          python -m investigations verify 2
+          python -m investigations rehearse 2 --all-cases

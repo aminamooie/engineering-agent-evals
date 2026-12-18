@@ -1,0 +1,60 @@
+{
+  "arms": [
+    "python",
+    "tools",
+    "advice"
+  ],
+  "contrasts": [
+    [
+      "tools",
+      "python"
+    ],
+    [
+      "advice",
+      "tools"
+    ]
+  ],
+  "cumulative_usd": 9.7,
+  "files": {
+    "environments/Dockerfile": "53453bf29848b80997cf70ed923a762541b63840eaf66b6219b25ce0d6f4b940",
+    "environments/README.md": "9ef2602bff8c79583f10bb39422134e05f96d58b343cf12e78394f93df5384f3",
+    "environments/__init__.py": "fdb27d290f1a6c2e61ee06293276dff5cbc79e06b4bf05810d25185f69aa5412",
+    "environments/analysis.py": "8ba2be164da193b7267a4d47807258852d3bbcc63c47e65e7604ce3233578943",
+    "environments/cases.py": "f2c76801dd8bd1bfcc06908c5cfa2d43d5a4308a1001c0bbb19ad4fce45b0c74",
+    "environments/controls.py": "c0433716bbb35fbfb2ab3de4c244b8b1e246b3190304530ff2cd3564704f23f8",
+    "environments/experiment.py": "e41225762bdd5f3b8d1c5f9c656411f45eda0f6aaa936add230076dfc3841b0a",
+    "environments/flow_program.py": "9ebf7790f23b965349acd900e8cd07d2aa7350c596ea15a16a1a0c51b11e555b",
+    "environments/independent.py": "c4401381fe0c933be19a0911665060b6dc3ea036f8fe403b70cd05a36a4ebadf",
+    "environments/isolation.py": "6c61d7e254bd5903bcad0201316b41d14369ecd292be2ff92033ec612363c167",
+    "environments/physics.py": "61752b9ef38609170ebdb1f2d0978bf5d9845aa6671e1b96e177f8d0a3f51b6d",
+    "environments/registration.py": "c528ff254b23893210cf2de16158bf71ffcc2ae86fc9a98755c0df43e20dbff4",
+    "environments/review.py": "f7a763ff1398e3458ffa175e18ee7202dbfe48ccf2ccaa847c8d9fb4658c816f",
+    "environments/scripted.py": "ea458f9ec0896f445d817c25f6a18f871a34e842c22681ed87a529a20d855ee7",
+    "environments/test_evidence.py": "f04d3eae92012ffab2c0dbf8b88d89f99d2c38a00669fa5e20b9b09abf98dfcc",
+    "environments/test_runner.py": "cf7dfdb90a9cdb54e2f256fb82f1b1b4f03ed66e2054f58b4898193df69a313e",
+    "environments/thermal_program.py": "1a15af04ffb2e543478e61fa32df7eb8de2aa1a9ac9e8145d344040cb9fe0929",
+    "followup/container.py": "0f363b6e3d2187a325c6fd2e7b4b6d45a9396dfe911b0b1cc8dd0db912013220"
+  },
+  "image": "sha256:932fb13c5386ec327c8d3c89ca7e8678a0d7a0001112923fc599f7c218dc9330",
+  "participant": {
+    "effort": "medium",
+    "model": "claude-opus-5-5",
+    "output_limit": 4096,
+    "thinking": "adaptive"
+  },
+  "pilot_usd": 5,
+  "schedules": {
+    "main": {
+      "max_messages": 324,
+      "ordered_sha256": "87190992183ebae4e3f4b46171aeafac07760af73f2722206e1479d91463a84b",
+      "problems": 36
+    },
+    "pilot": {
+      "max_messages": 54,
+      "ordered_sha256": "2d427b2459343fa14b949f19eff89859bbce3bab3705040e40ad3d116418992d",
+      "problems": 6
+    }
+  },
+  "schema": "engineering-environments-v1",
+  "shared": "4c683a8903a8eb55627c6c995a883d68a2a2436f597e43b8ea02adcb60289d6b"
+}

@@ -1929,3 +1929,29 @@ forecast formula, stage order or statistical test changes. No change to the
 the exact four-file operational change and this additional dated digest.
 
 `prereg/structured-65.json SHA-256 = e8e1d147f5bb7d035b655add8367928915a4bc2af9a741d521e9f34dbd907ed7`.
+
+## 66. 2026-12-18 UTC, matched engineering environments before any Experiment 2 observation
+
+Extend the Python comparison across two disciplines with an independent
+registered experiment. The previously designed flash-only comparison remains
+separate and unenrolled. Use 6 fresh pilot problems and 36 other main systems,
+each assigned to Python, engineering tools and tools with advice. Every
+condition uses each ordering equally often in the main set. Hold the
+participant, decision, physical information, supplied calculations, evidence
+standard and model message limit fixed within a system. No new live result
+is used to choose these controls.
+
+Register environments/README.md, the pinned local image, the shared interface,
+the new inputs and their transfer checks. Check the same sampled quantities
+and citation in all environments. Require an independent physical calculation
+and re-execution of all Python programs for certification. Compare tools to
+Python and advice to tools with the two exact paired tests and Holm correction.
+Report base-case accuracy, decision flips, missing support, unnecessary work,
+recovery and usage separately. Do not combine the new observations with
+prior pilots, earlier flash runs or scripted controls.
+
+The pilot may reserve USD 5. The full experiment may reserve USD 9.70
+cumulatively under the owner's standing sub-ten policy. Enroll no main case
+without a complete reviewed pilot, independent replay and a fitting forecast.
+
+`environments/registry.json SHA-256 = d3d59cd84a94fee45cc37a4c9d3dd8e0226326d3e4afa2b2cfcf429297732e11`.

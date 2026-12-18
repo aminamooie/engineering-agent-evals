@@ -78,6 +78,15 @@ Eight of 37 replies contained Markdown fences. We preserved those records and
 [registered a structured response interface](investigations/README.md) for fresh
 pilots and the unused main samples. [Earlier research sequence](followup/ORDER.md).
 
+### Does a specialized workflow improve on Python?
+
+[Experiment 2](environments/README.md) gives the same model a suspect engineering
+calculation and one of three ways to investigate it. The model can write Python,
+use the engineering solver, or use that same solver with advice. A second set
+of physical inputs checks whether the computation still works when a dimension
+or a well rate changes. Twelve of the 36 new main problems begin on the wrong
+side of the decision limit. Six others warn about work that is already sufficient.
+
 ## What gets checked
 
 The thermal task compares a numerical temperature history with an analytical
