@@ -1,0 +1,923 @@
+{
+  "amendment": 78,
+  "effort": "medium",
+  "files": {
+    "decision/PROTOCOL.md": "7a4900a5fd1853c18ea2bbbb0c18d2b301d2bf0341541f8f745819595b697aeb",
+    "decision/__init__.py": "8e74fb9d28863118fb432d966ccf5bb8905ccfdd1b23d8514ebbb6d8e1f282c3",
+    "decision/__main__.py": "41f1455012f6da70363822391d1abb131749929784a7689f19e6fe3d749671c8",
+    "decision/bounds.py": "68c84d5681e37319b863721ec57dabcdbb5ae2081a3696cd60f9f55024dadc7f",
+    "decision/design.py": "32e39efe9ebf33b083bd0b1fc805f39da3a189832c8cb3f3c28b7ef5d2a0afe6",
+    "decision/settings.py": "0e095ab88c3301c051b5197a1fb968783943755e8896a51f3cca36c80e3fb751",
+    "decision/study.py": "213240c14046f1afd467f175a16750db3ff7312eab3a23de78bb1a346c74bceb",
+    "decision/test_decision.py": "345a98098995cc634363d2c47300691111a591dccd715be339488d4e966a3e97",
+    "extension/curves.py": "16c25206729db3a30fc8e49f000ef69793040666d4e12be7ada58b14b3e52730",
+    "src/engrecovery/cases.py": "36629e486b8b257ec34862e2960febe83caa6bff9e7f23a72354eb1190d7c61d"
+  },
+  "limits_nano": {
+    "main": 1750000000,
+    "pilot": 200000000
+  },
+  "max_tokens": 4096,
+  "model": "claude-haiku-5-5",
+  "parent": "d4eac741488297437d943fba31d74bc01aee4e42bcfe3070fc2739fafbb413be",
+  "schedule": {
+    "main": {
+      "sessions": [
+        "b54942869f55756d-5/interval",
+        "b54942869f55756d-5/radius",
+        "eb4799fdafb83384-2/interval",
+        "eb4799fdafb83384-2/radius",
+        "77d4298b4bd52923-1/radius",
+        "77d4298b4bd52923-1/interval",
+        "ad492cb96a98b29e-0/interval",
+        "ad492cb96a98b29e-0/radius",
+        "1d7378d8a70e96be-5/radius",
+        "1d7378d8a70e96be-5/interval",
+        "940ed1ddf482a779-4/interval",
+        "940ed1ddf482a779-4/radius",
+        "940ed1ddf482a779-0/interval",
+        "940ed1ddf482a779-0/radius",
+        "77d4298b4bd52923-6/interval",
+        "77d4298b4bd52923-6/radius",
+        "940ed1ddf482a779-1/radius",
+        "940ed1ddf482a779-1/interval",
+        "422387793b594bed-3/radius",
+        "422387793b594bed-3/interval",
+        "6b521d937ce192aa-6/interval",
+        "6b521d937ce192aa-6/radius",
+        "6b521d937ce192aa-5/radius",
+        "6b521d937ce192aa-5/interval",
+        "1c3aca305a48b78f-0/interval",
+        "1c3aca305a48b78f-0/radius",
+        "1d7378d8a70e96be-4/interval",
+        "1d7378d8a70e96be-4/radius",
+        "940ed1ddf482a779-3/radius",
+        "940ed1ddf482a779-3/interval",
+        "5a2add8d684a4126-7/interval",
+        "5a2add8d684a4126-7/radius",
+        "ad492cb96a98b29e-3/radius",
+        "ad492cb96a98b29e-3/interval",
+        "eb4799fdafb83384-4/interval",
+        "eb4799fdafb83384-4/radius",
+        "5a2add8d684a4126-2/radius",
+        "5a2add8d684a4126-2/interval",
+        "f22416c74d807064-0/interval",
+        "f22416c74d807064-0/radius",
+        "b54942869f55756d-7/interval",
+        "b54942869f55756d-7/radius",
+        "1d7378d8a70e96be-2/interval",
+        "1d7378d8a70e96be-2/radius",
+        "a316cbe32b88d210-3/interval",
+        "a316cbe32b88d210-3/radius",
+        "1d7378d8a70e96be-1/radius",
+        "1d7378d8a70e96be-1/interval",
+        "f22416c74d807064-4/interval",
+        "f22416c74d807064-4/radius",
+        "b54942869f55756d-3/interval",
+        "b54942869f55756d-3/radius",
+        "1d7378d8a70e96be-7/radius",
+        "1d7378d8a70e96be-7/interval",
+        "5a2add8d684a4126-1/interval",
+        "5a2add8d684a4126-1/radius",
+        "a316cbe32b88d210-7/interval",
+        "a316cbe32b88d210-7/radius",
+        "a316cbe32b88d210-0/radius",
+        "a316cbe32b88d210-0/interval",
+        "6b521d937ce192aa-1/radius",
+        "6b521d937ce192aa-1/interval",
+        "b54942869f55756d-4/radius",
+        "b54942869f55756d-4/interval",
+        "6b521d937ce192aa-2/interval",
+        "6b521d937ce192aa-2/radius",
+        "77d4298b4bd52923-3/radius",
+        "77d4298b4bd52923-3/interval",
+        "422387793b594bed-4/interval",
+        "422387793b594bed-4/radius",
+        "eb4799fdafb83384-3/radius",
+        "eb4799fdafb83384-3/interval",
+        "f22416c74d807064-5/radius",
+        "f22416c74d807064-5/interval",
+        "1c3aca305a48b78f-3/radius",
+        "1c3aca305a48b78f-3/interval",
+        "b54942869f55756d-0/radius",
+        "b54942869f55756d-0/interval",
+        "eb4799fdafb83384-5/radius",
+        "eb4799fdafb83384-5/interval",
+        "77d4298b4bd52923-2/interval",
+        "77d4298b4bd52923-2/radius",
+        "eb4799fdafb83384-0/interval",
+        "eb4799fdafb83384-0/radius",
+        "ad492cb96a98b29e-4/interval",
+        "ad492cb96a98b29e-4/radius",
+        "6b521d937ce192aa-4/interval",
+        "6b521d937ce192aa-4/radius",
+        "422387793b594bed-0/interval",
+        "422387793b594bed-0/radius",
+        "77d4298b4bd52923-4/interval",
+        "77d4298b4bd52923-4/radius",
+        "5a2add8d684a4126-6/radius",
+        "5a2add8d684a4126-6/interval",
+        "eb4799fdafb83384-7/radius",
+        "eb4799fdafb83384-7/interval",
+        "ad492cb96a98b29e-1/radius",
+        "ad492cb96a98b29e-1/interval",
+        "6b521d937ce192aa-0/interval",
+        "6b521d937ce192aa-0/radius",
+        "a316cbe32b88d210-1/interval",
+        "a316cbe32b88d210-1/radius",
+        "1c3aca305a48b78f-7/radius",
+        "1c3aca305a48b78f-7/interval",
+        "a316cbe32b88d210-5/interval",
+        "a316cbe32b88d210-5/radius",
+        "422387793b594bed-1/radius",
+        "422387793b594bed-1/interval",
+        "1d7378d8a70e96be-6/interval",
+        "1d7378d8a70e96be-6/radius",
+        "1c3aca305a48b78f-6/interval",
+        "1c3aca305a48b78f-6/radius",
+        "940ed1ddf482a779-6/interval",
+        "940ed1ddf482a779-6/radius",
+        "1c3aca305a48b78f-4/interval",
+        "1c3aca305a48b78f-4/radius",
+        "6b521d937ce192aa-3/radius",
+        "6b521d937ce192aa-3/interval",
+        "940ed1ddf482a779-2/interval",
+        "940ed1ddf482a779-2/radius",
+        "ad492cb96a98b29e-6/interval",
+        "ad492cb96a98b29e-6/radius",
+        "77d4298b4bd52923-0/interval",
+        "77d4298b4bd52923-0/radius",
+        "1c3aca305a48b78f-5/radius",
+        "1c3aca305a48b78f-5/interval",
+        "5a2add8d684a4126-5/interval",
+        "5a2add8d684a4126-5/radius",
+        "1c3aca305a48b78f-1/radius",
+        "1c3aca305a48b78f-1/interval",
+        "b54942869f55756d-2/radius",
+        "b54942869f55756d-2/interval",
+        "422387793b594bed-7/radius",
+        "422387793b594bed-7/interval",
+        "a316cbe32b88d210-6/radius",
+        "a316cbe32b88d210-6/interval",
+        "ad492cb96a98b29e-2/interval",
+        "ad492cb96a98b29e-2/radius",
+        "422387793b594bed-6/interval",
+        "422387793b594bed-6/radius",
+        "6b521d937ce192aa-7/radius",
+        "6b521d937ce192aa-7/interval",
+        "77d4298b4bd52923-5/radius",
+        "77d4298b4bd52923-5/interval",
+        "f22416c74d807064-3/radius",
+        "f22416c74d807064-3/interval",
+        "f22416c74d807064-6/interval",
+        "f22416c74d807064-6/radius",
+        "422387793b594bed-2/interval",
+        "422387793b594bed-2/radius",
+        "b54942869f55756d-6/radius",
+        "b54942869f55756d-6/interval",
+        "1d7378d8a70e96be-3/radius",
+        "1d7378d8a70e96be-3/interval",
+        "f22416c74d807064-7/radius",
+        "f22416c74d807064-7/interval",
+        "f22416c74d807064-2/interval",
+        "f22416c74d807064-2/radius",
+        "77d4298b4bd52923-7/radius",
+        "77d4298b4bd52923-7/interval",
+        "b54942869f55756d-1/interval",
+        "b54942869f55756d-1/radius",
+        "940ed1ddf482a779-5/radius",
+        "940ed1ddf482a779-5/interval",
+        "5a2add8d684a4126-0/radius",
+        "5a2add8d684a4126-0/interval",
+        "422387793b594bed-5/radius",
+        "422387793b594bed-5/interval",
+        "a316cbe32b88d210-2/radius",
+        "a316cbe32b88d210-2/interval",
+        "1d7378d8a70e96be-0/interval",
+        "1d7378d8a70e96be-0/radius",
+        "5a2add8d684a4126-4/radius",
+        "5a2add8d684a4126-4/interval",
+        "ad492cb96a98b29e-5/radius",
+        "ad492cb96a98b29e-5/interval",
+        "a316cbe32b88d210-4/radius",
+        "a316cbe32b88d210-4/interval",
+        "940ed1ddf482a779-7/radius",
+        "940ed1ddf482a779-7/interval",
+        "f22416c74d807064-1/radius",
+        "f22416c74d807064-1/interval",
+        "eb4799fdafb83384-6/interval",
+        "eb4799fdafb83384-6/radius",
+        "ad492cb96a98b29e-7/radius",
+        "ad492cb96a98b29e-7/interval",
+        "eb4799fdafb83384-1/radius",
+        "eb4799fdafb83384-1/interval",
+        "5a2add8d684a4126-3/interval",
+        "5a2add8d684a4126-3/radius",
+        "1c3aca305a48b78f-2/interval",
+        "1c3aca305a48b78f-2/radius"
+      ],
+      "systems": [
+        {
+          "estimates": [
+            [
+              64,
+              11328779,
+              125919
+            ],
+            [
+              128,
+              11340967,
+              62960
+            ],
+            [
+              4096,
+              11352736,
+              1969
+            ]
+          ],
+          "inputs": {
+            "conductance_m3_per_day_bar": [
+              15,
+              14,
+              12,
+              13,
+              7,
+              13
+            ],
+            "days": 3,
+            "injection_m3_day": 71,
+            "storage_m3_per_bar": [
+              20,
+              19,
+              13,
+              21,
+              21,
+              22,
+              10
+            ],
+            "withdrawal_m3_day": 95
+          },
+          "key": "1d7378d8a70e96be",
+          "limits": {
+            "clear_above": 11271711,
+            "clear_below": 11410223,
+            "closer_above": 11309487,
+            "closer_below": 11372447,
+            "false_comfort": 11345867,
+            "split": 11334873,
+            "unresolved_high": 11354048,
+            "unresolved_low": 11351424
+          }
+        },
+        {
+          "estimates": [
+            [
+              64,
+              10529471,
+              121995
+            ],
+            [
+              128,
+              10543759,
+              60998
+            ],
+            [
+              4096,
+              10557606,
+              1908
+            ]
+          ],
+          "inputs": {
+            "conductance_m3_per_day_bar": [
+              8,
+              7,
+              7,
+              12,
+              15,
+              13
+            ],
+            "days": 4,
+            "injection_m3_day": 101,
+            "storage_m3_per_bar": [
+              13,
+              11,
+              16,
+              17,
+              15,
+              18,
+              21
+            ],
+            "withdrawal_m3_day": 102
+          },
+          "key": "940ed1ddf482a779",
+          "limits": {
+            "clear_above": 10476662,
+            "clear_below": 10610856,
+            "closer_above": 10513260,
+            "closer_below": 10574258,
+            "false_comfort": 10549728,
+            "split": 10536615,
+            "unresolved_high": 10558878,
+            "unresolved_low": 10556334
+          }
+        },
+        {
+          "estimates": [
+            [
+              64,
+              16866470,
+              156575
+            ],
+            [
+              128,
+              16890554,
+              78288
+            ],
+            [
+              4096,
+              16913947,
+              2448
+            ]
+          ],
+          "inputs": {
+            "conductance_m3_per_day_bar": [
+              11,
+              9,
+              11,
+              7,
+              7,
+              10
+            ],
+            "days": 5,
+            "injection_m3_day": 103,
+            "storage_m3_per_bar": [
+              17,
+              16,
+              14,
+              17,
+              21,
+              11,
+              20
+            ],
+            "withdrawal_m3_day": 115
+          },
+          "key": "1c3aca305a48b78f",
+          "limits": {
+            "clear_above": 16804438,
+            "clear_below": 16976670,
+            "closer_above": 16851410,
+            "closer_below": 16929698,
+            "false_comfort": 16901026,
+            "split": 16878512,
+            "unresolved_high": 16915579,
+            "unresolved_low": 16912315
+          }
+        },
+        {
+          "estimates": [
+            [
+              64,
+              9469499,
+              62402
+            ],
+            [
+              128,
+              9479302,
+              31202
+            ],
+            [
+              4096,
+              9488839,
+              977
+            ]
+          ],
+          "inputs": {
+            "conductance_m3_per_day_bar": [
+              5,
+              8,
+              13,
+              8,
+              11,
+              6
+            ],
+            "days": 2,
+            "injection_m3_day": 88,
+            "storage_m3_per_bar": [
+              13,
+              12,
+              13,
+              10,
+              10,
+              17,
+              21
+            ],
+            "withdrawal_m3_day": 125
+          },
+          "key": "ad492cb96a98b29e",
+          "limits": {
+            "clear_above": 9444980,
+            "clear_below": 9513624,
+            "closer_above": 9463701,
+            "closer_below": 9494903,
+            "false_comfort": 9483582,
+            "split": 9474400,
+            "unresolved_high": 9489490,
+            "unresolved_low": 9488188
+          }
+        },
+        {
+          "estimates": [
+            [
+              64,
+              7407301,
+              66014
+            ],
+            [
+              128,
+              7415537,
+              33008
+            ],
+            [
+              4096,
+              7423541,
+              1033
+            ]
+          ],
+          "inputs": {
+            "conductance_m3_per_day_bar": [
+              7,
+              6,
+              6,
+              6,
+              8,
+              12
+            ],
+            "days": 2,
+            "injection_m3_day": 99,
+            "storage_m3_per_bar": [
+              13,
+              14,
+              18,
+              11,
+              17,
+              21,
+              19
+            ],
+            "withdrawal_m3_day": 107
+          },
+          "key": "eb4799fdafb83384",
+          "limits": {
+            "clear_above": 7379229,
+            "clear_below": 7451845,
+            "closer_above": 7399033,
+            "closer_below": 7432041,
+            "false_comfort": 7419022,
+            "split": 7411419,
+            "unresolved_high": 7424229,
+            "unresolved_low": 7422853
+          }
+        },
+        {
+          "estimates": [
+            [
+              64,
+              20252730,
+              213974
+            ],
+            [
+              128,
+              20274156,
+              106988
+            ],
+            [
+              4096,
+              20294832,
+              3345
+            ]
+          ],
+          "inputs": {
+            "conductance_m3_per_day_bar": [
+              12,
+              9,
+              15,
+              5,
+              15,
+              12
+            ],
+            "days": 4,
+            "injection_m3_day": 114,
+            "storage_m3_per_bar": [
+              19,
+              22,
+              13,
+              18,
+              12,
+              18,
+              13
+            ],
+            "withdrawal_m3_day": 151
+          },
+          "key": "5a2add8d684a4126",
+          "limits": {
+            "clear_above": 20156470,
+            "clear_below": 20391842,
+            "closer_above": 20220662,
+            "closer_below": 20327650,
+            "false_comfort": 20282821,
+            "split": 20263443,
+            "unresolved_high": 20297062,
+            "unresolved_low": 20292602
+          }
+        },
+        {
+          "estimates": [
+            [
+              64,
+              16480292,
+              103204
+            ],
+            [
+              128,
+              16500192,
+              51603
+            ],
+            [
+              4096,
+              16519559,
+              1614
+            ]
+          ],
+          "inputs": {
+            "conductance_m3_per_day_bar": [
+              14,
+              6,
+              9,
+              5,
+              9,
+              5
+            ],
+            "days": 2,
+            "injection_m3_day": 107,
+            "storage_m3_per_bar": [
+              17,
+              12,
+              18,
+              20,
+              11,
+              12,
+              13
+            ],
+            "withdrawal_m3_day": 144
+          },
+          "key": "6b521d937ce192aa",
+          "limits": {
+            "clear_above": 16443429,
+            "clear_below": 16556955,
+            "closer_above": 16474391,
+            "closer_below": 16525993,
+            "false_comfort": 16509068,
+            "split": 16490242,
+            "unresolved_high": 16520635,
+            "unresolved_low": 16518483
+          }
+        },
+        {
+          "estimates": [
+            [
+              64,
+              14734615,
+              149893
+            ],
+            [
+              128,
+              14754925,
+              74947
+            ],
+            [
+              4096,
+              14774626,
+              2344
+            ]
+          ],
+          "inputs": {
+            "conductance_m3_per_day_bar": [
+              15,
+              6,
+              5,
+              9,
+              11,
+              8
+            ],
+            "days": 4,
+            "injection_m3_day": 115,
+            "storage_m3_per_bar": [
+              16,
+              20,
+              12,
+              13,
+              16,
+              22,
+              17
+            ],
+            "withdrawal_m3_day": 112
+          },
+          "key": "a316cbe32b88d210",
+          "limits": {
+            "clear_above": 14672484,
+            "clear_below": 14837366,
+            "closer_above": 14717452,
+            "closer_below": 14792398,
+            "false_comfort": 14763603,
+            "split": 14744770,
+            "unresolved_high": 14776188,
+            "unresolved_low": 14773064
+          }
+        },
+        {
+          "estimates": [
+            [
+              64,
+              14730875,
+              277329
+            ],
+            [
+              128,
+              14756211,
+              138665
+            ],
+            [
+              4096,
+              14780822,
+              4335
+            ]
+          ],
+          "inputs": {
+            "conductance_m3_per_day_bar": [
+              14,
+              11,
+              15,
+              10,
+              12,
+              15
+            ],
+            "days": 5,
+            "injection_m3_day": 127,
+            "storage_m3_per_bar": [
+              15,
+              19,
+              21,
+              18,
+              22,
+              16,
+              10
+            ],
+            "withdrawal_m3_day": 97
+          },
+          "key": "f22416c74d807064",
+          "limits": {
+            "clear_above": 14603680,
+            "clear_below": 14908742,
+            "closer_above": 14686879,
+            "closer_below": 14825543,
+            "false_comfort": 14766349,
+            "split": 14743543,
+            "unresolved_high": 14783712,
+            "unresolved_low": 14777932
+          }
+        },
+        {
+          "estimates": [
+            [
+              64,
+              14706013,
+              185206
+            ],
+            [
+              128,
+              14726233,
+              92604
+            ],
+            [
+              4096,
+              14745851,
+              2895
+            ]
+          ],
+          "inputs": {
+            "conductance_m3_per_day_bar": [
+              9,
+              7,
+              15,
+              7,
+              8,
+              13
+            ],
+            "days": 4,
+            "injection_m3_day": 91,
+            "storage_m3_per_bar": [
+              12,
+              21,
+              13,
+              17,
+              22,
+              13,
+              11
+            ],
+            "withdrawal_m3_day": 97
+          },
+          "key": "b54942869f55756d",
+          "limits": {
+            "clear_above": 14624369,
+            "clear_below": 14828097,
+            "closer_above": 14679931,
+            "closer_below": 14772535,
+            "false_comfort": 14734594,
+            "split": 14716123,
+            "unresolved_high": 14747781,
+            "unresolved_low": 14743921
+          }
+        },
+        {
+          "estimates": [
+            [
+              64,
+              9669729,
+              72542
+            ],
+            [
+              128,
+              9681557,
+              36272
+            ],
+            [
+              4096,
+              9693048,
+              1135
+            ]
+          ],
+          "inputs": {
+            "conductance_m3_per_day_bar": [
+              7,
+              7,
+              9,
+              15,
+              15,
+              14
+            ],
+            "days": 2,
+            "injection_m3_day": 84,
+            "storage_m3_per_bar": [
+              19,
+              12,
+              20,
+              12,
+              15,
+              13,
+              16
+            ],
+            "withdrawal_m3_day": 127
+          },
+          "key": "77d4298b4bd52923",
+          "limits": {
+            "clear_above": 9641658,
+            "clear_below": 9721456,
+            "closer_above": 9663421,
+            "closer_below": 9699693,
+            "false_comfort": 9686735,
+            "split": 9675643,
+            "unresolved_high": 9693804,
+            "unresolved_low": 9692292
+          }
+        },
+        {
+          "estimates": [
+            [
+              64,
+              13330518,
+              139495
+            ],
+            [
+              128,
+              13347730,
+              69748
+            ],
+            [
+              4096,
+              13364431,
+              2181
+            ]
+          ],
+          "inputs": {
+            "conductance_m3_per_day_bar": [
+              14,
+              5,
+              7,
+              10,
+              9,
+              12
+            ],
+            "days": 3,
+            "injection_m3_day": 125,
+            "storage_m3_per_bar": [
+              22,
+              20,
+              12,
+              16,
+              21,
+              14,
+              12
+            ],
+            "withdrawal_m3_day": 109
+          },
+          "key": "422387793b594bed",
+          "limits": {
+            "clear_above": 13271008,
+            "clear_below": 13424452,
+            "closer_above": 13312856,
+            "closer_below": 13382604,
+            "false_comfort": 13354990,
+            "split": 13339124,
+            "unresolved_high": 13365885,
+            "unresolved_low": 13362977
+          }
+        }
+      ]
+    },
+    "pilot": {
+      "sessions": [
+        "6af8d368877406ff-6/interval",
+        "6af8d368877406ff-6/radius",
+        "6af8d368877406ff-2/interval",
+        "6af8d368877406ff-2/radius",
+        "6af8d368877406ff-0/interval",
+        "6af8d368877406ff-0/radius",
+        "6af8d368877406ff-3/radius",
+        "6af8d368877406ff-3/interval",
+        "6af8d368877406ff-1/radius",
+        "6af8d368877406ff-1/interval",
+        "6af8d368877406ff-4/interval",
+        "6af8d368877406ff-4/radius",
+        "6af8d368877406ff-7/radius",
+        "6af8d368877406ff-7/interval",
+        "6af8d368877406ff-5/radius",
+        "6af8d368877406ff-5/interval"
+      ],
+      "systems": [
+        {
+          "estimates": [
+            [
+              64,
+              13800244,
+              107178
+            ],
+            [
+              128,
+              13817119,
+              53590
+            ],
+            [
+              4096,
+              13833484,
+              1676
+            ]
+          ],
+          "inputs": {
+            "conductance_m3_per_day_bar": [
+              8,
+              12,
+              13,
+              13,
+              8,
+              10
+            ],
+            "days": 4,
+            "injection_m3_day": 73,
+            "storage_m3_per_bar": [
+              17,
+              21,
+              16,
+              13,
+              16,
+              20,
+              22
+            ],
+            "withdrawal_m3_day": 126
+          },
+          "key": "6af8d368877406ff",
+          "limits": {
+            "clear_above": 13758170,
+            "clear_below": 13876068,
+            "closer_above": 13790324,
+            "closer_below": 13843914,
+            "false_comfort": 13824463,
+            "split": 13808681,
+            "unresolved_high": 13834601,
+            "unresolved_low": 13832367
+          }
+        }
+      ]
+    }
+  },
+  "study": "haiku-decision-78",
+  "thinking": "adaptive"
+}

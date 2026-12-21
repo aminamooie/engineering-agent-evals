@@ -2199,3 +2199,15 @@ systems in each advice condition after a separate four-system pilot.
 See `allowance/PROTOCOL.md` for the question, scope, sample and analysis.
 
 `prereg/haiku-allowance-77.json SHA-256 = d4eac741488297437d943fba31d74bc01aee4e42bcfe3070fc2739fafbb413be`
+
+## 78. 2026-12-21 UTC, before asking a participant to refine or withhold
+
+The post-study production sweep motivates a separate precision task.
+Keep R2.2 and the 51 retrospective settings out of this exercise.
+Give Haiku a bound for a linear pressure model on 12 new systems,
+eight limits per system and two displays per limit. The two displays
+encode the same information. Allow one refinement or withholding.
+Use one separate pilot system. Fixed schedule and descriptive endpoints
+in `decision/PROTOCOL.md`. No changes to the earlier comparisons.
+
+`prereg/haiku-decision-78.json SHA-256 = 614847b0ec30c924c9626b838401426226e79d3701dc496f0e8ccd99d38af27e`
