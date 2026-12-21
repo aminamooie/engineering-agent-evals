@@ -2174,3 +2174,17 @@ were made.
 `prereg/after-74/revisions.json SHA-256 = 6b30eb769bb0163c376802cc8d3e27acd136585f4d5b05458910e882470abba9`
 
 `results/SHA256SUMS SHA-256 = 018f1919505e1c1e4267690a85e22cc0059e3f0d82febed41ea2a6830d4f79f4`
+
+## 76. 2026-12-21 UTC, before the first Haiku matched-workflow response
+
+Experiment 2D registers 120 new systems with a separate four-system pilot
+and eight stability repeats. Each receives four workflows. The primary
+contrast compares assignment of revised advice within systems. This is
+a new study. Experiment 3's diagnostic displays, 2C's Opus observations
+and every prior scoring rule and grade remain as recorded. See
+`replication/PROTOCOL.md` for allocation, sensitivity, accounting and
+the prespecified analysis. No paid request preceded this local record
+for 2D. No change to the 202 originally frozen paths except this log
+and its entry in the freeze manifest.
+
+`prereg/haiku-repair-76.json SHA-256 = 0921116096ce1ffb1fb01aa63c1fd11b16155d6633dd4a8af7473e83921ff8ab`
