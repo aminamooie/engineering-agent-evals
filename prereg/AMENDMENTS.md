@@ -2188,3 +2188,14 @@ for 2D. No change to the 202 originally frozen paths except this log
 and its entry in the freeze manifest.
 
 `prereg/haiku-repair-76.json SHA-256 = 0921116096ce1ffb1fb01aa63c1fd11b16155d6633dd4a8af7473e83921ff8ab`
+
+## 77. 2026-12-21 UTC, before the first response in the output allowance trial
+
+Three Python sessions in the 2D pilot ended at the response ceiling on
+the first turn. During 2D acquisition, register a **separate** test of
+the response allowance on fresh Python problems. No change to 2D, its
+ceilings or endpoints. Compare 4,096 and 12,288 tokens per turn on 40
+systems in each advice condition after a separate four-system pilot.
+See `allowance/PROTOCOL.md` for the question, scope, sample and analysis.
+
+`prereg/haiku-allowance-77.json SHA-256 = d4eac741488297437d943fba31d74bc01aee4e42bcfe3070fc2739fafbb413be`
