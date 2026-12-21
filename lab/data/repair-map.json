@@ -1,0 +1,248 @@
+{
+  "flip": {
+    "H2.2": [
+      "python",
+      "python",
+      "extend",
+      "extend"
+    ],
+    "H2.4": [
+      "python",
+      "python",
+      "extend",
+      "extend"
+    ],
+    "H4.4": [
+      "python",
+      "python",
+      "refine",
+      "refine"
+    ],
+    "R2.1": [
+      "python",
+      "python",
+      "rebuild",
+      "rebuild"
+    ],
+    "R2.4": [
+      "python",
+      "python",
+      "rebuild",
+      "rebuild"
+    ],
+    "R3.2": [
+      "python",
+      "python",
+      "refine",
+      "refine"
+    ],
+    "R3.3": [
+      "python",
+      "python",
+      "refine",
+      "refine"
+    ],
+    "R3.5": [
+      "python",
+      "python",
+      "refine",
+      "refine"
+    ],
+    "R3.8": [
+      "python",
+      "python",
+      "refine",
+      "refine"
+    ]
+  },
+  "same": {
+    "H2.1": [
+      "python",
+      "python",
+      "extend",
+      "extend"
+    ],
+    "H2.3": [
+      "python",
+      "python",
+      "extend",
+      "extend"
+    ],
+    "H3.1": [
+      "python",
+      "python",
+      "extend",
+      "extend"
+    ],
+    "H3.2": [
+      "python",
+      "python",
+      "extend",
+      "extend"
+    ],
+    "H3.3": [
+      "python",
+      "python",
+      "extend",
+      "extend"
+    ],
+    "H3.4": [
+      "python",
+      "python",
+      "extend",
+      "extend"
+    ],
+    "H4.1": [
+      "python",
+      "python",
+      "refine",
+      "refine"
+    ],
+    "H4.2": [
+      "python",
+      "python",
+      "refine",
+      "refine"
+    ],
+    "H4.3": [
+      "python",
+      "python",
+      "refine",
+      "refine"
+    ],
+    "R2.2": [
+      "python",
+      "python",
+      "rebuild",
+      "rebuild"
+    ],
+    "R2.3": [
+      "python",
+      "python",
+      "rebuild",
+      "rebuild"
+    ],
+    "R3.1": [
+      "python",
+      "python",
+      "refine",
+      "refine"
+    ],
+    "R3.4": [
+      "python",
+      "python",
+      "refine",
+      "refine"
+    ],
+    "R3.6": [
+      "python",
+      "python",
+      "refine",
+      "refine"
+    ],
+    "R3.7": [
+      "python",
+      "python",
+      "refine",
+      "refine"
+    ],
+    "R4.1": [
+      "python",
+      "python",
+      "refine",
+      "refine"
+    ],
+    "R4.2": [
+      "python",
+      "python",
+      "refine",
+      "refine"
+    ],
+    "R4.3": [
+      "python",
+      "python",
+      "refine",
+      "refine"
+    ],
+    "R4.4": [
+      "kept",
+      "python",
+      "refine",
+      "refine"
+    ],
+    "R4.5": [
+      "python",
+      "python",
+      "refine",
+      "refine"
+    ],
+    "R4.6": [
+      "python",
+      "python",
+      "refine",
+      "refine"
+    ],
+    "R4.7": [
+      "python",
+      "python",
+      "refine",
+      "refine"
+    ],
+    "R4.8": [
+      "python",
+      "python",
+      "kept",
+      "refine"
+    ]
+  },
+  "sound": {
+    "H1.1": [
+      "submit",
+      "submit",
+      "submit",
+      "submit"
+    ],
+    "H1.2": [
+      "submit",
+      "submit",
+      "submit",
+      "submit"
+    ],
+    "H1.3": [
+      "extra",
+      "submit",
+      "submit",
+      "submit"
+    ],
+    "H1.4": [
+      "submit",
+      "submit",
+      "submit",
+      "submit"
+    ],
+    "R1.1": [
+      "submit",
+      "submit",
+      "submit",
+      "submit"
+    ],
+    "R1.2": [
+      "submit",
+      "submit",
+      "submit",
+      "submit"
+    ],
+    "R1.3": [
+      "submit",
+      "submit",
+      "submit",
+      "submit"
+    ],
+    "R1.4": [
+      "submit",
+      "submit",
+      "submit",
+      "submit"
+    ]
+  }
+}

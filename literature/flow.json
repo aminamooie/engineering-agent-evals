@@ -1,0 +1,64 @@
+{
+  "candidates": 722,
+  "rechecked": 63,
+  "screened_out": {
+    "T": 35,
+    "M": 136,
+    "R": 228,
+    "Q": 26,
+    "V": 35,
+    "L": 2,
+    "D": 6
+  },
+  "assessed": 254,
+  "decisions": {
+    "Core": 162,
+    "T": 5,
+    "M": 7,
+    "V": 4,
+    "Adjacent": 66,
+    "R": 5,
+    "D": 1,
+    "Q": 2,
+    "U": 2
+  },
+  "included": 228,
+  "access": {
+    "paper passages": 160,
+    "abstract or summary": 54,
+    "article excerpt": 1,
+    "deposit": 12,
+    "preprint passages": 1
+  },
+  "features": {
+    "Core": {
+      "reference": 73,
+      "existing": 12,
+      "control": 6,
+      "restraint": 2,
+      "one_change": 3,
+      "advice": 11,
+      "workflow": 5,
+      "time": 15
+    },
+    "Adjacent": {
+      "reference": 13,
+      "existing": 6,
+      "control": 5,
+      "restraint": 2,
+      "one_change": 0,
+      "advice": 5,
+      "workflow": 0,
+      "time": 7
+    }
+  },
+  "retrieved": {
+    "oa": 677,
+    "ss": 410,
+    "literature": 72,
+    "prior": 6
+  },
+  "attempts": 16,
+  "referrals": 25,
+  "duplicates": 7
+}

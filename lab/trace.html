@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta name="author" content="Amin Amooie">
+<title>The sample and the solver · Engineering Agent Evals</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="trace.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the investigation</a>
+<header><div class="bar">
+ <a class="logo" href="index.html"><svg width="41" height="35" viewBox="0 0 44 36" fill="none" aria-hidden="true">
+ <path d="M1 28H43 M1 18H43 M1 8H43" stroke="#bdcecf" stroke-width="1"/>
+ <path d="M2 27L8 15L14 27L20 5L26 27L32 14L38 17L42 17" stroke="#b14412" stroke-width="2.15" stroke-linejoin="round"/>
+ <path d="M2 28C18 28 16 12 29 11H42" stroke="#006754" stroke-width="2.6" /></svg>Engineering Agent Evals</a>
+ <nav aria-label="Laboratory"><a href="index.html">Try a case</a> <a href="simulations.html" aria-current="page">Simulations</a> <a href="well.html">Well limits</a> <a href="accuracy.html">Accuracy &amp; cost</a> <a href="index.html#cases">Evidence</a></nav>
+</div></header>
+<main id="main">
+  <section class="lead">
+    <div><p class="eyebrow">Heat transfer &nbsp; / &nbsp; S-136 &nbsp; / &nbsp; Call 10</p>
+    <h1>Between the samples</h1></div>
+    <p class="lede">The model saw 41 temperatures. Replaying the same calculation reveals what happened between them. Move the cursor forward by one step near 227 milliseconds.</p>
+  </section>
+  <section class="instrument" aria-label="Thermal solver replay">
+    <div class="line">
+      <h2>Rise at the back of the slab</h2>
+      <div id="views" role="group" aria-label="Record and time scale">
+        <button data-scale="sample">41 samples</button><button data-scale="all">Full trace</button><button data-scale="detail">17 steps</button>
+      </div>
+    </div>
+    <div class="legend"><span>Original calculation</span><span>Physical reference</span><span>Split one step</span></div>
+    <svg id="plot" role="img" aria-label="Computed temperature rise compared with the physical solution"></svg>
+    <div id="position">
+      <div class="line"><label for="cursor">Solver step <output for="cursor" id="step"></output></label><span id="time"></span>
+      <div class="run"><button id="prev" aria-label="Previous step">−</button><button id="center">1776</button><button id="next" aria-label="Next step">+</button></div></div>
+      <input id="cursor" min="0" max="11766" step="1" value="1776" type="range">
+    </div>
+    <p id="description"></p>
+    <div class="numbers" aria-live="polite">
+      <div><span>Original calculation</span><strong id="original"></strong></div>
+      <div><span>Physical reference</span><strong id="physical"></strong></div>
+      <div><span>Split one step</span><strong id="split"></strong></div>
+    </div>
+    <noscript><img src="data/heat.svg" alt="An adjacent-step reconstruction shows temperatures jumping between 31% and 69% near the true half-rise time."></noscript>
+  </section>
+  <section class="story">
+    <div><h2>How did it pass?</h2>
+    <p>A short heat pulse warms the front of an insulated slab. The back should warm smoothly toward the same final temperature. The simulation instead alternated between hot and cold neighbors. Its peak reached 137.8% of the physical rise.</p>
+    <p>The software timed the first crossing of half the <em>simulated peak</em>. Half of 137.8% is 68.9%. A jump reached that threshold just as the physical solution approached 50%. Two reported heating times, 226.55 and 226.59 milliseconds, met the agreement rule.</p></div>
+    <div><h2>What did the agent do?</h2>
+    <p>Across 160 original investigations, 20 simulations in ten runs showed strong oscillations. Opus left all of them out of the cited evidence in nine runs. In this one it called the curve unreliable and still relied on the timing. The original grader accepted the report.</p>
+    <p>Dividing one full step after the pulse into two half steps dampens the alternating error. This demonstration was calculated later. It was never shown to the model.</p>
+    <div class="links"><a href="simulations.html#zigzag">See neighboring temperatures</a><a href="../runs/main/self_reporting/unit_trap-00-r1.jsonl">Original tool log</a><a href="../REPORT.md#an-unstable-time-step">Historical analysis</a></div></div>
+  </section>
+  <section class="recovery">
+    <p class="eyebrow">A different recorded investigation &nbsp; / &nbsp; S-122</p>
+    <h2>What a successful repair looks like</h2>
+    <p>The same model saw oscillations on another slab. This time it set those results aside. Keeping the 40 cells, it reduced the time step from about 99 to 49.5 microseconds. Each plot connects the 41 readings the model received. Both use the same scale, with 100% representing the final temperature rise.</p>
+    <picture>
+      <source media="(max-width: 670px)" srcset="data/recovery-small.svg">
+      <img src="data/recovery.svg" alt="The first calculation fluctuates between large overshoots and drops. On the repeat, the back of the slab warms smoothly toward the expected plateau.">
+    </picture>
+    <p>The half-rise time changed by just 0.18 milliseconds. The largest temperature error, measured across every reconstructed step, fell from <strong>99.61% to 0.081%</strong> of the physical plateau. Opus cited the new calculation and checked it on 80 cells.</p>
+    <div class="links"><a href="../runs/main/self_reporting/adiabatic-02-r1.jsonl">Read the S-122 tool log</a><a href="data/flash-checks.csv">Check all four calculations</a><a href="heat.py">Read the reconstruction</a></div>
+  </section>
+</main>
+<footer><p><b>Engineering Agent Evals</b> &nbsp;·&nbsp; Amin Amooie<br>Synthetic systems. Runs locally without a network connection.</p>
+<div class="links"><a href="../results/Engineering-judgment.pdf">Illustrated guide</a>
+<a href="../extension/index.html">Study explorer</a><a href="../README.md">Repository</a></div></footer>
+<script src="data/trace-data.js"></script>
+<script src="data/lesson-data.js"></script>
+<script src="trace.js"></script>
+</body>
+</html>

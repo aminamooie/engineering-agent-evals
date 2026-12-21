@@ -1,0 +1,592 @@
+/* R2.2 production sensitivity. All pressure values are local numerical results. */
+[hidden] {
+  display: none !important;
+}
+.well {
+  --bad: #9c3d0b;
+  --wash: #f9eae2;
+  --shade: #ebf4ee;
+  max-width: 1136px;
+}
+.well .lead {
+  padding: 2.35rem 0 1.72rem;
+}
+.well h1 {
+  font-size: clamp(2.65rem, 4.4vw, 3.95rem);
+  margin: 0.25em 0;
+}
+.well .lead p:not(.eyebrow, .qualification) {
+  font: 1.32rem/1.42 var(--serif);
+  max-width: 82ch;
+  text-wrap: pretty;
+}
+.well .qualification,
+.hint,
+.footnote,
+.well figcaption {
+  color: var(--muted);
+  line-height: 1.53;
+  font-size: 0.925rem;
+}
+.well .qualification {
+  margin-top: 0.6rem;
+}
+.well h2 {
+  font-size: clamp(1.85rem, 2.97vw, 2.55rem);
+}
+.well h3 {
+  font-size: 1.63rem;
+}
+.settings,
+.readout,
+.exercise,
+.closing {
+  display: grid;
+  grid-template-columns: minmax(0, 1.43fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 5%;
+  border-top: 1px solid var(--line);
+}
+.settings {
+  padding: 1.22rem 0 1.34rem;
+  border-top: 2px solid var(--text);
+  align-items: center;
+}
+.examples p,
+.scrubber label {
+  font-weight: 650;
+  line-height: 1.3;
+}
+.scrubber label,
+#rate-tip,
+.axishead,
+.assessment dl div,
+.sides,
+.ticks {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#percent {
+  font-size: 1.42rem;
+  color: var(--green);
+}
+#slider {
+  width: 100%;
+  margin: 0;
+  display: block;
+  accent-color: var(--green);
+  height: 2.25rem;
+  cursor: pointer;
+}
+#slider:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+#rate-tip {
+  font-size: 0.81rem;
+  color: var(--muted);
+  line-height: 1.25;
+}
+#volume {
+  font-weight: 600;
+  color: var(--text);
+}
+.choices {
+  margin-top: 0.6rem;
+  display: flex;
+  align-items: stretch;
+  gap: 5px;
+}
+.choices button {
+  cursor: pointer;
+  min-height: 43px;
+  flex: 1 1 0;
+  font:
+    600 0.94rem/1.3 system-ui,
+    sans-serif;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid #a3b4b2;
+  border-radius: 4px;
+  padding: 0.6rem 0.35rem;
+}
+.choices button:hover {
+  color: var(--green);
+  border-color: var(--green);
+  background: var(--shade);
+}
+.choices button[aria-pressed="true"] {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+.readout {
+  padding: 1.75rem 0 2.12rem;
+}
+.axishead {
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.axishead h2 {
+  font-size: clamp(1.6rem, 2.45vw, 2.08rem);
+}
+.axishead p {
+  font-size: 0.92rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.axishead b {
+  color: var(--text);
+  font-weight: 640;
+}
+.hint {
+  margin: 0.36rem 0 1.18rem;
+}
+.tracks {
+  --label: 8.7rem;
+  --number: 6.4rem;
+}
+.track {
+  display: grid;
+  grid-template-columns: var(--label) var(--number) minmax(0, 1fr);
+  align-items: stretch;
+  font-size: 0.95rem;
+}
+.labels {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+.sides {
+  padding: 0 0.25rem;
+  line-height: 1.2;
+}
+.sides b,
+.judgement {
+  text-transform: uppercase;
+  letter-spacing: 0.075em;
+  font-weight: 700;
+  font-size: 0.72rem;
+}
+.sides b:first-child,
+.yes,
+.yes .judgement {
+  color: var(--green);
+}
+.sides b:last-child,
+.no,
+.no .judgement {
+  color: var(--bad);
+}
+#measures .track {
+  position: relative;
+  border-top: 1px solid #dbe0dd;
+  min-height: 3.72rem;
+}
+#measures {
+  border-bottom: 1px solid #dbe0dd;
+}
+.method,
+.readingNumber {
+  padding: 0.63rem 0;
+  align-self: center;
+  line-height: 1.3;
+  color: var(--text);
+}
+.method strong,
+.readingNumber strong {
+  font-weight: 640;
+}
+.method small,
+.readingNumber small {
+  display: block;
+  font-size: 0.79rem;
+  margin-top: 0.16rem;
+  color: var(--muted);
+}
+.readingNumber small.judgement {
+  font-size: 0.68rem;
+}
+.gauge {
+  position: relative;
+  background: linear-gradient(90deg, var(--shade) 50%, var(--wash) 50%);
+}
+.gauge::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  bottom: 0;
+  left: 50%;
+  width: 1.5px;
+  transform: translateX(-50%);
+  background: var(--text);
+}
+.barline {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 2px;
+  background: currentColor;
+}
+.dot {
+  width: 12px;
+  height: 12px;
+  position: absolute;
+  top: 50%;
+  background: currentColor;
+  border: 1.5px solid var(--paper);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.no .dot {
+  border-radius: 0;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.legendLine {
+  color: var(--muted);
+  font-size: 0.81rem;
+  padding-top: 0.32rem;
+}
+.legendLine > span {
+  grid-column: 1/3;
+}
+.ticks {
+  position: relative;
+}
+.ticks span:nth-child(2) {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.footnote {
+  font-size: 0.87rem;
+  margin-top: 0.94rem;
+}
+.supplied {
+  font-size: 0.96rem;
+  margin-top: 0.95rem;
+  border-left: 3px solid #bc805b;
+  padding: 0.2rem 0 0.18rem 0.88rem;
+  color: var(--text);
+}
+.reading {
+  align-self: start;
+  padding: 0.35rem 0 0;
+}
+.reading h2 {
+  margin: 0.36em 0 0.5em;
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+}
+.reading p:not(.eyebrow),
+.further p,
+.exercise div > p:not(.eyebrow),
+.methods p {
+  font-size: 1.02rem;
+  line-height: 1.59;
+  max-width: 72ch;
+  text-wrap: pretty;
+}
+.reading p + p,
+.further p,
+.exercise p + p,
+.methods p + p {
+  margin-top: 0.94em;
+}
+.reading .comparison {
+  border-top: 1px solid var(--line);
+  padding-top: 0.9em;
+  color: var(--muted);
+}
+.reading .comparison b {
+  color: var(--text);
+}
+.exercise {
+  padding: 2rem 0 2.3rem;
+  border-top: 2px solid var(--text);
+  align-items: center;
+}
+.exercise h2,
+.terminal h2 {
+  margin: 0.27em 0 0.44em;
+}
+#cite {
+  white-space: nowrap;
+}
+.verdicts {
+  max-width: 27rem;
+  margin-top: 1.2rem;
+}
+.assessment {
+  border-left: 3px solid var(--green);
+  padding: 0.2rem 0 0.2rem 1.5rem;
+}
+.exercise .assessment p.introline,
+.further p.ask {
+  font: 1.42rem/1.31 var(--serif);
+  letter-spacing: -0.02em;
+}
+.assessment dl {
+  margin: 0.67rem 0;
+  font-size: 0.93rem;
+}
+.assessment dl div {
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+  padding: 0.48em 0;
+}
+.assessment dd {
+  font-weight: 700;
+  margin: 0;
+}
+.closing {
+  padding: 2.4rem 0;
+}
+.terminal figure {
+  margin: 1.45rem 0 0;
+}
+.terminal figure a {
+  display: block;
+  background: white;
+  border: 1px solid var(--line);
+  padding: 0.7rem 0.5rem;
+}
+.terminal img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+.terminal figcaption {
+  margin-top: 0.8rem;
+}
+.further p.ask {
+  color: var(--green);
+  font-size: 1.32rem;
+}
+.methods {
+  border-top: 1px solid var(--line);
+  padding: 1.5rem 0 2.25rem;
+}
+.methods summary {
+  font-weight: 640;
+  color: var(--green);
+  cursor: pointer;
+}
+.methods div {
+  margin-top: 1.2rem;
+}
+.methods a {
+  line-height: 2;
+}
+@media (max-width: 1040px) {
+  .settings,
+  .readout,
+  .exercise,
+  .closing {
+    gap: 4%;
+    grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
+  }
+  .tracks {
+    --label: 7.4rem;
+    --number: 5.75rem;
+  }
+  .choices button {
+    font-size: 0.86rem;
+  }
+  .method,
+  .readingNumber {
+    font-size: 0.91rem;
+  }
+}
+@media (max-width: 865px) {
+  .settings,
+  .readout,
+  .exercise,
+  .closing {
+    grid-template-columns: 1fr;
+    gap: 1.65rem;
+  }
+  .well {
+    max-width: 685px;
+  }
+  .well .lead {
+    padding: 1.7rem 0 1.4rem;
+  }
+  .well .lead p:not(.eyebrow, .qualification) {
+    font-size: 1.2rem;
+  }
+  .settings {
+    gap: 1.1rem;
+  }
+  .examples {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+  .choices {
+    flex: 1;
+  }
+  .examples .choices {
+    margin: 0;
+  }
+  .readout,
+  .exercise,
+  .closing {
+    padding: 1.52rem 0;
+  }
+  .reading {
+    border-top: 1px solid var(--line);
+    padding-top: 1.35rem;
+  }
+  .assessment {
+    padding-left: 1.05rem;
+  }
+}
+@media (max-width: 540px) {
+  .well {
+    width: 91%;
+  }
+  .well h1 {
+    font-size: clamp(2.08rem, 9.1vw, 2.65rem);
+  }
+  .well .lead .eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+  }
+  .examples {
+    display: block;
+  }
+  .examples p {
+    font-size: 0.9rem;
+  }
+  .choices,
+  .examples .choices {
+    gap: 4px;
+    margin-top: 0.5rem;
+  }
+  .choices button {
+    font-size: 0.84rem;
+    padding: 0.54rem 0.14rem;
+  }
+  .tracks {
+    --label: 6.65rem;
+    --number: 5.3rem;
+  }
+  .axishead {
+    gap: 0.4rem;
+  }
+  .method,
+  .readingNumber {
+    font-size: 0.87rem;
+  }
+  .method small,
+  .legendLine {
+    font-size: 0.73rem;
+  }
+  .sides b,
+  .readingNumber small.judgement {
+    font-size: 0.61rem;
+    letter-spacing: 0.025em;
+  }
+  .labels {
+    font-size: 0.76rem;
+  }
+  .legendLine > span {
+    grid-column: 1/3;
+  }
+  .terminal figure a {
+    padding: 0.15rem;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+  }
+}
+@media (max-width: 368px) {
+  .tracks {
+    --label: 5.9rem;
+    --number: 4.83rem;
+  }
+  .method,
+  .readingNumber {
+    font-size: 0.8rem;
+  }
+  .choices button,
+  .method small {
+    font-size: 0.75rem;
+  }
+  .sides {
+    padding: 0;
+  }
+  .sides b {
+    font-size: 0.57rem;
+  }
+  #rate-tip,
+  .legendLine {
+    font-size: 0.69rem;
+  }
+}
+@media print {
+  .well {
+    width: 100%;
+  }
+  .well .lead {
+    padding-top: 0.9rem;
+  }
+  .settings,
+  .readout {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 4%;
+  }
+  .examples,
+  .choices,
+  #slider,
+  #rate-tip span,
+  details,
+  .exercise {
+    display: none;
+  }
+  .settings {
+    display: block;
+    padding-block: 0.5rem;
+  }
+  .settings #rate-tip {
+    margin: 0.15rem 0 0;
+  }
+  .readout,
+  .closing {
+    break-inside: avoid;
+  }
+  .tracks {
+    --label: 6rem;
+    --number: 5.5rem;
+  }
+  .track,
+  .well .reading p:not(.eyebrow),
+  .hint,
+  .supplied {
+    font-size: 9pt;
+  }
+  .well h1 {
+    font-size: 23pt;
+  }
+  .axishead h2,
+  .reading h2 {
+    font-size: 18pt;
+  }
+  .lead .qualification {
+    font-size: 9pt;
+  }
+  .well .lead p:not(.eyebrow, .qualification) {
+    font-size: 12pt;
+  }
+  .reading {
+    border: 0;
+    padding-top: 0;
+  }
+  .track small {
+    font-size: 8pt;
+  }
+}

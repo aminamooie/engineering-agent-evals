@@ -24,12 +24,33 @@ jobs:
           python -m venv .venv
           .venv/bin/python -m pip install -e ".[dev,paid]"
           echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+      - name: Check installed dependencies
+        run: python -m pip check
       - name: Lint
         run: |
           ruff check .
           ruff format --check .
       - name: Types
         run: pyright
+      - name: Verify the standalone lab and circuit example
+        run: |
+          python -S -m lab
+          python -m pytest lab examples
+          python -m examples.circuit
+          python -m lab --full
+      - name: Exercise a clean wheel install without the model SDK
+        if: matrix.python-version == '3.12'
+        run: |
+          pyright lab examples
+          python -m pip wheel --no-deps --wheel-dir "$RUNNER_TEMP/wheels" .
+          python -m venv "$RUNNER_TEMP/reader"
+          reader="$RUNNER_TEMP/reader/bin/python"
+          "$reader" -m pip install "$RUNNER_TEMP"/wheels/engineering_agent_evals-*.whl
+          "$reader" -m pip check
+          "$reader" -m lab --full
+          "$reader" -m examples.circuit
+          cd "$RUNNER_TEMP"
+          "$reader" -I -m checked_flash < "$GITHUB_WORKSPACE/followup/input.json"
       - name: Tests (no test may reach the network)
         run: pytest
       - name: Regrade both scripted arms offline
@@ -129,3 +150,33 @@ jobs:
           pyright modelcost
           python -m modelcost check
           python -m pytest modelcost
+      - name: Check reservoir studies, matched workflow outcomes and review records offline
+        if: matrix.python-version == '3.12'
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: |
+          pyright diagnostics triage results factorial literature extension
+          python -m pytest diagnostics triage results factorial literature extension -q
+          python -m triage check
+          python -m triage practice
+          python -m diagnostics.independent
+          python -m results.choices --check
+          python results/recount.py
+          python -m literature.check
+          python -m literature.site --check
+          python -m factorial check
+          python -m factorial verify
+          python -m factorial practice
+          python -m extension
+          python -m extension.site --check
+      - name: Open the lab from disk and verify all 192 session links
+        if: matrix.python-version == '3.12'
+        working-directory: lab
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          if ! command -v google-chrome >/dev/null; then
+            ./node_modules/.bin/playwright install --with-deps chromium
+            export LAB_BROWSER=chromium
+          fi
+          npm test

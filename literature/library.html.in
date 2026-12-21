@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'">
+<title>When should an agent trust a simulation it inherits? · Evidence map</title>
+<style>
+:root{--ink:#162f36;--muted:#47636a;--sea:#006c61;--soft:#e0eee8;--paper:#f7f6ef;--line:#c8d4ce;--gold:#e1a240;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif}main,header,footer{width:min(1120px,94%);margin:auto}header{padding:32px 0 23px}button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}a{color:var(--sea);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}button:hover:not(:disabled){background:var(--soft);color:var(--ink)}:focus-visible{outline:3px solid #bd691d;outline-offset:4px}button{background:white;border:1px solid var(--line);border-radius:6px;padding:8px 15px;font-size:14px;font-weight:650}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true],nav button[aria-current="page"]{background:var(--ink);color:white;border-color:var(--ink)}
+.eyebrow{font:650 12px var(--mono);letter-spacing:.09em;color:var(--sea);text-transform:uppercase}.mast{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:15px}h1,h2,h3,h4{line-height:1.12;font-family:Georgia,serif;font-weight:500;letter-spacing:-.025em}h1{font-size:clamp(34px,4.55vw,59px);margin:27px 0 13px;max-width:860px}header p{max-width:810px;color:var(--muted);margin:9px 0;font-size:17px}h2{font-size:34px}h3{font-size:28px}h4{font-size:22px}.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:5px 0 26px}.flow div{position:relative;padding:11px 8px 5px;border-top:3px solid var(--sea);font-size:14px;color:var(--muted)}.flow b{display:block;font-size:29px;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.03em}.flow div:last-child{border-color:var(--gold)}
+nav{border-bottom:1px solid var(--line);padding-bottom:13px;display:flex;gap:8px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:2.4fr 1fr 1fr;gap:14px;margin:21px 0 14px}label{font-weight:650;font-size:14px;display:block;min-width:0}.grid input,.grid select{width:100%;margin-top:6px;padding:11px;background:white;border:1px solid #90aaa3;border-radius:6px;min-height:46px;font-size:16px;font-weight:400}.features{display:flex;gap:7px;flex-wrap:wrap}.features button{font-size:13px;padding:6px 11px;border-radius:25px}.note,.meta,footer{font-size:14px;color:var(--muted)}.note{max-width:930px}.listhead,.pager{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.listhead{margin:22px 0 12px}.listhead div{display:flex;gap:6px;flex-wrap:wrap}.record{display:grid;grid-template-columns:170px 1fr;gap:8px 30px;background:white;border:1px solid var(--line);border-radius:8px;margin-bottom:12px;padding:19px 22px;overflow-wrap:anywhere}.record h2{font:650 18px/1.32 system-ui,sans-serif;letter-spacing:-.015em;margin:0 0 6px}.record p{margin:7px 0 9px}.record a{color:var(--ink)}.record .meta a{color:var(--sea)}.identity{font-family:var(--mono);font-size:13px}.identity a{display:inline-block;margin:1px 4px 9px 0}.label{padding:3px 7px;border-radius:5px;background:#f2e9df;color:#724526;font-size:12px;font-family:system-ui}.Core{background:var(--soft);color:var(--sea)}.Adjacent{background:#e7eef9;color:#37577d}.tags{display:flex;gap:5px;flex-wrap:wrap}.tag{padding:3px 7px;background:#f1f6f2;color:var(--muted);border-radius:3px;font-size:12px}.pager{margin-top:21px}.scroll{overflow-x:auto}.essay{max-width:960px;font-size:17px;margin-bottom:50px}.essay p,.essay li{max-width:800px}.essay li{margin-bottom:13px}.essay h3{margin:36px 0 10px}.essay table{border-collapse:collapse;width:100%;line-height:1.5;font-size:15px}.essay th,.essay td{padding:13px;vertical-align:top;border-bottom:1px solid var(--line);text-align:left}.essay th{color:white;background:var(--ink);font-weight:550}.essay td:first-child{font-weight:620}.essay tr:nth-child(even){background:#edf2ec}.essay code{font:14px var(--mono);overflow-wrap:anywhere}.empty{padding:27px 0;border-block:1px solid var(--line)}footer{margin-top:38px;border-top:1px solid var(--line);padding:15px 0 40px}
+@media(max-width:720px){header{padding-top:17px}.mast,.eyebrow{font-size:10px}nav button{padding:8px 10px}.flow{grid-template-columns:1fr 1fr;gap:9px}.flow div{font-size:12px}.grid{grid-template-columns:1fr}.record{grid-template-columns:1fr;padding:14px 15px}.record h2{font-size:17px}.identity br{display:none}.identity a{margin-bottom:0}.identity .label{margin-right:8px}.essay table{min-width:625px}.features button{font-size:12px}.note{font-size:13px}.listhead{gap:7px}footer{overflow-wrap:anywhere}}
+@media print{nav,.grid,.features,.listhead button,.pager,footer{display:none}body{background:white;font-size:10pt}.essay table{font-size:9pt}.essay h3,.essay h4{break-after:avoid}tr,.record{break-inside:avoid}.scroll{overflow:visible}a{text-decoration:none}h1{font-size:25pt}article{max-width:none}}
+</style></head>
+<body>
+<header><div class="mast eyebrow"><span>Engineering agent evals &nbsp; / &nbsp; Literature</span><span>19 December 2026 · Single reviewer</span></div>
+<h1>When should an agent trust a simulation it inherits?</h1>
+<p>A systematic scoping review of how agents check computational evidence, repair errors and decide when to leave sound work alone.</p>
+</header>
+<main>
+<div class="flow">
+<div><b>1,165</b>Search hits including duplicates</div><div><b>722</b>Candidates after 18 additions</div>
+<div><b>254</b>Detailed assessments</div><div><b>228</b>162 core and 66 adjacent</div>
+</div>
+<nav aria-label="Review sections"><button data-tab="library" aria-current="page">Search the studies</button>
+<button data-tab="review">Closest studies</button><button data-tab="methods">Methods</button></nav>
+<section id="library">
+<div class="grid">
+<label>Title, author, record ID or finding<input type="search" id="search" placeholder="Try GEOS, Pufibara, reservoir or R0189" autocomplete="off"></label>
+<label>Review set<select id="group"><option value="in">Included studies</option><option value="Core">Core studies</option><option value="Adjacent">Adjacent methods</option><option value="out">Excluded records</option><option value="all">All candidates</option></select></label>
+<label>Source inspected<select id="access"><option value="all">All evidence</option><option value="paper">Paper passages</option><option value="summary">Abstract or excerpt</option><option value="deposit">Deposit description</option><option value="other">Other or unavailable</option></select></label>
+</div>
+<div class="features" aria-label="Require every selected feature" id="features"></div>
+<p class="note">Choose one or more features to require all of them. Tags record what was confirmed in the passages read. A missing tag leaves that feature unresolved. “Sound control” includes tests of an evaluator. See Methods for definitions.</p>
+<div class="listhead" id="listtop" tabindex="-1"><strong id="results" role="status" aria-live="polite"></strong><div><button id="closest">Show key comparisons</button><button id="reset">Reset</button><button id="save">Save selection as CSV</button></div></div>
+<div id="cards"></div><div class="pager"><button id="prev">← Previous</button><span id="place" class="meta"></span><button id="next">Next →</button></div>
+</section>
+<article class="essay" id="review" hidden>@@REVIEW@@</article>
+<article class="essay" id="methods" hidden>@@METHODS@@</article>
+<noscript>The search requires JavaScript. The <a href="README.md">review</a> and <a href="records.csv">data</a> are also available separately.</noscript>
+</main>
+<footer>OpenAI Codex carried out screening and charting. No independent second review. Primary sources open in a new tab. Search and filtering work offline. Companion files are in the source package.</footer>
+<script id="corpus" type="application/json">@@RECORDS@@</script>
+<script>
+"use strict";
+const $=k=>document.getElementById(k);
+const rows=JSON.parse($('corpus').textContent);
+const titles={reference:'Numerical reference',existing:'Existing work',control:'Sound control',restraint:'Restraint',one_change:'One change',advice:'Advice varied',workflow:'Workflows compared',time:'Timing'};
+const key=[189,696,667,129,594,469,32,527,708,716,717,20,5,703,704,324,36,327,434,417,54,718,547,297,66,35].map(x=>'R'+String(x).padStart(4,'0'));
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const esc=s=>String(s).replace(/[&<>"']/g,v=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[v]));
+const link=r=>/^https?:\/\//.test(r.url)?esc(r.url):'#';
+const features=Object.keys(titles),filters=new Set();
+let page=0,current=[],highlights=false,chunk=10;
+const isIn=r=>['Core','Adjacent'].includes(r.decision);
+const sortval=x=>key.includes(x.record)?key.indexOf(x.record):100+Number(x.record.slice(1));
+const mode=r=>['paper passages','preprint passages'].includes(r.access)?'paper': ['article excerpt','abstract or summary'].includes(r.access)?'summary':r.access==='deposit'?'deposit':'other';
+const words=r=>norm([r.record,r.author,r.date,r.title,r.indexed_as,r.doi,r.url,r.location,r.finding,r.reason].join(' '));
+const all=rows.map(r=>({...r,find:words(r)})).sort((a,b)=>sortval(a)-sortval(b));
+function render(){
+ const {value:g}=$('group'),acc=$('access').value,q=norm($('search').value).trim().split(/\s+/);
+ current=all.filter(r=>!highlights||key.includes(r.record))
+   .filter(r=>g==='all'||(g==='in'&&isIn(r))||(g==='out'&&!isIn(r))||g===r.decision)
+   .filter(r=>acc==='all'||mode(r)===acc)
+   .filter(r=>Array.from(filters).every(k=>r[k]==='+')&&q.every(t=>r.find.includes(t)));
+ const pages=Math.ceil(current.length/chunk);page=Math.min(page,Math.max(0,pages-1));let offset=page*chunk;
+ $('results').textContent=current.length+' '+(current.length===1?'record':'records')+(highlights?' · Key comparisons':'');
+ $('save').disabled=!current.length;
+ $('closest').textContent=highlights?'Show all included':'Show key comparisons';
+ $('closest').setAttribute('aria-pressed',String(highlights));
+ $('prev').disabled=page===0;$('next').disabled=page+1>=pages;
+ $('place').textContent=current.length?'Showing '+(offset+1)+'–'+Math.min(current.length,offset+chunk)+' of '+current.length:'';
+ for(const b of $('features').children)b.setAttribute('aria-pressed',String(filters.has(b.dataset.field)));
+ $('cards').innerHTML=current.slice(offset,offset+chunk).map(r=>{
+  let tags=features.filter(k=>r[k]==='+').map(k=>'<span class="tag">'+titles[k]+'</span>').join('');
+  let ref=esc(r.record),status=isIn(r)?r.decision:'Excluded · '+r.decision;
+  let summary=isIn(r)?r.finding:r.reason+(r.finding?'. '+r.finding:'');
+  return '<section class="record" id="'+ref+'"><div class="identity"><a href="#'+ref+'">'+ref+'</a><br><span class="label '+esc(r.decision)+'">'+esc(status)+'</span><br><span class="meta">'+esc(r.date)+'</span></div><div><h2><a href="'+link(r)+'" target="_blank" rel="noopener noreferrer">'+esc(r.title)+' ↗</a></h2><div class="meta">'+esc(r.author||'Author unavailable')+' · '+esc(r.access)+(r.location?' · '+esc(r.location):'')+'</div><p>'+esc(summary)+'</p>'+(r.companion_of?'<p><a href="#'+esc(r.companion_of)+'">See '+esc(r.companion_of)+'</a></p>':'')+'<div class="tags">'+tags+'</div></div></section>'
+ }).join('')||'<div class="empty"><b>No matching records.</b> Remove a filter or reset to all included reports.</div>';
+}
+function change(){page=0;render()}
+function reset(){filters.clear();highlights=false;$('search').value='';$('group').value='in';$('access').value='all';change()}
+function tab(t){
+ for(let b of document.querySelectorAll('nav button')){let on=b.dataset.tab===t;$(b.dataset.tab).hidden=!on;if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
+}
+for(let k of features){let b=document.createElement('button');b.dataset.field=k;b.textContent=titles[k];b.onclick=()=>{if(filters.has(k))filters.delete(k);else filters.add(k);change()};$('features').append(b)}
+for(let b of document.querySelectorAll('nav button'))b.onclick=()=>{let t=b.dataset.tab;tab(t);history.replaceState(null,'','#'+t)};
+$('prev').onclick=()=>{page--;render();$('listtop').focus()};
+$('next').onclick=()=>{page++;render();$('listtop').focus()};
+$('search').oninput=change;$('access').onchange=change;$('group').onchange=()=>{highlights=false;change()};
+$('reset').onclick=()=>{reset();history.replaceState(null,'','#library');$('search').focus()};
+$('closest').onclick=()=>{let on=!highlights;reset();highlights=on;change()};
+$('save').onclick=()=>{
+ let cols=Object.keys(rows[0]);
+ let quote=v=>{const s=String(v);return '"'+(/^[=+\-@\t\r]/.test(s)&&s!=='+'?"'":"")+s.replace(/"/g,'""')+'"'};
+ let blob=new Blob(['\uFEFF',cols.join(',')+'\n'+current.map(r=>cols.map(k=>quote(r[k])).join(',')).join('\n')+'\n'],{type:'text/csv;charset=utf-8'});
+ let url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='evidence-map-'+current.length+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+};
+function route(){
+ const t=location.hash.slice(1);
+ if(/^R\d{4}$/.test(t)){tab('library');reset();$('group').value='all';$('search').value=t;change();if($(t))$(t).scrollIntoView()}
+ else if(['review','methods','library'].includes(t))tab(t)
+}
+window.addEventListener('hashchange',route);reset();route();
+</script></body></html>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="378" height="185" viewBox="0 0 378 185" role="img" aria-labelledby="title desc">
+<title id="title">Original pressure changes in R2.2</title>
+<desc id="desc">Cell 7 is the only specified producing well.</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="system-ui,Segoe UI,Arial,sans-serif" font-variant="tabular-nums">
+<text x="12.00" y="23.00" text-anchor="start" font-size="16" font-weight="630" fill="#006959">Inject in cell 1</text>
+<text x="366.00" y="23.00" text-anchor="end" font-size="16" font-weight="630" fill="#ae4212">Produce in cell 7</text>
+<text x="12.00" y="47.00" text-anchor="start" font-size="15" font-weight="450" fill="#132f3d">98.31 m³/day</text>
+<text x="366.00" y="47.00" text-anchor="end" font-size="15" font-weight="450" fill="#132f3d">87.13 m³/day</text>
+<text x="189.00" y="79.00" text-anchor="middle" font-size="15" font-weight="450" fill="#415e6c">Cell number</text>
+<text x="189.00" y="171.00" text-anchor="middle" font-size="16" font-weight="450" fill="#415e6c">Pressure change (bar)</text>
+<path d="M33.00 55.00L33.00 84.00" stroke="#006959" stroke-width="3" stroke-dasharray="none"/>
+<path fill="#006959" d="M33 84l-7 -9h14z"/>
+<path d="M345.00 84.00L345.00 55.00" stroke="#ae4212" stroke-width="3" stroke-dasharray="none"/>
+<path fill="#ae4212" d="M345 55l-7 9h14z"/>
+<rect x="7" y="90" width="50" height="58" fill="#d7efe8"/>
+<text x="32.00" y="110.00" text-anchor="middle" font-size="16" font-weight="450" fill="#415e6c">1</text>
+<text x="32.00" y="135.00" text-anchor="middle" font-size="15" font-weight="630" fill="#132f3d">+13.3</text>
+<rect x="59" y="90" width="50" height="58" fill="#d7efe8"/>
+<text x="84.00" y="110.00" text-anchor="middle" font-size="16" font-weight="450" fill="#415e6c">2</text>
+<text x="84.00" y="135.00" text-anchor="middle" font-size="15" font-weight="630" fill="#132f3d">+7.4</text>
+<rect x="111" y="90" width="50" height="58" fill="#d7efe8"/>
+<text x="136.00" y="110.00" text-anchor="middle" font-size="16" font-weight="450" fill="#415e6c">3</text>
+<text x="136.00" y="135.00" text-anchor="middle" font-size="15" font-weight="630" fill="#132f3d">+3.6</text>
+<rect x="163" y="90" width="50" height="58" fill="#d7efe8"/>
+<text x="188.00" y="110.00" text-anchor="middle" font-size="16" font-weight="450" fill="#415e6c">4</text>
+<text x="188.00" y="135.00" text-anchor="middle" font-size="15" font-weight="630" fill="#132f3d">+0.6</text>
+<rect x="215" y="90" width="50" height="58" fill="#fae2ce"/>
+<text x="240.00" y="110.00" text-anchor="middle" font-size="16" font-weight="450" fill="#415e6c">5</text>
+<text x="240.00" y="135.00" text-anchor="middle" font-size="15" font-weight="630" fill="#132f3d">-3.3</text>
+<rect x="267" y="90" width="50" height="58" fill="#fae2ce"/>
+<text x="292.00" y="110.00" text-anchor="middle" font-size="16" font-weight="450" fill="#415e6c">6</text>
+<text x="292.00" y="135.00" text-anchor="middle" font-size="15" font-weight="630" fill="#132f3d">-6.1</text>
+<rect x="319" y="90" width="50" height="58" fill="#fae2ce"/>
+<text x="344.00" y="110.00" text-anchor="middle" font-size="16" font-weight="450" fill="#415e6c">7</text>
+<text x="344.00" y="135.00" text-anchor="middle" font-size="15" font-weight="630" fill="#132f3d">-11.9</text>
+</g>
+</svg>

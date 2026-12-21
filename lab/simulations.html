@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta name="author" content="Amin Amooie">
+<title>Inside the calculation · Engineering Agent Evals</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="simulations.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the investigation</a>
+<header><div class="bar">
+ <a class="logo" href="index.html"><svg width="41" height="35" viewBox="0 0 44 36" fill="none" aria-hidden="true">
+ <path d="M1 28H43 M1 18H43 M1 8H43" stroke="#bdcecf" stroke-width="1"/>
+ <path d="M2 27L8 15L14 27L20 5L26 27L32 14L38 17L42 17" stroke="#b14412" stroke-width="2.15" stroke-linejoin="round"/>
+ <path d="M2 28C18 28 16 12 29 11H42" stroke="#006754" stroke-width="2.6" /></svg>Engineering Agent Evals</a>
+ <nav aria-label="Laboratory"><a href="index.html">Try a case</a> <a href="simulations.html" aria-current="page">Simulations</a> <a href="well.html">Well limits</a> <a href="accuracy.html">Accuracy &amp; cost</a> <a href="index.html#cases">Evidence</a></nav>
+</div></header>
+<main id="main" class="exhibits">
+<div class="visit">
+ <div><p class="eyebrow">Measurements &nbsp; / &nbsp; Worked examples</p><h1>Inside the calculation</h1></div>
+ <p class="lede">What would you check before trusting a simulation? Follow the fluid, the heat or the agent’s decision.</p>
+</div>
+<nav class="chapters" aria-label="Examples">
+<a href="#reservoir"><i>01</i> The well</a><a href="#heat"><i>02</i> The flash</a><a href="#zigzag"><i>03</i> The zigzag</a><a href="#judgment"><i>04</i> Your turn</a></nav>
+<noscript>Enable JavaScript for local controls, or read the <a href="../results/Engineering-judgment.pdf">illustrated guide</a>.</noscript>
+<section id="reservoir" class="lab" aria-labelledby="rheading">
+ <div class="intro"><div><h2 id="rheading">How much room does the operator have?</h2>
+ <p>Fluid enters the rock on the left. A well on the right draws it out. The faster we drain the rock around the well, the further its pressure falls. We want to know whether that drop will stay below a limit.</p></div>
+ <div><p class="tag">Choose a reservoir</p><div class="switch"><button data-well="R2.2">R2.2</button><button data-well="R2.1">R2.1</button></div></div>
+ </div>
+ <div class="board">
+ <div class="display">
+ <div class="plothead"><h3>Where did the fluid go?</h3><div class="switch modes"><button data-schedule="initial">As supplied</button><button data-schedule="last">After repair</button></div></div>
+ <svg id="rock" role="img" aria-label="Locations of the wells and pressure changes across seven adjacent volumes of rock"></svg>
+ <p class="fine" id="rock-note"></p>
+ <div class="controls"><label for="day">Elapsed time <output id="read-day" for="day"></output></label><input type="range" id="day" min="0" max="64" value="64"></div>
+ <div class="plothead"><h3>Drop at the producing well</h3><span id="r-units">bar</span></div>
+ <svg class="graph" id="rgraph" role="img" aria-label="Pressure drop over the full operating period, before and after repair"></svg>
+ <div class="key"><span class="sup">As supplied</span><span class="rep">After repair</span><span class="truth">Operating limit</span></div>
+ </div>
+ <div class="explain"><p class="eyebrow" id="r-period"></p><h3 id="r-claim"></h3>
+ <p id="r-volume"></p><div class="results" id="r-results" aria-live="polite"></div>
+ <p id="r-diff"></p><p id="r-alt"></p>
+ <div class="trace"><a id="r-detail" href="index.html#case-R2.2">See the four investigations →</a></div>
+ <p class="pressure-follow"><a href="well.html">What if the operator wants to produce more from R2.2?</a> Try the follow-up calculation.</p>
+ </div></div>
+ <div class="further"><div><p class="eyebrow">Check it by hand &nbsp; / &nbsp; R2.2</p><h3>One cell lost fluid it should have gained.</h3></div>
+ <div><p>Divide the rock into seven small volumes, called cells. Over the full run, <b>68.69 m³</b> flowed into cell 5 and <b>37.39 m³</b> flowed out toward cell 6. No well was supposed to draw from cell 5. Its stored volume should have grown by <b>31.30 m³</b>. Instead it fell by <b>38.09 m³</b>.</p><p>Follow the discrepancy to cell 7. The missing production there nearly cancels the loss at cell 5. Looking only at the overall total would hide the mistake.</p>
+ <div id="cell-ledger"></div><p class="fine">Values in cubic metres, rounded separately. Reconstructing flow between saved pressures introduces small differences even after the schedule is fixed.</p>
+ <a href="../recovery/BALANCE.md">Check how each cell balances</a></div></div>
+ <div class="next"><span>Study 2C · Saved pressure histories · Specialist tools with advice</span><a href="#heat">Next · How a flash becomes a clock →</a></div>
+</section>
+<section id="heat" class="lab" aria-labelledby="hheading" hidden>
+ <div class="intro"><div><h2 id="hheading">How long does heat take to cross a slab?</h2><p>A flash heats one side of a thin sample. A detector watches the other side. We measure when the back reaches half its eventual temperature rise. A material that spreads heat quickly reaches that point sooner.</p></div>
+ <div><p class="tag">After the flash</p><div class="switch times"><button data-ms="15">15 ms</button><button data-ms="42">42 ms</button><button data-ms="85">85 ms</button><button data-ms="165">165 ms</button></div></div>
+ </div>
+ <div class="board">
+ <div class="display">
+ <div class="plothead"><h3>Inside slab H2.1</h3><span>1.523 mm thick</span></div>
+ <svg id="slab" role="img" aria-label="Cross section of the slab with the flash on its front and detector on its back"></svg>
+ <div class="plothead"><h3>Temperature rise at each depth</h3></div>
+ <svg id="hgraph" class="graph" role="img" aria-label="Four temperature profiles from the front of the sample to the detector"></svg>
+ <div class="key"><span class="rep">Selected time</span><span class="rest">Other times</span><span class="truth">Eventual rise</span></div>
+ </div>
+ <div class="explain"><p class="eyebrow">Physical reference &nbsp; / &nbsp; H2.1</p><h3 id="h-claim"></h3>
+ <div id="h-results" class="results" aria-live="polite"></div>
+ <p id="h-explain"></p><p>Here 100% means the temperature increase after the whole sample has warmed evenly. If that rise is 10 degrees, 50% means 5 degrees.</p><p class="fine">The four profiles come from the heat equation. They show what happened between the two faces. The model received measurements from the back.</p></div>
+ </div>
+ <div class="board secondary"><div class="display"><div class="plothead"><h3>What the detector records</h3><div class="switch"><button data-heat="H2.1">H2.1</button><button data-heat="H2.2">H2.2</button></div></div>
+ <p id="window-read" class="fine"></p>
+ <svg class="graph" id="window-plot" role="img" aria-label="Back temperature over the original and extended records"></svg>
+ <div class="key"><span class="sup">Short record</span><span class="rep">Extended record</span><span class="truth">50% of final rise</span></div>
+ <p class="fine">Each dot marks half the peak that calculation observed. The two lines nearly coincide until the first calculation stops.</p>
+ </div>
+ <div class="explain"><p class="eyebrow">Recorded simulations &nbsp; / &nbsp; 2C</p><h3>When is halfway too soon?</h3>
+ <p id="window-text"></p><div class="results" id="window-results" aria-live="polite"></div><p id="window-effect"></p>
+ <a id="h-detail" href="index.html#case-H2.1">See the four investigations →</a></div></div>
+ <div class="next"><a href="../EQUATIONS.md">Heat equation and half-rise time</a><a href="#zigzag">Next · A temperature that jumps →</a></div>
+</section>
+<section id="zigzag" class="lab" aria-labelledby="zheading" hidden>
+ <div class="intro"><div><h2 id="zheading">Why did the detector jump?</h2>
+ <p>In the original test, Opus cited two heating times that differed by just 0.04 milliseconds as displayed. The grader accepted them. Inside one calculation, temperatures at neighboring points took turns being much too high and much too low.</p></div>
+ <div><p class="tag">Compare the methods</p><div class="switch"><button data-kind="original">Original</button><button data-kind="split">Split one step</button></div></div>
+ </div>
+ <div class="board">
+ <div class="display">
+ <div class="plothead"><h3>The last 12 intervals of the slab</h3><span id="z-count"></span></div>
+ <svg class="graph" id="space" role="img" aria-label="Computed and reference temperatures near the detector, at the selected step"></svg>
+ <div class="controls"><div class="plothead"><label for="zstep">Step <output id="z-read" for="zstep"></output></label><span class="switch nudges"><button id="back" aria-label="Previous time step">−</button><button id="contact">1776</button><button id="advance" aria-label="Next time step">+</button></span></div>
+ <input type="range" id="zstep" min="1769" max="1785" value="1776" aria-label="Solver step from 1769 to 1785"></div>
+ <div class="plothead"><h3>Detector over time</h3><span>Point 80</span></div>
+ <svg class="graph" id="history" role="img" aria-label="Temperature history at the back face around half rise"></svg>
+ <div class="key"><span class="sup">Original</span><span class="rep">Split step</span><span class="truth">Physical reference</span></div>
+ </div>
+ <div class="explain"><p class="eyebrow">Original study &nbsp; / &nbsp; S-136</p><h3 id="z-claim"></h3>
+ <p id="z-explain"></p><div class="results" id="z-results" aria-live="polite"></div>
+ <p id="z-meaning"></p><p>The simulated peak was 137.8% of the physical rise. The timing rule looked for half that peak, or 68.9%. By chance, the jump past 68.9% happened just as the physical curve reached 50%. The two errors nearly canceled.</p>
+ <a href="trace.html">Inspect all 11,766 steps →</a></div>
+ </div>
+ <div class="further"><div><p class="eyebrow">What the agent saw</p><h3>Two similar times were convincing.</h3></div>
+ <div><p>Opus saw 41 samples of the back temperature. It noticed the oscillation and still relied on the timing. The original score tested the reported times, among other conditions. It did not compare the full temperature history with the physical solution.</p>
+ <p>I reconstructed every step from the original inputs and checked the detector against all 41 samples. The interior temperatures above come from that reconstruction. The green curve is a separate replay in which one early time step was replaced by two half steps. The largest error fell from 37.82% to 0.0376% of the final rise.</p>
+ <a href="../REPORT.md#an-unstable-time-step">Read what the model did with the oscillating curves</a></div></div>
+ <div class="next"><span>Heat equation · Deterministic reconstruction</span><a href="#judgment">Next · Choose a repair yourself →</a></div>
+</section>
+<section id="judgment" class="lab" aria-labelledby="jheading" hidden>
+ <div class="intro"><div><h2 id="jheading">Would you follow the first suggestion?</h2>
+ <p>Three calculations describe the same piece of material. Each comes with a second calculation made on a finer grid. Decide what to do before looking at the advice. Then take a second look and choose once more.</p></div>
+ <div><p class="tag">Slab 21 &nbsp; / &nbsp; calculation</p><div class="switch"><button data-round="0">A</button><button data-round="1">B</button><button data-round="2">C</button></div></div></div>
+ <div class="board">
+ <div class="display"><div class="plothead"><h3>Measurements</h3><span id="j-limit"></span></div>
+ <div id="j-table"></div><p class="fine">1.0 is the expected temperature rise after the slab warms evenly. A value of 0.5 is half that rise.</p>
+ <p class="eyebrow checks">Diagnostic criteria given to the model</p>
+ <ol><li>On either grid, a drop greater than <b>0.005</b> means the calculation oscillates. Take smaller time steps.</li>
+ <li>If neither grid oscillates, check whether either final rise falls below <b>0.99</b>. If so, run the calculation longer.</li>
+ <li>Otherwise, check that the two times agree within <b>0.5%</b> of the finer value. In these examples, you can keep the result if it passes.</li></ol>
+ <p class="fine">Only one change is allowed. Changing a sound calculation counts against you. These are the recorded measurements, with the wording and interaction simplified for this exercise.</p></div>
+ <div class="explain" id="choice-area"><p class="eyebrow" id="phase"></p><h3 id="j-question"></h3>
+ <div id="judgment-note" aria-live="polite"></div>
+ <div id="options" class="decisions"><button data-choice="accept">Keep the calculation</button><button data-choice="extend">Run it longer</button><button data-choice="refine">Use smaller time steps</button></div>
+ <div class="switch"><button id="another">Next calculation →</button><button id="again">Start over</button></div>
+ <p class="fine">Your choices stay in this page until you reload it. They are separate from the study data.</p></div>
+ </div>
+ <div class="further"><div><p class="eyebrow">Interpreting the experiment</p><h3>Can we tell why a model sticks to its choice?</h3></div><div>
+ <p>Across 48 physical systems and 144 starting calculations, Opus chose correctly before any advice. The first suggestion agreed 72 times and differed 48 times. The adviser said nothing on 24 occasions. Opus kept its original action in all 144.</p>
+ <p>I chose this example after reviewing the results. Slab 21 was one of four slabs on which all three first suggestions were inappropriate. The model’s choices fit the measurements. They also fit a simpler rule of never changing an initial decision. These observations alone cannot distinguish the two explanations.</p>
+ <a href="../study1b/decision.html">Try other one-repair investigations</a></div></div>
+ <div class="next"><span>Experiment 1B · Original order of advice</span><a href="index.html#cases">Explore the forty matched systems →</a></div>
+</section>
+<div class="proof"><p>These examples use recorded simulations and physical reference solutions for synthetic systems. Display values are rounded. The initial and repaired curves in 2C use the primary grid and the visible input from the specialist workflow with advice.</p><div><a href="lessons.py">Reproduction code</a> · <a href="README.md">Verification</a> · <a href="../extension/index.html">Study guide</a></div></div>
+</main>
+<footer><p><b>Engineering Agent Evals</b> &nbsp;·&nbsp; Amin Amooie<br>Synthetic systems. Runs locally without a network connection.</p>
+<div class="links"><a href="../results/Engineering-judgment.pdf">Illustrated guide</a>
+<a href="../extension/index.html">Study explorer</a><a href="../README.md">Repository</a></div></footer>
+<script src="data/lesson-data.js"></script>
+<script src="simulations.js"></script>
+</body>
+</html>

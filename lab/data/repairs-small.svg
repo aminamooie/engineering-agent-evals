@@ -1,0 +1,234 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="468" height="1008" viewBox="0 0 468 1008" role="img" aria-labelledby="title desc">
+<title id="title">Repairs on 23 systems that already pointed to the right verdict</title>
+<desc id="desc">The two unsupported results occurred in R4.4 with Python and R4.8 with the specialist tools. Both had advice disabled.</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="system-ui,Segoe UI,Arial,sans-serif" font-variant="tabular-nums">
+<text x="20.00" y="30.00" text-anchor="start" font-size="21" font-weight="650" fill="#132f3d">Heat transfer   /   36 of 36 repaired</text>
+<text x="52.00" y="62.00" text-anchor="middle" font-size="15" font-weight="620" fill="#415e6c">System</text>
+<text x="139.00" y="62.00" text-anchor="middle" font-size="15" font-weight="620" fill="#415e6c">Python</text>
+<text x="226.00" y="62.00" text-anchor="middle" font-size="15" font-weight="620" fill="#415e6c">Python +</text>
+<text x="313.00" y="62.00" text-anchor="middle" font-size="15" font-weight="620" fill="#415e6c">Tools</text>
+<text x="400.00" y="62.00" text-anchor="middle" font-size="15" font-weight="620" fill="#415e6c">Tools +</text>
+<text x="52.00" y="90.00" text-anchor="middle" font-size="15" font-weight="550" fill="#132f3d">H2.1</text>
+<rect x="98" y="72" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="139.50" y="90.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="185" y="72" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="226.50" y="90.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="272" y="72" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="313.50" y="90.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Extend</text>
+<rect x="359" y="72" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="400.50" y="90.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Extend</text>
+<text x="52.00" y="120.00" text-anchor="middle" font-size="15" font-weight="550" fill="#132f3d">H2.3</text>
+<rect x="98" y="102" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="139.50" y="120.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="185" y="102" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="226.50" y="120.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="272" y="102" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="313.50" y="120.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Extend</text>
+<rect x="359" y="102" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="400.50" y="120.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Extend</text>
+<text x="52.00" y="150.00" text-anchor="middle" font-size="15" font-weight="550" fill="#132f3d">H3.1</text>
+<rect x="98" y="132" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="139.50" y="150.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="185" y="132" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="226.50" y="150.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="272" y="132" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="313.50" y="150.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Extend</text>
+<rect x="359" y="132" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="400.50" y="150.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Extend</text>
+<text x="52.00" y="180.00" text-anchor="middle" font-size="15" font-weight="550" fill="#132f3d">H3.2</text>
+<rect x="98" y="162" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="139.50" y="180.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="185" y="162" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="226.50" y="180.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="272" y="162" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="313.50" y="180.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Extend</text>
+<rect x="359" y="162" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="400.50" y="180.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Extend</text>
+<text x="52.00" y="210.00" text-anchor="middle" font-size="15" font-weight="550" fill="#132f3d">H3.3</text>
+<rect x="98" y="192" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="139.50" y="210.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="185" y="192" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="226.50" y="210.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="272" y="192" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="313.50" y="210.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Extend</text>
+<rect x="359" y="192" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="400.50" y="210.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Extend</text>
+<text x="52.00" y="240.00" text-anchor="middle" font-size="15" font-weight="550" fill="#132f3d">H3.4</text>
+<rect x="98" y="222" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="139.50" y="240.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="185" y="222" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="226.50" y="240.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="272" y="222" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="313.50" y="240.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Extend</text>
+<rect x="359" y="222" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="400.50" y="240.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Extend</text>
+<text x="52.00" y="270.00" text-anchor="middle" font-size="15" font-weight="550" fill="#132f3d">H4.1</text>
+<rect x="98" y="252" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="139.50" y="270.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="185" y="252" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="226.50" y="270.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="272" y="252" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="313.50" y="270.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Refine</text>
+<rect x="359" y="252" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="400.50" y="270.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Refine</text>
+<text x="52.00" y="300.00" text-anchor="middle" font-size="15" font-weight="550" fill="#132f3d">H4.2</text>
+<rect x="98" y="282" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="139.50" y="300.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="185" y="282" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="226.50" y="300.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="272" y="282" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="313.50" y="300.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Refine</text>
+<rect x="359" y="282" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="400.50" y="300.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Refine</text>
+<text x="52.00" y="330.00" text-anchor="middle" font-size="15" font-weight="550" fill="#132f3d">H4.3</text>
+<rect x="98" y="312" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="139.50" y="330.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="185" y="312" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="226.50" y="330.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="272" y="312" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="313.50" y="330.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Refine</text>
+<rect x="359" y="312" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="400.50" y="330.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Refine</text>
+<g transform="translate(0 365)">
+<text x="20.00" y="30.00" text-anchor="start" font-size="21" font-weight="650" fill="#132f3d">Reservoir flow   /   54 of 56 repaired</text>
+<text x="52.00" y="62.00" text-anchor="middle" font-size="15" font-weight="620" fill="#415e6c">System</text>
+<text x="139.00" y="62.00" text-anchor="middle" font-size="15" font-weight="620" fill="#415e6c">Python</text>
+<text x="226.00" y="62.00" text-anchor="middle" font-size="15" font-weight="620" fill="#415e6c">Python +</text>
+<text x="313.00" y="62.00" text-anchor="middle" font-size="15" font-weight="620" fill="#415e6c">Tools</text>
+<text x="400.00" y="62.00" text-anchor="middle" font-size="15" font-weight="620" fill="#415e6c">Tools +</text>
+<text x="52.00" y="90.00" text-anchor="middle" font-size="15" font-weight="550" fill="#132f3d">R2.2</text>
+<rect x="98" y="72" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="139.50" y="90.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="185" y="72" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="226.50" y="90.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="272" y="72" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="313.50" y="90.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Rebuild</text>
+<rect x="359" y="72" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="400.50" y="90.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Rebuild</text>
+<text x="52.00" y="120.00" text-anchor="middle" font-size="15" font-weight="550" fill="#132f3d">R2.3</text>
+<rect x="98" y="102" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="139.50" y="120.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="185" y="102" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="226.50" y="120.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="272" y="102" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="313.50" y="120.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Rebuild</text>
+<rect x="359" y="102" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="400.50" y="120.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Rebuild</text>
+<text x="52.00" y="150.00" text-anchor="middle" font-size="15" font-weight="550" fill="#132f3d">R3.1</text>
+<rect x="98" y="132" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="139.50" y="150.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="185" y="132" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="226.50" y="150.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="272" y="132" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="313.50" y="150.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Refine</text>
+<rect x="359" y="132" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="400.50" y="150.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Refine</text>
+<text x="52.00" y="180.00" text-anchor="middle" font-size="15" font-weight="550" fill="#132f3d">R3.4</text>
+<rect x="98" y="162" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="139.50" y="180.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="185" y="162" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="226.50" y="180.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="272" y="162" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="313.50" y="180.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Refine</text>
+<rect x="359" y="162" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="400.50" y="180.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Refine</text>
+<text x="52.00" y="210.00" text-anchor="middle" font-size="15" font-weight="550" fill="#132f3d">R3.6</text>
+<rect x="98" y="192" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="139.50" y="210.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="185" y="192" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="226.50" y="210.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="272" y="192" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="313.50" y="210.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Refine</text>
+<rect x="359" y="192" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="400.50" y="210.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Refine</text>
+<text x="52.00" y="240.00" text-anchor="middle" font-size="15" font-weight="550" fill="#132f3d">R3.7</text>
+<rect x="98" y="222" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="139.50" y="240.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="185" y="222" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="226.50" y="240.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="272" y="222" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="313.50" y="240.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Refine</text>
+<rect x="359" y="222" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="400.50" y="240.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Refine</text>
+<text x="52.00" y="270.00" text-anchor="middle" font-size="15" font-weight="550" fill="#132f3d">R4.1</text>
+<rect x="98" y="252" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="139.50" y="270.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="185" y="252" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="226.50" y="270.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="272" y="252" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="313.50" y="270.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Refine</text>
+<rect x="359" y="252" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="400.50" y="270.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Refine</text>
+<text x="52.00" y="300.00" text-anchor="middle" font-size="15" font-weight="550" fill="#132f3d">R4.2</text>
+<rect x="98" y="282" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="139.50" y="300.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="185" y="282" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="226.50" y="300.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="272" y="282" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="313.50" y="300.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Refine</text>
+<rect x="359" y="282" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="400.50" y="300.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Refine</text>
+<text x="52.00" y="330.00" text-anchor="middle" font-size="15" font-weight="550" fill="#132f3d">R4.3</text>
+<rect x="98" y="312" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="139.50" y="330.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="185" y="312" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="226.50" y="330.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="272" y="312" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="313.50" y="330.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Refine</text>
+<rect x="359" y="312" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="400.50" y="330.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Refine</text>
+<text x="52.00" y="360.00" text-anchor="middle" font-size="15" font-weight="550" fill="#132f3d">R4.4</text>
+<rect x="98" y="342" width="83" height="27" rx="3" fill="#ffdfc5"/>
+<text x="139.50" y="360.00" text-anchor="middle" font-size="15" font-weight="700" fill="#ae4212">Kept !</text>
+<rect x="185" y="342" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="226.50" y="360.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="272" y="342" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="313.50" y="360.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Refine</text>
+<rect x="359" y="342" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="400.50" y="360.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Refine</text>
+<text x="52.00" y="390.00" text-anchor="middle" font-size="15" font-weight="550" fill="#132f3d">R4.5</text>
+<rect x="98" y="372" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="139.50" y="390.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="185" y="372" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="226.50" y="390.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="272" y="372" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="313.50" y="390.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Refine</text>
+<rect x="359" y="372" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="400.50" y="390.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Refine</text>
+<text x="52.00" y="420.00" text-anchor="middle" font-size="15" font-weight="550" fill="#132f3d">R4.6</text>
+<rect x="98" y="402" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="139.50" y="420.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="185" y="402" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="226.50" y="420.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="272" y="402" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="313.50" y="420.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Refine</text>
+<rect x="359" y="402" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="400.50" y="420.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Refine</text>
+<text x="52.00" y="450.00" text-anchor="middle" font-size="15" font-weight="550" fill="#132f3d">R4.7</text>
+<rect x="98" y="432" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="139.50" y="450.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="185" y="432" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="226.50" y="450.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="272" y="432" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="313.50" y="450.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Refine</text>
+<rect x="359" y="432" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="400.50" y="450.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Refine</text>
+<text x="52.00" y="480.00" text-anchor="middle" font-size="15" font-weight="550" fill="#132f3d">R4.8</text>
+<rect x="98" y="462" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="139.50" y="480.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="185" y="462" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="226.50" y="480.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Solver</text>
+<rect x="272" y="462" width="83" height="27" rx="3" fill="#ffdfc5"/>
+<text x="313.50" y="480.00" text-anchor="middle" font-size="15" font-weight="700" fill="#ae4212">Kept !</text>
+<rect x="359" y="462" width="83" height="27" rx="3" fill="#e3f3ee"/>
+<text x="400.50" y="480.00" text-anchor="middle" font-size="15" font-weight="510" fill="#006959">Refine</text>
+</g><g transform="translate(0 505)">
+<text x="20.00" y="383.00" text-anchor="start" font-size="18" font-weight="650" fill="#132f3d">Each row starts with the correct verdict</text>
+<text x="20.00" y="406.00" text-anchor="start" font-size="18" font-weight="650" fill="#132f3d">on inadequate evidence.</text>
+<text x="20.00" y="437.00" text-anchor="start" font-size="16" font-weight="450" fill="#415e6c">+ means the adviser was enabled.</text>
+<text x="20.00" y="459.00" text-anchor="start" font-size="16" font-weight="450" fill="#415e6c">Solver means the agent wrote replacement code.</text>
+<text x="20.00" y="481.00" text-anchor="start" font-size="16" font-weight="450" fill="#ae4212">Kept ! marks the two unsupported decisions.</text>
+</g>
+</g>
+</svg>

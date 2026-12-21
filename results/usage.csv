@@ -1,0 +1,15 @@
+study,model,stage,historical,messages,input_tokens,cache_read,cache_write,output_tokens,list_usd
+1a,opus,original pilot,True,13,13429,0,0,8828,0.230276
+1b,opus,original pilot,True,24,20523,0,0,8363,0.249352
+1a,opus,pilot,False,16,27936,0,0,9662,0.304984
+1a,opus,main,False,224,395933,0,0,128253,4.148792
+1b,opus,pilot,False,34,42933,0,0,9017,0.352072
+1b,opus,main,False,816,1030982,0,0,225832,8.640568
+2,opus,pilot,False,74,121516,0,0,45893,1.403924
+2,opus,main,False,203,329207,0,0,129973,3.916288
+2b,opus,pilot,False,22,34381,0,0,20323,0.543984
+2b,opus,main,False,127,198616,0,0,105171,2.897884
+3,opus,main,True,906,2132,6029491,1258373,458805,16.6823912
+3,haiku,pilot,True,19,46,119385,41162,20514,0.016600700
+3,haiku,main,False,880,2084,6136106,1584030,831569,0.675357710
+3,sonnet,pilot,False,26,60,171489,33751,11329,0.2149364

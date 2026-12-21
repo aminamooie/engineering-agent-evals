@@ -1,0 +1,255 @@
+/* Common laboratory shell. System fonts, local graphics, no third-party requests. */
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: light;
+  --paper: #f9f8f3;
+  --text: #132f3d;
+  --muted: #455f6b;
+  --line: #cbd6d6;
+  --green: #006454;
+  --tint: #e2f2eb;
+  --rust: #a33c0d;
+  --blue: #394f98;
+  --serif: Georgia, "Times New Roman", serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+html {
+  scroll-padding-top: 16px;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font:
+    16px/1.55 system-ui,
+    -apple-system,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+[hidden] {
+  display: none !important;
+}
+a {
+  color: var(--green);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+a:hover {
+  color: var(--rust);
+}
+:focus-visible {
+  outline: 3px solid #a44217;
+  outline-offset: 4px;
+}
+button,
+select,
+input,
+summary {
+  cursor: pointer;
+  color: inherit;
+  accent-color: var(--green);
+  font: inherit;
+}
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -14rem;
+  background: white;
+  padding: 1rem;
+  z-index: 12;
+}
+.skip:focus {
+  top: 1rem;
+}
+main,
+footer,
+.bar {
+  max-width: 1168px;
+  margin: auto;
+  width: 91%;
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+.bar,
+.links,
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.bar {
+  min-height: 74px;
+  padding: 16px 0;
+}
+.logo {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  font-weight: 710;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: -0.04em;
+  font-size: 1.1rem;
+}
+.logo svg {
+  display: block;
+  flex: none;
+}
+.bar nav {
+  gap: clamp(14px, 2.1vw, 33px);
+  font-size: 0.9rem;
+  font-weight: 560;
+}
+.bar nav a {
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  padding: 6px 0;
+}
+.bar nav a:hover,
+.bar nav [aria-current] {
+  color: var(--green);
+  border-bottom-color: currentColor;
+}
+.eyebrow,
+.tag,
+.mark {
+  font-size: 0.74rem;
+  font-weight: 710;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  margin: 0;
+  letter-spacing: -0.037em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2.35rem, 5.5vw, 4.65rem);
+}
+h2 {
+  font-size: clamp(2.02rem, 3.3vw, 3rem);
+}
+h3 {
+  font-size: clamp(1.41rem, 2.5vw, 2rem);
+}
+p,
+figure {
+  margin: 0;
+}
+.lede {
+  font: 1.22em/1.46 var(--serif);
+  color: var(--muted);
+  max-width: 64ch;
+  text-wrap: pretty;
+}
+.links {
+  justify-content: flex-start;
+  font-size: 0.92rem;
+  column-gap: 20px;
+}
+footer {
+  border-top: 1px solid var(--text);
+  padding: 1.6rem 0 2.4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+footer b {
+  color: var(--text);
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+svg {
+  display: block;
+}
+noscript {
+  display: block;
+  padding: 2rem;
+}
+@media (max-width: 920px) {
+  .bar {
+    gap: 11px;
+    padding: 12px 0;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .bar nav {
+    gap: 5px 19px;
+  }
+  footer {
+    flex-direction: column;
+  }
+}
+@media (max-width: 540px) {
+  .bar nav {
+    justify-content: flex-start;
+    gap: 2px 18px;
+    font-size: 0.85rem;
+  }
+  .bar nav a {
+    padding: 5px 0;
+  }
+  .logo {
+    font-size: 1rem;
+  }
+  .logo svg {
+    width: 32px;
+    height: 29px;
+  }
+  .bar {
+    gap: 5px;
+  }
+  .links {
+    gap: 10px 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media print {
+  header,
+  .skip,
+  footer .links {
+    display: none;
+  }
+  body {
+    background: white;
+    color: #111;
+  }
+  main,
+  footer {
+    width: 100%;
+  }
+  a {
+    color: inherit;
+  }
+  section,
+  figure {
+    break-inside: avoid;
+  }
+}

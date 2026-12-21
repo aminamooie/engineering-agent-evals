@@ -1,0 +1,622 @@
+/* Offline teaching examples. All data and fonts are local. */
+[hidden] {
+  display: none !important;
+}
+.exhibits {
+  width: 91%;
+  max-width: 1136px;
+}
+.visit,
+.intro,
+.board,
+.further,
+.plothead,
+.proof,
+.next,
+.controls label,
+.chapters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.3rem;
+}
+.visit {
+  padding: 2.5rem 0 2rem;
+  align-items: flex-end;
+}
+.visit h1 {
+  font-size: clamp(2.55rem, 4.8vw, 4rem);
+  margin-top: 8px;
+}
+.visit .lede {
+  max-width: 37ch;
+  font-size: 1.22rem;
+  line-height: 1.4;
+}
+.chapters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border-block: 1px solid #adbcbf;
+  background: #f5f5ef;
+}
+.chapters a {
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 14px 8px 14px 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  border: 0;
+  color: var(--muted);
+}
+.chapters a:hover {
+  background: #ecefe9;
+}
+.chapters a[aria-current] {
+  background: var(--text);
+  color: white;
+}
+.chapters i {
+  font:
+    normal 0.79rem ui-monospace,
+    Menlo,
+    monospace;
+  color: var(--green);
+}
+.chapters [aria-current] i {
+  color: #81dac3;
+}
+.lab {
+  scroll-margin-top: 5rem;
+}
+.intro {
+  padding: 2rem 0 1.55rem;
+  align-items: center;
+}
+.intro h2 {
+  font-size: clamp(1.86rem, 3.2vw, 2.54rem);
+}
+.intro div:first-child {
+  max-width: clamp(30rem, 64%, 72ch);
+}
+.intro .tag,
+.eyebrow {
+  margin-bottom: 8px;
+}
+.intro p:not(.tag) {
+  max-width: 72ch;
+  margin-top: 0.67rem;
+  font-size: 1rem;
+  line-height: 1.58;
+}
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+  gap: 5%;
+  border-top: 2px solid var(--text);
+  align-items: start;
+  padding: 1.7rem 0 2rem;
+}
+.secondary {
+  border-top: 1px solid var(--line);
+}
+.secondary .display {
+  padding-bottom: 1.22rem;
+}
+.display,
+.explain {
+  min-width: 0;
+  position: relative;
+}
+.display {
+  background: #fff;
+  border: 1px solid #d5dcdb;
+  padding: clamp(1.1rem, 1.75vw, 1.7rem);
+}
+.explain {
+  padding-top: 1rem;
+}
+.explain h3 {
+  font-size: clamp(1.85rem, 2.8vw, 2.28rem);
+  line-height: 1.12;
+}
+.further h3 {
+  line-height: 1.18;
+  max-width: 24ch;
+  margin-top: 10px;
+}
+.further p,
+.explain p:not(.eyebrow),
+.explain > a,
+.further a,
+.decisions {
+  margin-top: 1rem;
+  display: block;
+}
+.explain > p:not(.eyebrow, .fine),
+.further p:not(.eyebrow, .fine),
+#judgment-note > p {
+  font: 1.15rem/1.54 var(--serif);
+  text-wrap: pretty;
+}
+.fine,
+.proof,
+.trace,
+.next {
+  font-size: 0.89rem;
+  color: var(--muted);
+  line-height: 1.48;
+}
+.plothead {
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.plothead h3 {
+  font:
+    650 1rem/1.34 system-ui,
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+.plothead > span:not(.switch) {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+button {
+  font:
+    550 0.91rem/1.25 system-ui,
+    sans-serif;
+  color: var(--text);
+  padding: 10px 14px;
+  border: 1px solid #aababc;
+  border-radius: 3px;
+  background: white;
+  cursor: pointer;
+  min-width: 42px;
+  min-height: 42px;
+}
+button[aria-pressed="true"] {
+  background: var(--text);
+  color: white;
+  border-color: var(--text);
+}
+button:enabled:not([aria-pressed="true"]):hover {
+  background: var(--tint);
+  border-color: var(--green);
+}
+button:focus-visible,
+.chapters a:focus-visible,
+input:focus-visible {
+  outline: 3px solid #b56621;
+  outline-offset: 2px;
+  z-index: 1;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.modes button,
+.nudges button,
+.times button {
+  font-size: 0.84rem;
+  padding: 9px 11px;
+}
+svg[role="img"] {
+  width: 100%;
+  display: block;
+  overflow: visible;
+  text-rendering: geometricPrecision;
+  font:
+    500 13px system-ui,
+    sans-serif;
+  color: var(--muted);
+}
+svg text {
+  font-family: system-ui, sans-serif;
+  letter-spacing: -0.1px;
+}
+#slab,
+#rock {
+  margin: 8px 0 14px;
+}
+.controls {
+  margin: 1.2rem 0 1.1rem;
+  padding: 1.04rem 0 0.7rem;
+  border-block: 1px solid var(--line);
+}
+.controls label {
+  font-size: 0.91rem;
+  font-weight: 650;
+  gap: 0.45rem;
+}
+.controls output {
+  color: var(--green);
+}
+input[type="range"] {
+  display: block;
+  min-height: 26px;
+  width: 100%;
+  margin: 7px 0 0;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+.key {
+  display: flex;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  font-size: 0.832rem;
+  padding-top: 0.58rem;
+}
+.key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 540;
+}
+.key span::before {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  border-top: 3px solid;
+}
+.key .truth::before {
+  border-top: 2px dashed;
+}
+.key .rest::before {
+  border-color: #9eb0bb;
+}
+.sup {
+  color: var(--rust);
+}
+.rep {
+  color: var(--green);
+}
+.truth {
+  color: var(--blue);
+}
+.rest {
+  color: #536570;
+}
+.results {
+  border-block: 1px solid var(--line);
+  padding: 10px 0;
+  margin: 1.25rem 0;
+}
+.results div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 7px 0;
+}
+.results span {
+  font-size: 0.93rem;
+  line-height: 1.3;
+}
+.results b {
+  font-size: 1.08rem;
+  font-weight: 660;
+  white-space: nowrap;
+}
+.trace {
+  margin-top: 1.1rem;
+  font-size: 0.97rem;
+}
+.further {
+  display: grid;
+  grid-template-columns: 0.8fr 1.55fr;
+  gap: 9%;
+  padding: 2rem 0;
+  border-top: 1px solid var(--line);
+  align-items: start;
+}
+.further p:first-child {
+  margin-top: 0;
+}
+.exhibits table {
+  margin: 18px 0 12px;
+  font-size: 0.94rem;
+  line-height: 1.3;
+}
+.exhibits td:not(:first-child),
+.exhibits th:not(:first-child) {
+  text-align: right;
+}
+.exhibits thead {
+  background: #f0f3f3;
+}
+.exhibits td,
+.exhibits th {
+  padding: 0.7rem 0.5rem;
+  vertical-align: middle;
+}
+.exhibits th:first-child {
+  line-height: 1.35;
+}
+#cell-ledger tbody tr:last-child {
+  font-weight: 640;
+  color: var(--rust);
+}
+.next,
+.proof {
+  border-top: 1px solid var(--line);
+  padding: 1.3rem 0 1.4rem;
+  flex-wrap: wrap;
+}
+.next {
+  font-size: 0.98rem;
+}
+.next a:last-child {
+  font-weight: 600;
+}
+.proof {
+  padding-bottom: 2.2rem;
+}
+.proof p {
+  max-width: 68ch;
+}
+.proof div {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+#choice-area {
+  padding-top: 3px;
+}
+.checks {
+  margin-top: 2rem;
+}
+.decisions {
+  display: grid;
+  gap: 9px;
+  max-width: 30rem;
+  margin: 1.2rem 0;
+}
+.decisions button {
+  text-align: left;
+  padding: 15px 16px;
+  font-size: 1.04rem;
+  border-color: var(--green);
+  color: var(--green);
+}
+#judgment-note .advice {
+  border-left: 3px solid var(--green);
+  padding: 0.7rem 1rem;
+  background: #e7f0ea;
+  font:
+    1rem/1.55 system-ui,
+    sans-serif;
+}
+#another {
+  background: var(--green);
+  color: #fff;
+  border-color: var(--green);
+}
+#another:enabled:hover {
+  background: var(--text);
+}
+#j-question:focus {
+  outline: none;
+}
+#j-limit {
+  font-weight: 600;
+  color: var(--blue);
+}
+#j-table table {
+  font-size: 0.91rem;
+}
+ol {
+  padding-left: 1.55rem;
+}
+li {
+  padding-left: 0.24rem;
+  margin: 10px 0;
+}
+li::marker {
+  color: var(--green);
+  font-weight: 670;
+}
+@media (max-width: 970px) {
+  .intro {
+    align-items: start;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .intro div:first-child {
+    max-width: 72ch;
+  }
+  .board {
+    grid-template-columns: minmax(0, 1.27fr) minmax(0, 1fr);
+    gap: 4%;
+  }
+  .visit .lede {
+    font-size: 1.08rem;
+    max-width: 30ch;
+  }
+  .results b {
+    font-size: 1rem;
+  }
+  .chapters a {
+    font-size: 0.9rem;
+    gap: 0.6rem;
+    padding: 14px 9px;
+  }
+}
+@media (max-width: 800px) {
+  .visit {
+    padding: 1.7rem 0 1.3rem;
+    align-items: start;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .visit .lede {
+    max-width: 54ch;
+  }
+  .board,
+  .further {
+    grid-template-columns: 1fr;
+    gap: 1.3rem;
+    padding: 1rem 0 1.5rem;
+  }
+  .exhibits {
+    max-width: 650px;
+  }
+  .display {
+    padding: 1.25rem;
+  }
+  .explain {
+    padding: 0.5rem 0;
+  }
+  .chapters a {
+    padding: 14px 9px;
+    font-size: 0.881rem;
+  }
+  .intro {
+    padding: 1.5rem 0;
+  }
+  .next,
+  .proof {
+    gap: 12px;
+  }
+  .further h3 {
+    max-width: none;
+  }
+  .plothead h3 {
+    font-size: 0.95rem;
+  }
+  .explain h3 {
+    font-size: 2rem;
+  }
+}
+@media (max-width: 560px) {
+  .chapters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .chapters a {
+    padding: 10px 8px;
+    font-size: 0.91rem;
+  }
+  .chapters i {
+    font-size: 0.74rem;
+  }
+  .exhibits {
+    width: 90%;
+  }
+  .intro h2 {
+    font-size: 1.85rem;
+  }
+  .visit h1 {
+    font-size: 2.15rem;
+  }
+  .display {
+    padding: 1rem 0.84rem;
+  }
+  .intro p:not(.tag),
+  ol {
+    font-size: 0.942rem;
+  }
+  .exhibits td,
+  .exhibits th {
+    padding: 0.64rem 0.26rem;
+    font-size: 0.8rem;
+    line-height: 1.3;
+  }
+  .key {
+    font-size: 0.78rem;
+    gap: 6px 12px;
+    justify-content: flex-start;
+  }
+  .key span::before {
+    width: 16px;
+  }
+  .switch button {
+    min-height: 43px;
+  }
+  .times button {
+    padding: 10px 7px;
+    font-size: 0.8rem;
+  }
+  .further p:not(.eyebrow, .fine),
+  .explain > p:not(.eyebrow, .fine),
+  #judgment-note > p {
+    font-size: 1.1rem;
+  }
+  .next {
+    font-size: 0.89rem;
+  }
+  .lab {
+    scroll-margin-top: 7rem;
+  }
+  .chapters {
+    min-height: 84px;
+  }
+  #j-table td {
+    font-size: 0.75rem;
+  }
+  #j-table th:first-child {
+    max-width: 8.25rem;
+  }
+}
+@media (max-width: 374px) {
+  .visit h1 {
+    font-size: 1.9rem;
+  }
+  .results b {
+    font-size: 0.9rem;
+  }
+  .results span {
+    font-size: 0.84rem;
+  }
+  .exhibits th,
+  .exhibits td {
+    font-size: 0.724rem;
+  }
+  .switch.times button {
+    padding: 8px 5px;
+    font-size: 0.77rem;
+  }
+  .display {
+    padding: 0.95rem 0.62rem;
+  }
+  .chapters a {
+    font-size: 0.83rem;
+  }
+  .nudges button {
+    min-width: 38px;
+    padding: 10px 8px;
+  }
+}
+@media print {
+  .display,
+  .explain,
+  .further {
+    break-inside: avoid;
+  }
+  .chapters,
+  .visit .lede,
+  .proof,
+  .next,
+  .decisions,
+  .intro > div:last-child,
+  .switch,
+  .controls input {
+    display: none;
+  }
+  .board {
+    display: block;
+  }
+  .explain {
+    padding-top: 1rem;
+  }
+  .lab[hidden] {
+    display: none !important;
+  }
+}

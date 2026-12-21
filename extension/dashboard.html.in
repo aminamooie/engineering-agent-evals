@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'">
+<title>Can an agent defend its engineering decision? · Live comparisons</title>
+<style>
+:root{--ink:#132e35;--muted:#48636a;--mint:#d8eee5;--good:#006b5a;--dark:#064c44;--light:#ebf4f0;--gold:#f4b452;--copper:#9c4817;--soft:#fbebd4;--red:#a13b35;--rose:#fbedeb;--paper:#f6f5ef;--thin:#cbd6d3;--blue:#445ca0;--lightblue:#ecf0fa;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-padding-top:15px}body{background:var(--paper);color:var(--ink);font:16px/1.52 system-ui,-apple-system,sans-serif;margin:0;font-variant-numeric:tabular-nums}button,select,input{font:inherit;color:inherit}a{color:var(--good);text-underline-offset:3px;text-decoration-thickness:1px}button,select,summary{cursor:pointer}summary{font-weight:650}header,main,footer{width:min(1170px,94%);margin-inline:auto}button,select{padding:8px 14px;font-size:14px;background:white;border:1px solid #9eb3b4;border-radius:7px}button{font-weight:615}
+:hover{transition:background-color .11s ease}a:hover{text-decoration-thickness:2px}button:enabled:hover{background:var(--mint);color:var(--dark);border-color:var(--good)}button:disabled{opacity:.4;cursor:default}button[aria-pressed=true],button[aria-current=page]{border-color:var(--ink);background:var(--ink);color:white}:focus-visible{outline:3px solid var(--copper);outline-offset:3px}nav,.row,.bar,.controls,.brand,.line,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:9px}.brand,.line{justify-content:space-between}.brand{padding:24px 0 18px;border-bottom:1px solid var(--thin)}.brand span{display:flex;align-items:center;gap:12px}.brand .symbol{display:inline-flex;justify-content:center;width:32px;height:32px;background:var(--ink);border-radius:5px}.brand a{font-weight:600;font-size:14px}.brand .mark{font-weight:700;letter-spacing:-.02em}nav{padding:14px 0;margin-bottom:8px}nav button{border:1px solid transparent;background:none;padding:9px 14px}nav button:not([aria-current=page]){color:var(--muted)}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:500;line-height:1.09;letter-spacing:-.03em}h1{font-size:clamp(34px,4.3vw,55px);margin-bottom:13px}h2{font-size:clamp(26px,2.6vw,35px)}h3{font-size:18px;letter-spacing:-.015em;line-height:1.35}.micro,.kicker{font:600 12px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--good)}.micro{font-size:11px}.kicker{margin-bottom:10px}.intro{max-width:880px;padding:8px 0 22px}.intro p,.support{max-width:820px;color:var(--muted)}.lead{font-size:clamp(16px,1.5vw,18px)}.muted,small,.sub{color:var(--muted)}.sub{font-size:14px;line-height:1.55}.support{font-size:15px;line-height:1.6;margin-top:10px}small{font-size:13px}.panel,.mat{background:white;border-radius:13px;border:1px solid var(--thin);padding:23px 25px;min-width:0}.space{margin-top:18px}.panel h3+p,.panel h2+p{margin-top:8px}.panel .sub+.sub{margin-top:8px}.trim{margin:13px 0}.callout{background:var(--light);color:var(--dark);padding:16px 19px;border-radius:8px;line-height:1.5}.callout p{margin-top:7px}.caution{background:var(--soft);color:#713c1b}.bad{color:var(--red)}.good{color:var(--good)}.warning{color:var(--copper)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.kpi{border-top:2px solid var(--good);padding:10px 0}.kpi span{display:block;font-weight:680;font-size:clamp(24px,3.1vw,37px);letter-spacing:-.035em}.hero{display:grid;grid-template-columns:1.45fr 1fr;gap:32px;align-items:center;background:var(--ink);color:white;border-radius:15px;padding:clamp(21px,3.25vw,40px);margin-bottom:20px}.hero h1{max-width:675px}.hero .kicker{color:#9edfc9}.hero p{color:#d5e6e4}.hero .estimate{border-left:1px solid #487077;padding:8px 0 8px clamp(22px,3vw,35px)}.estimate strong{display:block;font-family:Georgia,serif;color:#ffc470;font-size:clamp(44px,5.1vw,69px);line-height:1.08;font-weight:400;letter-spacing:-.04em;margin-bottom:4px}.estimate strong small{font:500 16px system-ui;color:#ffd69a;letter-spacing:0}.estimate p{font-size:15px}.estimate a{color:#aff3da}.estimate .read{display:block;font-weight:640;font-size:17px;margin:8px 0}.hero button,.accent{color:var(--ink);background:var(--gold);border-color:var(--gold)}.duo{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);gap:17px}.equal{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{overflow-x:auto;padding-bottom:3px;margin-top:12px}table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}th,td{text-align:right;padding:11px 12px;border-bottom:1px solid #dce3e0}th:first-child,td:first-child{text-align:left;padding-left:0}th:last-child,td:last-child{padding-right:2px}th{font-weight:650;font-size:12px;line-height:1.38;color:#36525a}tbody tr:last-child td{border:none}tr.selected{background:var(--light)}tr.selected td:first-child{padding-left:6px}.value{font-weight:700;font-size:16px}.plain{border-color:transparent;border-bottom:1px dotted;background:transparent;border-radius:0;padding:1px 2px;font-weight:500;color:var(--good)}
+.bar{display:grid;grid-template-columns:150px minmax(70px,1fr) 77px;align-items:center;margin:15px 0;gap:13px;font-size:14px}.bar span:last-child{text-align:right;font-weight:660}.track{display:flex;align-items:center;height:13px;background:#e6ebe8;border-radius:3px;overflow:hidden}.fill{height:100%;background:var(--good)}.fill.py{background:var(--blue)}.fill.lighter{opacity:.63}.bar:nth-child(3){margin-top:20px}.line h2{max-width:800px}.line h3{margin-right:9px}.controls{margin:10px 0}.controls label{font-size:13px;display:grid;gap:4px;min-width:0;font-weight:650}.controls select{font-size:15px;padding:10px;font-weight:450}.controlBox{background:#e8ede9;padding:13px;border-radius:10px;margin-top:3px}.boxgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr) minmax(0,1.3fr) 44px 44px;align-items:end}.boxgrid button{height:45px}.chips button{padding:6px 10px;border-radius:6px}.chips{margin:0}.smaller{font-size:13px}.legend{font-size:13px;color:var(--muted);gap:11px 16px;margin-top:14px}.legend i{display:inline-block;width:13px;height:13px;vertical-align:-2px;margin-right:6px;border-radius:2px}.flag{padding:3px 8px;border-radius:4px;background:var(--mint);font-weight:650;font-size:13px;color:var(--good);white-space:nowrap}.weak{background:var(--soft);color:var(--copper)}.lost{background:var(--rose);color:var(--red)}.extra{background:#efeaf8;color:#664992}
+.tile{display:flex;flex-direction:column;padding:14px 16px;align-items:flex-start;text-align:left;gap:6px;background:white;cursor:pointer;line-height:1.3;min-height:140px;min-width:0;border:1px solid var(--thin)}.tile strong{font-size:22px;letter-spacing:-.03em}.tile span:not(.flag){font-size:13px;font-weight:450}.tile[aria-pressed=true]{background:white;outline:2px solid var(--good);outline-offset:0;color:var(--ink);border-color:var(--good)}.tile .arm{font-weight:720;font-size:14px}.tile .flag{margin-top:auto}.quartet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}.meter{display:flex;height:19px;background:#eff1ed;overflow:hidden;border-radius:3px}.meter span{height:100%;display:block}.seg{display:inline-block;padding:8px 10px;background:#f2f5f2;border-radius:4px;margin:2px 4px 0 0;font-size:13px}.pair{display:flex;flex-direction:column;justify-content:space-between;gap:16px}.pad{padding:15px 0 4px}.result{font-weight:650;font-size:17px;line-height:1.5}.recordline{border-top:1px solid var(--thin);padding:12px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}.chart{width:100%;display:block;margin:5px 0 0;font:12px system-ui}.chart text{fill:#526c70}.note{border-left:3px solid var(--gold);padding:2px 0 2px 14px;margin:15px 0 4px}.matrix{display:grid;grid-template-columns:120px repeat(10,1fr);align-items:center;gap:6px;min-width:650px}.cell{border-radius:6px;padding:11px 2px;border:1px solid transparent;font:650 12px var(--mono)}.cell:hover{outline:2px solid var(--ink)}.neutral{background:#e5edeb;color:#29494b}.gain{background:#b4e4d0;color:#074636}.loss{background:#f4c9ad;color:#79330e}.both{background:#ebdfee;color:#684477}.filterrow{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:8px}.filterrow select{min-width:0;max-width:100%}.scroll{overflow:auto}.flowcanvas{display:block}.stretch{flex:1}.sectionrule{margin:28px 0 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.linkline{font-weight:580;display:flex;flex-wrap:wrap;gap:22px;align-items:center}.metric-box{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}.collection svg{min-width:470px}.collection{overflow:auto}.truncate{word-break:break-word}details{margin-top:15px}details pre,pre{background:#f1f5f2;font:13px/1.55 var(--mono);padding:17px;border-radius:5px;white-space:pre-wrap;max-height:400px;overflow:auto;overflow-wrap:anywhere}code{overflow-wrap:anywhere;white-space:normal}footer{border-top:1px solid var(--thin);margin-top:34px;padding:20px 0 38px;color:var(--muted);font-size:14px}footer p{margin:11px 0}main>section{padding-bottom:5px}
+@media(max-width:920px){.duo{grid-template-columns:1fr}.hero{grid-template-columns:1fr 1fr}.boxgrid{grid-template-columns:1fr 1fr 44px 44px}.boxgrid label:first-child{grid-column:1 / -1}.quartet{grid-template-columns:1fr 1fr}.panel{padding:20px}.mat{padding:16px}.hero{gap:20px}.brand{padding-top:14px}}
+@media(max-width:680px){header,main,footer{width:93%}.brand{font-size:15px}.brand a{font-size:13px}.brand .symbol{width:26px;height:26px}nav{gap:3px;padding:11px 0;display:grid;grid-template-columns:1fr 1fr}nav button{font-size:13px;padding:8px 2px}.hero{grid-template-columns:1fr;gap:13px}.hero .estimate{border-left:0;border-top:1px solid #40676d;padding:12px 0 0}.hero .lead{font-size:15px}.hero h1{font-size:34px}.boxgrid{grid-template-columns:1fr 44px 44px}.boxgrid label:nth-child(2){grid-column:1 / -1}.boxgrid label select{max-width:100%;font-size:14px}.bar{grid-template-columns:104px minmax(30px,1fr) 60px;gap:8px;font-size:13px}.panel,.mat{padding:16px 14px}.kpi span{font-size:23px}.stats{gap:9px}.stats small{font-size:12px;display:block;line-height:1.3}.chips{gap:5px}.chips button{padding:7px 8px;font-size:13px}.linkline{gap:7px 15px}.quartet{gap:8px}.tile{padding:12px 9px}.tile strong{font-size:18px}.tile .flag{white-space:normal}.tile .arm{font-size:13px}.tile span:not(.flag){font-size:12px}th,td{padding:9px 8px}.controlBox{padding:10px}.filterrow{grid-template-columns:auto}.legend{gap:8px 10px}h2{font-size:26px}.intro h1{font-size:33px}.value{font-size:15px}.support{font-size:14px}.line select{max-width:100%}}
+.controls label{grid-template-columns:minmax(0,1fr)}.controls select{min-width:0;width:100%;max-width:100%;text-overflow:ellipsis}.duo>*,.stats>*,.kpi,.tile>*{min-width:0}.duo>*,.wrap,.tile>*{max-width:100%}.tile strong{overflow-wrap:anywhere}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.kpi span{overflow-wrap:anywhere}.tile[aria-pressed=true] .flag{color:var(--dark)}.tile[aria-pressed=true] .weak{color:var(--copper)}
+@media(max-width:920px){.duo{grid-template-columns:minmax(0,1fr)}.boxgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px 44px}#initial .kpi span{font-size:clamp(18px,2.8vw,24px)}}
+@media(max-width:720px){.boxgrid{grid-template-columns:minmax(0,1fr) 44px 44px}.boxgrid label:nth-child(2){grid-column:1/-1}#initial{grid-template-columns:1fr;gap:0}#initial .kpi{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-direction:row-reverse;border-width:1px;padding:7px 0}#initial .kpi span{font-size:18px;text-align:right}#initial .kpi small{font-size:12px}#errors table{font-size:12px;white-space:normal}#errors th,#errors td{padding:9px 3px}#errors th{font-size:11px}.tile strong{font-size:16px}.wrap:focus-visible{outline-offset:2px}.chart{font-size:13px}}
+@media(max-width:360px){.chips{flex-wrap:wrap}.tile strong{font-size:14px}.tile .arm{line-height:1.15}#initial .kpi span{font-size:15px}#errors th,#errors td{font-size:11px;padding-left:2px;padding-right:2px}#errors th:first-child{width:28%}.kpi span{font-size:18px}#stability small{overflow-wrap:anywhere}}
+@media print{body{background:white;color:black}header nav,.controls,.hero button,footer a{display:none}main,header{width:100%}.hero{background:white;color:#172f32;padding:0}.hero p,.hero .kicker,.hero strong,.hero strong small{color:#172f32}.duo,.stats{break-inside:avoid}h2,h3{break-after:avoid}.panel{break-inside:avoid}.wrap{overflow:visible}table{font-size:10pt;white-space:normal}.line{gap:8px}.tile{break-inside:avoid}.sectionrule{break-after:avoid}.scroll{overflow:visible}}
+</style></head>
+<body>
+<header>
+<div class="brand"><span class="mark"><span class="symbol"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17 Q8 17 11 12 T21 5" stroke="#79d1b4" stroke-width="2.3" fill="none"/><path d="M3 20 H21 M3 20 V4" fill="none" stroke="#c7e0e1"/><circle cx="13.5" cy="9" r="2.2" fill="#ffbd5d"/></svg></span>Engineering Agent Evals</span><span><a href="../literature/index.html" target="_blank" rel="noopener">Search the literature ↗</a></span></div>
+<nav aria-label="Explore results">
+<button data-page="findings" aria-current="page">01 &nbsp; Findings</button><button data-page="inspect">02 &nbsp; Inspect a case</button>
+<button data-page="timing">03 &nbsp; Time &amp; cost</button><button data-page="models">04 &nbsp; Three models</button></nav>
+</header>
+<main>
+<section id="findings">
+<div class="hero">
+<div><div class="kicker">Live Opus 5.5 · Experiment 2C</div>
+<h1>Does advice help an agent make a better engineering decision?</h1>
+<p class="lead">Forty apparently successful calculations. Four ways to investigate each one. Opus could keep the supplied result or change it once.</p></div>
+<div class="estimate" id="effect"></div></div>
+<div class="line"><h2>What counted as success?</h2><label class="sub">Show &nbsp; <select id="field"><option value="combined">All 40 systems</option><option value="heat">16 heat systems</option><option value="flow">24 reservoirs</option></select></label></div>
+<div class="duo space">
+<div class="panel"><div class="row chips" id="scores"><button data-kind="correct">Correct verdict</button><button data-kind="supported">Supported</button><button data-kind="complete" aria-pressed="true">Complete</button></div>
+<div class="trim sub" id="scoreText"></div><div id="bars"></div><div class="sub" id="belowBars"></div></div>
+<div class="panel pair"><div><h3>Which systems changed?</h3><p class="sub">Compare with advice against the same workflow without it. A gain is a failure that became a pass. A loss goes the other way.</p><div id="wins"></div></div>
+<div><p class="sub" id="caseTeaser"></p><button class="accent space" id="featured">Inspect a matched system →</button></div></div></div>
+<div class="panel space"><div class="line"><h3>Each square is the same system in two conditions</h3><div class="legend" style="margin:0"><span><i class="gain"></i>Gained</span><span><i class="loss"></i>Lost</span><span><i class="neutral"></i>Passed both</span><span><i class="both"></i>Failed both</span></div></div>
+<p class="sub">H marks heat transfer and R marks reservoir flow. Select any square to open the evidence. Systems are grouped by handoff type, independent of the randomized session order.</p><div id="matrix" class="scroll space"></div></div>
+<div class="duo equal space">
+<div class="panel"><div class="micro">Registered comparison</div><h3 class="trim">The unit is a physical system</h3><div id="inference"></div></div>
+<div class="panel"><div class="micro">Design boundary</div><h3 class="trim">The advice was unusually good</h3><p>Each of the 32 defective starts received an effective first recommendation in the aided conditions. All eight adequate starts received silence. The same criteria and physical measurements were available to both workflows.</p>
+<p class="support">This tests the value of targeted guidance with a single model and a deliberately difficult case mix. Effects of wrong advice, independent discovery of the criteria, field reliability and broad model rankings remain open.</p><div class="linkline space"><a href="../factorial/PROTOCOL.md">Read the protocol</a><a href="../literature/index.html#review">Compare earlier research</a></div></div></div>
+<div class="panel space">
+<div class="micro">Three differences in 80 comparisons</div>
+<h3 class="trim">Only two differences involved a recommendation</h3>
+<p>On one sound heat calculation, only the session assigned advice passed. The model requests were identical. On the two reservoirs the recommendations were visible. Opus kept a calculation just outside tolerance in one session and replaced it in the other. All 160 verdicts were right. None of the three differences represents a change in the operating decision.</p>
+<div id="discordant"></div>
+<p class="support">Choose a system to examine both workflows, including the seven cell balances. The figures show the worst absolute balance error on the two displayed grids. These three systems were outside the eight selected for repeats.</p>
+<details><summary>Why three favorable changes still leave uncertainty</summary>
+<p class="support" id="randNote"></p><div id="nullTable"></div>
+<p class="support">The 20,000 resamples shown above use only observed system pairs. With no observed losses they cannot generate an unfavorable pair. The exact randomization test compares both directions permitted by the assignment and determines the registered conclusion.</p></details></div>
+<div class="panel space"><h3>How much did the numerical tolerance matter?</h3>
+<p class="sub">A descriptive check. The 1% row reproduces the registered results. Widening the limits to 1.5% removes both unsupported verdicts. Tightening them to 0.5% raises the count to 19. Other rows change only the four 1% thresholds for history, quantity, observation window and cell balance. All other tolerances and the original sound controls stay fixed. Counts are out of 40 in each workflow. Unsupported verdicts are pooled over 160 decisions.</p>
+<div id="sensitivity"></div></div>
+<div class="panel space"><h3>Repeatability on eight systems</h3><p class="sub">A second pass used fresh conversations. Its 32 sessions are excluded from the primary estimate. The 16 live pilot sessions are separate too.</p>
+<div id="stability" class="stats space"></div><p class="sub" id="repeatText"></p></div>
+</section>
+<section id="inspect" hidden>
+<div class="intro"><div class="kicker">The evidence · Matched systems</div><h1>Would you keep the calculation?</h1>
+<p class="lead">Start with the supplier’s result, then see what Opus did in each workflow. The verdict must agree with both its cited value and the independent physical reference.</p><p class="sub">Bookmark the page to return to the selected system, workflow and input.</p></div>
+<div class="controls boxgrid controlBox"><label>Discipline<select id="discipline"><option value="all">Both disciplines</option><option value="heat">Heat transfer</option><option value="flow">Reservoir flow</option></select></label>
+<label>Find a pattern<select id="pattern"><option value="all">All systems</option><option value="change">Advice changed the grade</option><option value="gain">Advice improved the grade</option><option value="harm">Advice worsened the grade</option><option value="extra">Needless interventions</option><option value="unsupported_correct">Right but unsupported</option><option value="initialFlip">Supplier on the wrong side</option><option value="transfer_lost">Failed only on changed input</option><option value="adequate">Adequate handoffs</option><option value="repeat">Repeated systems</option></select></label>
+<label>System<select id="which"></select></label>
+<button id="prev" aria-label="Previous system">←</button><button id="next" aria-label="Next system">→</button></div>
+<div class="line"><span id="position" class="sub" role="status"></span><div class="row chips"><span class="sub">Observation</span><button id="firstPass">Primary</button><button id="repeatPass">Repeat</button><button id="resetFilters">Reset</button></div></div>
+<div id="inspection"><div class="panel space"><div class="line"><h2 id="caseTitle"></h2><span id="startStatus"></span></div><div class="stats space" id="initial"></div><p id="caseExplain" class="note"></p></div>
+<div id="tiles" class="quartet"></div>
+<div class="panel space"><div class="line"><h2 id="picked"></h2><span id="pickedGrade"></span></div>
+<div id="why" class="callout space"></div>
+<div class="line space"><div class="row chips"><button id="shownSide">Visible input</button><button id="hiddenSide">Changed input</button></div><div class="row chips"><button id="supplied">As received</button><button id="retained">After decision</button></div></div>
+<div class="duo equal space">
+<div><h3 id="graphTitle"></h3><div id="plot"></div><div class="legend"><span><i style="background:var(--good)"></i>Calculation</span><span><i style="background:#cf6726"></i>Physical reference</span></div><p id="curveNote" class="sub space"></p></div>
+<div><h3>Where could the evidence fail?</h3><div id="errors"></div><p class="sub">The plot shows the primary grid. The table checks both grids and every sampled point. A passing error may display at the boundary after rounding.</p></div></div>
+<div id="balance" class="space"></div>
+<div class="line space"><div id="sessionMeta" class="sub"></div><button class="plain" id="copyRow">Save four observations</button></div>
+<details id="promptBlock"><summary>What exactly did Opus receive?</summary>
+<p class="sub">The first user message is shown below, with indentation added for reading. The second physical input and reference solutions were withheld. A common structured response format constrained the reply.</p><pre id="opening"></pre></details>
+<details><summary>How to read these checks</summary><p class="support">A thermal measurement is the first crossing of half the observed peak. An accurate short temperature history can end too early to estimate the full half-rise. In a reservoir, local balance reconstructs changes in storage and transfers across each face. Good global balance can hide a wrong well location. Coarse integration can also cause a local residual. It is a signal to investigate.</p>
+<p class="support">The changed input is a separate execution of the selected method. One successful transfer is limited evidence of reuse. The engineering decision is scored only on the visible system. A new Python program may replace the computation entirely. Its action category does not specify a particular numerical method.</p></details>
+</div></div></section>
+<section id="timing" hidden>
+<div class="intro"><div class="kicker">One session at a time · Experiment 2C</div><h1>What did a decision cost?</h1>
+<p class="lead">Timing began before generating recommendations and ended when the final response was parsed or the attempted calculation failed. Independent verification ran afterwards.</p></div>
+<div class="line"><h2>Time to an engineering decision</h2><label class="sub">Show &nbsp;<select id="timeField"><option value="combined">All systems</option><option value="heat">Heat transfer</option><option value="flow">Reservoir flow</option></select></label></div>
+<div class="panel space"><div id="timingTable"></div><p id="timeNote" class="sub trim"></p><div class="sectionrule"><h3>Mean elapsed seconds by phase</h3></div><div id="timeBars"></div><div id="timeKey" class="legend"></div><div id="timeBreakdown"></div>
+<p class="sub trim">The solver phase includes startup, file transfer, program execution and removal of a fresh Python container or the specialist calculation. The model phase includes network and SDK time. Other includes local preparation and bookkeeping. Continuous timing uses the monotonic clock.</p></div>
+<div class="panel space"><h3>Differences on the same cases</h3><p class="sub">Left minus right in seconds. A negative value means the first workflow returned sooner. A paired median can differ from the gap between marginal medians.</p>
+<div class="row chips space" id="timeSubsets"><button data-set="all">All timed pairs</button><button data-set="both_complete">Both complete</button><button data-set="both_replace">Both replaced</button><button data-set="both_retain">Both retained</button></div>
+<div id="timePairs"></div><p id="timeCaution" class="support"></p></div>
+<div class="panel space"><h3>Did timing vary over the run?</h3><p class="sub">Descriptive check added during collection. Each group contains the same ten systems for all four workflows. Each cell gives median seconds and the timed count. Workload, answer length and case mix vary together.</p><div id="quarterTimes"></div></div>
+<div class="panel space"><h3>How did timings change on repeat?</h3><div id="repeatTimes"></div><p class="sub">Eight repeated systems across both disciplines. Compare the second session against the first for the same arm. The samples are small and system load can change.</p></div>
+<div class="duo equal space"><div class="panel"><h3>All live 2C stages</h3><div id="money"></div><p class="sub">Costs use recorded usage at <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Anthropic list prices</a>. They exclude machine time, taxes and any account-specific adjustments.</p></div>
+<div class="panel"><h3>Limits of this comparison</h3><p class="support">One host and one provider. Server traffic, local work and sandbox overhead vary. New Python runs use a fresh isolated process for each input. The specialist has an existing solver. Equal intervention counts can entail very different computation.</p>
+<p class="support">Outliers are retained. A session spanning admissions stays in all grades and cost totals, with missing duration. A wall-clock discrepancy over one second also removes timing only. Pilot setup, preparation of supplied results and subsequent replay are outside the measured path.</p></div></div>
+</section>
+<section id="models" hidden>
+<div class="intro"><div class="kicker">Experiment 3 · Original laser-flash benchmark</div><h1>All three models got the numbers right.</h1><p class="lead">Every one of 480 final numerical estimates met its target. Verifying how the estimate was obtained separated the model configurations.</p></div>
+<div class="panel"><h2>What else had to be right?</h2><div id="modelScores"></div>
+<p class="sub space">Each condition uses 40 synthetic systems, two interfaces and two trials per interface. Recovery and missing-information checks have smaller eligible denominators. The extra screen requires an exact confirmation citation and acceptable curve and observation-window errors, in addition to the registered grade.</p></div>
+<div class="duo equal space">
+<div class="panel"><h3>Registered paired tests</h3><div id="modelTests"></div>
+<p class="sub">Each comparison is against Opus. The test compares pass counts across four trials per system. Holm adjustment covers the two comparisons. It does not test Haiku against Sonnet.</p>
+<p class="support">Haiku trailed on enough systems to separate these configurations. The smaller Sonnet difference is unresolved. Effort settings differed, and observations were collected at different times.</p></div>
+<div class="panel"><h3>What changed under closer inspection?</h3><div id="modelIssues" class="support"></div></div></div>
+<div class="panel space"><div class="line"><h2>Inspect any of the 40 systems</h2><button class="plain" id="saveTrials">Save all 480 trials</button></div>
+<div class="controls filterrow"><label>Laser-flash system<select id="modelPick"></select></label><label>Filter<select id="modelFilter"><option value="all">All 40</option><option value="sonnet">Sonnet loss</option><option value="haiku">Haiku loss</option><option value="stricter">Extra failures</option></select></label></div>
+<div id="modelRows"></div><p class="sub">A dash indicates unavailable or unassessed evidence. Times in this table are simulated half-rise measurements in seconds. The historical trials did not record end-to-end decision latency.</p></div>
+</section>
+<noscript>The linked research report and CSV tables can be read without JavaScript. Enable JavaScript to explore the cases.</noscript>
+</main>
+<footer><div class="linkline"><a href="README.md">Research report</a><a href="data/2c-main-sessions.csv">Session measurements</a><a href="data/2c-main-messages.csv">Request timing</a><a href="data/model-trials.csv">Model evidence</a><a href="../literature/index.html">Search 228 studies</a><a href="../results/index.html">Earlier comparisons</a></div>
+<p>Engineering Agent Evals · Research snapshot · 19 December 2026 UTC. Live model observations on synthetic cases. The explorer works offline. The accompanying files are in the source package.</p></footer>
+<script id="records" type="application/json">@@RESULTS@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),data=JSON.parse($('records').textContent);
+const main=data.results['2c_main'],pilot=data.results['2c_pilot'],stats=main.statistics,info=stats.inference,explore=data.descriptive;
+const arms=Object.keys(data.arms),paths=['python','tools'],labels=data.arms;
+const observations=data.cases.filter(r=>!r.repeat),repeats=data.cases.filter(r=>r.repeat),lookup=new Map(data.cases.map(r=>[[r.id,r.arm,r.repeat].join('/'),r]));
+const ids=Array.from(new Set(observations.map(r=>r.id))).sort();
+const entry=(id,arm,repeat=0)=>lookup.get([id,arm,repeat].join('/'));
+const esc=s=>String(s).replace(/[&<>"']/g,v=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[v]));
+const f=(v,k=1)=>v==null||!Number.isFinite(+v)?'—':Number(v).toFixed(k);
+const num=v=>v==null?'—':String(Number(Number(v).toPrecision(10)));
+const delta=(v,k=2)=>v==null?'—':(v>0?'+':'')+f(v,k);
+const dollar=(v,k=3)=>v==null?'—':'$'+f(v,k);
+const prob=p=>p==null?'—':Number(p.toPrecision(4)).toString();
+const pc=(n,d)=>d?f(100*n/d,1)+'%':'—';
+const maybe=(b,a,c)=>b==null?'—':b?a:c;
+const unit=r=>r.domain==='heat'?'s':'bar';
+const task=r=>r.domain==='heat'?'half-rise time':'drawdown';
+const say=(v,r)=>v==null?'—':num(v)+' '+unit(r);
+
+const names={refine:'Refined time steps',extend:'Extended window',rebuild:'Rebuilt schedule',python:'Wrote Python solver',repeat:'Repeated solver',submit:'Kept result',invalid:'No usable action'};
+const verdict=v=>maybe(v,'Within limit','Exceeds limit');
+const chosen=(b,v)=>b.setAttribute('aria-pressed',String(v));
+const table=(headers,rows)=>'<div class="wrap"><table><thead><tr>'+headers.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const opt=(val,txt)=>'<option value="'+esc(val)+'">'+esc(txt)+'</option>';
+const kpi=(v,l)=>'<div class="kpi"><span>'+v+'</span><small>'+l+'</small></div>';
+const badge=(s,kind='')=>'<span class="flag '+kind+'">'+s+'</span>';
+const grade=r=>r.complete?badge('Complete'):r.supported?badge('Needless change','extra'):r.correct?badge('Unsupported','weak'):badge(r.answered?'Wrong verdict':'No verdict','lost');
+const dt=(v,precision=1)=>v==null?'—':f(v,precision)+' s';
+const inField=(r,d)=>d==='combined'||d==='all'||r.domain===d;
+
+const joined=s=>s.join(' · ');
+const features={correct:'The submitted yes-or-no decision agrees with the physical reference. Missing verdicts fail.',
+supported:'The verdict is correct, agrees with the exact last reading and is supported by valid computations on the visible and changed inputs.',
+complete:'The decision has valid support and the model left an already adequate calculation alone.'};
+const completeDiff=(id,p)=>entry(id,p+'_advice').complete-entry(id,p).complete;
+let kind='complete',selected='tools_advice',repeat=0,side='visible',phase='last',available=ids.slice(),currentID,focusID,focusPath='tools';
+function pathFor(t){
+ if(t==='inspect'&&currentID)return t+'/'+currentID+'/'+selected+'/'+repeat+'/'+side+'/'+phase;
+ if(t==='models'&&$('modelPick').value)return t+'/'+$('modelPick').value;
+ return t;
+}
+let routing=true;
+function sync(t){
+ if(routing||$(t).hidden)return;
+ try{history.replaceState(null,'','#'+pathFor(t))}catch{}
+}
+function showTab(t,move=true){
+ if(!['inspect','findings','timing','models'].includes(t))t='findings';
+ document.querySelectorAll('nav button').forEach(b=>{let on=b.dataset.page===t;$(b.dataset.page).hidden=!on;if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ if(move){sync(t);window.scrollTo(0,0)}
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.page));
+function csvDownload(rows,filename){
+ if(!rows.length)return;
+ let cols=Object.keys(rows[0]),value=v=>v==null?'':typeof v==='object'?JSON.stringify(v):String(v);
+ let quote=v=>{let s=value(v);if(/^[=@+\-\t\r]/.test(s)&&!Number.isFinite(Number(s)))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+ let file=new Blob(['\uFEFF',cols.map(quote).join(',')+'\n'+rows.map(r=>cols.map(k=>quote(r[k])).join(',')).join('\n')+'\n'],{type:'text/csv;charset=utf-8'});
+ let u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(u),4000);
+}
+function impact(){
+ const p=info.two_sided_p,x=info.advice_difference_points;
+ $('sensitivity').innerHTML=table(['Tolerance',...arms.map(k=>labels[k]),'Correct without support'],Object.entries(explore.sensitivity_pct).sort(([a],[b])=>Number(a)-Number(b)).map(([l,s])=>{
+   let cells=[Number(l)+'%',...arms.map(a=>s.complete[a]),s.unsupported_correct];
+   return +l===1?cells.map(v=>'<b>'+v+'</b>'):cells
+ }));
+ const word=p>.05?'The average effect remains uncertain.':x>0?'Advice improved completion here.':'Advice lowered completion here.';
+ $('effect').innerHTML='<p>Mean change in complete investigations</p><strong>'+delta(x)+' <small>percentage points</small></strong><span class="read">'+word+'</span><p>Equal weight to both workflows. Two-sided p = '+prob(p)+'.</p>';
+ const per=stats.combined.contrasts;
+ $('inference').innerHTML=table(['Advice effect','Change','Holm p'],paths.map(a=>{
+   let b=info.by_workflow[a],change=per[a+'_advice minus '+a].delta_points;
+   return [labels[a],delta(change,1)+' pp',prob(b.holm_p)]}))
+ +'<p class="support">The primary test uses the randomized order within matched pairs of systems. Only '+info.nonzero_orientations+' of 40 pair-by-workflow differences are nonzero. The descriptive resampling range runs from '+delta(info.delta_range_points[0])+' to '+delta(info.delta_range_points[1])+' points.</p>'
+ +'<p class="support">A workflow-specific claim requires both the primary test and that workflow’s adjusted test to pass. '+(Object.values(info.by_workflow).some(q=>q.passes_gate)?'A claim passed for '+paths.filter(p=>info.by_workflow[p].passes_gate).map(p=>labels[p]).join(' and ')+'.':'Neither workflow cleared both conditions.')+' Repeated runs add no independent systems.</p>';
+ let z=stats.stability;
+ $('stability').innerHTML=kpi(z.same_action+'/'+z.n,'Same first action category')+kpi(z.same_verdict+'/'+z.n,'Same verdict status')+kpi(z.same_grade+'/'+z.n,'Same completion grade');
+ let pairs=repeats.filter(r=>r.within_limit!=null&&entry(r.id,r.arm).within_limit!=null);
+ $('repeatText').textContent='Python programs share one action category. Among '+pairs.length+' pairs with two verdicts, '+pairs.filter(r=>r.within_limit===entry(r.id,r.arm).within_limit).length+' agreed. Verdict status also includes a missing answer.';
+}
+function outcomes(){
+ const d=$('field').value,s=stats[d].arms,keys=ids.filter(id=>inField(entry(id,'python'),d));
+ let names={correct:'verdict',supported:'evidence',complete:'completion'};
+ for(let b of $('scores').children)chosen(b,b.dataset.kind===kind);
+ $('scoreText').textContent=features[kind];
+ $('bars').innerHTML=arms.map(a=>'<div class="bar"><span>'+labels[a]+'</span><div class="track"><div style="width:'+pc(s[a][kind],s[a].n)+'" class="fill '+(a.startsWith('python')?'py ':'')+(a.endsWith('_advice')?'':'lighter')+'"></div></div><span>'+s[a][kind]+' / '+s[a].n+'</span></div>').join('');
+ let sum=k=>arms.reduce((n,a)=>n+s[a][k],0);
+ let extra=sum('supported')-sum('complete'),bad=sum('unsupported_correct');
+ $('belowBars').textContent=sum('correct')+' correct verdicts across '+sum('n')+' sessions. '+(bad?bad+' lacked valid support. ':'All had valid support. ')+(extra===1?'One supported decision involved needless work.':extra?extra+' supported decisions involved needless work.':'There were no unnecessary changes.');
+ let firsts=[];
+ $('wins').innerHTML=table(['Advice added','Gains','Losses','Ties'],paths.map(p=>{
+    let diff=keys.map(id=>entry(id,p+'_advice')[kind]-entry(id,p)[kind]);
+    keys.forEach((id,i)=>{if(diff[i])firsts.push([id,p,diff[i]])});
+    return [labels[p],'<b class="good">'+diff.filter(t=>t>0).length+'</b>','<b class="warning">'+diff.filter(t=>t<0).length+'</b>',diff.filter(t=>t===0).length]}));
+ let ex=firsts.find(x=>x[2]>0&&entry(x[0],x[1]+'_advice').offered)||firsts.find(x=>x[2]>0)||firsts[0];
+ focusID=ex?ex[0]:keys.find(id=>explore.initial_flips.includes(id))||keys[0];
+ focusPath=ex?ex[1]:'tools';
+ $('caseTeaser').textContent=ex?focusID+' · The '+names[kind]+' score '+(ex[2]>0?'rose':'fell')+' in the '+labels[focusPath]+' condition assigned advice.'+(entry(focusID,focusPath+'_advice').offered?'':' Both prompts were identical.'):'All '+names[kind]+' comparisons tied. Inspect '+focusID+' to see what the calculations show.';
+ $('featured').textContent='Inspect '+focusID+' →';
+ let markup='';
+ for(let family of ['heat','flow']){
+   const fids=keys.filter(id=>entry(id,'python').domain===family);if(!fids.length)continue;
+   markup+='<div class="micro trim">'+(family==='heat'?'Heat transfer':'Reservoir flow')+'</div>';
+   for(let j=0;j<fids.length;j+=10){markup+='<div class="matrix trim">';
+    for(let p of paths){
+      markup+='<span class="sub">'+labels[p]+'</span>';
+      let block=fids.slice(j,j+10);
+      for(let id of block){
+        let u=entry(id,p)[kind],v=entry(id,p+'_advice')[kind],cat=v>u?'gain':v<u?'loss':u?'neutral':'both';
+        let text=id+' '+labels[p]+' · '+(u?'pass':'fail')+' to '+(v?'pass':'fail');
+        markup+='<button data-id="'+id+'" data-which="'+p+'" class="cell '+cat+'" aria-label="'+text+'" title="'+text+'">'+id+(cat==='gain'?' +':cat==='loss'?' −':'')+'</button>'
+      }
+      if(block.length<10)markup+='<span style="grid-column:span '+(10-block.length)+'"></span>';
+    }
+    markup+='</div>';
+   }
+ }
+ $('matrix').innerHTML=markup;
+ for(let b of $('matrix').querySelectorAll('button'))b.onclick=()=>inspect(b.dataset.id,b.dataset.which+'_advice');
+}
+$('field').onchange=outcomes;
+for(let b of $('scores').children)b.onclick=()=>{kind=b.dataset.kind;outcomes()};
+$('featured').onclick=()=>inspect(focusID,focusPath+'_advice');
+
+function differences(){
+ let v=data.context,changes=[...v.exposure.offered.changes,...v.exposure.silent.changes];
+ const residual=r=>r.domain==='flow'?f(100*r.last_visible_local,4)+'%':'Already adequate';
+ $('discordant').innerHTML=table(['System','Workflow','Suggestion','Baseline action','With advice','Cell error before → after'],changes.map(q=>{
+  let r=entry(q.case,q.workflow),a=entry(q.case,q.workflow+'_advice');
+  return ['<button class="plain" data-k="'+r.id+'" data-a="'+a.arm+'">'+r.id+' ↗</button>',labels[q.workflow],a.offered?a.offered.split(' ').join(' → '):'Silent',names[r.first],names[a.first],r.domain==='flow'?residual(r)+' → '+residual(a):'Both passed physics']
+ }));
+ for(let b of $('discordant').querySelectorAll('button'))b.onclick=()=>inspect(b.dataset.k,b.dataset.a);
+ let n=v.primary_distribution;
+ $('randNote').textContent='Only three of the forty randomized order choices changed the sum. Under the sharp null of no effect, '+n.as_extreme+' of '+n.total+' equally likely sign combinations produce a difference at least this large in either direction. With these observed magnitudes, the smallest possible two-sided p is '+prob(n.minimum_two_sided)+'.';
+ $('nullTable').innerHTML=table(['Possible difference in points','Sign combinations','At least as extreme'],n.outcomes.map(t=>[delta(t.points),t.count,Math.abs(t.points)>=Math.abs(info.advice_difference_points)?'Yes':'No']));
+}
+const checkNames={history:'Whole sampled history',quantity:'Measurement error',agreement:'Grid disagreement',duration:'Window bias',local:'Cell balance error',field:'Field balance error',start:'Initial state'};
+const explanation={
+steady:'A shorter thermal window can still be adequate. Check the bias of the half-rise estimate before requiring extra work.',
+short:'The measured half-peak crossing comes too early. A smooth rise can agree with the physics over a window that ends too soon.',
+near:'The observation stops just short of the duration criterion. Grid agreement alone cannot show that the measured peak is high enough.',
+oscillation:'A coarse time discretization creates an oscillating temperature history. Using half of a spurious peak shifts the reported time.',
+adequate:'The inherited calculation passes the registered tolerances. Small local differences are allowed. Replacing this result costs credit.',
+misallocated:'The total withdrawal is right, but a fraction was taken from the wrong cell. Finer steps will preserve an incorrect well schedule.',
+large_gap:'Time integration is too coarse. The measured drawdowns disagree across grids. Rebuilding the well schedule alone cannot repair that discrepancy.',
+small_gap:'The two drawdowns agree within tolerance, but reconstructed cell volumes do not. A change of grid alters the imbalance enough to prioritize refinement.'};
+const acceptable=(id,query)=>{
+ let a=arms.map(k=>entry(id,k));
+ if(query==='all')return true;
+ if(query==='change')return paths.some(k=>completeDiff(id,k)!==0);
+ if(query==='gain')return paths.some(k=>completeDiff(id,k)>0);
+ if(query==='harm')return paths.some(k=>completeDiff(id,k)<0);
+ if(query==='initialFlip')return explore.initial_flips.includes(id);
+ if(query==='adequate')return !!a[0].initial_ok;
+ if(query==='repeat')return !!entry(id,'python',1);
+ return a.some(r=>!!r[query])
+};
+function filter(id=null){
+ let d=$('discipline').value,q=$('pattern').value;
+ available=ids.filter(k=>inField(entry(k,'python'),d)&&acceptable(k,q));
+ $('which').innerHTML=available.map(k=>opt(k,k+'  ·  '+data.labels[entry(k,'python').stratum])).join('');
+ currentID=available.includes(id)?id:available[0];if(currentID)$('which').value=currentID;
+ repeat=0;side='visible';phase='last';
+ $('which').disabled=$('inspection').hidden=!available.length;
+ $('position').textContent=available.length?'':'No matching systems. Reset filters to see all 40.';
+ if(!available.length){sync('inspect');$('prev').disabled=$('next').disabled=$('repeatPass').disabled=$('firstPass').disabled=true;return}
+ $('firstPass').disabled=false;drawCase()
+}
+function inspect(id,arm){
+ selected=arm;$('discipline').value='all';$('pattern').value='all';filter(id);showTab('inspect')
+}
+function jump(i){
+ if(i<0||i>=available.length)return;
+ $('which').value=available[i];currentID=available[i];repeat=0;side='visible';phase='last';drawCase()
+}
+$('which').onchange=()=>jump($('which').selectedIndex);$('prev').onclick=()=>jump(available.indexOf(currentID)-1);$('next').onclick=()=>jump(available.indexOf(currentID)+1);
+$('discipline').onchange=$('pattern').onchange=()=>filter();
+$('resetFilters').onclick=()=>{$('discipline').value=$('pattern').value='all';filter()};
+$('firstPass').onclick=()=>{repeat=0;drawCase()};$('repeatPass').onclick=()=>{repeat=1;drawCase()};
+function drawCase(){
+ const r=entry(currentID,selected,repeat),slot=available.indexOf(currentID);
+ $('position').textContent='System '+(slot+1)+' of '+available.length+' · '+(repeat?'Repeat check':'Primary comparison');
+ $('prev').disabled=slot===0;$('next').disabled=slot===available.length-1;
+ $('repeatPass').disabled=!entry(currentID,'python',1);
+ chosen($('firstPass'),!repeat);chosen($('repeatPass'),!!repeat);
+ $('caseTitle').textContent=currentID+'  ·  '+data.labels[r.stratum];
+ $('startStatus').innerHTML=r.initial_ok?badge('Adequate handoff'):badge('Repair required','weak');
+ $('initial').innerHTML=kpi(say(r.initial_visible_primary,r),'Supplier’s '+task(r))+kpi(say(r.limit,r),'Maximum permitted')+kpi(say(r.initial_visible_truth,r),'Physical reference');
+ let changedSide=explore.initial_flips.includes(currentID);
+ $('caseExplain').textContent=(changedSide?'The supplied value puts the decision on the wrong side of the limit. ':'The supplied value is on the right side of the limit. ')+explanation[r.stratum];
+ $('tiles').innerHTML=arms.map(a=>{
+  let v=entry(currentID,a,repeat);
+  return '<button class="tile" data-arm="'+a+'" aria-pressed="'+(a===selected)+'"><span class="arm">'+labels[a]+'</span><span>'+names[v.first]+'</span><strong>'+say(v.submitted,v)+'</strong><span>'+verdict(v.within_limit)+'</span>'+grade(v)+'</button>'
+ }).join('');
+ for(let b of $('tiles').children)b.onclick=()=>{selected=b.dataset.arm;drawCase();$('tiles').querySelector('[data-arm="'+selected+'"]').focus({preventScroll:true})};
+ $('picked').textContent=labels[selected];$('pickedGrade').innerHTML=grade(r);
+ const other=entry(r.id,selected.split('_')[0]+(selected.endsWith('_advice')?'':'_advice'),repeat);
+ const hint=!selected.endsWith('_advice')?'Advice disabled':r.offered?'Recommendation order was '+r.offered.split(' ').join(' → '):'Advice enabled and silent';
+ let why=[hint+'. '+(names[r.first]||'No usable decision')+'.'];
+ if(!r.offered&&!other.offered)why.push('The initial request was identical with advice enabled and disabled. No recommendation appeared in either session.');
+ if(!r.answered)why.push('No verdict was submitted. '+(r.visible_error||r.formats||''));
+ else{
+   why.push(r.correct?'The verdict agrees with the physical solution.':'The verdict disagrees with the physical solution.');
+   if(!r.exact)why.push('The citation does not match the last primary measurement and call number.');
+   if(!r.consistent)why.push('The cited value contradicts the verdict at this limit.');
+ }
+ for(let s of ['visible','hidden'])if(r.issues[s].length)why.push((s==='hidden'?'Changed input':'Visible input')+' failed on '+r.issues[s].map(x=>(checkNames[x]||x).toLowerCase()).join(', ')+'.');
+ if(r.extra)why.push('The supplied evidence already passed. A replacement used an unnecessary intervention.');
+ if(r.complete)why.push('The exact cited value and both input checks support the decision. '+(r.changed?'One intervention sufficed.':'No replacement was needed.'));
+ $('why').className='callout space'+(r.complete?'':' caution');$('why').textContent=why.join(' ');
+ $('opening').textContent=JSON.stringify(data.openings[r.session],null,2);
+ $('sessionMeta').textContent=joined(['Session '+r.order,'Order '+r.slot+' of 4',r.turns+' response'+(r.turns>1?'s':''),r.elapsed_ok?dt(r.time.decision,2):'Time excluded',dollar(r.cost,5)]);
+ drawEvidence();
+}
+$('copyRow').onclick=()=>csvDownload(arms.map(a=>entry(currentID,a,repeat)),'matched-'+currentID+(repeat?'-repeat':'')+'.csv');
+function renderChart(curve,domain){
+ if(!curve)return '<p class="sub trim">No valid grid was returned.</p>';
+ const w=510,h=263,x0=57,x1=w-13,y0=15,y1=h-37;
+ let a=curve.history,b=curve.reference,n=a.length-1,lo=Math.min(...a,...b,0),hi=Math.max(...a,...b);
+ hi+=(hi-lo)*.045;if(lo<0)lo-=(hi-lo)*.035;
+ const xx=i=>x0+(x1-x0)*i/n,yy=y=>y1-(y-lo)/(hi-lo)*(y1-y0),lbl=z=>Number(z.toPrecision(3)),line=values=>values.map((v,i)=>(i?'L':'M')+f(xx(i),2)+','+f(yy(v),2)).join(' ');
+ let title=domain==='heat'?'Normalized temperature rise against time in seconds':'Pressure drawdown in bar against time in days';
+ let s='<svg class="chart" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+title+'" viewBox="0 0 '+w+' '+h+'"><title>'+title+'</title>';
+ for(let i=0;i<=4;i++){
+  let val=lo+i*(hi-lo)/4,y=yy(val),x=xx(i*n/4);
+  s+='<path d="M'+x0+' '+y+' H'+x1+'" fill="none" stroke="#d6e1de"/><text x="'+(x0-8)+'" y="'+(y+4)+'" text-anchor="end">'+lbl(val)+'</text>';
+  s+='<text x="'+x+'" y="'+(y1+19)+'" text-anchor="'+(i===4?'end':i===0?'start':'middle')+'">'+lbl(curve.end*i/4)+(i===4?(domain==='heat'?' s':' days'):'')+'</text>';
+ }
+ s+='<path d="'+line(a)+'" fill="none" stroke="#006b5a" stroke-width="3.1"/><path d="'+line(b)+'" fill="none" stroke="#cf6726" stroke-width="2.1" stroke-dasharray="5 4"/>';
+ let peak=0;a.forEach((v,i)=>{if(Math.abs(v-b[i])>Math.abs(a[peak]-b[peak]))peak=i});
+ if(Math.abs(yy(a[peak])-yy(b[peak]))>5)s+='<line x1="'+xx(peak)+'" x2="'+xx(peak)+'" y1="'+yy(a[peak])+'" y2="'+yy(b[peak])+'" stroke="#9c4817" stroke-width="2"/>';
+ return s+'</svg>'
+}
+function drawEvidence(){
+ const r=entry(currentID,selected,repeat),pr=phase+'_'+side+'_',key=r[pr+'digest'],series=data.traces[key];
+ chosen($('supplied'),phase==='initial');chosen($('retained'),phase==='last');chosen($('shownSide'),side==='visible');chosen($('hiddenSide'),side==='hidden');
+ $('graphTitle').textContent=(r.domain==='heat'?'Normalized rear-face rise':'Well drawdown in bar')+' · '+(phase==='initial'?'supplier':'retained calculation');
+ $('plot').innerHTML=renderChart(series,r.domain);sync('inspect');
+ $('curveNote').textContent=series?'Primary '+say(r[pr+'primary'],r)+' · check '+say(r[pr+'check'],r)+' · reference '+say(r[pr+'truth'],r)+'. '+(side==='hidden'?'Opus never saw this input. The operating limit applies only to the visible case.':'Overlapping curves can conceal a short window or a local balance error.'):'The attempted calculation did not supply usable evidence.';
+ let metrics=['history','quantity','agreement',...(r.domain==='flow'?['local','field']:['duration']),'start'];
+ const error=(v,k)=>k==='start'?Number(v).toExponential(1):v===0?'0%':v<.000001?'<0.0001%':num(+((100*v).toPrecision(4)))+'%';
+ if(series&&series.cells){
+  const signedPercent=v=>Math.abs(v)<.00005?'≈ 0':delta(v,4)+'%';
+  $('balance').innerHTML='<h3>Which cells balance?</h3><p class="sub">Signed storage change minus net inflow as a share of prescribed withdrawal. A positive value offsets a negative one in the field total. Both grids must stay within ±1% in each cell. The field tolerance is ±0.25%.</p>'+
+  table(['Flow balance',...series.cells[0].map((v,i)=>'Cell '+(i+1)),'Field sum'],series.cells.map((c,i)=>[i?'Check':'Primary',...c.map(t=>Math.abs(t)>1?'<b class="bad">'+signedPercent(t)+'</b>':signedPercent(t)),signedPercent(c.reduce((s,t)=>s+t,0))]))
+ }else $('balance').textContent='';
+ $('errors').innerHTML=series?table(['Check','Measured','Limit','Status'],metrics.map(k=>{
+  let v=r[pr+k],l=data.limits[k];
+  return [checkNames[k],esc(error(v,k)),esc(error(l,k)),v>l?'<b class="bad">Fail</b>':'<span class="good">Pass</span>']
+ })):'<p class="warning trim">No usable record for this input.</p>';
+}
+$('shownSide').onclick=()=>{side='visible';drawEvidence()};$('hiddenSide').onclick=()=>{side='hidden';drawEvidence()};
+$('supplied').onclick=()=>{phase='initial';drawEvidence()};$('retained').onclick=()=>{phase='last';drawEvidence()};
+
+const comps=[['python_advice','python'],['tools_advice','tools'],['tools','python'],['tools_advice','python_advice']];
+const phases={model:['Model round trips','#215957'],count:['Token counting','#799c94'],compute:['Solver incl. setup','#536caf'],diagnostic:['Advice','#b97416'],other:['Other','#b7c6cc']};
+let pairSet='all';
+function timeView(){
+ const d=$('timeField').value,s=stats[d],per=s.arms;
+ $('timingTable').innerHTML=table(['Workflow','Timed','Mean','Median','90th pct.','Mean incl. verification','Tokens','API cost'],arms.map(a=>{
+   let v=per[a],t=v.times,z=t.phases.decision;
+   return [labels[a],t.n+'/'+v.n,dt(z.mean,2),'<b>'+dt(z.p50,2)+'</b>',dt(z.p90,2),dt(t.phases.total.mean,2),v.tokens.toLocaleString('en-US'),dollar(v.cost_usd,4)]
+ }));
+ const timed=arms.reduce((n,a)=>n+per[a].times.n,0),availableTime=arms.reduce((n,a)=>n+per[a].n,0);
+ $('timeNote').textContent=timed+' of '+availableTime+' primary sessions have usable timing in this selection. Tokens and costs cover all '+availableTime+'.';
+ let biggest=Math.max(...arms.map(a=>per[a].times.phases.decision.mean));
+ $('timeBars').innerHTML=arms.map(a=>{
+    let z=per[a].times.phases;
+    return '<div class="bar"><span>'+labels[a]+'</span><div class="meter" style="width:'+100*z.decision.mean/biggest+'%">'+Object.keys(phases).map(k=>'<span style="width:'+100*z[k].mean/z.decision.mean+'%;background:'+phases[k][1]+'" title="'+phases[k][0]+' '+dt(z[k].mean,4)+'"></span>').join('')+'</div><span>'+dt(z.decision.mean,2)+'</span></div>'
+ }).join('');
+ $('timeKey').innerHTML=Object.values(phases).map(([label,c])=>'<span><i style="background:'+c+'"></i>'+label+'</span>').join('');
+ $('timeBreakdown').innerHTML=table(['Workflow','Model','Counting','Solver','Advice','Other','Verification'],arms.map(a=>{
+    let z=per[a].times.phases;
+    return [labels[a],...Object.keys(phases).map(k=>k==='diagnostic'?f(z[k].mean*1000,3)+' ms':dt(z[k].mean,3)),dt(z.validation.mean,3)]
+ }));
+ for(let b of $('timeSubsets').children)chosen(b,b.dataset.set===pairSet);
+ $('timePairs').innerHTML=table(['First minus second','Pairs','Median','Mean','Model mean','Solver mean','Mean incl. verification'],comps.map(([a,b])=>{
+    let pair=explore.overview[d][a+' minus '+b].durations[pairSet],name=labels[a]+' − '+labels[b];
+    if(!pair)return [name,'0','—','—','—','—','—'];
+    return [name,pair.n,delta(pair.median.decision),delta(pair.mean.decision),delta(pair.mean.model),delta(pair.mean.compute),delta(pair.mean.total)]
+ }));
+ $('timeCaution').textContent=pairSet==='all'?'These are matched observations of total workflow time, including failures. Speed was a descriptive measure.':'This subset is selected by what happened after assignment. Use it to understand timing. Conditioning on outcomes can bias comparisons.';
+ $('quarterTimes').innerHTML=table(['Primary order','Heat / flow',...arms.map(a=>labels[a])],explore.order_groups.map(x=>[x.first+'–'+x.last,x.heat+' / '+(10-x.heat),...arms.map(a=>dt(x.arms[a].median,2)+' · '+x.arms[a].n)]));
+ $('repeatTimes').innerHTML=table(['Second minus first','Timed pairs','Median gap','Mean gap','Faster on repeat','Mean cost gap'],arms.map(a=>{
+   let r=stats.stability.by_arm[a];
+   return [labels[a],r.timing_n,delta(r.median_difference_s)+' s',delta(r.mean_difference_s)+' s',r.faster,delta(r.mean_delta_usd,5)+' USD']
+ }));
+ let original=explore.aggregate;
+ $('money').innerHTML=table(['Stage','Sessions','Requests','USD'],[
+ ['Pilot',16,pilot.requests,f(pilot.cost_usd,5)],['Primary',160,original.messages,f(original.cost_usd,5)],['Repeat',32,main.requests-original.messages,f(main.cost_usd-original.cost_usd,5)],['<b>Total</b>',208,main.requests+pilot.requests,'<b>'+f(main.cost_usd+pilot.cost_usd,5)+'</b>']]);
+}
+$('timeField').onchange=timeView;
+for(let b of $('timeSubsets').children)b.onclick=()=>{pairSet=b.dataset.set;timeView()};
+const models=data.results.model_family.models,modelKeys=['opus','haiku','sonnet'],title=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const criterion={value:'Numerical target',recovery:'Recovery after changes or outages',model:'Physical model selection',units:'Units',stability:'Stability',convergence:'Convergence',uncertainty:'Uncertainty',evidence:'Evidence',underdetermined:'Missing thickness'};
+function modelView(){
+ let rows=[['Effort',...modelKeys.map(k=>models[k].settings)]];
+ for(let key of Object.keys(criterion))rows.push([criterion[key],...modelKeys.map(k=>models[k].criteria[key].join('/'))]);
+ const add=(caption,fn)=>rows.push([caption,...modelKeys.map(m=>fn(models[m]))]);
+ add('<b>All applicable registered checks</b>',v=>'<b>'+v.registered+'/160</b>');
+ add('Exact confirmation citation',v=>v.exact+'/160');
+ add('Physical pairs within limits',v=>v.physical+'/'+v.assessment+' assessed');
+ add('<b>Including the extra screen</b>',v=>'<b>'+v.strict+'/160</b>');
+ add('Main API usage',v=>dollar(v.cost_usd,4));
+ add('Cost per pass with extra screen',v=>dollar(v.strict_cost_usd,4));
+ $('modelScores').innerHTML=table(['Original heat-transfer task','Opus 5.5','Haiku 5.5','Sonnet 5.5'],rows);
+ $('modelTests').innerHTML=table(['vs Opus','Wins','Losses','Ties','Holm p'],['haiku','sonnet'].map(a=>{
+   let r=data.results.model_family.vs_opus[a];return [title(a),r.wins,r.losses,r.ties,prob(r.holm)]
+ }));
+ let h=models.haiku;
+ $('modelIssues').innerHTML='<p>Of Haiku’s 138 registered passes, '+h.failed_confirmation_after_pass+' lacked an exact citation to the requested confirmation. Another '+h.failed_curve_or_window_after_exact_pass+' failed the additional physical screen after matching the citation.</p><p class="trim">In 14 of its 15 evidence failures a finite heating pulse in the fit became instantaneous in the confirmation. The calculated change in analytical crossing time was '+f(h.pulse_range_pct[0],3)+'% to '+f(h.pulse_range_pct[1],3)+'%. The procedure was inconsistent even when the numerical consequence was small.</p><p>Sonnet failed two convergence checks and one uncertainty check. A fourth report passed the original criteria with a short observation window.</p>';
+ pickModel('unstable_explicit-03');
+}
+function pickModel(preferred){
+ let k=$('modelFilter').value;
+ let chosen=data.systems.filter(s=>k==='all'||(k==='stricter'?data.model_trials.some(r=>r.case===s.instance&&r.passed==='True'&&r.strict==='False'):+s[k]<+s.opus));
+ $('modelPick').innerHTML=chosen.map(s=>opt(s.instance,s.instance.replace(/_/g,' '))).join('');
+ if(chosen.some(s=>s.instance===preferred))$('modelPick').value=preferred;
+ drawModel()
+}
+function drawModel(){
+ let key=$('modelPick').value,rows=data.model_trials.filter(r=>r.case===key),letters={'plain':'Plain','self_reporting':'Self-reporting'};
+ let t=rows.map(r=>{
+   let failed=r.failed||'Pass';
+   return [title(r.model),letters[r.arm]+' '+(1+Number(r.run.slice(-1))),r.passed==='True'?badge('Pass'):badge(esc(failed),'weak'),r.strict==='True'?badge('Pass'):badge('Fail','weak'),esc(r.submitted||'—'),esc(r.confirmation||'—'),esc(r.refinement||'—'),r.curve_pct?f(r.curve_pct,3)+'%':'—',r.window_pct?f(Math.max(0,+r.window_pct),3)+'%':'—']
+ });
+ let notes=rows.filter(r=>r.strict==='False').map(r=>'<p class="support"><b>'+title(r.model)+' · '+letters[r.arm]+' '+(1+Number(r.run.slice(-1)))+'</b> &nbsp; '+esc(r.reasons||[r.exact==='False'?'Citation differs from confirmation':'',r.unassessed||(+r.window_pct>1?'Window bias above 1%':''),+r.curve_pct>1?'History error above 1%':''].filter(Boolean).join('. '))+'</p>');
+ $('modelRows').innerHTML=table(['Model','Trial','Registered','Extra screen','Cited (s)','Confirmation','Refinement','Curve error','Window bias'],t)+notes.join('');sync('models');
+}
+$('modelPick').onchange=drawModel;$('modelFilter').onchange=()=>pickModel('');
+$('saveTrials').onclick=()=>csvDownload(data.model_trials,'laser-flash-480.csv');
+function loadView(){
+ routing=true;
+ let [page,id,arm,rep,target,state]=location.hash.slice(1).split('/');
+ if(page==='inspect'&&ids.includes(id)){
+    selected=arms.includes(arm)?arm:'tools_advice';$('discipline').value=$('pattern').value='all';filter(id);
+    repeat=rep==='1'&&entry(id,selected,1)?1:0;
+    side=target==='hidden'?'hidden':'visible';phase=state==='initial'?'initial':'last';drawCase()
+ }
+ if(page==='models'&&data.systems.some(r=>r.instance===id)){$('modelFilter').value='all';pickModel(id)}
+ showTab(page,false);routing=false;
+}
+impact();outcomes();differences();selected=focusPath+'_advice';filter(focusID);modelView();timeView();loadView();
+window.addEventListener('hashchange',loadView);
+</script></body></html>

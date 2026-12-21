@@ -1,0 +1,151 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install into .venv, where pyproject.toml points pyright
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install -e ".[dev,paid]"
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Types
+        run: pyright
+      - name: Tests (no test may reach the network)
+        run: pytest
+      - name: Regrade both scripted arms offline
+        run: python -m engevals.harness regrade
+      - name: Replay the scripted arms (the paid transcript replay is platform dependent)
+        run: python -m engevals.harness replay
+      - name: The pre-registration is unchanged since its freeze
+        run: python -m engevals.prereg check
+      - name: The findings reproduce from the committed runs
+        run: |
+          python -m engevals.prereg findings
+          git diff --exit-code FINDINGS.md
+      - name: VALIDATION.md reproduces
+        run: python scripts/validate.py --check
+      - name: The report's tables reproduce
+        run: python scripts/report.py --check
+      - name: The paid runner reproduces the scripted arms at no cost
+        run: python -m engevals.runner replay
+      - name: Check the installed adapter from outside the repository
+        run: |
+          cd "$RUNNER_TEMP"
+          python -m checked_flash < "$GITHUB_WORKSPACE/followup/input.json"
+      - name: Verify the separate solver comparisons
+        if: matrix.python-version == '3.12'
+        run: |
+          pyright followup
+          python -m pytest followup -q
+          python -m followup --check
+          python -m followup.resolution_study --check
+      - name: Check the thermal and reservoir interfaces offline
+        run: |
+          python -m pytest recovery -q
+          python -m recovery.trial check
+          python -m recovery.diagnosis check
+          python -m engjudgment
+          python -m engrecovery
+      - name: Reproduce the evidence, diagrams and offline participant comparison
+        if: matrix.python-version == '3.12'
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: |
+          pyright recovery
+          python -m recovery.history --check
+          python -m recovery.transfer --check
+          python -m recovery.schedules --check
+          python -m recovery.demo --check
+          python -m recovery.overview --check
+          python -m recovery.explorer --check
+          python -m recovery.baselines --check
+          python -m recovery.contrast --check
+          python -m recovery.judgment_page --check
+          python -m recovery.trial rehearse --all-cases
+      - name: Check the registered independent diagnosis experiment
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: |
+          python -m study1b check
+          python -m pytest study1b -q
+          python -I study1b/independent.py
+      - name: Reproduce the 1B controls and exercise the SDK against a memory-only provider
+        if: matrix.python-version == '3.12'
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: |
+          pyright study1b
+          python -m study1b verify
+          python -m study1b rehearse --all-cases
+      - name: Verify the registered structured interface and exercise crash recovery
+        if: matrix.python-version == '3.12'
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: |
+          python -m pytest investigations
+          python -m investigations verify 1a
+          python -m investigations rehearse 1a --all-cases
+          python -m investigations rehearse 1b --all-cases
+      - name: Reproduce the three-environment experiment without a provider or Docker
+        if: matrix.python-version == '3.12'
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: |
+          pyright investigations environments
+          python -m pytest environments
+          python -m investigations verify 2
+          python -m investigations rehearse 2 --all-cases
+      - name: Validate model comparison controls and cumulative budgets offline
+        if: matrix.python-version == '3.12'
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: |
+          pyright modelcost
+          python -m modelcost check
+          python -m pytest modelcost
+      - name: Check reservoir studies, matched workflow outcomes and review records offline
+        if: matrix.python-version == '3.12'
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: |
+          pyright diagnostics triage results factorial literature extension
+          python -m pytest diagnostics triage results factorial literature extension -q
+          python -m triage check
+          python -m triage practice
+          python -m diagnostics.independent
+          python -m results.choices --check
+          python results/recount.py
+          python -m literature.check
+          python -m literature.site --check
+          python -m factorial check
+          python -m factorial verify
+          python -m factorial practice
+          python -m extension
+          python -m extension.site --check

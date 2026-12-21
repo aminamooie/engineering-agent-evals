@@ -1,0 +1,5 @@
+# The recorded evidence is byte-checked on every platform.
+* text=auto eol=lf
+*.gz binary
+*.pdf binary
+*.png binary

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta name="author" content="Amin Amooie">
+<title>Accuracy, turnaround and cost · Engineering Agent Evals</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="accuracy.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the investigation</a>
+<header><div class="bar">
+ <a class="logo" href="index.html"><svg width="41" height="35" viewBox="0 0 44 36" fill="none" aria-hidden="true">
+ <path d="M1 28H43 M1 18H43 M1 8H43" stroke="#bdcecf" stroke-width="1"/>
+ <path d="M2 27L8 15L14 27L20 5L26 27L32 14L38 17L42 17" stroke="#b14412" stroke-width="2.15" stroke-linejoin="round"/>
+ <path d="M2 28C18 28 16 12 29 11H42" stroke="#006754" stroke-width="2.6" /></svg>Engineering Agent Evals</a>
+ <nav aria-label="Laboratory"><a href="index.html">Try a case</a> <a href="simulations.html">Simulations</a> <a href="well.html">Well limits</a> <a href="accuracy.html" aria-current="page">Accuracy &amp; cost</a> <a href="index.html#cases">Evidence</a></nav>
+</div></header>
+<main id="main">
+<section class="titleline">
+  <div><p class="eyebrow">Experiment 2C &nbsp; / &nbsp; Comparing workflows</p>
+  <h1>How accurate is<br>accurate enough?</h1></div>
+  <p class="lede">An engineer can ask a specialist tool to repeat a calculation at higher resolution, or write a different solver in Python. What did the extra flexibility buy, and what did it cost?</p>
+</section>
+<section class="precision">
+  <div class="question">
+    <p class="tag">A retrospective test</p>
+    <h2>Set the maximum error</h2>
+    <p>Start with the 32 defective calculations where both workflows received advice. Each repair produced four values, two for the original problem and two for a changed input. Count a repair only if <b>all four</b> fall within your tolerance.</p>
+    <div id="limits" role="group" aria-label="Maximum permissible relative error"></div>
+    <p class="fine">The registered quantity cutoff was 1%. Moving this control tests the saved calculations. The agent never saw the tighter requirements, and the registered grades stay fixed.</p>
+  </div>
+  <figure class="assessment">
+    <figcaption>Pairs within <b id="threshold"></b> of the reference</figcaption>
+    <div id="passing" aria-live="polite"></div>
+    <p id="explain"></p>
+    <p class="fine">Each square represents one system. Both workflows use the same order. Select any square to inspect the calculation.</p>
+    <noscript>Open the <a href="data/paired-precision.csv">paired results</a> for a static record.</noscript>
+  </figure>
+</section>
+<section class="facts">
+  <div><b>32 / 32</b><p>Python had a smaller maximum quantity error in every advised repair.</p></div>
+  <div><b>69 / 79</b><p>Specialist tools finished sooner in 69 timed pairs across both advice levels.</p></div>
+  <div><b>23.1%</b><p>Lower total API charges for the specialist workflows across the 80 primary pairs.</p></div>
+</section>
+<section id="pair" aria-labelledby="pair-title">
+  <div class="line"><div><p class="eyebrow">Side by side &nbsp; / &nbsp; 96 recorded pairs</p><h2 id="pair-title">Follow one calculation</h2></div>
+    <div class="pick">
+      <label>Cases<select id="sample"><option value="faults">Advised repairs</option><option value="main">All primary pairs</option><option value="repeat">Repeat pairs</option></select></label>
+      <label>Case and advice<select id="record"></select></label>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="summary" aria-live="polite">
+      <p id="mode" class="tag"></p><h3 id="subject"></h3>
+      <p id="target"></p><p id="reading"></p>
+      <div class="links"><a id="open-py" href="../extension/index.html">See Python →</a><a id="open-tools" href="../extension/index.html">See specialist →</a></div>
+    </div>
+    <div class="results">
+      <table>
+        <caption>Measurements on the selected pair</caption>
+        <thead><tr><th scope="col">Metric</th><th scope="col">Python</th><th scope="col">Specialist</th></tr></thead>
+        <tbody id="scores"></tbody>
+      </table>
+      <p class="fine">The report cites the primary value on the original input. Each input has two calculations. Its worst error is the larger of the two relative errors. The overall maximum covers all four. A dash means timing was lost on restart.</p>
+    </div>
+  </div>
+</section>
+<section class="methods">
+  <div><h2>Why the difference?</h2>
+    <p>With Python, the agent could replace the solver. For example, it could compute the pressure evolution of the seven cells from a matrix exponential. The specialist tool used a fixed method that approximated the evolution with a finite number of time steps. A smaller step usually helps, but it still leaves a numerical error.</p>
+    <p>Try <a href="#pair-H2.1-1-0">H2.1 with advice</a>. On the changed input alone, the specialist’s larger error was 0.24464%, just below Python’s 0.24672%. Include the original input and the ordering reverses. The specialist’s error there reached 0.25094%.</p>
+  </div>
+  <div><h2>What did we time?</h2>
+    <p>Elapsed time covered a decision, including model calls, any solver work and container setup. It excluded later validation. One of 80 primary pairs lacked a usable time because of a restart. Python cost $3.200640 in aggregate and specialist tools cost $2.462808, at the study’s model prices. These figures exclude the cost of building tools and providing the infrastructure.</p>
+    <p>The 16 repeats are available in the selector and excluded from those totals. All times describe this setup. <a href="../extension/index.html#timing">Inspect the study’s timing results</a>.</p>
+  </div>
+</section>
+<div class="links data-links"><a href="data/paired-precision.csv" download>All pairs (CSV)</a><a href="data/paired-precision.json">Grouped results</a><a href="compare.py">Independent calculations</a><a href="well.html#rate-1.45">When precision changes a verdict →</a></div>
+</main>
+<footer><p><b>Engineering Agent Evals</b> &nbsp;·&nbsp; Amin Amooie<br>Synthetic systems. Runs locally without a network connection.</p>
+<div class="links"><a href="../results/Engineering-judgment.pdf">Illustrated guide</a>
+<a href="../extension/index.html">Study explorer</a><a href="../README.md">Repository</a></div></footer>
+<script src="data/comparison.js"></script>
+<script src="accuracy.js"></script>
+</body>
+</html>

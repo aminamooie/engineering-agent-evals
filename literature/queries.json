@@ -1,0 +1,33 @@
+{
+  "cutoff": "2026-12-19",
+  "start": "2018-01-01",
+  "groups": {
+    "lm": ["large language model", "large language models", "LLM", "LLMs", "language agents", "AI agents", "agentic AI"],
+    "testing": ["benchmark", "benchmarks", "benchmarking", "evaluation framework", "evaluation suite", "agent evaluation"],
+    "computations": ["numerical simulation", "numerical simulations", "physics simulation", "computational fluid dynamics", "OpenFOAM", "engineering simulation", "PDE solver", "PDE solvers", "finite element analysis", "reservoir simulation", "heat transfer simulation"],
+    "science": ["scientific software", "scientific computing", "scientific code", "scientific workflows", "computational science", "scientific simulations"],
+    "repair": ["verification", "debugging", "numerical errors", "validation", "self-correction", "repair", "error detection"],
+    "existing": ["scientific results", "scientific computing", "engineering calculations", "computational physics", "simulations", "numerical solutions", "simulation results"],
+    "diagnosis": ["silent errors", "silent failures", "silent failure", "fault diagnosis", "numerical correctness", "physical correctness", "numerical validity", "numerical verification", "scientific correctness", "failure diagnosis"],
+    "advice": ["misleading feedback", "incorrect feedback", "misleading advice", "misleading suggestions", "unreliable feedback", "unnecessary changes", "overcorrection", "unnecessary edits"],
+    "agency": ["code generation", "code repair", "tool use", "scientific reasoning", "AI agents", "LLM agents", "coding agents", "agentic workflow"],
+    "aided": ["tool-augmented", "specialized tools", "domain-specific tools", "code interpreter", "Python agents", "Python execution", "solver generation", "scientific agents"],
+    "scope": ["engineering", "numerical simulation", "physics", "scientific computing", "scientific discovery"]
+  },
+  "queries": {
+    "Q1": ["lm","computations","testing"],
+    "Q2": ["lm","science","repair"],
+    "Q3": ["lm","existing","diagnosis"],
+    "Q4": ["lm","advice","agency"],
+    "Q5": ["lm","aided","scope","testing"]
+  },
+  "web_literature": {
+    "L1": "AI agents given an existing apparently successful engineering simulation evaluate diagnose fix silent numerical or physical errors",
+    "L2": "LLM agent benchmark PDE CFD simulation numerical accuracy executable solver refinement verification engineering",
+    "L3": "agent scientific computing troubleshooting silent failures correct results wrong evidence process evaluation physical validation",
+    "L4": "AI agents resist misleading advice harmful feedback unnecessary correction coding scientific benchmark",
+    "L5": "Python coding versus specialist simulation tools agents controlled ablation experimental cost and latency scientific computation",
+    "L6": "agents inherited simulation reservoir engineering well schedule heat transfer numerical convergence repair"
+  },
+  "prior": ["2605.09636","2611.21273","2606.13148","2612.04471","2611.01334","2611.14525"]
+}

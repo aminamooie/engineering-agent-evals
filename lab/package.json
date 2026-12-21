@@ -1,0 +1,11 @@
+{
+  "name": "engineering-agent-evals-browser-checks",
+  "private": true,
+  "description": "Optional offline interaction checks. The lab pages require no installation.",
+  "scripts": {
+    "test": "node check-browser.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.61.1"
+  }
+}

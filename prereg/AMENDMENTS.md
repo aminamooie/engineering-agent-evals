@@ -2058,3 +2058,119 @@ is needed to resolve an observational check. The diagnostic is only used in
 the standalone offline replay. Also report simulator errors separately from
 injected service outages. Counts following an earlier failed calculation are
 descriptive, with no new hypothesis tests.
+
+## 71. 2026-12-18 UTC, after the structured studies and both model pilots
+
+Record the outcomes and add a local recount of the released measurements.
+This entry documents completed work. The registrations, raw records, original
+pilot grades and stopping rules remain in force. Only the root README and this
+log change in the original freeze. The SHA-256 of `results/SHA256SUMS` is
+`93f3d1fc488764be89dfa01b566e7dd1fee765f23006df99c6d03e7f12eab390`.
+
+All primary outcomes tied in 1A, 1B and the two-domain comparison with Python.
+In the one-change comparison 59 of 72 investigations were complete. Retain two
+truncated responses as failures. Neither planned contrast showed an improvement
+at the adjusted threshold. The table of all 96 alternative actions, the
+first-suggestion control and the observed sequences of simulator errors are
+retrospective checks. They add no model responses or hypothesis tests. Separate
+the offline thermal and reservoir checks from the live outcomes.
+
+The 160 Haiku main trials are complete. Keep the original grades and the extra
+checks distinct. The four Sonnet pilot trials imply a costliest-trial forecast
+of $11.98623240 including the pilot. The $9.80 allowance precludes starting the
+main sample. Withhold both adjusted model comparisons. See `results/README.md`
+for the released tables, limitations and reproducible commands.
+
+## 72. 2026-12-19 UTC, before any Sonnet main trials
+
+The owner explicitly approved a USD 13 cumulative exception for the
+registered Sonnet study including its four reviewed pilot trials.
+The prior forecast of USD 11.98623240 now fits. Retain the standing limits
+for other stages and models. Bind the exception to this pilot review,
+journal, study identity and the new operational index. Retain all previous
+admissions. No enrollment, grading, treatment, statistical or pricing
+rule changes. Both model contrasts remain withheld until final disposition.
+
+`prereg/sonnet-72.json SHA-256 = 729b81a672106df8f987ec2365773694edf91d794c70ea0ea6a5d2200f5000be`
+
+## 73. 2026-12-19 UTC, before the first four-workflow response
+
+Register a fresh, matched, one-intervention 2 × 2 comparison. Give the same
+Opus setting either Python or specialist tools, each with and without the
+revised recommendations. Use 16 pilot sessions, 160 primary sessions on 40
+new systems, and 32 separately reported repeats. The primary test uses the
+paired counterbalancing of advice. Record monotonic decision and verification
+time separately. All four arms, repeats and pilot share USD 9.70. The
+study has a separate journal and retains the earlier operator lock.
+
+See `factorial/PROTOCOL.md` for outcomes, limits, inference and exposure.
+This entry does not alter earlier trials, the ongoing Sonnet collection
+or its prespecified analysis. No data from that study informed these cases.
+
+`prereg/factorial-73.json SHA-256 = 6c8c74deefbe525a28773231b8d94dbea2d474ca1fbac9d1d38e4f275efcc379`
+
+## 74. 2026-12-19 UTC, after the registered Sonnet and four-workflow studies
+
+Record the completed comparisons. This entry adds reporting, data exports,
+independent numerical implementations and offline workflow coverage. It
+changes no prior grade, population, spending rule, intervention, assignment or
+test. The only changes within the original freeze are this log, the root
+README and the CI workflow. The earlier results directory remains a dated
+snapshot from before the Sonnet main study.
+
+All 160 Sonnet main measurements finished. Retain the interrupted attempt
+and its cost. With 157 registered passes, Sonnet trailed Opus on three of 40
+instances (Holm p = 0.25). With 138 passes, Haiku trailed Opus on 14 (Holm
+p = 0.000244140625). The stricter physical and attribution scores remain
+descriptive. The original tests used only registered criteria.
+
+In 2C, all 16 pilot, 160 primary and 32 repeat sessions finished. All 164
+separate sandbox executions reproduced their fingerprints. A session spanning
+a restart retains its grade and cost and has missing timing, as planned.
+Complete counts out of 40 were 38 and 40 in Python and 39 and 40 with
+specialist tools, in each case without then with assigned recommendations.
+The primary comparison gives +3.75 points (two-sided p = 0.25). No secondary
+test clears the gate. The descriptions of exposure, tolerance sensitivity,
+visible residuals and chronological timing groups are supplementary checks.
+The review is a single-reviewer scoping search with a local plan.
+
+See `extension/README.md` and `literature/README.md`.
+
+`extension/data.sha256 SHA-256 = b5d013403670abd8a81135ce4eb9d6c482bbe568659d13fa333fb9bdbd9cd495`
+
+`literature/records.csv SHA-256 = 8c91b4e1feec8165c6d7599948ae0c1b9f55d55271ebea69b259b1181b68fcc9`
+
+## 75. 2026-12-21 UTC, after all reported data collection
+
+Prepare the standalone repository and add a teaching lab. The source is
+`22716baa3600c84e32f9a3d7b4163710fa857e2c`, through amendment 74.
+`prereg/after-74/` retains its file digests, freeze, root README, CI workflow
+and original results manifest. A compact record supports verifying the
+seven original Git identifiers through the source revision without shipping
+the superseded documents. The freeze still covers the same 202 paths.
+Only the README, this append-only log and the CI workflow have new digests.
+
+The 90 of 92 result groups 2C primary sessions by their starting calculation
+after observing the data. The precision comparisons hold recorded quantities
+fixed. The lab reconstructs the 41 samples returned by each of four calls.
+The smaller step on S-122 is a recorded action. The split step on
+S-136 is a retrospective numerical illustration.
+The 51 production settings for R2.2 include the original rate. At +1.45%
+and +1.50% none of the four specialist actions can pass with either verdict.
+Each of the 40 original systems has a feasible specialist action. These
+are retrospective checks. No participant saw the rate sweep. The circuit
+example is a programmed demonstration outside all study schedules.
+
+The results pages now distinguish the earlier checkpoint from the
+completed comparisons. A new illustrated guide replaces the former PDF
+at the same path. All 16 other entries in the results manifest, the
+embedded data in the case explorer and all 14 extension tables are
+unchanged. No assignment, model setting, intervention, scoring rule,
+statistical test or historical grade changed. No additional model calls
+were made.
+
+`prereg/after-74/source.sha256 SHA-256 = d6202600ab17dda3c69c4cfb96cf6f572f48be9f62115eab1f75c4d4011ae7bb`
+
+`prereg/after-74/revisions.json SHA-256 = 6b30eb769bb0163c376802cc8d3e27acd136585f4d5b05458910e882470abba9`
+
+`results/SHA256SUMS SHA-256 = 018f1919505e1c1e4267690a85e22cc0059e3f0d82febed41ea2a6830d4f79f4`

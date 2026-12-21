@@ -96,3 +96,16 @@ For either main, the most expensive fully settled pilot run times the
 remaining sample must fit the unused budget. If it does not fit, keep the
 whole main on hold. There is no subsampling or automatic budget expansion.
 No stage starts automatically from a report or rehearsal.
+
+## Sonnet funding amendment of 19 December 2026 UTC
+
+The pilot and standing limits above describe the original authorization.
+After the USD 11.98623240 projection blocked enrollment, the owner approved
+a single exception. Amendment 72 allows up to USD 13 **including** the four
+Sonnet pilot trials and every attempted main request. The admission names
+the reviewed pilot, the original study ID, the new index digest and policy
+`owner-sonnet-main-13-v1`. Only the Sonnet main can use this exception.
+The projection, journal and restart checks still apply. The historical
+pilot report remains unchanged. No scientific rule or participant changed.
+For the full data use `python -m results.flash report` to include the
+supplementary reference calculation from amendment 70.

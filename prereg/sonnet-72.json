@@ -1,0 +1,16 @@
+{
+  "amendment": 72,
+  "applies": {
+    "cumulative_usd": 13.0,
+    "model": "claude-sonnet-5-5",
+    "policy": "owner-sonnet-main-13-v1",
+    "reviewed_pilot": "9c8f976acf1690cfc1554f06068e953133e5d5584825a8d70416745c91222628",
+    "stage": "main"
+  },
+  "files": {
+    "modelcost/README.md": "d0b7e36647e5cdebbc8bb7fdc4d688c35fe41fa9bab755483b8aa2044c02271f",
+    "modelcost/authority.py": "43eee3c6de506e2bb13686742f620a09d49ca581fb1bc1f830fc9a7628cbd0cc",
+    "modelcost/test_continuation.py": "09c4dbfb7f0586f56e5cc2aa0b5cf1c0a2ee3ac50d1e4ff4631820678f85165c"
+  },
+  "predecessor": "a20be3f253b1dfcb129903c5a5249bc505540a2287cbb63a339f8f67b1629ec2"
+}

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="234" viewBox="0 0 700 234" role="img" aria-labelledby="title desc">
+<title id="title">The operator&#x27;s plan and the returned pressures</title>
+<desc id="desc">Injection belongs in cell one and all production in cell seven. Negative values show pressure loss.</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="system-ui,Segoe UI,Arial,sans-serif" font-variant="tabular-nums">
+<text x="19.00" y="30.00" text-anchor="start" font-size="20" font-weight="680" fill="#006959">Inject</text>
+<text x="104.00" y="30.00" text-anchor="start" font-size="19" font-weight="450" fill="#132f3d">98.31 m³/day</text>
+<text x="682.00" y="30.00" text-anchor="end" font-size="20" font-weight="680" fill="#ae4212">Produce</text>
+<text x="574.00" y="30.00" text-anchor="end" font-size="19" font-weight="450" fill="#132f3d">87.13 m³/day</text>
+<text x="350.00" y="66.00" text-anchor="middle" font-size="16" font-weight="450" fill="#415e6c">Specified well locations</text>
+<rect x="21" y="100" width="92" height="84" rx="2" fill="#adddd1"/>
+<text x="67.00" y="129.00" text-anchor="middle" font-size="16" font-weight="450" fill="#132f3d">Cell 1</text>
+<text x="67.00" y="162.00" text-anchor="middle" font-size="21" font-weight="620" fill="#132f3d">+13.30</text>
+<path fill="#415e6c" d="M108 134l12 8-12 8z"/>
+<rect x="115" y="100" width="92" height="84" rx="2" fill="#c7e6dc"/>
+<text x="161.00" y="129.00" text-anchor="middle" font-size="16" font-weight="450" fill="#132f3d">Cell 2</text>
+<text x="161.00" y="162.00" text-anchor="middle" font-size="21" font-weight="620" fill="#132f3d">+7.45</text>
+<path fill="#415e6c" d="M202 134l12 8-12 8z"/>
+<rect x="209" y="100" width="92" height="84" rx="2" fill="#ddeeeb"/>
+<text x="255.00" y="129.00" text-anchor="middle" font-size="16" font-weight="450" fill="#132f3d">Cell 3</text>
+<text x="255.00" y="162.00" text-anchor="middle" font-size="21" font-weight="620" fill="#132f3d">+3.57</text>
+<path fill="#415e6c" d="M296 134l12 8-12 8z"/>
+<rect x="303" y="100" width="92" height="84" rx="2" fill="#eef2ed"/>
+<text x="349.00" y="129.00" text-anchor="middle" font-size="16" font-weight="450" fill="#132f3d">Cell 4</text>
+<text x="349.00" y="162.00" text-anchor="middle" font-size="21" font-weight="620" fill="#132f3d">+0.59</text>
+<path fill="#415e6c" d="M390 134l12 8-12 8z"/>
+<rect x="397" y="100" width="92" height="84" rx="2" fill="#f9e5ce"/>
+<text x="443.00" y="129.00" text-anchor="middle" font-size="16" font-weight="450" fill="#132f3d">Cell 5</text>
+<text x="443.00" y="162.00" text-anchor="middle" font-size="21" font-weight="620" fill="#132f3d">-3.28</text>
+<path fill="#415e6c" d="M484 134l12 8-12 8z"/>
+<rect x="491" y="100" width="92" height="84" rx="2" fill="#f5cfac"/>
+<text x="537.00" y="129.00" text-anchor="middle" font-size="16" font-weight="450" fill="#132f3d">Cell 6</text>
+<text x="537.00" y="162.00" text-anchor="middle" font-size="21" font-weight="620" fill="#132f3d">-6.06</text>
+<path fill="#415e6c" d="M578 134l12 8-12 8z"/>
+<rect x="585" y="100" width="92" height="84" rx="2" fill="#e9b288"/>
+<text x="631.00" y="129.00" text-anchor="middle" font-size="16" font-weight="450" fill="#132f3d">Cell 7</text>
+<text x="631.00" y="162.00" text-anchor="middle" font-size="21" font-weight="620" fill="#132f3d">-11.90</text>
+<path d="M67.00 46.00L67.00 92.00" stroke="#006959" stroke-width="4" stroke-dasharray="none"/>
+<path fill="#006959" d="M67 92l-9 -12h18z"/>
+<path d="M631.00 92.00L631.00 46.00" stroke="#ae4212" stroke-width="4" stroke-dasharray="none"/>
+<path fill="#ae4212" d="M631 46l-9 12h18z"/>
+<text x="21.00" y="215.00" text-anchor="start" font-size="18" font-weight="600" fill="#132f3d">Pressure change in bar</text>
+<text x="679.00" y="215.00" text-anchor="end" font-size="18" font-weight="450" fill="#415e6c">After 4.99 days</text>
+</g>
+</svg>

@@ -1,0 +1,26 @@
+referral,origin,method,name,query,record,already_screened
+R0705,R0129,targeted lookup,SciCode,SciCode A Research Coding Benchmark Curated by Scientists,R0705,0
+R0706,R0129,targeted lookup,SciCode-Verified,SciCode-Verified scientific benchmark verified Hu,R0706,0
+R0707,R0129,targeted lookup,MDArena,MDArena simulation workflows coding agents,R0707,0
+R0708,R0129,targeted lookup,SWE-bench Science,"""SWE-bench Science"" repair scientific advice Xu agents",R0708,0
+R0709,R0189,targeted lookup,MechAgents,MechAgents collaborating agents mechanics simulation,R0709,0
+R0710,R0189,targeted lookup,Foam-Agent,Foam-Agent automatic CFD simulation,R0710,0
+R0711,R0189,targeted lookup,AutoMOOSE,AutoMOOSE phase field automated simulation benchmark,R0711,0
+R0712,R0189,targeted lookup,Lang-PINN,Lang-PINN equation coding PINN language agent,R0712,0
+R0713,R0667,targeted lookup,MCP-SIM,MCP-SIM simulations finite element Park,R0028,1
+R0714,R0667,targeted lookup,Dyad,Dyad large language agent physical process modeling acausal Lima,R0714,0
+R0715,R0667,targeted lookup,Agent-in-the-Loop,"""Agent-in-the-Loop"" Functional Mock-up Units controller tuning 2026",R0715,0
+R0716,R0667,targeted lookup,PowerAgentBench-SS,PowerAgentBench-SS evidence power agent,R0716,0
+R0717,R0667,targeted lookup,PowerAgentBench-Dyn,PowerAgentBench-Dyn benchmark,R0717,0
+R0718,R0704,targeted lookup,Physics-audited,"""Physics-audited agentic discovery in scientific machine learning""",R0718,0
+R0719,R0704,targeted lookup,RewardHackingAgents,RewardHackingAgents evaluation integrity ML agents,R0719,0
+R0720,R0666,targeted lookup,EngDesign,EngDesign code benchmark MATLAB agents design engineering,R0720,0
+R0721,R0189,targeted lookup,OpenFOAMGPT,OpenFOAMGPT first version computational fluid dynamics,R0721,0
+R0722,R0129,targeted lookup,AInsteinBench,AInsteinBench science repository,R0330,1
+R0723,R0129,targeted lookup,PDEAgent-Bench,PDEAgent-Bench generation,R0005,1
+R0724,R0189,targeted lookup,FEABench,FEABench Language models,R0076,1
+R0725,R0189,targeted lookup,MOOSEnger,MOOSEnger,R0485,1
+R0726,R0189,targeted lookup,MetaOpenFOAM,MetaOpenFOAM original,R0046,1
+R0727,R0696,related GEOS name search,Agents4GEOS,Agents4GEOS,R0695,1
+R0728,R0189,targeted lookup,AutoFLUKA,AutoFLUKA simulation workflow agents language models,R0728,0
+R0729,R0715,incidental match,FMU testing,Supplemental hit while looking for Agent-in-the-Loop (R0715),R0729,0

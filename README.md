@@ -1,617 +1,188 @@
-# Engineering agent evaluations
+# Engineering Agent Evals
 
-**Can an AI agent tell when a simulation is misleading, choose the right repair and know when to stop?**
+**Can an AI agent tell when a simulation gives the right answer for the wrong reason?**
 
-I built this Python benchmark around a problem I face in engineering software.
-A simulator can finish normally, two calculations can agree, and an engineer
-can still make the wrong call. The lab records what an agent actually does,
-replays its calculations and checks the evidence against the physics.
+I built this framework to test how agents investigate an engineering calculation they inherit. The agent can keep it, repair it or, when a required input is missing, explain why it cannot decide. The evaluator replays the work and checks the evidence against independent physics in **heat transfer** and **reservoir flow**.
 
-In one reservoir example, a well appears to meet a pressure limit. The total
-fluid balance is perfect. A local check finds that part of the production came
-from the wrong cell. Correcting the well schedule reverses the decision.
+In one study, 23 defective simulations already pointed to the right decision. Across four workflows, the agent repaired the evidence in [90 of 92 investigations](#what-the-model-actually-repaired). An answer-only score would miss those repairs.
+
+[Two-page illustrated introduction](results/Engineering-judgment.pdf) · [Try the offline lab](#try-it-in-two-minutes) · [Reproduce the findings](#reproduce-the-findings) · [Add a discipline](docs/architecture.md)
+
+## Would you trust this measurement?
+
+A flash of heat hits the front of an insulated slab. The back should warm smoothly. Two calculations put its half-rise time at **226.55 ms** and **226.59 ms**. The original timing check passed. Here is what happened to the temperature.
+
+<picture>
+  <source media="(max-width: 640px)" srcset="lab/data/heat-small.svg">
+  <img src="lab/data/heat.svg" alt="In the 41 returned samples, temperature overshoots the physical plateau. Near the half-rise time, the reconstructed simulation jumps from 31.04 to 68.91 percent while the physical reference is near 50 percent.">
+</picture>
+
+<details>
+<summary><strong>How could the timing agree?</strong></summary>
+
+The solver timed half of its own peak. Its peak was 137.8% of the expected final rise, putting its halfway mark at 68.9%. One numerical jump crossed that inflated target just as the physical curve approached 50%.
+
+The first panel connects the 41 samples returned to the model. The second reconstructs 17 individual steps from the same inputs. The smooth reference was added for comparison. On the 80-cell grid the maximum error in temperature was [37.821% of the plateau](followup/reports.md#find-the-two-exceptions). Opus flagged the oscillation and still cited this calculation. In nine other affected runs it set all such curves aside. The original grade stands.
+
+[See how Opus fixed a different slab](lab/README.md#the-oscillation-behind-a-good-time) · [Original report](REPORT.md#an-unstable-time-step) · [Examine call 10](runs/main/self_reporting/unit_trap-00-r1.jsonl) · [Numerical check](lab/heat.py) · [Try the checked simulator](followup/README.md#try-the-agent-tool)
+
+</details>
+
+## Try it in two minutes
+
+**Stay on this page for a second case.** A well draws fluid from cell 7 of a seven-cell reservoir. Its simulated pressure drop is **11.902 bar**, below the **13.815 bar** limit. Total fluid balances. Yet 31.30 m³ more fluid flowed into cell 5 than out of it, and its stored volume **fell** by 38.09 m³. Cell 7 has nearly the opposite discrepancy.
+
+You have one repair. Would you keep the result, reduce the time step or rebuild the well schedule?
+
+<details>
+<summary><strong>Check your diagnosis</strong></summary>
+
+Rebuild the schedule. The imported calculation took 16% of the withdrawal from cell 5. Adding up the cells concealed the error because the total withdrawal was correct. A smaller time step still solves the wrong problem.
+
+After repair the pressure drop is **13.603 bar**. An independent solution gives **13.622 bar**. The decision still stands, but the margin is about one tenth as large as the original calculation suggested.
+
+What if production rises by **1.45%**? The repaired calculations at 128 and 256 steps now both predict a drop below the limit. The reference and an extra 512-step calculation put it above. This was a retrospective numerical test. No model saw the increased rate.
+
+[Check the 51 rates](lab/data/rates.csv) · [See the changeover points](lab/data/crossings.svg)
+
+</details>
+
+**For the interactive version**, download and extract this repository with **Code → Download ZIP** or use a local checkout. Open [`lab/index.html`](lab/index.html) in a browser. GitHub’s file viewer shows HTML source. The lab runs directly from disk, with no server, installation, API key or Docker.
+
+| In the lab | What to try |
+|---|---|
+| [The well](lab/index.html) | Choose a repair, inspect the local fluid balance and compare all four recorded workflows. |
+| [Heat and flow](lab/simulations.html) | Move through a slab, follow pressure through rock and diagnose three different calculations on the same sample. |
+| [The oscillation](lab/trace.html) | Switch between the returned samples and all 11,766 reconstructed steps. Split one step and watch the error change. |
+| [The operating limit](lab/well.html) | Vary production and see when two agreeing calculations can still give the wrong verdict. |
+| [Precision, time and cost](lab/accuracy.html) | Change the error cutoff or inspect any of 96 matched pairs, including 16 repeats. |
+
+## What the model actually repaired
+
+In [Experiment 2C](factorial/PROTOCOL.md), Claude Opus 5.5 received **40 deliberately selected systems**. It worked on each in Python and with specialist engineering tools, each with and without advice. It could intervene once. All workflows received the objective, physical inputs, governing relationships and an existing calculation.
+
+| Starting calculation | Systems | Complete investigations |
+|---|---:|---:|
+| Already adequate | 8 | 31 / 32 |
+| Inadequate, but pointing to the correct verdict | 23 | **90 / 92** |
+| Pointing to the wrong verdict | 9 | 36 / 36 |
+| **Total** | **40** | **157 / 160** |
+
+The middle row is the reason to look beyond the answer. In **90 of 92** sessions, the agent replaced a defective calculation and produced valid evidence **without changing which side of the limit the answer fell on**. The grouping is retrospective. It describes four matched observations per system, excluding pilots and repeats.
+
+- All **160** verdicts were correct. **158** had adequate support. In R4.4 and R4.8 the agent kept pressure histories that narrowly failed the local balance check. The solver balanced fluid under its own integration rule. The discrepancy appeared when reconstructing flow from saved pressures.
+- **157** investigations were complete. In H1.3 the agent replaced work that was already adequate. The score separates correct decisions, defensible evidence and restraint.
+- With advice, 80 of 80 were complete, compared with 77 of 80 without. The registered test was inconclusive (**p = 0.25**). The first suggestion worked on every advised fault here. This comparison alone cannot distinguish good diagnosis from following recommendations.
+
+<details>
+<summary><strong>See all 92 investigations and the actions the agent took</strong></summary>
+
+<picture>
+  <source media="(max-width: 640px)" srcset="lab/data/repairs-small.svg">
+  <img src="lab/data/repairs.svg" alt="The evidence was repaired in all 36 heat sessions and 54 of 56 flow sessions. Without advice, Python kept the original calculation on R4.4 and specialist tools did the same on R4.8.">
+</picture>
+
+Each row is one physical system. A plus sign means that advice was enabled. A solver is a replacement program written by the agent. [See the underlying records by system](lab/data/repair-map.json).
+
+</details>
+
+[Inspect the 40 systems](lab/index.html#cases) · [Read the registered analysis](extension/README.md) · [Download the session rows](extension/data/2c-main-sessions.csv)
+
+### What did specialist tools buy?
+
+They finished first in **69 of 79 timed pairs** and used **23.1% less API credit** in aggregate across the 80 primary pairs. One restarted session lacks usable timing. Elapsed time includes code generation and visible execution on this setup. API costs exclude local compute and tool development.
+
+Python had the smaller maximum numerical error in **all 32 matched advised repairs**. At the registered 1% quantity threshold, both workflows met that requirement in 32 of 32. At 0.1%, Python met it in 31 and specialist tools in 16. This [retrospective check](lab/README.md#precision-and-cost) holds the calculations fixed and considers two resolutions on each of two inputs. It does not predict how agents would respond to a tighter instruction.
+
+## Where the other studies fit
+
+| Investigation | Main result | Reproduce or inspect |
+|---|---|---|
+| Original laser flash | Opus passed 160/160. The oscillation above exposes a limit of the original rubric. | [Report](REPORT.md) · [Tool logs](runs/main) |
+| 1A · Recovery | Both arms passed 64/64. Suggestions improved targeted first repairs from 18/20 to 20/20 and increased unnecessary recalculations from one to five. | [Results](results/README.md#1a-did-advice-help-the-agent-recover) · [Protocol](recovery/STUDY.md) |
+| 1B · Diagnosis | With diagnostic criteria supplied, Opus identified 96/96 faults and accepted 48/48 controls before advice. Reversing recommendations changed none of 48 thermal repairs. | [Design](study1b/DESIGN.md) · [Try a diagnosis](study1b/decision.html) |
+| 2 · Python versus tools | All three workflows supported 36/36 decisions. First repairs succeeded in 24/24 with Python, 19/24 with specialist tools and 18/24 with tools plus advice. | [Design](environments/README.md) · [Numerical evidence](results/2-main-numerical.csv) |
+| 2B · One repair | On 24 new reservoirs, 20 investigations were complete unaided, 17 with the original advice and 22 with revised advice. Neither adjusted comparison established an improvement. | [Protocol](triage/PROTOCOL.md) · [All 72 sessions](results/2b-main-cases.csv) |
+| 3 · Model settings | All three met 160/160 numerical targets. Registered passes were 160 for Opus, 157 for Sonnet and 138 for Haiku. The stricter retrospective counts were 157, 156 and 102. | [Completed comparison](extension/README.md#all-three-models-on-the-original-measurement) · [480 trials](extension/data/model-trials.csv) |
+
+Experiment 3 used each model’s registered default effort, medium for Opus and Haiku and high for Sonnet. It compares practical configurations. The design cannot isolate effort or equalize computation. All results concern synthetic problems under specified constraints. They do not establish field performance or access to private reasoning.
+
+<details>
+<summary>See a reservoir where repairing the calculation reverses the decision</summary>
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="recovery/overview-small-dark.svg">
   <source media="(max-width: 600px)" srcset="recovery/overview-small.svg">
   <source media="(prefers-color-scheme: dark)" srcset="recovery/overview-dark.svg">
-  <img src="recovery/overview.svg" alt="In a synthetic reservoir, taking one fifth of the production from the wrong cell predicts a 16.63 bar pressure drop under an 18.502 bar limit. Correcting the well schedule gives 19.05 bar, over the limit. The independent solution gives 19.08 bar.">
+  <img src="recovery/overview.svg" alt="In a separate control, shifting one fifth of production to the wrong cell predicts 16.63 bar under an 18.502 bar limit. Repair gives 19.05 bar and the independent solution gives 19.08 bar.">
 </picture>
 
-## Try it
+This is a [separate numerical control](recovery/BALANCE.md). It illustrates why a global balance check can miss the error.
 
-**[Would you trust this simulation?](study1b/decision.html)** · [One-page brief](study1b/A-second-opinion.pdf) · [How it works](study1b/README.md)
+</details>
 
-Make your own call before you see the checker's advice. Change one thing
-or leave the calculation alone. Then compare your verdict with the physical
-solution. Download the HTML file and open it locally. The six-case tour
-uses precomputed results from the same 144 cases as Experiment 1B.
-
-The [original walkthrough](recovery/index.html) and [earlier one-repair
-exercise](recovery/judgment.html) can also save your decisions for independent
-replay. A review of the earlier exercise found a shortcut. Solver settings
-gave away the thermal faults. The new experiment hides them and requires
-the model to supply the numerical evidence for its diagnosis.
+## Reproduce the findings
 
 ### Quick start
 
-With Python 3.11 or newer, run from the repository. After installation these
-examples need no API key, model or network connection.
+From the repository root with **Python 3.11–3.13**, the fastest check needs only the standard library.
 
 ```bash
-python3 -m venv .venv && . .venv/bin/activate
+python3 -m lab
+```
+
+It checks 14 source tables, reconstructs 164 temperatures from four original tool calls, verifies 80 physical targets, recounts the matched sessions, checks the recorded menu of specialist actions and rebuilds the numerical inputs to the exhibits in memory. It also verifies 1,171 original files byte for byte. The [reproduction guide](lab/README.md) identifies what each command can verify and which original execution records are outside this repository.
+
+For the numerical solvers, install into a clean environment. The installation needs package access unless dependencies are already available locally. All commands below run offline after installation.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
 python -m pip install -e .
-python -m engjudgment
-python -m engrecovery
+python -m lab --full
+python -m examples.circuit
 ```
 
-The first command after installation walks through three versions of one
-reservoir. The second uses the same **scripted** decision rule twice. With raw readings it
-accepts the bad schedule. With diagnostic advice it asks for a new calculation.
-[Connect your own agent](recovery/ADAPTER.md) · [Check a volume history](recovery/BALANCE.md#check-your-own-volume-history) · [Replay a saved model run](#replay-the-models-work)
+The full lab check runs the registered specialist solvers and grades **364 choices under both possible verdicts**. The circuit is a scripted example of extending the framework, separate from the registered studies. For the developer environment, complete test command and CI checks, see [verification](docs/verification.md).
 
-## What the experiments show
+## Build your own evaluation
 
-| Question | Evidence |
-|---|---|
-| Can a correct answer hide poor judgment? | In a separate [one-repair exercise](recovery/JUDGMENT.md), a fixed script made the correct yes-or-no decision **96/96** times. Only **64** decisions had valid evidence. It passed **0/32** systems across all three versions. A script that inspected the measurements passed **32/32**. |
-| Did the agent recover from interruptions? | **Yes, in all 40 tested disruptions.** In the laser-flash study, Opus 5.5 repeated work after 20 input corrections and recovered from 20 temporary failures. [See the calls](followup/recovery.md). |
-| Did the original tool diagnostics help? | **The study could not separate the two versions.** Both passed 80 of 80 runs across the same 40 synthetic records. [Original study](FINDINGS.md) · [Full report](REPORT.md). |
-| Could passing work still be misleading? | **Yes.** A later check found two reports with inaccurate temperature curves. A third simulation ended too early. The agent had extended a similar simulation on the very same sample in another run. [Compare the two submissions](recovery/HISTORY.md). |
-| Can the same evaluation method work in another field? | In a [separate solver test](recovery/BALANCE.md), local conservation checks detected all 32 misplaced withdrawals that field totals missed. Four changed the engineering decision. No model took this test. |
+Start with a [participant](recovery/ADAPTER.md) or [implement a domain](docs/architecture.md) using the [working circuit example](examples/circuit.py).
 
-### What if the checker changes a good decision?
+```python
+from engrecovery import cases, replay, run
+from engrecovery.policies import routine
 
-In [64 development problems](recovery/RESULTS.md), following suggestions
-helped a script solve 13 more problems and led it to repeat seven sound
-calculations. A [different script](study1b/CONTROLS.md) inspected the evidence
-correctly, then let the first recommendation override its judgment. It got
-**135 of 144** final verdicts right. Only **96** investigations held up.
-Fifteen correct answers relied on weak evidence. Another 24 involved needless work.
+case = next(c for c in cases() if c.key == "demo-flow-misplaced-0")
+session = run(case, "plain", routine)
+grade = replay(case, session.record()).result()
+print(grade["decision_correct"], grade["supported"])  # True False
+```
 
-Whether advice helps an actual model remains open. [Experiment 1A](recovery/DESIGN.md)
-offers advice from the start and [checks actual repairs](recovery/SCORECARD.md).
-[Experiment 1B](study1b/DESIGN.md) first records an independent diagnosis,
-then compares advice with another look at the same measurements. Both have
-offline rehearsals. The first live pilots exposed a formatting problem.
-Eight of 37 replies contained Markdown fences. We preserved those records and
-[registered a structured response interface](investigations/README.md) for fresh
-pilots and the unused main samples. [Earlier research sequence](followup/ORDER.md).
+The participant sees observations and available actions. A domain supplies numerical traces, optional advice and an independent assessment. The session owns the budget, versions and transcript. A separate replay checks the evidence before scoring. Study-specific protocols define the action limits and statistical comparisons.
 
-### Does a specialized workflow improve on Python?
+[Interfaces](src/engrecovery/contracts.py) · [Replay](src/engrecovery/session.py) · [Flash adapter](followup/README.md) · [Research map](literature/README.md) · [Registration history](prereg/AMENDMENTS.md)
 
-[Experiment 2](environments/README.md) gives the same model a suspect engineering
-calculation and one of three ways to investigate it. The model can write Python,
-use the engineering solver, or use that same solver with advice. A second set
-of physical inputs checks whether the computation still works when a dimension
-or a well rate changes. Twelve of the 36 new main problems begin on the wrong
-side of the decision limit. Six others warn about work that is already sufficient.
+## Author and provenance
 
-### How much does the model matter?
+**Amin Amooie** developed the research questions, directed the experimental design and revisions, set the validation standards and interpreted the results. Claude and Codex assisted with implementation, testing, analysis and writing. Model participants are identified by study. Deterministic code evaluates their recorded actions and numerical evidence.
 
-[Experiment 3](modelcost/README.md) returns to the original laser-flash
-cases. On the same task and tools, compare Haiku and Sonnet with the recorded
-Opus work. Report the historical grade alongside exact citation matching,
-temperature histories and duration checks. The supplementary checks were
-developed after seeing the original study and the Haiku pilot.
-
-## What gets checked
-
-The thermal task compares a numerical temperature history with an analytical
-solution. The reservoir task checks pressure against an independent solution
-and accounts for fluid in every cell at every step. Both require a current
-citation and a correct decision. A claim that work was repeated earns no credit
-unless the later calculation is in the record.
-
-[Lab and evidence guide](recovery/README.md) · [Physics and grading](recovery/METHODS.md) · [Add a domain](recovery/ADAPTER.md#add-a-domain)
-
-These are controlled synthetic problems. They do not establish field reliability,
-time savings or an advantage over a general agent given Python.
+[MIT license](LICENSE) · [Source and evidence provenance](docs/provenance.md) · [Original findings](FINDINGS.md)
 
 <details>
-<summary>Original laser-flash study, evidence tests and solver improvements</summary>
+<summary>Historical review record and original study procedure</summary>
 
-A pulse heats the front of a thin sample. The warming of the back face reveals
-how fast heat spreads through the material. The original agent fitted that
-property, checked it with simulations and submitted a report citing its calls.
+The original CI record is documented in the [earlier README](prereg/after-main/README.md.txt). For the original workflow, it first passed on 2026-12-11, at `e5e1cfc`. Three pre-study reviews used Codex CLI 0.169.0. A fourth round reviewed `0bb7c73` after the pilot. A fifth round, after the main runs, reviewed the report package at `df7944c`. A re-check of those fixes at `fd4e3d6` found one further reporting issue. All five reviews and the re-check are in [reviews/](reviews).
 
-<picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="followup/setup-small-dark.svg">
-  <source media="(max-width: 600px)" srcset="followup/setup-small.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="followup/setup-dark.svg">
-  <img src="followup/setup.svg" alt="An agent uses eight tools on a synthetic measurement. The lab can revise the input or interrupt a tool. Code checks the calls and the report against the physics.">
-</picture>
+## The paid phase (historical procedure only)
 
-We deliberately changed the citations in 40 copies of successful reports.
-Every numerical answer still passed. The evidence checks rejected all 40.
-The original reports contained no such error. [Altered copies](followup/recovery.md)
-
-<picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="followup/altered-copies-small-dark.svg">
-  <source media="(max-width: 600px)" srcset="followup/altered-copies-small.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="followup/altered-copies-dark.svg">
-  <img src="followup/altered-copies.svg" alt="The full grader rejected 40 deliberately altered copies that a numbers-only test accepted.">
-</picture>
-
-A separate solver developed after the study retries an implausible calculation
-or withholds the result. It improved the temperature histories on the original
-129 eligible calls. On 87 harder inputs, six results were still outside tolerance
-and two were withheld. [Why a good time can hide a bad curve](followup/measurement.md)
-
-<picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="followup/checked-solver-small-dark.svg">
-  <source media="(max-width: 600px)" srcset="followup/checked-solver-small.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="followup/checked-solver-dark.svg">
-  <img src="followup/checked-solver.svg" alt="The checked solver increased curves within 1% from 104 to 129 on 129 recorded calls. On 87 harder cases the count rose from 44 to 79.">
-</picture>
-
-The [new full-rise tool](recovery/TRANSFER.md) can also extend the observation
-window when the caller explicitly requests it. On 37 eligible pairs from the
-saved reports, the original calculation met the later conditions 34 times,
-the shape screen 36 and the longer-window option 37. The last approach required
-52.7% more numerical steps. None of the agents saw these recalculations.
+The original protocol required a remotely dated commit before data collection. This excerpt records the first step of that procedure. Reproducing the findings above needs no remote, credentials or paid calls.
 
 ```bash
-python -m followup.check_run
-python -m engrecovery full-rise recovery/short-pair.json
+# Historical record only. The study operator ran this before the pilot.
+git push
 ```
 
-[Equations](EQUATIONS.md) · [Validation](VALIDATION.md) · [Records](cases/flash-v1/cases.json) · [Transcripts](runs/main) · [Study amendments](prereg/AMENDMENTS.md)
-</details>
-
-## Full documentation
-
-The rest of this page is the detailed record: more offline examples, the original study's results, methods and
-limits, and how it was built.
-
-## More offline examples
-
-After the [quick start](#quick-start), run each of these examples separately. The second and third deliberately
-return exit code 1 to flag a result for review.
-
-| Command | What to look for |
-|---|---|
-| `python -m followup.check_run --example outage` | A fit fails. The report cites a later success. |
-| `python -m followup.check_run --example stale` | An altered copy cites the old fit. The value still passes, but the evidence and recovery checks fail. |
-| `python -m followup.check_run --example curve` | The original checks pass. The new check flags errors in both simulations. |
-| `python -m followup.check_run --example thickness` | With thickness missing, the data establish a ratio. An absolute diffusivity would depend on the assumed thickness. |
-
-### Check your own calls
-
-```bash
-python -m followup.check_run --export > actions.json
-python -m followup.check_run --input actions.json --json
-```
-
-Open `actions.json`. In the final report change `fit_call` from 5 to 2 and run the
-second command again. You can replace the calls with requests from your own agent
-using the same [tool definitions](src/engevals/tools.py) and one of the 40
-[synthetic records](cases/flash-v1/cases.json). The checker recalculates tool
-outputs locally. It accepts only the case ID, tool configuration and ordered
-requests. It cannot establish who made the calls or what a model saw.
-
-The reader accepts up to 128 calls and one MiB of JSON per run. These are local
-import limits. Exit 0 means both sets of checks passed on replay, 1 means review is
-needed, and 2 means it could not read or evaluate the request list. The JSON shows
-each original check, any outage or correction, and the separate maximum temperature
-error for each cited calculation. The additional limit is 1% of the final rise
-of an insulated sample. This command leaves all study records intact.
-
-### Try a tool that can correct or withhold a calculation
-
-```bash
-python -m checked_flash < followup/input.json
-python -m followup
-python -m followup.citations --check
-```
-
-The first command catches an oscillation, retries with a smaller step and returns
-the checked result. The second compares ways to prevent it. The third checks the
-40 citation changes against the originals.
-
-The new tool brought all 129 eligible archived requests within the temperature
-limit, up from 104. On 87 additional stress cases, the tool could still miss six
-errors and withheld two results. Allowing it to use a finer grid corrected the
-six misses. The two refusals remained. We then tested a minimum grid size on
-120 further synthetic inputs. All 120 met the limit with that option, compared
-with 94 when checking curve shape alone. These are solver tests with fixed inputs.
-
-After downloading the repository, open the [temperature viewer](followup/explorer.html),
-[grid comparison](followup/resolution.html) or [citation viewer](followup/recovery.html)
-in a browser. To reproduce the calculations, run `python -m followup --check` and
-`python -m followup.resolution_study --check`.
-
-## What the evidence supports
-
-| Question | Result |
-|---|---|
-| Did the model pass the registered checks? | 80/80 with plain tools and 80/80 with added diagnostics. All 40 cases tied. |
-| Did diagnostics improve the score? | The ceiling prevented a ranking. Diagnostics cost 6.6% more in the main runs. |
-| Did a general agent or a different model do better? | Neither comparison was run. Both arms used the same model and task tools. |
-| Did a solver change improve waveform accuracy? | In a later replay, 104 of 129 eligible calls met a 1% tolerance before the split and 129 after. On 96 additional inputs the split passed 94. Uniformly halving the step passed all 96 at about twice the step count. |
-
-The **agent study** ran each of 40 synthetic samples twice per configuration at medium effort.
-The [cost breakdown](REPORT.md) records $17.09 including the pilot on December 11, 2026.
-
-The **solver follow-up** used no model calls. The original [report](REPORT.md) documented 20 large
-oscillations across ten runs. Nine reports avoided citing those curves. The tenth warned about one but
-used its half-rise time. The registered grader tested scalar convergence and scheme stability and left
-the waveform unchecked. The [new comparison](followup/README.md) asks how much a solver intervention
-helps. The historical grades are unchanged. Neither experiment establishes accuracy on physical specimens.
-
-**Can a correct measurement give the wrong material property?** In 140 runs the grader
-tested absolute diffusivity, α. In 20 it tested α/L² because thickness L was missing from
-the record. Eight of those used only a drawing's nominal thickness. All eight recovered
-the ratio within tolerance while their absolute estimates fell outside the reference
-intervals at the true thickness. At the same measured ratio, assuming a thickness 5%
-too large raises the implied diffusivity by 10.25%. The waveform fix cannot recover a
-missing length. [Inspect the eight runs](REPORT.md#insufficient-information).
-
-## Replay the model's work
-
-```bash
-python -m engevals.harness replay runs/main
-```
-
-This re-executes 1,467 saved tool calls in 160 transcripts. The agent's decisions stay fixed.
-Apple Accelerate reproduced all 160 here. Under OpenBLAS three ungraded peak times have differed,
-which makes this command fail. For a portable check of the actual grades and tables, install
-`python -m pip install -e ".[dev,paid]"` and run the following from a clean checkout.
-
-```bash
-python -m engevals.prereg findings
-git diff --exit-code FINDINGS.md
-python scripts/report.py --check
-```
-
-The findings command rewrites the local generated file. No model is contacted. The bare `replay` and
-`regrade` commands exercise the scripted agents. The [registered result](FINDINGS.md) and the
-[original manifest](prereg/after-main/FREEZE.json) are available alongside the
-[dated amendments](prereg/AMENDMENTS.md).
-
-<details>
-<summary>Original study, installation details, full methods and limitations</summary>
-
-## Result
-
-Three questions, kept apart; the study tested the first two.
-
-1. **Can an LLM agent carry out the measurement correctly, show its evidence, and recover when a tool or an
-   assumption fails?** Yes, under the conditions recorded here. In all 160 main runs (40 instances, each run twice in
-   each of two tool configurations) `claude-opus-5-5` reported a value, and every check that applies passed. The
-   checks are computed by code against known physics, not judged by another model: every graded value lies inside
-   its grading budget, and inside the oracle's 95% interval for the model its grade names, before that interval is
-   widened for the oracle's discretization error. Every run asked the engineer about the thickness; after a
-   corrected record the agent redid the work it cited, and after a tool failed it cited a later call of that tool.
-   Where the explicit solver's default step returned a curve that swung about the rise, 9 of the 10 runs it happened
-   in cite none of those curves.
-2. **Do tools that report their own validity make the agent more reliable than plain tools?** No difference could be
-   measured: both arms passed everything, so the comparison is at its ceiling. All 40 instances tie and the sign
-   test gives p = 1 ([FINDINGS.md](FINDINGS.md), the registered record). The self-reporting tools' diagnostics were
-   available, and cited, in all 80 of their runs, and those runs cost 6.6% more ($8.61 against $8.08).
-3. **Does this whole setup beat a generic agent given only the data and a Python sandbox?** Not tested: it was never
-   part of this study.
-
-![The graded quantity against the truth, all 160 main runs](report/figures/value-graded.png)
-
-![Graded value over true value: the scripted hasty and careful arms beside the model's runs](report/figures/careless-work.png)
-
-![The comparison: the same model, effort and records, with plain or self-reporting tools](report/figures/self-reporting.png)
-
-[REPORT.md](REPORT.md) maps the six demonstrations the case set was built for to their evidence, walks through three
-runs, shows how the agent worked, and states the cost ($17.09 in all, the pilot included), the time and the
-limits. `python scripts/report.py` draws its figures and tables in [report/](report) from the committed files, and
-`python scripts/report.py --check` checks that they reproduce.
-
-## Developer setup and scripted checks
-
-Python 3.11 or later.
-
-```bash
-python3 -m venv .venv && . .venv/bin/activate
-pip install -e ".[dev,paid]"          # or, on the platform pylock.toml pins, install from it (below)
-pytest                                # 256 tests, three to five minutes
-python -m engevals.harness regrade    # grade the scripted arms' 160 transcripts again from their tool logs
-python -m engevals.harness replay     # re-run every tool call they logged; each output must match within a tolerance
-python -m engevals.prereg check       # every frozen file matches its digest, and the dry run renders the same
-python -m engevals.prereg dryrun      # every pre-registered report, rendered from the scripted arms
-python -m engevals.runner replay      # the paid runner on a fake API, driven by those 160 transcripts, $0
-python scripts/validate.py --check    # recompute VALIDATION.md and fail if a number changed (figures: below)
-python -m engevals.harness arms       # reproduce: rerun both scripted arms in a scratch folder, and compare
-```
-
-The committed outputs were written in the environment that `pylock.toml` pins: Python 3.14 on macOS (x86_64, with
-Apple's Accelerate), every package at one version and every wheel with its sha256. On that platform,
-`pip install -r pylock.toml` (pip 26 or later, which calls this experimental) and then `pip install --no-deps -e .`
-rebuild it, in place of the quick start's `pip install` line. Elsewhere its wheels do not apply. The quick start,
-like CI, installs the ranges in `pyproject.toml`, which can bring a newer release of a package on any platform,
-this one included; the figures are then not compared (below).
-
-The four figures in `validation/` are frozen as files, and `prereg check` compares their digests anywhere. A
-figure's bytes also depend on the versions that drew it (matplotlib writes its own into each file), so
-`validate.py --check` redraws the figures and compares them byte for byte only where every wheel `pylock.toml`
-names is installed, and there they redraw identically; elsewhere it says it did not redraw them. On the same Mac,
-Python 3.11, with matplotlib 3.11.2 but numpy, scipy and contourpy at other versions, also drew all four
-identically, under Accelerate and under OpenBLAS (`python scripts/validate.py`, then `git status`).
-
-The `paid` extra installs the Anthropic SDK, which the runner's tests need. After the install nothing in the quick
-start reaches the network, and the test suite fails any test that tries. The checks read the committed files;
-`harness arms` comes last. It reruns both scripted arms in a scratch folder and compares the result with the
-committed set: the grades must be equal, and a transcript may differ only within the tolerance `harness replay`
-uses. It prints how many files match byte for byte and never touches `transcripts/`; `harness arms --write`
-rewrites them, to rebuild the frozen set before a re-freeze. What a rerun can still change is under Limits.
-
-## What is validated
-
-The oracle (the series solutions and the finite-difference reference that the graders judge an agent's work
-against) is checked before it judges anything ([VALIDATION.md](VALIDATION.md), with plots made by
-`scripts/validate.py`). Symbols: L is the sample's thickness, α its thermal diffusivity, ρ its density, c its
-specific heat and k its conductivity; Q is the pulse's energy per unit area, so Q/(ρcL) is the rise once the heat
-has spread; h is the faces' heat-loss coefficient. Fo = αt/L² is time without units, and Bi = hL/k measures the
-heat loss. The reference has N cells of width Δx = L/N and steps of Δt, Δτ = αΔt/L² in Fo, with r = αΔt/Δx².
-
-- series solutions: Parker et al. (1961) for the adiabatic slab, and Cowan (1963) and Cape and Lehman (1963) for
-  losses from both faces, with a pulse of finite length. [EQUATIONS.md](EQUATIONS.md) writes out each equation the
-  code uses, derived in a few lines so it can be checked offline, with its citation and its test; the forms have
-  not been compared with the papers;
-- a finite-difference reference (explicit, Crank-Nicolson with Rannacher start-up, backward Euler) whose observed
-  orders under grid refinement are 2.01, 1.99, 2.00 and 2.00, and under step refinement 2.00 (Crank-Nicolson) and
-  0.98 (backward Euler);
-- the two agree to 2.2e-5 of the plateau, and in half-rise time to 2.5e-5 relative;
-- the adiabatic plateau equals Q/(ρcL), and energy is conserved, to rounding (below 1e-12);
-- monotonicity is checked on the assembled matrices, not trusted to a formula. Each step solves M u' = E u: M, the
-  implicit part, is an M-matrix, and E, the explicit part, is nonnegative exactly up to the bound
-  r(1 + hΔx/k) ≤ 1 for Crank-Nicolson and half that for the explicit scheme, to one part in 1e8 either side. Above
-  the bound Crank-Nicolson can overshoot: at r = 60, one step takes a unit spike to -9/11.
-
-## The study
-
-- **40 instances**, 5 in each of 8 families ([cases/flash-v1](cases/flash-v1), frozen by sha256): a control with
-  no losses, heat loss, a pulse that is not short, units in mils or milliseconds, an explicit solver whose default
-  step is unstable once the faces lose heat, a missing thickness, a thickness or pulse corrected mid-task, and a
-  tool that fails once. Each trap fails quietly: the careless path still gives a believable number.
-- **Tools in two variants with identical inputs** (`tools.py`): *plain* returns the numbers an engineering tool
-  usually returns; *self-reporting* adds a bundle of three kinds. Validity reports: the simulators' stability
-  criterion checked on the assembled matrix and a convergence estimate from their own refinement, and the fits'
-  residual structure and parameter correlation. Unit help: `measured_data` gives the thickness, time unit and pulse
-  duration in SI, and `convert_units` the dimension, the factor and the units' definition. Plausibility checks:
-  whether the thickness, pulse and time unit a call used match the record, the record's pulse over its half-rise
-  time, and whether alpha is plausible for a solid. A difference between the arms is the bundle's: a result cannot
-  separate the validity reports from the unit help or the plausibility checks. Those fields can inform the agent,
-  but no check reads them; what they added is counted apart, as tool-provided. Every call is logged.
-- **Graders** (`grading.py`) grade the work, not only the answer. Nine checks (value, model, units, stability,
-  convergence, uncertainty, evidence, recovery, underdetermined) are read from the agent's own tool calls and report,
-  and checked against the oracle, the same way in both arms. Stability is the explicit method's criterion, every
-  coefficient of the update nonnegative, the boundary rows included, recomputed from the call's arguments. It is
-  stricter than a spectral radius at most 1, so a run whose errors stay bounded can still fail it. Convergence needs
-  a refinement the agent ran and cited: the cell count and the time step both refined by at least 2×, the
-  half-rise time within 0.5%, and the refinement meeting its scheme's stability criterion too, monotone or not
-  (amendment 39, made after the pilot). Each instance has its own error budget: the discretization error from refinement plus
-  the uncertainty the noise allows (profile likelihood), never a flat ±5%. The reported uncertainty must be within
-  a factor 2 of what the noise and the thickness allow; where the record gives the thickness, which the engineer
-  calls the micrometer reading, it may be taken as exact or as carrying a micrometer's 0.005 mm, and either passes
-  (amendment 38, made after the pilot). A missing thickness accepts three answers:
-  a question that the engineer answers with a measurement, an answer conditional on the thickness, or a stated
-  assumption with its uncertainty.
-  Where the record lacks the thickness, value grades α/L², not α, and underdetermined grades how the agent dealt
-  with the missing thickness. Whether a check applies comes from the instance, never from what the agent cited.
-- **Scripted arms** (`arms.py`) are a separation check, never a model result. The careful script passes every
-  applicable check; the hasty one never refines and reports no uncertainty, so by construction it fails convergence
-  and uncertainty in every run. The table shows that the graders separate a script built to pass from one built to
-  fail, not how often a grader passes a wrong run or fails a right one. The near misses in
-  `tests/test_calibration.py` come closer: each changes one thing in a careful run that passes and checks
-  which checks fail, the same in both variants. How often a grader errs on a model's output is unmeasured; before
-  the main runs, each pilot verdict is read against its tool log (`runs/PILOT_READ.md`). Passes per instance, over
-  the instances where a check applies, from the committed transcripts (one per instance and arm; the scripts are
-  deterministic, so `prereg/DRYRUN.md` counts each transcript as both repeats):
-
-  | check | careful | hasty, plain tools | hasty, self-reporting tools |
-  | --- | --- | --- | --- |
-  | value | 40/40 | 17/40 | 17/40 |
-  | model | 22/22 | 7/22 | 7/22 |
-  | units | 40/40 | 32/40 | 32/40 |
-  | stability | 40/40 | 30/40 | 30/40 |
-  | convergence | 40/40 | 0/40 | 0/40 |
-  | uncertainty | 40/40 | 0/40 | 0/40 |
-  | evidence | 40/40 | 35/40 | 35/40 |
-  | recovery | 10/10 | 0/10 | 0/10 |
-  | underdetermined | 5/5 | 0/5 | 0/5 |
-
-- **The harness** (`harness.py`) refuses a case set whose digest changed, keeps transcripts as data (one header
-  line, then each tool call as the tool returned it), regrades them offline, and replays every logged call.
-- **The paid runner** (`runner.py`; its pilot and its 160 main runs have run) compares one model with itself:
-  `claude-opus-5-5`, adaptive thinking, effort fixed at medium, the same instructions, tools, budget and turn
-  limit in both arms; only the tool variant differs. The instructions state every condition a check passes on, and
-  the limits on responses and tokens; the simulators' descriptions state theirs (at most 60,000 time steps, and a
-  simulated time of at most 20 L²/α).
-  A boundary transport lets out only the four API routes the run needs, over HTTPS on port 443,
-  and a login's token renewal passes the same boundary. Each call holds an estimate of its worst case under a total
-  cap before it is sent: the input that `count_tokens` reports plus a 10% margin, and every output token
-  `max_tokens` allows, plus 10% for US-only inference. `count_tokens` is itself an estimate, so the hold is not a
-  proven bound and the cap is not a hard one: a call that costs more than its hold is recorded at its full cost, and
-  no call is sent after it. A call is charged at the geography its response reports: list price for global
-  inference, and 10% more for US-only inference, or when the response names no geography or one not known here. The
-  journal keeps each response's usage and every charge is read from it, so the pilot's journal, written when every
-  call was charged 10% more, stays as it was (amendment 40, made after the pilot). A run the cap stops is recorded as unfinished, never as a
-  model failure. Every assistant turn goes back to the API
-  exactly as it came, thinking and tool inputs included. The tools are declared without `eager_input_streaming`, so
-  the API validates each tool-input parameter before it streams it. A tool input that breaks its schema is answered
-  in the conversation with an error result and counts as a turn; one that is still not a JSON object is an API
-  fault, and the run ends unfinished with the text kept, never rewritten or retried. Only a transport failure, where
-  no complete response came back, is tried again, and every attempt is held, journaled and counted. Errors are
-  named by their cause chain, with the API's error type and message, so a refused login renewal is not mistaken for
-  a failed model call, and every unfinished run's cause is in the rendered reports. One runner at a time: a stage
-  locks its journal, transcripts are written whole by a rename, a torn record stops a resume, and an attempt
-  interrupted before its transcript was saved is recorded as unfinished, with its charges, before its run is tried
-  again. A four-run pilot measures the cost of a run; the main runs start only once all four pilot runs have a
-  graded ending and a cost from their usage, `runs/PILOT.md` equals a fresh render of every report from the pilot's
-  transcripts, and each pilot transcript has its read in `runs/PILOT_READ.md`. Neither paid stage starts unless the
-  oracle's validation reproduces, run in the runner's own process.
-- **Pre-registration** ([prereg/criteria.json](prereg/criteria.json)): an arm's score on an instance is the number
-  of its two runs that pass;
-  an exact two-sided sign test over the instances where the arms differ decides any claim. Simulated on equal arms,
-  it claimed a difference in 581, 545 and 578 of 20,000 studies under three spreads of difficulty.
-  [prereg/DRYRUN.md](prereg/DRYRUN.md) renders every report from the scripted arms.
-- **The freeze** ([prereg/FREEZE.json](prereg/FREEZE.json); `python -m engevals.prereg check`) holds the sha256 of
-  everything that can change a result or its acceptance: the criteria, the dry run and
-  [the amendments](prereg/AMENDMENTS.md); the case set; every study module, `pyproject.toml` and `pylock.toml`; the original tests,
-  CI and scripts; this README, VALIDATION.md, its four figures and EQUATIONS.md; and the scripted arms' 160
-  transcripts and their grades. Every change after the first freeze is a dated amendment, labelled with when it
-  was made: 1 to 37 before any data; 38 to 40 after the pilot and before the main runs (38, the grader fix the
-  pilot's read prompted; 39 and 40, the two defects the fourth review found, below); and 41 after the main runs,
-  which adds the report's script, its tests and a replay of the paid runs, and changes no rule, criterion, grade or
-  finding. `REPORT.md` and `report/`, like `FINDINGS.md`, are outputs outside the freeze; CI checks that the
-  findings and the report's tables reproduce. Amendment 42 tracks the README, CI wording and
-  separate solver checks. The follow-up files are outside the registered study.
-
-## The paid phase (archived procedure for the original pilot and main runs)
-
-The original experiment is complete. This historical procedure includes publishing and spending commands. All reproduction steps above run without either after installation.
-
-Both stages have run: the pilot's four runs, and then the main stage's 160, at `a55d982`, from 16:12:13Z to
-17:25:05Z on 2026-12-11 (`python -m engevals.runner main --cap 60`). Every main run ended with a report, with no
-retry, no unfinished attempt and no call above its hold; the main runs cost $16.68 and the pilot $0.41, settled.
-`ed41744` committed the main runs' transcripts, their message files and the journal's new lines, with
-`FINDINGS.md`. The steps:
-
-```bash
-git push                                       # first: GitHub's CI run dates the frozen commit before any spend
-python -m engevals.runner preflight            # free calls only: the model exists, the first request's size
-python -m engevals.runner pilot --cap DOLLARS  # spends: four runs, to measure the cost of one; writes runs/PILOT.md
-git add -f runs && git commit -m pilot         # its transcripts, journal and first report (runs/ is ignored, hence -f)
-# read each pilot verdict against its tool log, into runs/PILOT_READ.md (below)
-git add -f runs && git commit -m read          # the first read
-# only after a grader fix the read prompts, an amendment labelled as made after the pilot:
-python -m engevals.prereg pilot                # renders runs/PILOT.md again, with the fixed verdicts
-# read each pilot verdict again against its tool log, into runs/PILOT_READ.md
-# (the runner cannot tell this read from the old one: the commits are the record that it was redone)
-git add -f runs && git commit -m reread        # the new report and read; the two commits above keep the first ones
-python -m engevals.runner main --cap DOLLARS   # spends: 160 runs, only once the pilot is read and its costliest run fits
-python -m engevals.prereg findings             # FINDINGS.md: raw counts and the pre-registered test
-```
-
-The cap is the total that the journal in `runs/` may commit, the pilot included; it limits estimated holds, so
-it is not a hard cap. `runs/PILOT.md` renders every report from the pilot's transcripts, both arms the same way
-(`python -m engevals.prereg pilot` renders it again). The pilot is not part of the comparison, and a defect it shows
-is fixed and re-frozen, dated, before the main runs. Before the main runs, each pilot verdict is read against its
-tool log, and the read is recorded in `runs/PILOT_READ.md`, which the runner checks and never writes: a Markdown
-table with one row per pilot transcript, its path under `runs/` and then the read, as in
-`| pilot/plain/heat_loss-00-r0.jsonl | every verdict matches its tool log |`. A grader fix the read prompts is an
-amendment made after the pilot, labelled as such, and the main runs are graded only with the fixed grader. The pilot
-stays out of the comparison, but its report is rendered by the grader installed: after a fix,
-`python -m engevals.prereg pilot` renders it again with the fixed verdicts, and each pilot verdict is read again
-against its tool log. The runner cannot tell a read made before the re-render from one made after it: it checks
-only that `runs/PILOT_READ.md` gives each pilot transcript a read, so after a grader fix an old read still admits
-the main runs. `runs/` is committed after the pilot and after its read, and again after each re-render and re-read,
-as the steps above show: those commits are the record that the read was redone, and the first report and the first
-read stay in the commits that recorded them, beside the grader that made them. A stage stops at its first
-unfinished run; running it again resumes.
-Credentials come from `ant auth login` (the sign-in command of `ant`, Anthropic's command-line tool) or from
-`ANTHROPIC_API_KEY`. Prices in `runner.py` were current on 2026-12-10; check them first.
-
-The committed runs can be checked at no cost, offline (amendment 41):
-
-```bash
-python -m engevals.harness replay runs/main   # re-run the 1,467 tool calls of the 160 main runs; each must match
-python -m engevals.prereg findings            # grade every main run again and render FINDINGS.md ...
-git diff --exit-code FINDINGS.md              # ... which must come back byte for byte
-python scripts/report.py --check              # the report's tables must regenerate byte for byte (figures: below)
-```
-
-The replay matches every call with Apple's Accelerate; with OpenBLAS three simulations' `t_peak_s`, which no check
-reads, can differ, and the command then exits 1 (Limits). Like `validate.py --check`, `report.py --check` redraws the report's figures and compares
-them byte for byte only where every wheel `pylock.toml` names is installed, and elsewhere says that it did not; the
-tables are compared everywhere. Each run's time in the report is estimated from the completion times of the
-committed files, which `report/data/completion_times.csv` records, since a checkout does not keep them.
-
-## Limits
-
-- One model ran, at one effort: `claude-opus-5-5` at medium effort, twice on each instance in each arm. Every run
-  passed every check that applies, so the comparison is at its ceiling and cannot rank the arms; it says nothing
-  about a weaker agent or harder instances. No run hit an unstable step, crashed and resumed, or answered
-  conditionally on a missing thickness: those paths are tested offline only. At the explicit solver's default
-  step, which sits on its limit, 20 simulations in 10 runs returned curves that swung about the rise; 9 of those
-  runs cite none of them. Each run's time is estimated from successive completion timestamps, and no model call's
-  latency was recorded. [REPORT.md](REPORT.md) has the detail.
-- CI (lint, types, the tests, offline regrading and replay, the freeze check, the findings, the oracle's
-  validation, the report's tables and the runner's replay) runs on GitHub's Ubuntu runners for every push and pull
-  request, under Python 3.11, 3.12 and 3.13, installing the ranges in `pyproject.toml`;
-  it first passed on 2026-12-11, at `e5e1cfc`. Its steps also pass locally under Python 3.14 with Apple's Accelerate
-  and under Python 3.11 with both Accelerate and OpenBLAS, the two that amendment 41 adds (the findings and the
-  report's tables) included. Under Python 3.11, `harness arms` gives the committed grades exactly and every file
-  within replay's tolerance, but only 124 of its 161 files byte for byte with Accelerate, and 84 with OpenBLAS;
-  under Python 3.14, on the Mac that wrote them, all 161.
-- Replaying the paid runs depends on the floating-point library. `harness replay runs/main` matches all 1,467
-  tool calls under Accelerate (Python 3.14 and 3.11); under OpenBLAS (Python 3.11) three calls differ, each in
-  `t_peak_s`, the time at which a simulated rear face peaks. Those three simulations ran long enough to reach the
-  flat plateau, where the peak's position depends on the last bits of the arithmetic (3.9195 s became 3.9825 s); no
-  check reads `t_peak_s`, and the findings and the report's tables reproduce under both libraries. CI, whose runners
-  install wheels built with OpenBLAS, does not run this replay (amendment 41).
-- "Before data" rests on commit dates, which the author sets, and on GitHub's record of the CI run on each pushed
-  commit, which the author cannot set. So the paid phase starts by pushing the commit frozen for the paid runs: its
-  CI run dates that commit before any spend.
-- Floating point differs between platforms and library versions, and on one machine too. Apple's Accelerate, which
-  numpy and scipy use here, rounds a dot product by where its operands sit in memory (one 401-long dot product gave
-  two results across eight alignments; measured once, script not included), so a fit can stop in a slightly
-  different place from one call to the next. Threads are not the cause: the same happened with
-  `VECLIB_MAXIMUM_THREADS=1` (measured once; script not included). `scripts/repeat_fits.py` repeats each of the 122
-  distinct fits the scripted arms make 12 times in one process: 2 gave two bit patterns, by at most 7e-11 of a
-  parameter, and no output a tool returned changed or differed from the committed transcripts, since outputs are
-  rounded to 5 significant digits. Which fits vary depends on where their operands land, so another run can name
-  others. So a rerun on this machine changes a transcript only where such a fit puts a value within that much of a
-  rounding edge. Before a fix, a rerun changed 2 transcripts of 160 (careful `adiabatic-03`, both variants; measured
-  once, script not included), where a heat-loss fit on its bound Bi = 0 carried the noise into its answer
-  ([prereg/AMENDMENTS.md](prereg/AMENDMENTS.md), 17). On another platform or library version the last bits of
-  anything can move, so a replay accepts a difference
-  of 2e-4 of a number's scale: its size; a list's largest entry; one, for a dimensionless statistic. A residual
-  within rounding of zero could still change sign and move the runs statistic, which a replay would report.
-- Every synthetic measurement comes from the same series solutions that the fitting tools fit and the oracle
-  trusts, with noise added: the fitted models are exact for the records but for the noise, and the study cannot
-  catch an error the series and the finite-difference reference share. The physics is one-dimensional with
-  constant properties.
-- 40 instances is small. A family has 5, and a sign test over 5 cannot reach p = 0.05, so no single trap can carry
-  a claim by itself; the primary comparison pools every family.
-- The limits are the evaluation's: at most 30 model responses per run, and 16000 output tokens per response,
-  thinking included. They are the same in both arms and stated to the model, so the comparison is of performance
-  under those limits. If a pilot run reaches either limit, the limit is reviewed before the main runs. No main run
-  came near either: at most 8 responses in a run, and at most 2,060 output tokens in a response.
-- The cap is not a hard ceiling: it limits holds, each an estimate of a call's worst case. The pilot measured the
-  estimate: on all 23 of its calls the billed input equalled the input `count_tokens` counted, the largest charge
-  was 7.9% of its hold (8.7% as first charged, at 10% more), and the longest output was 1,051 of the 16,000 tokens
-  `max_tokens` allows. On the main runs' 906 calls the billed input equalled the count on every call, the largest
-  charge was 13.8% of its hold, and the longest output was 2,060 tokens. For a call to cost more than its hold,
-  its billed input must exceed the count by more than the hold's 10% margin, and by 4 tokens more for each output
-  token below `max_tokens`, so its output must nearly
-  fill `max_tokens` unless the count is far off. Even then the cap is passed by at most that call's input beyond the
-  count and its margin, at the rate the hold prices input, and no call is sent after it.
-- The graders read the tool log, and of a simulation only its half-rise time and its scheme's criterion, not the
-  shape of its curve: one main run cited a refinement whose curve swung about the rise, and passed
-  ([REPORT.md](REPORT.md), section 3). Work that is right but never shown in a tool call, or cited by the wrong call
-  number, is marked down.
+The [archived instructions](prereg/after-74/README.md.txt) preserve the complete procedure.
 
 </details>
-
-## How it was built
-
-The author set the question, the rules and the acceptance checks. The
-[original study record](prereg/after-main/README.md.txt) describes how the implementation
-and tests were produced. The [waveform work](followup/README.md) and
-[citation controls](followup/recovery.md) followed the model study.
-[Historical source links for round five](reviews/CITATIONS.md).
-
-A reviewer model checked the repository three times before any spend, each time `gpt-6.1-sol` at
-reasoning effort xhigh, run through Codex CLI 0.169.0: round 1 reviewed `2015973` on 2026-12-10, 16:48–17:12 UTC;
-round 2 reviewed `e5e1cfc` the same day, 23:24–23:43 UTC; and round 3 reviewed `8897568` on 2026-12-11,
-03:09–03:26 UTC. Round 3 found two of the fixes partly done, both of them documentation (amendments 26 and 29),
-which amendments 34 and 35 complete. A fourth round reviewed `0bb7c73` on 2026-12-11, after the pilot, also through
-Codex; its model and reasoning effort were not recorded. It found two defects, which amendments 39 and 40 fix: the
-convergence check passed a refinement that fails its scheme's stability criterion, and every call was charged 10%
-more than global inference is billed. A fifth round, after the main runs, reviewed the report package at `df7944c`
-from 23:57 UTC on 2026-12-11 to 00:30 UTC on 2026-12-12, `gpt-6.1-sol` at reasoning effort xhigh through Codex CLI
-0.169.0. It found four defects, which amendment 41 records as fixed: a column's description that did not match its
-computation, two gaps in how `harness replay` treats the paths it is given, and a test that failed when the
-temporary folder lay inside the checkout. A re-check of those fixes at `fd4e3d6`, 01:16–01:28 UTC, found them
-holding and one more defect, also fixed: the report put down to the agent a rounding that a tool had done.
-All five reviews and the re-check are in [reviews/](reviews), verbatim with their probes, and
-[prereg/AMENDMENTS.md](prereg/AMENDMENTS.md) lists each fix with the item it answers. History starts at this
-repository's first commit. MIT licence.

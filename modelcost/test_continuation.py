@@ -244,3 +244,46 @@ def test_cannot_remove_admission_but_retain_its_calls(tmp_path: Path, fake: Fake
         a.verify_admissions("f" * 64)
     with pytest.raises(ValueError, match="unadmitted"):
         a.ledger_problems(a.S)
+
+
+def authorized() -> Row:
+    return request(a.S, "main", policy=a.S72, review=a.S72_REVIEW, registration=a.STUDY, cap_usd=13, amendment=a.shared.sha(a.EXTENSION))
+
+
+def test_sonnet_specific_limit_is_cumulative_and_does_not_alter_pilot() -> None:
+    assert a.check() == a.STUDY
+    assert a.validate_authority(authorized(), a.S, "main", a.STUDY) == 13
+    assert a.LIMITS[a.S, "main"] == 9.8
+    assert a.LIMITS[a.S, "pilot"] == 2
+    assert a.LIMITS[a.H, "main"] == 5
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        dict(cap_usd=13.00001),
+        dict(cap_usd=float("nan")),
+        dict(cap_usd=True),
+        dict(model=a.H),
+        dict(stage="pilot", review="", cap_usd=2),
+        dict(registration="0" * 64),
+        dict(policy=a.POLICY),
+        dict(review="e" * 64),
+        dict(amendment="a" * 64),
+        dict(admission_id=""),
+    ],
+)
+def test_sonnet_extension_is_not_transferable(change: Row, fake: FakeAPI, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(a, "check", lambda: a.STUDY)
+    item = {**authorized(), **change}
+    with pytest.raises(ValueError):
+        a.run(item["model"], item["stage"], save(tmp_path, item))
+    assert fake.routes == []
+
+
+def test_sonnet_extension_detects_changes_outside_admission_files(monkeypatch: pytest.MonkeyPatch) -> None:
+    data = a.inventory()
+    data["files"]["modelcost/analysis.py"] = "0" * 64
+    monkeypatch.setattr(a, "inventory", lambda: data)
+    with pytest.raises(ValueError, match="funding amendment"):
+        a.check()

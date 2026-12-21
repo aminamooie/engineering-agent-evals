@@ -1,0 +1,173 @@
+{
+  "before": "8c85ddf53d2263e8873e0f98eafd1a218ac60dce",
+  "presentation": {
+    "extension/README.md": "9d0dd95c5d5b0729dbed10fa18c7c4ef18f5e32a",
+    "results/README.md": "738b86830ea931fbae8ded56c024308c5b56d368",
+    "results/index.html": "7f82c4bace48fc4c8afbbfac87ae8eccf95f7063",
+    "results/Engineering-judgment.pdf": "5360dc58b41a496a24586824b8beb1f7cfe1b337"
+  },
+  "history": [
+    {
+      "id": "cecad5fc31920541f8ab0e8f65bd34aa7ae6645f",
+      "author": "Amin Amooie <81486373+aminamooie@users.noreply.github.com> 1797620935 -0600",
+      "committer": "Amin Amooie <81486373+aminamooie@users.noreply.github.com> 1797620935 -0600",
+      "message": "Report the live engineering comparisons and release an offline recount (amendment 71)\n\nSeparate supported decisions, wrong first repairs and unnecessary intervention. Include both inaccessible final verdicts in the one-change analysis. Keep the registered model outcomes separate from attribution and physical checks. Preserve the Sonnet stopping rule and both incomplete model comparisons.\n",
+      "added": [
+        "results/2-main-numerical.csv",
+        "results/2b-main-cases.csv",
+        "results/Engineering-judgment.pdf",
+        "results/README.md",
+        "results/SHA256SUMS",
+        "results/cases.csv",
+        "results/choices.json",
+        "results/choices.py",
+        "results/index.html",
+        "results/model-reports.csv",
+        "results/model-trajectories.csv",
+        "results/recount.py",
+        "results/test_choices.py",
+        "results/test_recount.py",
+        "results/test_trajectories.py",
+        "results/trajectories.py",
+        "results/usage.csv"
+      ],
+      "previous": {
+        "README.md": "8df7c9807821bd3da29e1edcbbffa92be7a587ee",
+        "prereg/AMENDMENTS.md": "b82f4f4b9933e6973ca552e4a944cbf056866761",
+        "prereg/FREEZE.json": "43ac7d54f5f54ce04cbb38763257b4822042c47f"
+      }
+    },
+    {
+      "id": "764b9eeec2e51c6b1afe14e4ad63f7a9092ec915",
+      "author": "Amin Amooie <81486373+aminamooie@users.noreply.github.com> 1797653736 -0600",
+      "committer": "Amin Amooie <81486373+aminamooie@users.noreply.github.com> 1797653736 -0600",
+      "message": "Bind the Sonnet main study to its reviewed pilot and cumulative USD 13 exception (amendment 72)\n\nKeep all prior admissions and all registered science fixed. Verify the additional operational index and one-model budget before any main data.\n",
+      "added": [
+        "prereg/sonnet-72.json"
+      ],
+      "previous": {
+        "modelcost/README.md": "e0df4b5f3d6194dc7cbcb4c5dcc8919fd173c8ca",
+        "modelcost/authority.py": "b75d57821a7c11cb2d7a759b995e41c078a06fc2",
+        "modelcost/test_continuation.py": "447d3698446a83ba85f8556318a1cbe7c9d9a709",
+        "prereg/AMENDMENTS.md": "890f9eb797ac18c4e192914e95dbec9e414c7a74",
+        "prereg/FREEZE.json": "b4dcfebb678bb7d09afa3071c63dfb0ef8866396"
+      }
+    },
+    {
+      "id": "92c7107f9721a8db734eca551ddddc902bfd252c",
+      "author": "Amin Amooie <81486373+aminamooie@users.noreply.github.com> 1797654545 -0600",
+      "committer": "Amin Amooie <81486373+aminamooie@users.noreply.github.com> 1797654545 -0600",
+      "message": "Specify the scoping review, retrieval routes and critical comparisons before the database searches\n",
+      "added": [
+        "literature/protocol.md",
+        "literature/queries.json"
+      ],
+      "previous": {}
+    },
+    {
+      "id": "e5df3cb139f00a7ff49339487d805ece6f6b3b6c",
+      "author": "Amin Amooie <81486373+aminamooie@users.noreply.github.com> 1797655861 -0600",
+      "committer": "Amin Amooie <81486373+aminamooie@users.noreply.github.com> 1797655861 -0600",
+      "message": "Register a four-arm matched Opus experiment with one repair, independent physics and measured latency (amendment 73)\n\nFix 40 primary systems, four pilots and eight repeat systems before collecting responses. Cross assistance with Python and specialist tools. Keep the pilot and repeats outside the primary randomization test. Use one separate cumulative USD 9.70 budget.\n",
+      "added": [
+        "factorial/PROTOCOL.md",
+        "factorial/__init__.py",
+        "factorial/__main__.py",
+        "factorial/analysis.py",
+        "factorial/design.py",
+        "factorial/registration.py",
+        "factorial/replay.py",
+        "factorial/runner.py",
+        "factorial/study.py",
+        "factorial/test_design.py",
+        "factorial/test_runner.py",
+        "factorial/timing.py",
+        "prereg/factorial-73.json"
+      ],
+      "previous": {
+        "prereg/AMENDMENTS.md": "5329f987e4930b595441c2a3d9f3d2902378c73a",
+        "prereg/FREEZE.json": "3511c7f45e1dce1b836efb1111283b88f6fb220d"
+      }
+    },
+    {
+      "id": "e0ca0eaa883f32cb40c2539632dc604b8c9eb2f6",
+      "author": "Amin Amooie <81486373+aminamooie@users.noreply.github.com> 1797661714 -0600",
+      "committer": "Amin Amooie <81486373+aminamooie@users.noreply.github.com> 1797661714 -0600",
+      "message": "Map engineering repair and verification studies with a reproducible single-reviewer search log\n\nRecord 1,165 occurrences, 25 targeted candidates, 722 dispositions and 228 included reports. Keep comparisons traceable to primary material and explicitly bound the novelty claim. Add offline consistency and pagination tests.\n",
+      "added": [
+        "literature/README.md",
+        "literature/__init__.py",
+        "literature/check.py",
+        "literature/deduplicate.py",
+        "literature/flow.json",
+        "literature/map.sha256",
+        "literature/methods.md",
+        "literature/records.csv",
+        "literature/referrals.csv",
+        "literature/requests.csv",
+        "literature/routes.csv",
+        "literature/search.py",
+        "literature/supplement.json",
+        "literature/test_review.py"
+      ],
+      "previous": {}
+    },
+    {
+      "id": "52f406f52ebe5efb295be871549f53591fa9cecf",
+      "author": "Amin Amooie <81486373+aminamooie@users.noreply.github.com> 1797662959 -0600",
+      "committer": "Amin Amooie <81486373+aminamooie@users.noreply.github.com> 1797662959 -0600",
+      "message": "Expose all screening decisions, article links and method filters in a searchable offline evidence map\n",
+      "added": [
+        "literature/index.html",
+        "literature/library.html.in",
+        "literature/site.py",
+        "literature/test_site.py"
+      ],
+      "previous": {}
+    },
+    {
+      "id": "22716baa3600c84e32f9a3d7b4163710fa857e2c",
+      "author": "Amin Amooie <81486373+aminamooie@users.noreply.github.com> 1797664504 -0600",
+      "committer": "Amin Amooie <81486373+aminamooie@users.noreply.github.com> 1797664504 -0600",
+      "message": "Report matched repair, decision time and the completed model comparison (amendment 74)\n\nAll four Opus workflows gave 40/40 correct verdicts. Complete investigations\nrose from 77/80 to 80/80 by advice assignment (exact p = 0.25), including\none difference on identical prompts. Preserve the original comparisons,\nthe independent verification rules and the resumed session's missing clock.\n\nAdd the data-only reconstruction of physical histories, signed residuals,\nprompts, session timing, paired analysis, model criteria and Holm tests.\nDocument cost and interpretation, add the offline explorer, and cover the\nlatest studies in CI. Private execution journals remain outside the source.\n",
+      "added": [
+        "extension/README.md",
+        "extension/__init__.py",
+        "extension/__main__.py",
+        "extension/audit.py",
+        "extension/context.py",
+        "extension/curves.py",
+        "extension/dashboard.html.in",
+        "extension/data.sha256",
+        "extension/data/2c-main-curves.json.gz",
+        "extension/data/2c-main-messages.csv",
+        "extension/data/2c-main-openings.json.gz",
+        "extension/data/2c-main-sessions.csv",
+        "extension/data/2c-pilot-curves.json.gz",
+        "extension/data/2c-pilot-messages.csv",
+        "extension/data/2c-pilot-openings.json.gz",
+        "extension/data/2c-pilot-sessions.csv",
+        "extension/data/haiku-paths.csv",
+        "extension/data/model-criteria.csv",
+        "extension/data/model-systems.csv",
+        "extension/data/model-trials.csv",
+        "extension/data/opus-paths.csv",
+        "extension/data/sonnet-paths.csv",
+        "extension/effects.py",
+        "extension/index.html",
+        "extension/inspect_data.py",
+        "extension/models.py",
+        "extension/openings.py",
+        "extension/site.py",
+        "extension/test_checks.py",
+        "extension/test_tables.py"
+      ],
+      "previous": {
+        ".github/workflows/ci.yml": "49a7d5beab73aeb4122953d19905d0cda601ee58",
+        "README.md": "766321aee75ab5f93b52762217542514261d4f3f",
+        "prereg/AMENDMENTS.md": "2fe6cb8ec7673533d50f66e2c8fef0298ae6e6ab",
+        "prereg/FREEZE.json": "af3b7021666717ef504963befabf73db93197b89"
+      }
+    }
+  ]
+}

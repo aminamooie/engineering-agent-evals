@@ -29,6 +29,12 @@ LIMITS = {(H, "main"): 5.0, (S, "pilot"): 2.0, (S, "main"): 9.80}
 PILOT = "0f361205c35be53727644681ec7910d13b468d65ddd0b2acf87c576d3d05b432"
 REFERENCE = "f76d6c32f7784231598d94961e92290149c26959"
 NAMES = {"haiku": H, "sonnet": S}
+STUDY = "a20be3f253b1dfcb129903c5a5249bc505540a2287cbb63a339f8f67b1629ec2"
+EXTENSION = ROOT / "prereg/sonnet-72.json"
+S72 = "owner-sonnet-main-13-v1"
+S72_LIMIT = 13.0
+S72_REVIEW = "9c8f976acf1690cfc1554f06068e953133e5d5584825a8d70416745c91222628"
+REVISED = {"modelcost/authority.py", "modelcost/README.md", "modelcost/test_continuation.py"}
 
 
 def inventory() -> Row:
@@ -55,11 +61,30 @@ def inventory() -> Row:
     )
 
 
+def administrative_inventory() -> Row:
+    """Pin the original scientific design and admit just the three listed operational edits."""
+    old = json.loads(INDEX.read_bytes())
+    if shared.verify_index(INDEX, old) != STUDY:
+        raise ValueError("unknown model registration")
+    new = inventory()
+    before, after = old.pop("files"), new.pop("files")
+    changed = {path for path in set(before) | set(after) if before.get(path) != after.get(path)}
+    if changed != REVISED or old != new:
+        raise ValueError("only the funding amendment is permitted")
+    return dict(
+        amendment=72,
+        predecessor=STUDY,
+        applies=dict(model=S, stage="main", policy=S72, cumulative_usd=S72_LIMIT, reviewed_pilot=S72_REVIEW),
+        files={p: after[p] for p in sorted(REVISED)},
+    )
+
+
 def check() -> str:
     problems = m.registered()
     if problems or not m.registered_runner() or HERE != ROOT / "modelcost":
         raise ValueError("prior study or runner has changed")
-    return shared.verify_index(INDEX, inventory())
+    shared.verify_index(EXTENSION, administrative_inventory())
+    return STUDY
 
 
 def original() -> None:
@@ -73,14 +98,26 @@ def original() -> None:
 def validate_authority(a: Row, key: str, stage: str, reg: str) -> float:
     if (key, stage) not in LIMITS:
         raise ValueError("the historical pilot is closed or the study is unknown")
-    if set(a) != {"policy", "mode", "model", "stage", "registration", "cap_usd", "review", "admission_id"}:
+    extended = a.get("policy") == S72
+    fields = {"policy", "mode", "model", "stage", "registration", "cap_usd", "review", "admission_id"}
+    if extended:
+        fields.add("amendment")
+        if (key, stage, reg) != (S, "main", STUDY) or a.get("review") != S72_REVIEW or a.get("amendment") != shared.sha(EXTENSION):
+            raise ValueError("wrong scope for Sonnet funding exception")
+    if set(a) != fields:
         raise ValueError("wrong admission fields")
-    if (a["policy"], a["mode"], a["model"], a["stage"], a["registration"]) != (POLICY, "live", key, stage, reg):
+    if (a["policy"], a["mode"], a["model"], a["stage"], a["registration"]) != (S72 if extended else POLICY, "live", key, stage, reg):
         raise ValueError("wrong model, stage or registration")
     if not isinstance(a["admission_id"], str) or not a["admission_id"].strip():
         raise ValueError("missing admission identifier")
     cap = a["cap_usd"]
-    if type(cap) not in (int, float) or not math.isfinite(cap) or cap <= 0 or cap > LIMITS[key, stage] or m.cap_problem(key, stage, cap):
+    if (
+        type(cap) not in (int, float)
+        or not math.isfinite(cap)
+        or cap <= 0
+        or cap > (S72_LIMIT if extended else LIMITS[key, stage])
+        or m.cap_problem(key, stage, cap)
+    ):
         raise ValueError("unauthorized amount")
     if not isinstance(a["review"], str) or len(a["review"]) != (64 if stage == "main" else 0):
         raise ValueError("review identifier differs from the stage")

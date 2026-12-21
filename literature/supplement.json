@@ -1,0 +1,434 @@
+[
+  {
+    "query": "L1",
+    "rank": 1,
+    "arxiv": "2611.14525",
+    "title": "EasyFoam: Skill-Oriented OpenFOAM Agents with Evidence-Driven Evolution"
+  },
+  {
+    "query": "L1",
+    "rank": 2,
+    "arxiv": "2610.34573",
+    "title": "Software Engineering for AI-Driven Science"
+  },
+  {
+    "query": "L1",
+    "rank": 3,
+    "arxiv": "2611.14525",
+    "title": "EasyFoam: Skill-Oriented OpenFOAM Agents with Evidence-Driven Evolution"
+  },
+  {
+    "query": "L1",
+    "rank": 4,
+    "arxiv": "2602.20639",
+    "title": "Grounding LLMs in Scientific Discovery via Embodied Actions"
+  },
+  {
+    "query": "L1",
+    "rank": 5,
+    "arxiv": "2608.23653",
+    "title": "Beyond Executable Models: The Pufibara Agent Harness and the Modelica Agent Workflow Benchmark for Physical System Modeling"
+  },
+  {
+    "query": "L1",
+    "rank": 6,
+    "arxiv": "2611.22323",
+    "title": "Agent Trajectories as Evidence for Software Quality Assurance"
+  },
+  {
+    "query": "L1",
+    "rank": 7,
+    "arxiv": "2611.25209",
+    "title": "From FAIR to AWARE: Data Readiness for Agentic AI in the Earth Sciences"
+  },
+  {
+    "query": "L1",
+    "rank": 8,
+    "arxiv": "2606.20615",
+    "title": "Specifying AI-SDLC Processes: A Protocol Language for Human-Agent Boundaries"
+  },
+  {
+    "query": "L1",
+    "rank": 9,
+    "arxiv": "2310.08837",
+    "title": "Static Code Analysis in the AI Era: An In-depth Exploration of the Concept, Function, and Potential of Intelligent Code Analysis Agents"
+  },
+  {
+    "query": "L1",
+    "rank": 10,
+    "arxiv": "2604.14661",
+    "title": "AIPC: Agent-Based Automation for AI Model Deployment with Qualcomm AI Runtime"
+  },
+  {
+    "query": "L1",
+    "rank": 11,
+    "arxiv": "2603.27646",
+    "title": "PRBench: End-to-end Paper Reproduction in Physics Research"
+  },
+  {
+    "query": "L1",
+    "rank": 12,
+    "arxiv": "2608.23653",
+    "title": "Beyond Executable Models: The Pufibara Agent Harness and the Modelica Agent Workflow Benchmark for Physical System Modeling"
+  },
+  {
+    "query": "L2",
+    "rank": 1,
+    "arxiv": "2608.03600",
+    "title": "Large language models for partial differential equation workflows"
+  },
+  {
+    "query": "L2",
+    "rank": 2,
+    "arxiv": "2608.03600",
+    "title": "Large language models for partial differential equation workflows"
+  },
+  {
+    "query": "L2",
+    "rank": 3,
+    "arxiv": "2608.03600",
+    "title": "Large language models for partial differential equation workflows"
+  },
+  {
+    "query": "L2",
+    "rank": 4,
+    "arxiv": "2509.20374",
+    "title": "CFD-LLMBench: A Benchmark Suite for Evaluating Large Language Models in Computational Fluid Dynamics"
+  },
+  {
+    "query": "L2",
+    "rank": 5,
+    "arxiv": "2608.03600",
+    "title": "Large language models for partial differential equation workflows"
+  },
+  {
+    "query": "L2",
+    "rank": 6,
+    "arxiv": "2608.03600",
+    "title": "Large language models for partial differential equation workflows"
+  },
+  {
+    "query": "L2",
+    "rank": 7,
+    "arxiv": "2504.09602",
+    "title": "Fine-tuning a Large Language Model for Automating Computational Fluid Dynamics Simulations"
+  },
+  {
+    "query": "L2",
+    "rank": 8,
+    "arxiv": "2611.05758",
+    "title": "Mechanical Engineering Skills: An Open Library of Agent Skills for Design, Analysis and Manufacturing"
+  },
+  {
+    "query": "L2",
+    "rank": 9,
+    "arxiv": "2608.03600",
+    "title": "Large language models for partial differential equation workflows"
+  },
+  {
+    "query": "L2",
+    "rank": 10,
+    "arxiv": "2608.03600",
+    "title": "Large language models for partial differential equation workflows"
+  },
+  {
+    "query": "L2",
+    "rank": 11,
+    "arxiv": "2608.03600",
+    "title": "Large language models for partial differential equation workflows"
+  },
+  {
+    "query": "L2",
+    "rank": 12,
+    "arxiv": "2508.20729",
+    "title": "Re4: Scientific Computing Agent with Rewriting, Resolution, Review and Revision"
+  },
+  {
+    "query": "L3",
+    "rank": 1,
+    "arxiv": "2612.21307",
+    "title": "Be Careful What LLM Agents Automate in HPC Scientific Workflows"
+  },
+  {
+    "query": "L3",
+    "rank": 2,
+    "arxiv": "2612.02482",
+    "title": "RBioBench: an execution-based benchmark for biomedical R code generation"
+  },
+  {
+    "query": "L3",
+    "rank": 3,
+    "arxiv": "2611.25209",
+    "title": "From FAIR to AWARE: Data Readiness for Agentic AI in the Earth Sciences"
+  },
+  {
+    "query": "L3",
+    "rank": 4,
+    "arxiv": "2610.34573",
+    "title": "Software Engineering for AI-Driven Science"
+  },
+  {
+    "query": "L3",
+    "rank": 5,
+    "arxiv": "2603.25780",
+    "title": "A Judge Agent Closes the Reliability Gap in AI-Generated Scientific Simulation"
+  },
+  {
+    "query": "L3",
+    "rank": 6,
+    "arxiv": "2603.27646",
+    "title": "PRBench: End-to-end Paper Reproduction in Physics Research"
+  },
+  {
+    "query": "L3",
+    "rank": 7,
+    "arxiv": "2602.12311",
+    "title": "Perceptual Self-Reflection in Agentic Physics Simulation Code Generation"
+  },
+  {
+    "query": "L3",
+    "rank": 8,
+    "arxiv": "2605.11269",
+    "title": "gwBenchmarks: Stress-Testing LLM Agents on High-Precision Gravitational Wave Astronomy"
+  },
+  {
+    "query": "L3",
+    "rank": 9,
+    "arxiv": "2603.25780",
+    "title": "A Judge Agent Closes the Reliability Gap in AI-Generated Scientific Simulation"
+  },
+  {
+    "query": "L3",
+    "rank": 10,
+    "arxiv": "2607.19793",
+    "title": "Silent Failures in Multimodal Agentic Search: A Diagnostic Taxonomy and Cross-Judge Evaluation"
+  },
+  {
+    "query": "L3",
+    "rank": 11,
+    "arxiv": "2612.06859",
+    "title": "How Far Is a Local Self-Adaptive Agent from Frontier Models on Scientific Code?"
+  },
+  {
+    "query": "L3",
+    "rank": 12,
+    "arxiv": "2612.26678",
+    "title": "SciProgramBench: Can Coding Agents Rebuild Scientific Software from Scratch?"
+  },
+  {
+    "query": "L4",
+    "rank": 1,
+    "arxiv": "2403.15475",
+    "title": "Large language models can help boost food production, but be mindful of their risks"
+  },
+  {
+    "query": "L4",
+    "rank": 2,
+    "arxiv": "2501.02497",
+    "title": "Test-Time Compute: from System-1 Thinking to System-2 Thinking"
+  },
+  {
+    "query": "L4",
+    "rank": 3,
+    "arxiv": "2006.06026",
+    "title": "Report from the NSF Future Directions Workshop, Toward User-Oriented Agents: Research Directions and Challenges"
+  },
+  {
+    "query": "L4",
+    "rank": 4,
+    "arxiv": "2609.23939",
+    "title": "XYEval: Agents say yes to bad advice"
+  },
+  {
+    "query": "L4",
+    "rank": 5,
+    "arxiv": "2608.05179",
+    "title": "Autonomous Research Agents: A Survey of AI Scientists and the Verification Gap"
+  },
+  {
+    "query": "L4",
+    "rank": 6,
+    "arxiv": "2601.13268",
+    "title": "Improving the Safety and Trustworthiness of Medical AI via Multi-Agent Evaluation Loops"
+  },
+  {
+    "query": "L4",
+    "rank": 7,
+    "arxiv": "2609.23939",
+    "title": "XYEval: Agents say yes to bad advice"
+  },
+  {
+    "query": "L4",
+    "rank": 8,
+    "arxiv": "2505.18212",
+    "title": "Towards medical AI misalignment: a preliminary study"
+  },
+  {
+    "query": "L4",
+    "rank": 9,
+    "arxiv": "2609.23939",
+    "title": "XYEval: Agents say yes to bad advice"
+  },
+  {
+    "query": "L4",
+    "rank": 10,
+    "arxiv": "2609.11428",
+    "title": "Wavering Oracles: Selective Updating and Correlated Failures in LLMs and Their Implications for Scientific Workflows"
+  },
+  {
+    "query": "L4",
+    "rank": 11,
+    "arxiv": "2609.23939",
+    "title": "XYEval: Agents say yes to bad advice"
+  },
+  {
+    "query": "L4",
+    "rank": 12,
+    "arxiv": "2609.19090",
+    "title": "Securing quantum error correction against misleading advice from AI agents"
+  },
+  {
+    "query": "L5",
+    "rank": 1,
+    "arxiv": "2611.17052",
+    "title": "Auditing AI peer reviewers: a benchmark on real scientific papers"
+  },
+  {
+    "query": "L5",
+    "rank": 2,
+    "arxiv": "2602.08765",
+    "title": "Taming Scylla: Understanding the multi-headed agentic daemon of the coding seas"
+  },
+  {
+    "query": "L5",
+    "rank": 3,
+    "arxiv": "2503.24047",
+    "title": "Towards Scientific Intelligence: A Survey of LLM-based Scientific Agents"
+  },
+  {
+    "query": "L5",
+    "rank": 4,
+    "arxiv": "2605.15237",
+    "title": "A3D: Agentic AI flow for autonomous Accelerator Design"
+  },
+  {
+    "query": "L5",
+    "rank": 5,
+    "arxiv": "2604.22571",
+    "title": "LARA: Validation-Driven Agentic Supercomputer Workflows for Atomistic Modeling"
+  },
+  {
+    "query": "L5",
+    "rank": 6,
+    "arxiv": "2602.14798",
+    "title": "Overthinking Loops in Tool-Using LLM Agents: Structural Cost Amplification via MCP Tool Registries"
+  },
+  {
+    "query": "L5",
+    "rank": 7,
+    "arxiv": "2607.12254",
+    "title": "How to Realize Recursively Self-Improving Agents and Personal Singularity: A Goal-, Scope-, Tool-, and Benchmark-Driven Multi-Agent Architecture"
+  },
+  {
+    "query": "L5",
+    "rank": 8,
+    "arxiv": "2507.08425",
+    "title": "A Survey of Large Language Models in Discipline-specific Research: Challenges, Methods and Opportunities"
+  },
+  {
+    "query": "L5",
+    "rank": 9,
+    "arxiv": "2607.10569",
+    "title": "When Does Restricting a Coding Agent to execute_code Help? A Regime × Agent-Design Ablation"
+  },
+  {
+    "query": "L5",
+    "rank": 10,
+    "arxiv": "2610.41717",
+    "title": "Evaluating Instrument-Centered AI Agents for Table-Top Science Experiments"
+  },
+  {
+    "query": "L5",
+    "rank": 11,
+    "arxiv": "2602.08765",
+    "title": "Taming Scylla: Understanding the multi-headed agentic daemon of the coding seas"
+  },
+  {
+    "query": "L5",
+    "rank": 12,
+    "arxiv": "2503.24047",
+    "title": "Towards Scientific Intelligence: A Survey of LLM-based Scientific Agents"
+  },
+  {
+    "query": "L6",
+    "rank": 1,
+    "arxiv": "2607.18557",
+    "title": "AGENTS4GEOS: agentic platform for open-source multi-physics simulation"
+  },
+  {
+    "query": "L6",
+    "rank": 2,
+    "arxiv": "2603.00214",
+    "title": "Agentic Scientific Simulation: Execution-Grounded Model Construction and Reconstruction"
+  },
+  {
+    "query": "L6",
+    "rank": 3,
+    "arxiv": "2611.23473",
+    "title": "Reliability by Architecture: Agentic Workflows for Validated Multi-Physics Simulation from Natural Language"
+  },
+  {
+    "query": "L6",
+    "rank": 4,
+    "arxiv": "2611.29612",
+    "title": "Subsurface Model Programming: Frontier Large Language Models Natively Interpret and Edit Dynamic Reservoir Models"
+  },
+  {
+    "query": "L6",
+    "rank": 5,
+    "arxiv": "2606.07850",
+    "title": "PDE-Agents: An LLM-Orchestrated Multi-Agent Framework for Automated Finite Element Simulations with Knowledge Graph-Augmented Reasoning"
+  },
+  {
+    "query": "L6",
+    "rank": 6,
+    "arxiv": "2603.00214",
+    "title": "Agentic Scientific Simulation: Execution-Grounded Model Construction and Reconstruction"
+  },
+  {
+    "query": "L6",
+    "rank": 7,
+    "arxiv": "2606.07850",
+    "title": "PDE-Agents: An LLM-Orchestrated Multi-Agent Framework for Automated Finite Element Simulations with Knowledge Graph-Augmented Reasoning"
+  },
+  {
+    "query": "L6",
+    "rank": 8,
+    "arxiv": "2511.00122",
+    "title": "Engineering.ai: A Platform for Teams of AI Engineers in Computational Design"
+  },
+  {
+    "query": "L6",
+    "rank": 9,
+    "arxiv": "2611.13020",
+    "title": "ChipOmni: A General-Purpose AI Agent for Electronic Design Automation"
+  },
+  {
+    "query": "L6",
+    "rank": 10,
+    "arxiv": "2605.17448",
+    "title": "Self-Improving CAD Generation Agents with Finite Element Analysis as Feedback"
+  },
+  {
+    "query": "L6",
+    "rank": 11,
+    "arxiv": "2607.26234",
+    "title": "Spline-Based Boundary Representations for Sparse View Reconstruction and Simulation Using Isogeometric Analysis"
+  },
+  {
+    "query": "L6",
+    "rank": 12,
+    "arxiv": "2610.41267",
+    "title": "From 1D Benchmarks to Complex 3D Geometries: Can Agents Reliably Specify Problems for Automated PDE Simulation?"
+  }
+]

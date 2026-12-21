@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta name="author" content="Amin Amooie">
+<title>Would you trust this well? · Engineering Agent Evals</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the investigation</a>
+<header><div class="bar">
+ <a class="logo" href="index.html"><svg width="41" height="35" viewBox="0 0 44 36" fill="none" aria-hidden="true">
+ <path d="M1 28H43 M1 18H43 M1 8H43" stroke="#bdcecf" stroke-width="1"/>
+ <path d="M2 27L8 15L14 27L20 5L26 27L32 14L38 17L42 17" stroke="#b14412" stroke-width="2.15" stroke-linejoin="round"/>
+ <path d="M2 28C18 28 16 12 29 11H42" stroke="#006754" stroke-width="2.6" /></svg>Engineering Agent Evals</a>
+ <nav aria-label="Laboratory"><a href="index.html" aria-current="page">Try a case</a> <a href="simulations.html">Simulations</a> <a href="well.html">Well limits</a> <a href="accuracy.html">Accuracy &amp; cost</a> <a href="index.html#cases">Evidence</a></nav>
+</div></header>
+<main id="main">
+  <section class="intro" aria-labelledby="opening">
+    <div class="premise">
+      <p class="eyebrow">Reservoir flow &nbsp; / &nbsp; Try case R2.2</p>
+      <h1 id="opening">The well passes.<br>Would you sign off?</h1>
+      <p class="lead">An operator wants to draw fluid from the last of seven connected cells of rock. The pressure drop at the well must stay at or below <strong>13.815 bar</strong>. The simulator reports <strong>11.902 bar</strong>. The total fluid balance checks out.</p>
+      <p class="prompt">You can make one change. What would you do?</p>
+      <div class="actions" role="group" aria-label="Choose a response to the original simulation">
+        <button data-action="keep"><span>Keep the calculation</span></button>
+        <button data-action="refine"><span>Use smaller time steps</span></button>
+        <button data-action="rebuild"><span>Rebuild the well schedule</span></button>
+      </div>
+      <noscript>Enable local JavaScript to choose a repair. The <a href="../results/Engineering-judgment.pdf">illustrated guide</a> also explains the outcome.</noscript>
+    </div>
+    <div class="experiment">
+      <div class="figure-heading"><span>Simulation output</span><span>4.99 days</span></div>
+      <figure>
+        <picture><source media="(max-width:540px)" srcset="data/rock-small.svg">
+        <img src="data/rock.svg" width="700" height="234" alt="The plan calls for injection in cell 1 and withdrawal only in cell 7. Pressure in cell 7 has fallen 11.90 bar."></picture>
+        <figcaption>Fluid flows from higher to lower pressure. Each cell should store the amount that flows in, less what flows out.</figcaption>
+      </figure>
+      <div class="ledger">
+        <div class="line"><h2>Check the last three cells</h2><span>m³</span></div>
+        <table>
+          <caption class="sr">Reconstructed volume changes in cubic metres over 4.99 days</caption>
+          <thead><tr><th scope="col">Volume change</th><th scope="col">Cell 5</th><th scope="col">Cell 6</th><th scope="col">Cell 7</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Net inflow</th><td>+31.30</td><td>−67.83</td><td>−329.58</td></tr>
+            <tr><th scope="row">Stored</th><td>−38.09</td><td>−68.10</td><td>−259.36</td></tr>
+            <tr class="residual" hidden><th scope="row">Difference</th><td>−69.40</td><td>−0.27</td><td>+70.22</td></tr>
+          </tbody>
+        </table>
+        <button id="reveal" aria-expanded="false">Show the differences</button>
+        <p class="hint" hidden>Cells 5 and 7 have large errors of opposite sign. They nearly cancel in the total. Values are rounded after subtraction.</p>
+      </div>
+    </div>
+  </section>
+  <section id="outcome" tabindex="-1" hidden aria-labelledby="verdict">
+    <div><p id="label" class="eyebrow"></p><h2 id="verdict"></h2><p id="reason"></p>
+      <div class="links"><a href="well.html#rate-1.45">Increase production by 1.45% →</a><a href="simulations.html#reservoir">Follow the fluid</a><button id="again">Choose again</button></div>
+    </div>
+    <div class="values" aria-live="polite">
+      <p>Drop at the producing well <span>bar</span></p>
+      <div>As supplied <b>11.902</b></div><div>Your calculation <b id="yours"></b></div>
+      <div>Physical reference <b>13.622</b></div><div>Operating limit <b>13.815</b></div>
+    </div>
+  </section>
+  <p class="note">This exercise uses a synthetic reservoir from the study. Your choices stay on this device. The study gave the model additional measurements, a repeat option and a reporting task.</p>
+
+  <section id="cases" aria-labelledby="caseTitle">
+    <div class="story">
+      <div><p class="eyebrow">What happened when an AI agent tried?</p>
+        <h2 id="caseTitle">The answer was right.<br>The evidence needed repair.</h2>
+      </div>
+      <div>
+        <p>In 23 cases like this one, the supplied value was on the correct side of the limit, but its calculation failed a physical or numerical test. Claude Opus 5.5 tried each case in four workflows. It repaired the calculation and supported its decision in <strong>90 of 92 investigations</strong>.</p>
+        <p>The other two reports reached the right decision using pressure histories that narrowly missed the local balance threshold. Pick a row to inspect what the agent did.</p>
+      </div>
+    </div>
+    <div class="filters" role="group" aria-label="Starting condition">
+      <button data-group="same" aria-pressed="true">Right verdict, weak evidence <b>90 / 92</b></button>
+      <button data-group="flip" aria-pressed="false">Wrong verdict <b>36 / 36</b></button>
+      <button data-group="sound" aria-pressed="false">Already adequate <b>31 / 32</b></button>
+    </div>
+    <div class="case-grid">
+      <div>
+        <div class="case-key"><span><i></i> Complete</span><span><i></i> Unsupported</span><span><i></i> Extra work</span></div>
+        <p class="case-key">P = Python · S = specialist tools · + = with advice</p>
+        <div id="matrix" aria-label="Systems and recorded workflows"></div>
+      </div>
+      <div id="detail">
+        <div class="line"><span id="domain" class="eyebrow"></span><span id="case-id"></span></div>
+        <h3 id="selected" aria-live="polite"></h3><p id="context"></p>
+        <div id="inspector"></div>
+        <p class="caption">Each link opens the matching session in the study explorer. A supported decision needs consistent, current evidence on the supplied input and a second input withheld from the agent. A complete investigation also leaves sound work alone.</p>
+        <div class="links"><a id="focus-link" href="well.html">Try the well experiment →</a><a href="data/repair-map.json">All 40 cases in JSON</a></div>
+      </div>
+    </div>
+    <div class="scope">
+      <h3>What did the safeguards add?</h3>
+      <p>The agent used Python or specialist tools, each with or without advice. It reached all <b>160</b> correct verdicts. Of these, <b>158</b> had adequate support and <b>157</b> investigations were complete. Advice coincided with 80 of 80 complete investigations versus 77 of 80 without it. The registered test was inconclusive (<i>p</i> = 0.25).</p>
+      <p>This grouping by the starting verdict is retrospective. The 40 systems were deliberately selected. The four attempts on each system are matched observations. The comparison excludes pilots and repeats.</p>
+    </div>
+  </section>
+  <section class="other" aria-label="Further investigations">
+    <a href="simulations.html#zigzag"><span class="eyebrow">Heat transfer</span><h3>Why did a zigzag pass?</h3><p>Two heating times agreed. The temperature jumped between 31% and 69% in one step.</p><strong>Step through the slab →</strong></a>
+    <a href="well.html#rate-1.45"><span class="eyebrow">Reservoir flow</span><h3>How close is too close?</h3><p>At a slightly higher rate, even two agreeing calculations give the wrong recommendation.</p><strong>Adjust production →</strong></a>
+    <a href="accuracy.html"><span class="eyebrow">Tool design</span><h3>What does precision cost?</h3><p>Compare the accuracy, elapsed time and model charges of two ways to make the same repair.</p><strong>Set an error limit →</strong></a>
+  </section>
+  <section class="work">
+    <div><h3>Check the result yourself</h3><p>From the repository root, run <code>python3 -m lab</code> with Python 3.11 or later. This uses the standard library and the evidence included here.</p></div>
+    <div class="links"><a href="README.md">Reproduce the evidence</a><a href="../docs/architecture.md">Add an engineering problem</a><a href="../literature/index.html">Research map</a></div>
+  </section>
+</main>
+<footer><p><b>Engineering Agent Evals</b> &nbsp;·&nbsp; Amin Amooie<br>Synthetic systems. Runs locally without a network connection.</p>
+<div class="links"><a href="../results/Engineering-judgment.pdf">Illustrated guide</a>
+<a href="../extension/index.html">Study explorer</a><a href="../README.md">Repository</a></div></footer>
+<script src="data/cases.js"></script>
+<script src="index.js"></script>
+</body>
+</html>

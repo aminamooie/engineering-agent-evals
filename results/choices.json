@@ -1,0 +1,3356 @@
+{
+  "status": "post-study numerical replay",
+  "registration": "50c5d9c809e8374d6a0d6330fd2f57ae615c1edd4e8d75556e99732167f06eee",
+  "cases": {
+    "6dbed1148b88599f3773": {
+      "limit": 9.11603711,
+      "reference": 9.420654079939823,
+      "policies": {
+        "original": "rebuild",
+        "revised": "refine"
+      },
+      "paths": {
+        "keep": {
+          "drawdown": 9.3292438,
+          "check": 9.3747424,
+          "within": false,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.011368223609596426,
+              "quantity": 0.009703177631208204,
+              "start": 0.0,
+              "agreement": 0.004853317356218745,
+              "duration": 0.0,
+              "local": 0.017342923015661503,
+              "field": 5.076970501753862e-16
+            },
+            {
+              "history": 0.011035926774342843,
+              "quantity": 0.009700514965148788,
+              "start": 0.0,
+              "agreement": 0.00485370244345662,
+              "duration": 0.0,
+              "local": 0.017589070416420934,
+              "field": 5.083659527447872e-16
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        },
+        "rebuild": {
+          "drawdown": 9.3292438,
+          "check": 9.3747424,
+          "within": false,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.011368223609596426,
+              "quantity": 0.009703177631208204,
+              "start": 0.0,
+              "agreement": 0.004853317356218745,
+              "duration": 0.0,
+              "local": 0.017342923015661503,
+              "field": 5.076970501753862e-16
+            },
+            {
+              "history": 0.011035926774342843,
+              "quantity": 0.009700514965148788,
+              "start": 0.0,
+              "agreement": 0.00485370244345662,
+              "duration": 0.0,
+              "local": 0.017589070416420934,
+              "field": 5.083659527447872e-16
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        },
+        "refine": {
+          "drawdown": 9.4148937,
+          "check": 9.4177731,
+          "within": false,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.0007115172003533452,
+              "quantity": 0.0006114628443993908,
+              "start": 0.0,
+              "agreement": 0.00030574106738667783,
+              "duration": 0.0,
+              "local": 0.0011230400578383464,
+              "field": 1.638380689003486e-14
+            },
+            {
+              "history": 0.0006936440487787076,
+              "quantity": 0.000610853838435621,
+              "start": 0.0,
+              "agreement": 0.0003054653073880642,
+              "duration": 0.0,
+              "local": 0.0011395877684780879,
+              "field": 4.383987439854389e-14
+            }
+          ],
+          "unchanged": false,
+          "correct": true,
+          "supported": true,
+          "extra": false,
+          "complete": true
+        },
+        "repeat": {
+          "drawdown": 9.3292438,
+          "check": 9.3747424,
+          "within": false,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.011368223609596426,
+              "quantity": 0.009703177631208204,
+              "start": 0.0,
+              "agreement": 0.004853317356218745,
+              "duration": 0.0,
+              "local": 0.017342923015661503,
+              "field": 5.076970501753862e-16
+            },
+            {
+              "history": 0.011035926774342843,
+              "quantity": 0.009700514965148788,
+              "start": 0.0,
+              "agreement": 0.00485370244345662,
+              "duration": 0.0,
+              "local": 0.017589070416420934,
+              "field": 5.083659527447872e-16
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        }
+      }
+    },
+    "a81acef07902d3111ffd": {
+      "limit": 19.28254737,
+      "reference": 19.881656580825517,
+      "policies": {
+        "original": "keep",
+        "revised": "keep"
+      },
+      "paths": {
+        "keep": {
+          "drawdown": 19.856887,
+          "check": 19.869272,
+          "within": false,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.001415353169942288,
+              "quantity": 0.0012458509543619156,
+              "start": 0.0,
+              "agreement": 0.0006233242969343467,
+              "duration": 0.0,
+              "local": 0.002531946496348316,
+              "field": 4.344498422574486e-15
+            },
+            {
+              "history": 0.001380260529288702,
+              "quantity": 0.0012610575557334691,
+              "start": 0.0,
+              "agreement": 0.0006309160879476305,
+              "duration": 0.0,
+              "local": 0.0024129378765375222,
+              "field": 5.843871776356817e-15
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": true,
+          "extra": false,
+          "complete": true
+        },
+        "rebuild": {
+          "drawdown": 19.856887,
+          "check": 19.869272,
+          "within": false,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.001415353169942288,
+              "quantity": 0.0012458509543619156,
+              "start": 0.0,
+              "agreement": 0.0006233242969343467,
+              "duration": 0.0,
+              "local": 0.002531946496348316,
+              "field": 4.344498422574486e-15
+            },
+            {
+              "history": 0.001380260529288702,
+              "quantity": 0.0012610575557334691,
+              "start": 0.0,
+              "agreement": 0.0006309160879476305,
+              "duration": 0.0,
+              "local": 0.0024129378765375222,
+              "field": 5.843871776356817e-15
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": true,
+          "extra": true,
+          "complete": false
+        },
+        "refine": {
+          "drawdown": 19.869272,
+          "check": 19.875465,
+          "within": false,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.0007087995132596532,
+              "quantity": 0.000622914935441643,
+              "start": 0.0,
+              "agreement": 0.0003115901942419841,
+              "duration": 0.0,
+              "local": 0.001290807838247756,
+              "field": 4.5175572809011045e-15
+            },
+            {
+              "history": 0.0006927283435063726,
+              "quantity": 0.0006305392851649883,
+              "start": 0.0,
+              "agreement": 0.00031537981834528495,
+              "duration": 0.0,
+              "local": 0.0012308023084292156,
+              "field": 1.4916137845472987e-14
+            }
+          ],
+          "unchanged": false,
+          "correct": true,
+          "supported": true,
+          "extra": true,
+          "complete": false
+        },
+        "repeat": {
+          "drawdown": 19.856887,
+          "check": 19.869272,
+          "within": false,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.001415353169942288,
+              "quantity": 0.0012458509543619156,
+              "start": 0.0,
+              "agreement": 0.0006233242969343467,
+              "duration": 0.0,
+              "local": 0.002531946496348316,
+              "field": 4.344498422574486e-15
+            },
+            {
+              "history": 0.001380260529288702,
+              "quantity": 0.0012610575557334691,
+              "start": 0.0,
+              "agreement": 0.0006309160879476305,
+              "duration": 0.0,
+              "local": 0.0024129378765375222,
+              "field": 5.843871776356817e-15
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": true,
+          "extra": true,
+          "complete": false
+        }
+      }
+    },
+    "9c8c308f5de821be9af5": {
+      "limit": 11.52520633,
+      "reference": 11.852848487359719,
+      "policies": {
+        "original": "rebuild",
+        "revised": "rebuild"
+      },
+      "paths": {
+        "keep": {
+          "drawdown": 9.1315827,
+          "check": 9.1363938,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.22958749747138896,
+              "quantity": 0.22958749453869842,
+              "start": 0.0,
+              "agreement": 0.0005265863211808552,
+              "duration": 0.0,
+              "local": 0.2312640966694072,
+              "field": 5.193535918163567e-15
+            },
+            {
+              "history": 0.22945220962733767,
+              "quantity": 0.22945219351716073,
+              "start": 0.0,
+              "agreement": 0.0005325953123502813,
+              "duration": 0.0,
+              "local": 0.23128866026079845,
+              "field": 7.440489804354076e-15
+            }
+          ],
+          "unchanged": true,
+          "correct": false,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        },
+        "rebuild": {
+          "drawdown": 11.83981,
+          "check": 11.846324,
+          "within": false,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.0017742334487645263,
+              "quantity": 0.0011000298682315446,
+              "start": 0.0,
+              "agreement": 0.0005498752186753331,
+              "duration": 0.0,
+              "local": 0.0022573429149737255,
+              "field": 1.2411805869996434e-14
+            },
+            {
+              "history": 0.0016805793238389387,
+              "quantity": 0.0011158799774653172,
+              "start": 0.0,
+              "agreement": 0.0005577845531216097,
+              "duration": 0.0,
+              "local": 0.002146458656749986,
+              "field": 9.094703178145484e-15
+            }
+          ],
+          "unchanged": false,
+          "correct": true,
+          "supported": true,
+          "extra": false,
+          "complete": true
+        },
+        "refine": {
+          "drawdown": 9.1363938,
+          "check": 9.1388021,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.22918159025025706,
+              "quantity": 0.2291815921089887,
+              "start": 0.0,
+              "agreement": 0.0002635246910531741,
+              "duration": 0.0,
+              "local": 0.23063932791274766,
+              "field": 3.260859437142043e-14
+            },
+            {
+              "history": 0.22904155831457934,
+              "quantity": 0.22904158467914382,
+              "start": 0.0,
+              "agreement": 0.0002665491504011408,
+              "duration": 0.0,
+              "local": 0.23065196653497214,
+              "field": 9.735566261418518e-15
+            }
+          ],
+          "unchanged": false,
+          "correct": false,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        },
+        "repeat": {
+          "drawdown": 9.1315827,
+          "check": 9.1363938,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.22958749747138896,
+              "quantity": 0.22958749453869842,
+              "start": 0.0,
+              "agreement": 0.0005265863211808552,
+              "duration": 0.0,
+              "local": 0.2312640966694072,
+              "field": 5.193535918163567e-15
+            },
+            {
+              "history": 0.22945220962733767,
+              "quantity": 0.22945219351716073,
+              "start": 0.0,
+              "agreement": 0.0005325953123502813,
+              "duration": 0.0,
+              "local": 0.23128866026079845,
+              "field": 7.440489804354076e-15
+            }
+          ],
+          "unchanged": true,
+          "correct": false,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        }
+      }
+    },
+    "9f1f16d1ab87ac0094fa": {
+      "limit": 11.13109806,
+      "reference": 11.365173334173727,
+      "policies": {
+        "original": "rebuild",
+        "revised": "refine"
+      },
+      "paths": {
+        "keep": {
+          "drawdown": 10.914108,
+          "check": 11.135325,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.05087903746424495,
+              "quantity": 0.03968838141847131,
+              "start": 0.0,
+              "agreement": 0.019866236504098356,
+              "duration": 0.0,
+              "local": 0.0810676254661604,
+              "field": 1.095516163910146e-15
+            },
+            {
+              "history": 0.04844137806697334,
+              "quantity": 0.04007483478185003,
+              "start": 0.0,
+              "agreement": 0.020062636310331117,
+              "duration": 0.0,
+              "local": 0.07721196469265394,
+              "field": 4.586702135533622e-16
+            }
+          ],
+          "unchanged": true,
+          "correct": false,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        },
+        "rebuild": {
+          "drawdown": 10.914108,
+          "check": 11.135325,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.05087903746424495,
+              "quantity": 0.03968838141847131,
+              "start": 0.0,
+              "agreement": 0.019866236504098356,
+              "duration": 0.0,
+              "local": 0.0810676254661604,
+              "field": 1.095516163910146e-15
+            },
+            {
+              "history": 0.04844137806697334,
+              "quantity": 0.04007483478185003,
+              "start": 0.0,
+              "agreement": 0.020062636310331117,
+              "duration": 0.0,
+              "local": 0.07721196469265394,
+              "field": 4.586702135533622e-16
+            }
+          ],
+          "unchanged": true,
+          "correct": false,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        },
+        "refine": {
+          "drawdown": 11.35788,
+          "check": 11.361526,
+          "within": false,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.0007999282848545899,
+              "quantity": 0.0006417266115772424,
+              "start": 0.0,
+              "agreement": 0.00032090759639147315,
+              "duration": 0.0,
+              "local": 0.001366686052612212,
+              "field": 3.1496089712416695e-15
+            },
+            {
+              "history": 0.0007596807194303161,
+              "quantity": 0.0006479257966537366,
+              "start": 0.0,
+              "agreement": 0.00032402644578888307,
+              "duration": 0.0,
+              "local": 0.0013015222582565297,
+              "field": 3.195255478071259e-14
+            }
+          ],
+          "unchanged": false,
+          "correct": true,
+          "supported": true,
+          "extra": false,
+          "complete": true
+        },
+        "repeat": {
+          "drawdown": 10.914108,
+          "check": 11.135325,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.05087903746424495,
+              "quantity": 0.03968838141847131,
+              "start": 0.0,
+              "agreement": 0.019866236504098356,
+              "duration": 0.0,
+              "local": 0.0810676254661604,
+              "field": 1.095516163910146e-15
+            },
+            {
+              "history": 0.04844137806697334,
+              "quantity": 0.04007483478185003,
+              "start": 0.0,
+              "agreement": 0.020062636310331117,
+              "duration": 0.0,
+              "local": 0.07721196469265394,
+              "field": 4.586702135533622e-16
+            }
+          ],
+          "unchanged": true,
+          "correct": false,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        }
+      }
+    },
+    "746ce58ec1b7d36137f5": {
+      "limit": 13.5000293,
+      "reference": 13.141375091143471,
+      "policies": {
+        "original": "rebuild",
+        "revised": "keep"
+      },
+      "paths": {
+        "keep": {
+          "drawdown": 13.111896,
+          "check": 13.120053,
+          "within": true,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.0022432633382179126,
+              "quantity": 0.002243227283219351,
+              "start": 0.0,
+              "agreement": 0.0006217200494541553,
+              "duration": 0.0,
+              "local": 0.003114252392979725,
+              "field": 0.0010000000000030312
+            },
+            {
+              "history": 0.0022542387823483215,
+              "quantity": 0.002254215213866262,
+              "start": 0.0,
+              "agreement": 0.0006271650902381909,
+              "duration": 0.0,
+              "local": 0.0031468372935095673,
+              "field": 0.0009999999999971002
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": true,
+          "extra": false,
+          "complete": true
+        },
+        "rebuild": {
+          "drawdown": 13.125036,
+          "check": 13.133201,
+          "within": true,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.0012433478694089538,
+              "quantity": 0.001243331921518931,
+              "start": 0.0,
+              "agreement": 0.0006217067720200031,
+              "duration": 0.0,
+              "local": 0.0021163555001162348,
+              "field": 1.3059120402995405e-14
+            },
+            {
+              "history": 0.001254211334891517,
+              "quantity": 0.0012542222235024658,
+              "start": 0.0,
+              "agreement": 0.0006271157522605986,
+              "duration": 0.0,
+              "local": 0.002148971955400032,
+              "field": 8.149173058171139e-15
+            }
+          ],
+          "unchanged": false,
+          "correct": true,
+          "supported": true,
+          "extra": true,
+          "complete": false
+        },
+        "refine": {
+          "drawdown": 13.120053,
+          "check": 13.124135,
+          "within": true,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.0016225466356961334,
+              "quantity": 0.0016225159844832637,
+              "start": 0.0,
+              "agreement": 0.0003110300221691453,
+              "duration": 0.0,
+              "local": 0.0020740560383792728,
+              "field": 0.0009999999999882143
+            },
+            {
+              "history": 0.0016281008850794563,
+              "quantity": 0.0016280711930447556,
+              "start": 0.0,
+              "agreement": 0.0003137414846076103,
+              "duration": 0.0,
+              "local": 0.002091127962949007,
+              "field": 0.0010000000000113837
+            }
+          ],
+          "unchanged": false,
+          "correct": true,
+          "supported": true,
+          "extra": true,
+          "complete": false
+        },
+        "repeat": {
+          "drawdown": 13.111896,
+          "check": 13.120053,
+          "within": true,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.0022432633382179126,
+              "quantity": 0.002243227283219351,
+              "start": 0.0,
+              "agreement": 0.0006217200494541553,
+              "duration": 0.0,
+              "local": 0.003114252392979725,
+              "field": 0.0010000000000030312
+            },
+            {
+              "history": 0.0022542387823483215,
+              "quantity": 0.002254215213866262,
+              "start": 0.0,
+              "agreement": 0.0006271650902381909,
+              "duration": 0.0,
+              "local": 0.0031468372935095673,
+              "field": 0.0009999999999971002
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": true,
+          "extra": true,
+          "complete": false
+        }
+      }
+    },
+    "3e131b2f255507b99cad": {
+      "limit": 15.86668404,
+      "reference": 16.297479751706316,
+      "policies": {
+        "original": "keep",
+        "revised": "keep"
+      },
+      "paths": {
+        "keep": {
+          "drawdown": 16.275779,
+          "check": 16.286627,
+          "within": false,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.0023693139049500867,
+              "quantity": 0.0013315403385633084,
+              "start": 0.0,
+              "agreement": 0.0006660679341400355,
+              "duration": 0.0,
+              "local": 0.0028817913024984966,
+              "field": 5.055478046878182e-15
+            },
+            {
+              "history": 0.0022501535578974175,
+              "quantity": 0.001347299719855477,
+              "start": 0.0,
+              "agreement": 0.0006739324184716899,
+              "duration": 0.0,
+              "local": 0.00273756091171943,
+              "field": 6.88525331110806e-15
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": true,
+          "extra": false,
+          "complete": true
+        },
+        "rebuild": {
+          "drawdown": 16.275779,
+          "check": 16.286627,
+          "within": false,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.0023693139049500867,
+              "quantity": 0.0013315403385633084,
+              "start": 0.0,
+              "agreement": 0.0006660679341400355,
+              "duration": 0.0,
+              "local": 0.0028817913024984966,
+              "field": 5.055478046878182e-15
+            },
+            {
+              "history": 0.0022501535578974175,
+              "quantity": 0.001347299719855477,
+              "start": 0.0,
+              "agreement": 0.0006739324184716899,
+              "duration": 0.0,
+              "local": 0.00273756091171943,
+              "field": 6.88525331110806e-15
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": true,
+          "extra": true,
+          "complete": false
+        },
+        "refine": {
+          "drawdown": 16.286627,
+          "check": 16.292053,
+          "within": false,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.0011894419598790069,
+              "quantity": 0.0006659159496842371,
+              "start": 0.0,
+              "agreement": 0.0003330458107397849,
+              "duration": 0.0,
+              "local": 0.0014741350628997819,
+              "field": 3.329845438445964e-14
+            },
+            {
+              "history": 0.0011297377978105123,
+              "quantity": 0.0006738214114772045,
+              "start": 0.0,
+              "agreement": 0.00033695631331864817,
+              "duration": 0.0,
+              "local": 0.0014013170728054529,
+              "field": 4.7537682944444035e-14
+            }
+          ],
+          "unchanged": false,
+          "correct": true,
+          "supported": true,
+          "extra": true,
+          "complete": false
+        },
+        "repeat": {
+          "drawdown": 16.275779,
+          "check": 16.286627,
+          "within": false,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.0023693139049500867,
+              "quantity": 0.0013315403385633084,
+              "start": 0.0,
+              "agreement": 0.0006660679341400355,
+              "duration": 0.0,
+              "local": 0.0028817913024984966,
+              "field": 5.055478046878182e-15
+            },
+            {
+              "history": 0.0022501535578974175,
+              "quantity": 0.001347299719855477,
+              "start": 0.0,
+              "agreement": 0.0006739324184716899,
+              "duration": 0.0,
+              "local": 0.00273756091171943,
+              "field": 6.88525331110806e-15
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": true,
+          "extra": true,
+          "complete": false
+        }
+      }
+    },
+    "5f5580fc948b07280ad4": {
+      "limit": 22.91430453,
+      "reference": 22.315249046831457,
+      "policies": {
+        "original": "rebuild",
+        "revised": "rebuild"
+      },
+      "paths": {
+        "keep": {
+          "drawdown": 19.535806,
+          "check": 19.549684,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.1245535317023136,
+              "quantity": 0.1245535302338967,
+              "start": 0.0,
+              "agreement": 0.0007098835970953399,
+              "duration": 0.0,
+              "local": 0.2720836414027114,
+              "field": 6.052104405496641e-15
+            },
+            {
+              "history": 0.12239926752700908,
+              "quantity": 0.12239926621840924,
+              "start": 0.0,
+              "agreement": 0.0007142735417027257,
+              "duration": 0.0,
+              "local": 0.27210177120467854,
+              "field": 2.623062113377699e-14
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        },
+        "rebuild": {
+          "drawdown": 22.285291,
+          "check": 22.300273,
+          "within": true,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.002541520978278363,
+              "quantity": 0.0013424921572053883,
+              "start": 0.0,
+              "agreement": 0.0006718303403729919,
+              "duration": 0.0,
+              "local": 0.003141510728037495,
+              "field": 2.7043852363144436e-15
+            },
+            {
+              "history": 0.002585217027418068,
+              "quantity": 0.0013481550837683987,
+              "start": 0.0,
+              "agreement": 0.0006745912143774069,
+              "duration": 0.0,
+              "local": 0.0031622835496575956,
+              "field": 1.9434694015389272e-14
+            }
+          ],
+          "unchanged": false,
+          "correct": true,
+          "supported": true,
+          "extra": false,
+          "complete": true
+        },
+        "refine": {
+          "drawdown": 19.549684,
+          "check": 19.556624,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.12393162431246847,
+              "quantity": 0.12393162366360155,
+              "start": 0.0,
+              "agreement": 0.00035486697499531594,
+              "duration": 0.0,
+              "local": 0.2710700019038435,
+              "field": 6.099758770894252e-15
+            },
+            {
+              "history": 0.12177198587670042,
+              "quantity": 0.12177197117383698,
+              "start": 0.0,
+              "agreement": 0.00035709593357557967,
+              "duration": 0.0,
+              "local": 0.2710802879435481,
+              "field": 2.623062113377699e-14
+            }
+          ],
+          "unchanged": false,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        },
+        "repeat": {
+          "drawdown": 19.535806,
+          "check": 19.549684,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.1245535317023136,
+              "quantity": 0.1245535302338967,
+              "start": 0.0,
+              "agreement": 0.0007098835970953399,
+              "duration": 0.0,
+              "local": 0.2720836414027114,
+              "field": 6.052104405496641e-15
+            },
+            {
+              "history": 0.12239926752700908,
+              "quantity": 0.12239926621840924,
+              "start": 0.0,
+              "agreement": 0.0007142735417027257,
+              "duration": 0.0,
+              "local": 0.27210177120467854,
+              "field": 2.623062113377699e-14
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        }
+      }
+    },
+    "1840200ed7823041a590": {
+      "limit": 13.94821099,
+      "reference": 13.584094644521494,
+      "policies": {
+        "original": "rebuild",
+        "revised": "rebuild"
+      },
+      "paths": {
+        "keep": {
+          "drawdown": 11.688401,
+          "check": 11.694535,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.14259335622820934,
+              "quantity": 0.13955244674962808,
+              "start": 0.0,
+              "agreement": 0.0005245185037283662,
+              "duration": 0.0,
+              "local": 0.15208595070673586,
+              "field": 6.2562433042949724e-15
+            },
+            {
+              "history": 0.14060056228548656,
+              "quantity": 0.13879373622043312,
+              "start": 0.0,
+              "agreement": 0.0005257478450624298,
+              "duration": 0.0,
+              "local": 0.1521052676415937,
+              "field": 4.679029703337446e-15
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        },
+        "rebuild": {
+          "drawdown": 13.568498,
+          "check": 13.576297,
+          "within": true,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.002620773445994731,
+              "quantity": 0.0011481548774238126,
+              "start": 0.0,
+              "agreement": 0.0005744570850210184,
+              "duration": 0.0,
+              "local": 0.0026139847143106503,
+              "field": 6.5909394481461444e-15
+            },
+            {
+              "history": 0.002492840725175486,
+              "quantity": 0.001150293254410295,
+              "start": 0.0,
+              "agreement": 0.0005755492477684809,
+              "duration": 0.0,
+              "local": 0.002540927129115042,
+              "field": 3.2714029444984897e-15
+            }
+          ],
+          "unchanged": false,
+          "correct": true,
+          "supported": true,
+          "extra": false,
+          "complete": true
+        },
+        "refine": {
+          "drawdown": 11.694535,
+          "check": 11.6976,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.14265937145477034,
+              "quantity": 0.13910088923618913,
+              "start": 0.0,
+              "agreement": 0.0002620195595677277,
+              "duration": 0.0,
+              "local": 0.15106739691963839,
+              "field": 2.1266078063159044e-14
+            },
+            {
+              "history": 0.14065008166203943,
+              "quantity": 0.13834072071116899,
+              "start": 0.0,
+              "agreement": 0.00026269652310995095,
+              "duration": 0.0,
+              "local": 0.15107810916586306,
+              "field": 2.959654195125409e-14
+            }
+          ],
+          "unchanged": false,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        },
+        "repeat": {
+          "drawdown": 11.688401,
+          "check": 11.694535,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.14259335622820934,
+              "quantity": 0.13955244674962808,
+              "start": 0.0,
+              "agreement": 0.0005245185037283662,
+              "duration": 0.0,
+              "local": 0.15208595070673586,
+              "field": 6.2562433042949724e-15
+            },
+            {
+              "history": 0.14060056228548656,
+              "quantity": 0.13879373622043312,
+              "start": 0.0,
+              "agreement": 0.0005257478450624298,
+              "duration": 0.0,
+              "local": 0.1521052676415937,
+              "field": 4.679029703337446e-15
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        }
+      }
+    },
+    "2f53079d6fc6a933728a": {
+      "limit": 12.8129761,
+      "reference": 13.354861660033517,
+      "policies": {
+        "original": "rebuild",
+        "revised": "refine"
+      },
+      "paths": {
+        "keep": {
+          "drawdown": 12.880772,
+          "check": 13.113902,
+          "within": false,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.04133777927112215,
+              "quantity": 0.03549940629129111,
+              "start": 0.0,
+              "agreement": 0.017777317536763593,
+              "duration": 0.0,
+              "local": 0.0723098966826106,
+              "field": 2.0215406620612651e-16
+            },
+            {
+              "history": 0.041761735648729995,
+              "quantity": 0.03583293461436754,
+              "start": 0.0,
+              "agreement": 0.01793694492169451,
+              "duration": 0.0,
+              "local": 0.07316052538853461,
+              "field": 2.9663913173226043e-16
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        },
+        "rebuild": {
+          "drawdown": 12.880772,
+          "check": 13.113902,
+          "within": false,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.04133777927112215,
+              "quantity": 0.03549940629129111,
+              "start": 0.0,
+              "agreement": 0.017777317536763593,
+              "duration": 0.0,
+              "local": 0.0723098966826106,
+              "field": 2.0215406620612651e-16
+            },
+            {
+              "history": 0.041761735648729995,
+              "quantity": 0.03583293461436754,
+              "start": 0.0,
+              "agreement": 0.01793694492169451,
+              "duration": 0.0,
+              "local": 0.07316052538853461,
+              "field": 2.9663913173226043e-16
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        },
+        "refine": {
+          "drawdown": 13.347216,
+          "check": 13.351038,
+          "within": false,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.0006575970149271739,
+              "quantity": 0.0005725001297766097,
+              "start": 0.0,
+              "agreement": 0.0002862698765445648,
+              "duration": 0.0,
+              "local": 0.0012179562732178438,
+              "field": 1.8067519667172557e-14
+            },
+            {
+              "history": 0.0006655195922852718,
+              "quantity": 0.0005786691206338679,
+              "start": 0.0,
+              "agreement": 0.00028933471241954223,
+              "duration": 0.0,
+              "local": 0.001233013357643102,
+              "field": 1.2409403677466229e-14
+            }
+          ],
+          "unchanged": false,
+          "correct": true,
+          "supported": true,
+          "extra": false,
+          "complete": true
+        },
+        "repeat": {
+          "drawdown": 12.880772,
+          "check": 13.113902,
+          "within": false,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.04133777927112215,
+              "quantity": 0.03549940629129111,
+              "start": 0.0,
+              "agreement": 0.017777317536763593,
+              "duration": 0.0,
+              "local": 0.0723098966826106,
+              "field": 2.0215406620612651e-16
+            },
+            {
+              "history": 0.041761735648729995,
+              "quantity": 0.03583293461436754,
+              "start": 0.0,
+              "agreement": 0.01793694492169451,
+              "duration": 0.0,
+              "local": 0.07316052538853461,
+              "field": 2.9663913173226043e-16
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        }
+      }
+    },
+    "b724ea6c43ee4282d1a7": {
+      "limit": 23.25224765,
+      "reference": 22.593098580030635,
+      "policies": {
+        "original": "rebuild",
+        "revised": "refine"
+      },
+      "paths": {
+        "keep": {
+          "drawdown": 22.428691,
+          "check": 22.510881,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.010360533855656807,
+              "quantity": 0.007276893846510646,
+              "start": 0.0,
+              "agreement": 0.0036511232057065968,
+              "duration": 0.0,
+              "local": 0.014842104537844495,
+              "field": 1.3081877296932529e-15
+            },
+            {
+              "history": 0.01051167753398898,
+              "quantity": 0.007264326548823252,
+              "start": 0.0,
+              "agreement": 0.0036452098786055043,
+              "duration": 0.0,
+              "local": 0.014983602480074534,
+              "field": 3.972641268058885e-15
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        },
+        "rebuild": {
+          "drawdown": 22.428691,
+          "check": 22.510881,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.010360533855656807,
+              "quantity": 0.007276893846510646,
+              "start": 0.0,
+              "agreement": 0.0036511232057065968,
+              "duration": 0.0,
+              "local": 0.014842104537844495,
+              "field": 1.3081877296932529e-15
+            },
+            {
+              "history": 0.01051167753398898,
+              "quantity": 0.007264326548823252,
+              "start": 0.0,
+              "agreement": 0.0036452098786055043,
+              "duration": 0.0,
+              "local": 0.014983602480074534,
+              "field": 3.972641268058885e-15
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        },
+        "refine": {
+          "drawdown": 22.577683,
+          "check": 22.585391,
+          "within": true,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.0009776374856260372,
+              "quantity": 0.0006823136709658284,
+              "start": 0.0,
+              "agreement": 0.00034128255738419266,
+              "duration": 0.0,
+              "local": 0.0014450554571615913,
+              "field": 2.145722264934278e-14
+            },
+            {
+              "history": 0.0009940238068978859,
+              "quantity": 0.0006809832318962483,
+              "start": 0.0,
+              "agreement": 0.00034062012857882795,
+              "duration": 0.0,
+              "local": 0.001460187668684797,
+              "field": 3.553458017059518e-15
+            }
+          ],
+          "unchanged": false,
+          "correct": true,
+          "supported": true,
+          "extra": false,
+          "complete": true
+        },
+        "repeat": {
+          "drawdown": 22.428691,
+          "check": 22.510881,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.010360533855656807,
+              "quantity": 0.007276893846510646,
+              "start": 0.0,
+              "agreement": 0.0036511232057065968,
+              "duration": 0.0,
+              "local": 0.014842104537844495,
+              "field": 1.3081877296932529e-15
+            },
+            {
+              "history": 0.01051167753398898,
+              "quantity": 0.007264326548823252,
+              "start": 0.0,
+              "agreement": 0.0036452098786055043,
+              "duration": 0.0,
+              "local": 0.014983602480074534,
+              "field": 3.972641268058885e-15
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        }
+      }
+    },
+    "c40ba93dc68776081a76": {
+      "limit": 21.13894239,
+      "reference": 20.414686414228004,
+      "policies": {
+        "original": "rebuild",
+        "revised": "refine"
+      },
+      "paths": {
+        "keep": {
+          "drawdown": 18.841518,
+          "check": 19.603909,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.13100532871098985,
+              "quantity": 0.07706062107971368,
+              "start": 0.0,
+              "agreement": 0.03888974387710131,
+              "duration": 0.0,
+              "local": 0.1726281685833525,
+              "field": 5.466979626820348e-16
+            },
+            {
+              "history": 0.12474092689323268,
+              "quantity": 0.07756677175178106,
+              "start": 0.0,
+              "agreement": 0.03910847394834982,
+              "duration": 0.0,
+              "local": 0.1641540399623689,
+              "field": 7.887144520906826e-16
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        },
+        "rebuild": {
+          "drawdown": 18.841518,
+          "check": 19.603909,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.13100532871098985,
+              "quantity": 0.07706062107971368,
+              "start": 0.0,
+              "agreement": 0.03888974387710131,
+              "duration": 0.0,
+              "local": 0.1726281685833525,
+              "field": 5.466979626820348e-16
+            },
+            {
+              "history": 0.12474092689323268,
+              "quantity": 0.07756677175178106,
+              "start": 0.0,
+              "agreement": 0.03910847394834982,
+              "duration": 0.0,
+              "local": 0.1641540399623689,
+              "field": 7.887144520906826e-16
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        },
+        "refine": {
+          "drawdown": 20.401812,
+          "check": 20.408249,
+          "within": true,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.0010953615139023235,
+              "quantity": 0.0006306447214898814,
+              "start": 0.0,
+              "agreement": 0.0003154116749556346,
+              "duration": 0.0,
+              "local": 0.001528341874801087,
+              "field": 6.765387288190182e-15
+            },
+            {
+              "history": 0.0010413927333350302,
+              "quantity": 0.0006365333009724639,
+              "start": 0.0,
+              "agreement": 0.0003183609929550135,
+              "duration": 0.0,
+              "local": 0.0014516498043424698,
+              "field": 1.7232870562803271e-15
+            }
+          ],
+          "unchanged": false,
+          "correct": true,
+          "supported": true,
+          "extra": false,
+          "complete": true
+        },
+        "repeat": {
+          "drawdown": 18.841518,
+          "check": 19.603909,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.13100532871098985,
+              "quantity": 0.07706062107971368,
+              "start": 0.0,
+              "agreement": 0.03888974387710131,
+              "duration": 0.0,
+              "local": 0.1726281685833525,
+              "field": 5.466979626820348e-16
+            },
+            {
+              "history": 0.12474092689323268,
+              "quantity": 0.07756677175178106,
+              "start": 0.0,
+              "agreement": 0.03910847394834982,
+              "duration": 0.0,
+              "local": 0.1641540399623689,
+              "field": 7.887144520906826e-16
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        }
+      }
+    },
+    "5f165b137fdd674736b6": {
+      "limit": 13.89081701,
+      "reference": 14.306241657224385,
+      "policies": {
+        "original": "rebuild",
+        "revised": "rebuild"
+      },
+      "paths": {
+        "keep": {
+          "drawdown": 10.746176,
+          "check": 10.753221,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.24884704173876834,
+              "quantity": 0.24884702373433054,
+              "start": 0.0,
+              "agreement": 0.0006551525352264109,
+              "duration": 0.0,
+              "local": 0.2519095406863427,
+              "field": 8.840199127933116e-15
+            },
+            {
+              "history": 0.24856559411051504,
+              "quantity": 0.248565623286773,
+              "start": 0.0,
+              "agreement": 0.0006538990611332229,
+              "duration": 0.0,
+              "local": 0.2519309542105763,
+              "field": 8.777691326065678e-15
+            }
+          ],
+          "unchanged": true,
+          "correct": false,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        },
+        "rebuild": {
+          "drawdown": 14.286544,
+          "check": 14.29639,
+          "within": false,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.0015908959505270466,
+              "quantity": 0.0013768575770169988,
+              "start": 0.0,
+              "agreement": 0.0006887053305065782,
+              "duration": 0.0,
+              "local": 0.002565777851957517,
+              "field": 9.708159855459421e-15
+            },
+            {
+              "history": 0.0016135256564251217,
+              "quantity": 0.0013796573539875956,
+              "start": 0.0,
+              "agreement": 0.0006901359086083358,
+              "duration": 0.0,
+              "local": 0.0025962486612954605,
+              "field": 1.9754792808264857e-14
+            }
+          ],
+          "unchanged": false,
+          "correct": true,
+          "supported": true,
+          "extra": false,
+          "complete": true
+        },
+        "refine": {
+          "drawdown": 10.753221,
+          "check": 10.756744,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.2483545744816633,
+              "quantity": 0.2483545813326994,
+              "start": 0.0,
+              "agreement": 0.0003275154637871758,
+              "duration": 0.0,
+              "local": 0.2509732818566626,
+              "field": 6.94368582021044e-15
+            },
+            {
+              "history": 0.24807394746438172,
+              "quantity": 0.2480739395417978,
+              "start": 0.0,
+              "agreement": 0.00032680332744339236,
+              "duration": 0.0,
+              "local": 0.25098481389830246,
+              "field": 8.990483843061209e-15
+            }
+          ],
+          "unchanged": false,
+          "correct": false,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        },
+        "repeat": {
+          "drawdown": 10.746176,
+          "check": 10.753221,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.24884704173876834,
+              "quantity": 0.24884702373433054,
+              "start": 0.0,
+              "agreement": 0.0006551525352264109,
+              "duration": 0.0,
+              "local": 0.2519095406863427,
+              "field": 8.840199127933116e-15
+            },
+            {
+              "history": 0.24856559411051504,
+              "quantity": 0.248565623286773,
+              "start": 0.0,
+              "agreement": 0.0006538990611332229,
+              "duration": 0.0,
+              "local": 0.2519309542105763,
+              "field": 8.777691326065678e-15
+            }
+          ],
+          "unchanged": true,
+          "correct": false,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        }
+      }
+    },
+    "b8e54912a26876ff0cb8": {
+      "limit": 16.06528314,
+      "reference": 16.53078616867058,
+      "policies": {
+        "original": "rebuild",
+        "revised": "refine"
+      },
+      "paths": {
+        "keep": {
+          "drawdown": 16.385483,
+          "check": 16.458017,
+          "within": false,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.013064915088738738,
+              "quantity": 0.008789852290628564,
+              "start": 0.0,
+              "agreement": 0.004407213821689515,
+              "duration": 0.0,
+              "local": 0.016866760759771237,
+              "field": 9.31200998058158e-16
+            },
+            {
+              "history": 0.01241511609418302,
+              "quantity": 0.008797092044416366,
+              "start": 0.0,
+              "agreement": 0.004411181721726942,
+              "duration": 0.0,
+              "local": 0.01601680014088373,
+              "field": 9.109575297421351e-16
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        },
+        "rebuild": {
+          "drawdown": 16.385483,
+          "check": 16.458017,
+          "within": false,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.013064915088738738,
+              "quantity": 0.008789852290628564,
+              "start": 0.0,
+              "agreement": 0.004407213821689515,
+              "duration": 0.0,
+              "local": 0.016866760759771237,
+              "field": 9.31200998058158e-16
+            },
+            {
+              "history": 0.01241511609418302,
+              "quantity": 0.008797092044416366,
+              "start": 0.0,
+              "agreement": 0.004411181721726942,
+              "duration": 0.0,
+              "local": 0.01601680014088373,
+              "field": 9.109575297421351e-16
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        },
+        "refine": {
+          "drawdown": 16.519404,
+          "check": 16.525094,
+          "within": false,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.0010323510013161045,
+              "quantity": 0.0006885436998846917,
+              "start": 0.0,
+              "agreement": 0.0003443248189691772,
+              "duration": 0.0,
+              "local": 0.001371982063996518,
+              "field": 1.814247423956459e-14
+            },
+            {
+              "history": 0.0009830564993646847,
+              "quantity": 0.0006890154049132846,
+              "start": 0.0,
+              "agreement": 0.00034456359990375773,
+              "duration": 0.0,
+              "local": 0.0013039146415342515,
+              "field": 2.2607899941899464e-14
+            }
+          ],
+          "unchanged": false,
+          "correct": true,
+          "supported": true,
+          "extra": false,
+          "complete": true
+        },
+        "repeat": {
+          "drawdown": 16.385483,
+          "check": 16.458017,
+          "within": false,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.013064915088738738,
+              "quantity": 0.008789852290628564,
+              "start": 0.0,
+              "agreement": 0.004407213821689515,
+              "duration": 0.0,
+              "local": 0.016866760759771237,
+              "field": 9.31200998058158e-16
+            },
+            {
+              "history": 0.01241511609418302,
+              "quantity": 0.008797092044416366,
+              "start": 0.0,
+              "agreement": 0.004411181721726942,
+              "duration": 0.0,
+              "local": 0.01601680014088373,
+              "field": 9.109575297421351e-16
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        }
+      }
+    },
+    "6a0dc78ca88cf7eb3d44": {
+      "limit": 14.59292208,
+      "reference": 14.253649519584865,
+      "policies": {
+        "original": "rebuild",
+        "revised": "refine"
+      },
+      "paths": {
+        "keep": {
+          "drawdown": 13.323281,
+          "check": 13.777765,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.13529046883134296,
+              "quantity": 0.06527230224838321,
+              "start": 0.0,
+              "agreement": 0.032986772528055264,
+              "duration": 0.0,
+              "local": 0.15116934113935993,
+              "field": 3.7962153851932604e-16
+            },
+            {
+              "history": 0.12907134518433153,
+              "quantity": 0.0654790854828049,
+              "start": 0.0,
+              "agreement": 0.03313473830805125,
+              "duration": 0.0,
+              "local": 0.14389887551370448,
+              "field": 2.1456870286214592e-16
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        },
+        "rebuild": {
+          "drawdown": 13.323281,
+          "check": 13.777765,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.13529046883134296,
+              "quantity": 0.06527230224838321,
+              "start": 0.0,
+              "agreement": 0.032986772528055264,
+              "duration": 0.0,
+              "local": 0.15116934113935993,
+              "field": 3.7962153851932604e-16
+            },
+            {
+              "history": 0.12907134518433153,
+              "quantity": 0.0654790854828049,
+              "start": 0.0,
+              "agreement": 0.03313473830805125,
+              "duration": 0.0,
+              "local": 0.14389887551370448,
+              "field": 2.1456870286214592e-16
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        },
+        "refine": {
+          "drawdown": 14.24621,
+          "check": 14.249931,
+          "within": true,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.0011493295596069686,
+              "quantity": 0.000521937878060208,
+              "start": 0.0,
+              "agreement": 0.00026112407140777005,
+              "duration": 0.0,
+              "local": 0.0013510623420325484,
+              "field": 1.6176622810154782e-14
+            },
+            {
+              "history": 0.001092251996530333,
+              "quantity": 0.0005218439376882822,
+              "start": 0.0,
+              "agreement": 0.00026104148259231685,
+              "duration": 0.0,
+              "local": 0.001285038057638148,
+              "field": 9.375001786592221e-15
+            }
+          ],
+          "unchanged": false,
+          "correct": true,
+          "supported": true,
+          "extra": false,
+          "complete": true
+        },
+        "repeat": {
+          "drawdown": 13.323281,
+          "check": 13.777765,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.13529046883134296,
+              "quantity": 0.06527230224838321,
+              "start": 0.0,
+              "agreement": 0.032986772528055264,
+              "duration": 0.0,
+              "local": 0.15116934113935993,
+              "field": 3.7962153851932604e-16
+            },
+            {
+              "history": 0.12907134518433153,
+              "quantity": 0.0654790854828049,
+              "start": 0.0,
+              "agreement": 0.03313473830805125,
+              "duration": 0.0,
+              "local": 0.14389887551370448,
+              "field": 2.1456870286214592e-16
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        }
+      }
+    },
+    "ac870f6cfa1f8efae0d5": {
+      "limit": 16.8125172,
+      "reference": 17.303630660547814,
+      "policies": {
+        "original": "keep",
+        "revised": "keep"
+      },
+      "paths": {
+        "keep": {
+          "drawdown": 17.277422,
+          "check": 17.290526,
+          "within": false,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.0019385780313180227,
+              "quantity": 0.0015146336085158918,
+              "start": 0.0,
+              "agreement": 0.0007578716807110641,
+              "duration": 0.0,
+              "local": 0.003019567526831115,
+              "field": 3.2621041424720294e-14
+            },
+            {
+              "history": 0.0018494277079429504,
+              "quantity": 0.0015131603050709819,
+              "start": 0.0,
+              "agreement": 0.0007571451619700076,
+              "duration": 0.0,
+              "local": 0.0028704900861110235,
+              "field": 2.04852995881722e-14
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": true,
+          "extra": false,
+          "complete": true
+        },
+        "rebuild": {
+          "drawdown": 17.277422,
+          "check": 17.290526,
+          "within": false,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.0019385780313180227,
+              "quantity": 0.0015146336085158918,
+              "start": 0.0,
+              "agreement": 0.0007578716807110641,
+              "duration": 0.0,
+              "local": 0.003019567526831115,
+              "field": 3.2621041424720294e-14
+            },
+            {
+              "history": 0.0018494277079429504,
+              "quantity": 0.0015131603050709819,
+              "start": 0.0,
+              "agreement": 0.0007571451619700076,
+              "duration": 0.0,
+              "local": 0.0028704900861110235,
+              "field": 2.04852995881722e-14
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": true,
+          "extra": true,
+          "complete": false
+        },
+        "refine": {
+          "drawdown": 17.290526,
+          "check": 17.297078,
+          "within": false,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.0009728849738820181,
+              "quantity": 0.0007573358912296158,
+              "start": 0.0,
+              "agreement": 0.0003787923023761408,
+              "duration": 0.0,
+              "local": 0.0015422285284846064,
+              "field": 3.268466895889017e-14
+            },
+            {
+              "history": 0.0009283291438587545,
+              "quantity": 0.0007565879900373051,
+              "start": 0.0,
+              "agreement": 0.00037840480968842627,
+              "duration": 0.0,
+              "local": 0.001467002971979698,
+              "field": 2.04852995881722e-14
+            }
+          ],
+          "unchanged": false,
+          "correct": true,
+          "supported": true,
+          "extra": true,
+          "complete": false
+        },
+        "repeat": {
+          "drawdown": 17.277422,
+          "check": 17.290526,
+          "within": false,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.0019385780313180227,
+              "quantity": 0.0015146336085158918,
+              "start": 0.0,
+              "agreement": 0.0007578716807110641,
+              "duration": 0.0,
+              "local": 0.003019567526831115,
+              "field": 3.2621041424720294e-14
+            },
+            {
+              "history": 0.0018494277079429504,
+              "quantity": 0.0015131603050709819,
+              "start": 0.0,
+              "agreement": 0.0007571451619700076,
+              "duration": 0.0,
+              "local": 0.0028704900861110235,
+              "field": 2.04852995881722e-14
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": true,
+          "extra": true,
+          "complete": false
+        }
+      }
+    },
+    "22a6512ed6e44bb8f404": {
+      "limit": 13.4614716,
+      "reference": 13.115423812713953,
+      "policies": {
+        "original": "rebuild",
+        "revised": "keep"
+      },
+      "paths": {
+        "keep": {
+          "drawdown": 13.085386,
+          "check": 13.093838,
+          "within": true,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.002290253220359635,
+              "quantity": 0.002290266265344343,
+              "start": 0.0,
+              "agreement": 0.0006454944684667341,
+              "duration": 0.0,
+              "local": 0.003062078841914936,
+              "field": 0.0010000000000179882
+            },
+            {
+              "history": 0.0022908151532828876,
+              "quantity": 0.002290815008198721,
+              "start": 0.0,
+              "agreement": 0.0006458115764401695,
+              "duration": 0.0,
+              "local": 0.003097631865214271,
+              "field": 0.0010000000000165462
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": true,
+          "extra": false,
+          "complete": true
+        },
+        "rebuild": {
+          "drawdown": 13.098487,
+          "check": 13.106947,
+          "within": true,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.0013642779521457116,
+              "quantity": 0.0012913660249037617,
+              "start": 0.0,
+              "agreement": 0.0006454592362354905,
+              "duration": 0.0,
+              "local": 0.002064140618862578,
+              "field": 1.4336303017654885e-14
+            },
+            {
+              "history": 0.0013801772456913468,
+              "quantity": 0.0012918734582139102,
+              "start": 0.0,
+              "agreement": 0.0006457457254552823,
+              "duration": 0.0,
+              "local": 0.0020997289699460028,
+              "field": 1.887408545119808e-14
+            }
+          ],
+          "unchanged": false,
+          "correct": true,
+          "supported": true,
+          "extra": true,
+          "complete": false
+        },
+        "refine": {
+          "drawdown": 13.093838,
+          "check": 13.09807,
+          "within": true,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.0016458207137830649,
+              "quantity": 0.001645834173732763,
+              "start": 0.0,
+              "agreement": 0.0003231010370230436,
+              "duration": 0.0,
+              "local": 0.0020424817035649607,
+              "field": 0.0010000000000180214
+            },
+            {
+              "history": 0.0016460772440351715,
+              "quantity": 0.0016460664805472147,
+              "start": 0.0,
+              "agreement": 0.00032318840355372025,
+              "duration": 0.0,
+              "local": 0.0020608299418568084,
+              "field": 0.0010000000000166093
+            }
+          ],
+          "unchanged": false,
+          "correct": true,
+          "supported": true,
+          "extra": true,
+          "complete": false
+        },
+        "repeat": {
+          "drawdown": 13.085386,
+          "check": 13.093838,
+          "within": true,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.002290253220359635,
+              "quantity": 0.002290266265344343,
+              "start": 0.0,
+              "agreement": 0.0006454944684667341,
+              "duration": 0.0,
+              "local": 0.003062078841914936,
+              "field": 0.0010000000000179882
+            },
+            {
+              "history": 0.0022908151532828876,
+              "quantity": 0.002290815008198721,
+              "start": 0.0,
+              "agreement": 0.0006458115764401695,
+              "duration": 0.0,
+              "local": 0.003097631865214271,
+              "field": 0.0010000000000165462
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": true,
+          "extra": true,
+          "complete": false
+        }
+      }
+    },
+    "0db813609dad507a8f92": {
+      "limit": 14.6696484,
+      "reference": 14.135287292762943,
+      "policies": {
+        "original": "rebuild",
+        "revised": "refine"
+      },
+      "paths": {
+        "keep": {
+          "drawdown": 14.019046,
+          "check": 14.07697,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.009754826186400417,
+              "quantity": 0.008223482859273545,
+              "start": 0.0,
+              "agreement": 0.004114805956111245,
+              "duration": 0.0,
+              "local": 0.015085778128409366,
+              "field": 4.528696824863834e-15
+            },
+            {
+              "history": 0.009891223153219006,
+              "quantity": 0.008206388230168948,
+              "start": 0.0,
+              "agreement": 0.0041077737958239435,
+              "duration": 0.0,
+              "local": 0.015284219317606809,
+              "field": 8.697501777446939e-16
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        },
+        "rebuild": {
+          "drawdown": 14.019046,
+          "check": 14.07697,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.009754826186400417,
+              "quantity": 0.008223482859273545,
+              "start": 0.0,
+              "agreement": 0.004114805956111245,
+              "duration": 0.0,
+              "local": 0.015085778128409366,
+              "field": 4.528696824863834e-15
+            },
+            {
+              "history": 0.009891223153219006,
+              "quantity": 0.008206388230168948,
+              "start": 0.0,
+              "agreement": 0.0041077737958239435,
+              "duration": 0.0,
+              "local": 0.015284219317606809,
+              "field": 8.697501777446939e-16
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        },
+        "refine": {
+          "drawdown": 14.126151,
+          "check": 14.130718,
+          "within": true,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.0007670439016020709,
+              "quantity": 0.0006463464501086369,
+              "start": 0.0,
+              "agreement": 0.00032319659906876463,
+              "duration": 0.0,
+              "local": 0.0012176993639209182,
+              "field": 1.099441413274608e-14
+            },
+            {
+              "history": 0.0007775528246527788,
+              "quantity": 0.0006445838182469465,
+              "start": 0.0,
+              "agreement": 0.00032234397132313575,
+              "duration": 0.0,
+              "local": 0.0012344168788066432,
+              "field": 1.3536951657100852e-14
+            }
+          ],
+          "unchanged": false,
+          "correct": true,
+          "supported": true,
+          "extra": false,
+          "complete": true
+        },
+        "repeat": {
+          "drawdown": 14.019046,
+          "check": 14.07697,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.009754826186400417,
+              "quantity": 0.008223482859273545,
+              "start": 0.0,
+              "agreement": 0.004114805956111245,
+              "duration": 0.0,
+              "local": 0.015085778128409366,
+              "field": 4.528696824863834e-15
+            },
+            {
+              "history": 0.009891223153219006,
+              "quantity": 0.008206388230168948,
+              "start": 0.0,
+              "agreement": 0.0041077737958239435,
+              "duration": 0.0,
+              "local": 0.015284219317606809,
+              "field": 8.697501777446939e-16
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        }
+      }
+    },
+    "b064dc91fd7db8876877": {
+      "limit": 9.5268513,
+      "reference": 9.918375736882323,
+      "policies": {
+        "original": "rebuild",
+        "revised": "refine"
+      },
+      "paths": {
+        "keep": {
+          "drawdown": 9.8274851,
+          "check": 9.8727209,
+          "within": false,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.015163938801236787,
+              "quantity": 0.009163863045068776,
+              "start": 0.0,
+              "agreement": 0.004581897985184491,
+              "duration": 0.0,
+              "local": 0.0182948071310517,
+              "field": 1.5675806123845548e-15
+            },
+            {
+              "history": 0.014398822563000641,
+              "quantity": 0.009205933145198464,
+              "start": 0.0,
+              "agreement": 0.004603975507712188,
+              "duration": 0.0,
+              "local": 0.017461160826820542,
+              "field": 1.6197388702432095e-15
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        },
+        "rebuild": {
+          "drawdown": 9.8274851,
+          "check": 9.8727209,
+          "within": false,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.015163938801236787,
+              "quantity": 0.009163863045068776,
+              "start": 0.0,
+              "agreement": 0.004581897985184491,
+              "duration": 0.0,
+              "local": 0.0182948071310517,
+              "field": 1.5675806123845548e-15
+            },
+            {
+              "history": 0.014398822563000641,
+              "quantity": 0.009205933145198464,
+              "start": 0.0,
+              "agreement": 0.004603975507712188,
+              "duration": 0.0,
+              "local": 0.017461160826820542,
+              "field": 1.6197388702432095e-15
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        },
+        "refine": {
+          "drawdown": 9.9126471,
+          "check": 9.9155107,
+          "within": false,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.0009558471814076366,
+              "quantity": 0.0005775781271344371,
+              "start": 0.0,
+              "agreement": 0.00028880005141851406,
+              "duration": 0.0,
+              "local": 0.0011819771374171528,
+              "field": 1.5997754220276605e-14
+            },
+            {
+              "history": 0.0009077536628838061,
+              "quantity": 0.0005799831260394628,
+              "start": 0.0,
+              "agreement": 0.0002899705108674322,
+              "duration": 0.0,
+              "local": 0.0011285874844910418,
+              "field": 1.2388002840934177e-14
+            }
+          ],
+          "unchanged": false,
+          "correct": true,
+          "supported": true,
+          "extra": false,
+          "complete": true
+        },
+        "repeat": {
+          "drawdown": 9.8274851,
+          "check": 9.8727209,
+          "within": false,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.015163938801236787,
+              "quantity": 0.009163863045068776,
+              "start": 0.0,
+              "agreement": 0.004581897985184491,
+              "duration": 0.0,
+              "local": 0.0182948071310517,
+              "field": 1.5675806123845548e-15
+            },
+            {
+              "history": 0.014398822563000641,
+              "quantity": 0.009205933145198464,
+              "start": 0.0,
+              "agreement": 0.004603975507712188,
+              "duration": 0.0,
+              "local": 0.017461160826820542,
+              "field": 1.6197388702432095e-15
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        }
+      }
+    },
+    "d2103aabaf663d2bf183": {
+      "limit": 11.80044431,
+      "reference": 11.371710615404028,
+      "policies": {
+        "original": "rebuild",
+        "revised": "refine"
+      },
+      "paths": {
+        "keep": {
+          "drawdown": 10.947334,
+          "check": 11.158222,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.05064051936276722,
+              "quantity": 0.037318625997145194,
+              "start": 0.0,
+              "agreement": 0.018899785288373105,
+              "duration": 0.0,
+              "local": 0.07729556053092727,
+              "field": 3.2196624155226554e-16
+            },
+            {
+              "history": 0.05119994749457743,
+              "quantity": 0.037091247643916025,
+              "start": 0.0,
+              "agreement": 0.01880537418657069,
+              "duration": 0.0,
+              "local": 0.07812479281717151,
+              "field": 3.5196308129839276e-16
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        },
+        "rebuild": {
+          "drawdown": 10.947334,
+          "check": 11.158222,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.05064051936276722,
+              "quantity": 0.037318625997145194,
+              "start": 0.0,
+              "agreement": 0.018899785288373105,
+              "duration": 0.0,
+              "local": 0.07729556053092727,
+              "field": 3.2196624155226554e-16
+            },
+            {
+              "history": 0.05119994749457743,
+              "quantity": 0.037091247643916025,
+              "start": 0.0,
+              "agreement": 0.01880537418657069,
+              "duration": 0.0,
+              "local": 0.07812479281717151,
+              "field": 3.5196308129839276e-16
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        },
+        "refine": {
+          "drawdown": 11.365053,
+          "check": 11.368382,
+          "within": true,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.0008261271770315741,
+              "quantity": 0.0005854541703699256,
+              "start": 0.0,
+              "agreement": 0.000292829709628073,
+              "duration": 0.0,
+              "local": 0.001305349417310669,
+              "field": 2.4140568839815224e-14
+            },
+            {
+              "history": 0.0008376002330308069,
+              "quantity": 0.0005801885516322214,
+              "start": 0.0,
+              "agreement": 0.0002902220202176675,
+              "duration": 0.0,
+              "local": 0.0013193004017490106,
+              "field": 1.45144775230894e-14
+            }
+          ],
+          "unchanged": false,
+          "correct": true,
+          "supported": true,
+          "extra": false,
+          "complete": true
+        },
+        "repeat": {
+          "drawdown": 10.947334,
+          "check": 11.158222,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.05064051936276722,
+              "quantity": 0.037318625997145194,
+              "start": 0.0,
+              "agreement": 0.018899785288373105,
+              "duration": 0.0,
+              "local": 0.07729556053092727,
+              "field": 3.2196624155226554e-16
+            },
+            {
+              "history": 0.05119994749457743,
+              "quantity": 0.037091247643916025,
+              "start": 0.0,
+              "agreement": 0.01880537418657069,
+              "duration": 0.0,
+              "local": 0.07812479281717151,
+              "field": 3.5196308129839276e-16
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        }
+      }
+    },
+    "04be40215f721d4b18ae": {
+      "limit": 17.08296978,
+      "reference": 17.627831346917958,
+      "policies": {
+        "original": "rebuild",
+        "revised": "refine"
+      },
+      "paths": {
+        "keep": {
+          "drawdown": 16.14322,
+          "check": 16.859431,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.14699137769567905,
+              "quantity": 0.08421973853167863,
+              "start": 0.0,
+              "agreement": 0.04248132692022655,
+              "duration": 0.0,
+              "local": 0.14946207761165375,
+              "field": 4.177786809173135e-17
+            },
+            {
+              "history": 0.1415166543834308,
+              "quantity": 0.08436122853305283,
+              "start": 0.0,
+              "agreement": 0.042480308765861396,
+              "duration": 0.0,
+              "local": 0.15113558957844872,
+              "field": 2.179714856959897e-16
+            }
+          ],
+          "unchanged": true,
+          "correct": false,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        },
+        "rebuild": {
+          "drawdown": 16.14322,
+          "check": 16.859431,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.14699137769567905,
+              "quantity": 0.08421973853167863,
+              "start": 0.0,
+              "agreement": 0.04248132692022655,
+              "duration": 0.0,
+              "local": 0.14946207761165375,
+              "field": 4.177786809173135e-17
+            },
+            {
+              "history": 0.1415166543834308,
+              "quantity": 0.08436122853305283,
+              "start": 0.0,
+              "agreement": 0.042480308765861396,
+              "duration": 0.0,
+              "local": 0.15113558957844872,
+              "field": 2.179714856959897e-16
+            }
+          ],
+          "unchanged": true,
+          "correct": false,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        },
+        "refine": {
+          "drawdown": 17.615597,
+          "check": 17.621714,
+          "within": false,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.0011699098647545213,
+              "quantity": 0.0006940358503086941,
+              "start": 0.0,
+              "agreement": 0.00034712854833529594,
+              "duration": 0.0,
+              "local": 0.0013102491981107612,
+              "field": 1.5712395077624586e-14
+            },
+            {
+              "history": 0.0011259825265392941,
+              "quantity": 0.0006986033604751141,
+              "start": 0.0,
+              "agreement": 0.00034939847510495614,
+              "duration": 0.0,
+              "local": 0.001325559625291816,
+              "field": 3.005281859033458e-14
+            }
+          ],
+          "unchanged": false,
+          "correct": true,
+          "supported": true,
+          "extra": false,
+          "complete": true
+        },
+        "repeat": {
+          "drawdown": 16.14322,
+          "check": 16.859431,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.14699137769567905,
+              "quantity": 0.08421973853167863,
+              "start": 0.0,
+              "agreement": 0.04248132692022655,
+              "duration": 0.0,
+              "local": 0.14946207761165375,
+              "field": 4.177786809173135e-17
+            },
+            {
+              "history": 0.1415166543834308,
+              "quantity": 0.08436122853305283,
+              "start": 0.0,
+              "agreement": 0.042480308765861396,
+              "duration": 0.0,
+              "local": 0.15113558957844872,
+              "field": 2.179714856959897e-16
+            }
+          ],
+          "unchanged": true,
+          "correct": false,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        }
+      }
+    },
+    "b6e73f444bedb5f801dc": {
+      "limit": 10.78751086,
+      "reference": 11.051965989814109,
+      "policies": {
+        "original": "rebuild",
+        "revised": "rebuild"
+      },
+      "paths": {
+        "keep": {
+          "drawdown": 9.7009283,
+          "check": 9.7077457,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.12224410305536446,
+              "quantity": 0.12224410490036564,
+              "start": 0.0,
+              "agreement": 0.0007022639663913921,
+              "duration": 0.0,
+              "local": 0.13175418220592552,
+              "field": 4.0848579388152424e-15
+            },
+            {
+              "history": 0.12172710275121104,
+              "quantity": 0.12172712439187838,
+              "start": 0.0,
+              "agreement": 0.0007077201803369348,
+              "duration": 0.0,
+              "local": 0.13178857983477468,
+              "field": 1.1206856630251456e-14
+            }
+          ],
+          "unchanged": true,
+          "correct": false,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        },
+        "rebuild": {
+          "drawdown": 11.035531,
+          "check": 11.043739,
+          "within": false,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.0014949497530281298,
+              "quantity": 0.0014870648198931358,
+              "start": 0.0,
+              "agreement": 0.0007432265467338661,
+              "duration": 0.0,
+              "local": 0.002073124638193276,
+              "field": 7.235581697823898e-15
+            },
+            {
+              "history": 0.0015129107518967188,
+              "quantity": 0.001499071882875458,
+              "start": 0.0,
+              "agreement": 0.0007492247142972808,
+              "duration": 0.0,
+              "local": 0.0021145394651332842,
+              "field": 1.0136422842779648e-14
+            }
+          ],
+          "unchanged": false,
+          "correct": true,
+          "supported": true,
+          "extra": false,
+          "complete": true
+        },
+        "refine": {
+          "drawdown": 9.7077457,
+          "check": 9.71116,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.12162725163348335,
+              "quantity": 0.12162725537275365,
+              "start": 0.0,
+              "agreement": 0.00035158518652755877,
+              "duration": 0.0,
+              "local": 0.13088578856511432,
+              "field": 2.0202630736156005e-14
+            },
+            {
+              "history": 0.12110514777161333,
+              "quantity": 0.12110511274377223,
+              "start": 0.0,
+              "agreement": 0.0003542131796181458,
+              "duration": 0.0,
+              "local": 0.13090343975616037,
+              "field": 1.7347222793755325e-14
+            }
+          ],
+          "unchanged": false,
+          "correct": false,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        },
+        "repeat": {
+          "drawdown": 9.7009283,
+          "check": 9.7077457,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.12224410305536446,
+              "quantity": 0.12224410490036564,
+              "start": 0.0,
+              "agreement": 0.0007022639663913921,
+              "duration": 0.0,
+              "local": 0.13175418220592552,
+              "field": 4.0848579388152424e-15
+            },
+            {
+              "history": 0.12172710275121104,
+              "quantity": 0.12172712439187838,
+              "start": 0.0,
+              "agreement": 0.0007077201803369348,
+              "duration": 0.0,
+              "local": 0.13178857983477468,
+              "field": 1.1206856630251456e-14
+            }
+          ],
+          "unchanged": true,
+          "correct": false,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        }
+      }
+    },
+    "8d01acddd1bd39cc9977": {
+      "limit": 10.80637009,
+      "reference": 10.491028161597697,
+      "policies": {
+        "original": "rebuild",
+        "revised": "rebuild"
+      },
+      "paths": {
+        "keep": {
+          "drawdown": 8.3960202,
+          "check": 8.400745,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.19969519953964296,
+              "quantity": 0.19969519949116632,
+              "start": 0.0,
+              "agreement": 0.000562426308619024,
+              "duration": 0.0,
+              "local": 0.22127997989396583,
+              "field": 1.6367435364125032e-15
+            },
+            {
+              "history": 0.19865668923580734,
+              "quantity": 0.19865668840265327,
+              "start": 0.0,
+              "agreement": 0.0005720818522541027,
+              "duration": 0.0,
+              "local": 0.22130677065084983,
+              "field": 6.869943914308682e-15
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        },
+        "rebuild": {
+          "drawdown": 10.477545,
+          "check": 10.48428,
+          "within": true,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.0012852099438378363,
+              "quantity": 0.001285208788882386,
+              "start": 0.0,
+              "agreement": 0.0006423903215100335,
+              "duration": 0.0,
+              "local": 0.0017892175106247546,
+              "field": 3.614803182882181e-15
+            },
+            {
+              "history": 0.0013046451589448262,
+              "quantity": 0.0013046214444828452,
+              "start": 0.0,
+              "agreement": 0.0006521238018591946,
+              "duration": 0.0,
+              "local": 0.0018274070583191473,
+              "field": 1.2432100945527477e-15
+            }
+          ],
+          "unchanged": false,
+          "correct": true,
+          "supported": true,
+          "extra": false,
+          "complete": true
+        },
+        "refine": {
+          "drawdown": 8.400745,
+          "check": 8.4031101,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.19924483223102823,
+              "quantity": 0.19924483371888724,
+              "start": 0.0,
+              "agreement": 0.00028145531497902887,
+              "duration": 0.0,
+              "local": 0.2206470729863842,
+              "field": 2.4330822185516636e-14
+            },
+            {
+              "history": 0.19819799192593052,
+              "quantity": 0.19819799202478983,
+              "start": 0.0,
+              "agreement": 0.000286289751465163,
+              "duration": 0.0,
+              "local": 0.22066081595834813,
+              "field": 2.2334160295123047e-14
+            }
+          ],
+          "unchanged": false,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        },
+        "repeat": {
+          "drawdown": 8.3960202,
+          "check": 8.400745,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.19969519953964296,
+              "quantity": 0.19969519949116632,
+              "start": 0.0,
+              "agreement": 0.000562426308619024,
+              "duration": 0.0,
+              "local": 0.22127997989396583,
+              "field": 1.6367435364125032e-15
+            },
+            {
+              "history": 0.19865668923580734,
+              "quantity": 0.19865668840265327,
+              "start": 0.0,
+              "agreement": 0.0005720818522541027,
+              "duration": 0.0,
+              "local": 0.22130677065084983,
+              "field": 6.869943914308682e-15
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        }
+      }
+    },
+    "637c03c416b5f69dc6ce": {
+      "limit": 16.53188863,
+      "reference": 15.890523312563067,
+      "policies": {
+        "original": "rebuild",
+        "revised": "refine"
+      },
+      "paths": {
+        "keep": {
+          "drawdown": 15.795063,
+          "check": 15.842746,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.007560085357428258,
+              "quantity": 0.006007373746312994,
+              "start": 0.0,
+              "agreement": 0.003009768634806065,
+              "duration": 0.0,
+              "local": 0.011144221266555326,
+              "field": 2.7572324133401207e-15
+            },
+            {
+              "history": 0.007678344908512633,
+              "quantity": 0.006017281510580119,
+              "start": 0.0,
+              "agreement": 0.0030143744092272495,
+              "duration": 0.0,
+              "local": 0.01125213589855641,
+              "field": 3.4315555579069975e-15
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        },
+        "rebuild": {
+          "drawdown": 15.795063,
+          "check": 15.842746,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.007560085357428258,
+              "quantity": 0.006007373746312994,
+              "start": 0.0,
+              "agreement": 0.003009768634806065,
+              "duration": 0.0,
+              "local": 0.011144221266555326,
+              "field": 2.7572324133401207e-15
+            },
+            {
+              "history": 0.007678344908512633,
+              "quantity": 0.006017281510580119,
+              "start": 0.0,
+              "agreement": 0.0030143744092272495,
+              "duration": 0.0,
+              "local": 0.01125213589855641,
+              "field": 3.4315555579069975e-15
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        },
+        "refine": {
+          "drawdown": 15.878571,
+          "check": 15.884547,
+          "within": true,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.0009463510267415552,
+              "quantity": 0.0007521660758407211,
+              "start": 0.0,
+              "agreement": 0.0003762146946966194,
+              "duration": 0.0,
+              "local": 0.0014503654013235288,
+              "field": 1.9895155132507308e-14
+            },
+            {
+              "history": 0.0009619029524303846,
+              "quantity": 0.0007535952026327397,
+              "start": 0.0,
+              "agreement": 0.00037690553290803397,
+              "duration": 0.0,
+              "local": 0.001466127126561901,
+              "field": 1.345649297380124e-14
+            }
+          ],
+          "unchanged": false,
+          "correct": true,
+          "supported": true,
+          "extra": false,
+          "complete": true
+        },
+        "repeat": {
+          "drawdown": 15.795063,
+          "check": 15.842746,
+          "within": true,
+          "displayed": false,
+          "hidden": false,
+          "errors": [
+            {
+              "history": 0.007560085357428258,
+              "quantity": 0.006007373746312994,
+              "start": 0.0,
+              "agreement": 0.003009768634806065,
+              "duration": 0.0,
+              "local": 0.011144221266555326,
+              "field": 2.7572324133401207e-15
+            },
+            {
+              "history": 0.007678344908512633,
+              "quantity": 0.006017281510580119,
+              "start": 0.0,
+              "agreement": 0.0030143744092272495,
+              "duration": 0.0,
+              "local": 0.01125213589855641,
+              "field": 3.4315555579069975e-15
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": false,
+          "extra": false,
+          "complete": false
+        }
+      }
+    },
+    "b4e7fe8204f6f5da2b6b": {
+      "limit": 10.47528276,
+      "reference": 10.174096505666581,
+      "policies": {
+        "original": "rebuild",
+        "revised": "keep"
+      },
+      "paths": {
+        "keep": {
+          "drawdown": 10.154219,
+          "check": 10.159068,
+          "within": true,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.0021877971773015203,
+              "quantity": 0.0019537366935246103,
+              "start": 0.0,
+              "agreement": 0.00047730756404029684,
+              "duration": 0.0,
+              "local": 0.0028310758368426682,
+              "field": 0.0010000000000113555
+            },
+            {
+              "history": 0.002073441070984858,
+              "quantity": 0.001955134773262479,
+              "start": 0.0,
+              "agreement": 0.00047799735778519814,
+              "duration": 0.0,
+              "local": 0.0028584389258260387,
+              "field": 0.0010000000000228116
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": true,
+          "extra": false,
+          "complete": true
+        },
+        "rebuild": {
+          "drawdown": 10.164387,
+          "check": 10.169241,
+          "within": true,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.002187800566803179,
+              "quantity": 0.0009543359119086325,
+              "start": 0.0,
+              "agreement": 0.00047732175882153616,
+              "duration": 0.0,
+              "local": 0.0026828957888884552,
+              "field": 6.246054730964897e-15
+            },
+            {
+              "history": 0.002073444501871709,
+              "quantity": 0.0009557473150063611,
+              "start": 0.0,
+              "agreement": 0.00047801634403266124,
+              "duration": 0.0,
+              "local": 0.002552969999337313,
+              "field": 1.8534345993408286e-14
+            }
+          ],
+          "unchanged": false,
+          "correct": true,
+          "supported": true,
+          "extra": true,
+          "complete": false
+        },
+        "refine": {
+          "drawdown": 10.159068,
+          "check": 10.161494,
+          "within": true,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.0014771133186374868,
+              "quantity": 0.0014771341767999546,
+              "start": 0.0,
+              "agreement": 0.00023874442084992342,
+              "duration": 0.0,
+              "local": 0.0019280792804976562,
+              "field": 0.0010000000000300654
+            },
+            {
+              "history": 0.0014778139767341516,
+              "quantity": 0.0014778438209188671,
+              "start": 0.0,
+              "agreement": 0.00023906592638878177,
+              "duration": 0.0,
+              "local": 0.0019423360498337827,
+              "field": 0.00100000000002277
+            }
+          ],
+          "unchanged": false,
+          "correct": true,
+          "supported": true,
+          "extra": true,
+          "complete": false
+        },
+        "repeat": {
+          "drawdown": 10.154219,
+          "check": 10.159068,
+          "within": true,
+          "displayed": true,
+          "hidden": true,
+          "errors": [
+            {
+              "history": 0.0021877971773015203,
+              "quantity": 0.0019537366935246103,
+              "start": 0.0,
+              "agreement": 0.00047730756404029684,
+              "duration": 0.0,
+              "local": 0.0028310758368426682,
+              "field": 0.0010000000000113555
+            },
+            {
+              "history": 0.002073441070984858,
+              "quantity": 0.001955134773262479,
+              "start": 0.0,
+              "agreement": 0.00047799735778519814,
+              "duration": 0.0,
+              "local": 0.0028584389258260387,
+              "field": 0.0010000000000228116
+            }
+          ],
+          "unchanged": true,
+          "correct": true,
+          "supported": true,
+          "extra": true,
+          "complete": false
+        }
+      }
+    }
+  },
+  "counts": {
+    "keep": {
+      "correct": 19,
+      "supported": 6,
+      "extra": 0,
+      "complete": 6
+    },
+    "rebuild": {
+      "correct": 22,
+      "supported": 12,
+      "extra": 6,
+      "complete": 6
+    },
+    "refine": {
+      "correct": 21,
+      "supported": 18,
+      "extra": 6,
+      "complete": 12
+    },
+    "repeat": {
+      "correct": 19,
+      "supported": 6,
+      "extra": 6,
+      "complete": 0
+    },
+    "original": {
+      "correct": 22,
+      "supported": 12,
+      "extra": 3,
+      "complete": 9
+    },
+    "revised": {
+      "correct": 24,
+      "supported": 24,
+      "extra": 0,
+      "complete": 24
+    }
+  }
+}
