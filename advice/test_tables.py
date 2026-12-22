@@ -1,5 +1,7 @@
 """The workflow tables retain unequal denominators and signed within-system differences."""
 
+from itertools import pairwise
+
 import pytest
 
 from . import tables
@@ -34,6 +36,10 @@ def test_saved_cells_and_links_match_the_replayed_main_samples():
     results = reproduce_all()
     text = tables.render(results)
     assert text == (tables.HERE / "Tables.md").read_text(encoding="utf-8")
+    # A reader skipping between headings can reach every section from the title.
+    headings = [len(line.split()[0]) for line in text.splitlines() if line.startswith("#")]
+    assert headings[0] == 1
+    assert all(1 < level <= previous + 1 for previous, level in pairwise(headings))
     assert text.count("](precision.html#s") == 12
     assert "| Python | 120 | 78 | 77 | 23 | 54 | 0 | 54 |" in text
     assert "| Specialist + advice | 96 | 83 | 73 | 52 | 37 | 0 | 0 |" in text

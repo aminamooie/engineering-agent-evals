@@ -247,7 +247,7 @@ def render(results: Row) -> str:
         "In each contrast, **Only left** and **Only right** count pairs where just that workflow completed the investigation. "
         "A negative time difference means the left workflow finished sooner. These are paired differences in elapsed seconds. "
         "Subtracting the two separate medians would usually give a different answer.",
-        "### Reading the numerical thresholds",
+        "## Reading the numerical thresholds",
         "For every initially defective investigation, take the largest relative error in the last primary and finer quantities "
         "on the original and changed inputs. The tables count how many pass each cutoff. When an agent retains an inherited "
         "calculation or gives no usable action, the inherited calculation remains on record. A missing calculation cannot pass. "
