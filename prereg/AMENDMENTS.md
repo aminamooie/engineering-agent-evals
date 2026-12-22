@@ -2260,3 +2260,18 @@ carry no independent proof of their time.
 `report/independent/Guide.pdf SHA-256 = 44e46fd6bcfba7d58323045cfc3801486c14f16ffe90c0e02d72bce81d7775f6`
 
 `report/independent/Report.pdf SHA-256 = c7f1502b58e676bcc462d696a412bfaf39e50d3156a1ecbb1163f6b4acb6f47a`
+
+## 81. 2026-12-22 UTC, clarification of the pilot review on page 87
+
+Before each main sample I used Codex to check the 16 pilot sessions
+against the protocol. The [report](../report/independent/Report.pdf)
+now describes that step explicitly. It was an AI-assisted check under
+my direction. It does not establish a separate human review.
+
+Only page 87 changed in the rendered comparison with the edition
+recorded in amendment 80. The author contribution on page 31, numbers,
+data, analysis, grading and experimental design are unchanged. The
+original digest remains in amendment 80. This is an editorial update
+after data collection.
+
+`report/independent/Report.pdf SHA-256 = 6cb119473403745774bf75d2b8d087ba15a729bc96a43ff0a0eebeec53892b4d`
