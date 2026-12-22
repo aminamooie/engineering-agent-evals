@@ -8,6 +8,9 @@ Open [index.html](index.html) after extracting the repository. Everything in thi
 | [Four lessons](simulations.html) | How does fluid move? How does the back of a slab warm? What can a time step hide? When should you intervene? |
 | [The temperature trace](trace.html) | Step from 1776 to 1777. How can two measurements of a half-rise time agree so closely? |
 | [The production limit](well.html#rate-1.45) | At +1.45%, do you trust two calculations that agree on the operating decision? |
+| [Four Haiku studies](../advice/index.html) | What happens to a good recommendation when the agent is short of room to answer? |
+| [One last calculation](../advice/precision.html) | Is the error small enough to decide? |
+| [A scripted circuit](../examples/circuit.html) | What does an extra capacitor do to the voltage? |
 | [Accuracy, time and cost](accuracy.html) | Tighten the numerical requirement and compare the same two workflows. |
 
 ## The well that passed
@@ -30,7 +33,7 @@ The grouping below was added after data collection. It asks what an answer-only 
 
 <picture>
   <source media="(max-width:640px)" srcset="data/repairs-small.svg">
-  <img src="data/repairs.svg" alt="All 36 heat investigations and 54 of 56 reservoir investigations repaired the evidence. Two unadvised sessions, Python on R4.4 and specialist on R4.8, kept an inadequate calculation.">
+  <img src="data/repairs.svg" alt="All 36 heat investigations and 54 of 56 flow investigations repaired the evidence. Two unadvised sessions, Python on R4.4 and specialist on R4.8, kept an inadequate calculation.">
 </picture>
 
 On 21 of those 23 systems, all four workflows repaired the evidence. For [R4.4](index.html#case-R4.4) and [R4.8](index.html#case-R4.8), one workflow each kept the calculation. The solver conserved volume under its integration rule. The independent check reconstructed flows from sampled pressures, and a local residual just exceeded the registered 1% tolerance. The distinction matters because a reconstruction error alone does not demonstrate a physical leak.
@@ -86,7 +89,7 @@ Across **both advice conditions and all systems**, the specialist finished soone
 
 ## How much precision does a decision need?
 
-The baseline well R2.2 was closest to its limit in relative terms. Hold injection, material properties, geometry, duration and the operating limit fixed. Raise only the visible production rate in steps of 0.05%, from zero increase through +2.50%. The changed input used for transfer remains fixed. These are 51 numerical settings including the baseline. **No model participated in the sweep.**
+The baseline well R2.2 was closest to its limit in relative terms. Hold injection, storage, hydraulic conductance, duration and the operating limit fixed. Raise only the visible production rate in steps of 0.05%, from zero increase through +2.50%. The changed input used for transfer remains fixed. These are 51 numerical settings including the baseline. **No model participated in the sweep.**
 
 | Production increase | Faulty schedule | Repaired, 128 steps | Check, 256 | Extra, 512 | Independent |
 |---|---:|---:|---:|---:|---:|
@@ -99,9 +102,28 @@ All pressures are drops in bar. The limit is **13.814748 bar**. At +1.45% the tw
 
 ![The independent solution crosses at +1.4004%. The 512, 256, and 128 step estimates cross later, at 1.4369%, 1.4734% and 1.5464%.](data/crossings.svg)
 
-The protocol requires citing the primary value and reaching the same decision as the physical reference. In both examples those requirements conflict. Every available specialist action fails at least one condition. All 40 original cases had a feasible specialist solution. The result raises a design question for future evaluations. When should an agent ask for more precision or withhold a decision?
+The protocol requires citing the primary value and reaching the same decision as the physical reference. In both examples those requirements conflict. Every available specialist action fails at least one condition. All 40 original cases had a feasible specialist solution. The [next experiment](../decision/PROTOCOL.md) lets Haiku ask for greater precision or withhold a decision on new problems. It supplies a conservative error radius. How would an agent recognize the need for that bound in the first place?
 
 [All pressures](data/rates.csv) · [Interventions and both grades](data/interventions.csv) · [Independent sweep](rates.py) · [Original solver and grade replay](specialist.py)
+
+### A correct warning can arrive before the evidence to defend it
+
+What if the engineer has no independent answer to look up? I applied the later [bound on numerical error](../decision/PROTOCOL.md) to the same 51 settings, after fixing the withdrawal. [Compare six step counts](well.html#confidence). The interval accounts for time stepping and arithmetic under the stated equations. A decision is justified if the **entire interval** is at or below the limit, or entirely above it.
+
+| Time steps | Correct decisions from estimates alone | Justified decisions | Still open |
+|---:|---:|---:|---:|
+| 128 | 49 | 34 | 17 |
+| 256 | 50 | 43 | 8 |
+| 512 | 51 | 47 | 4 |
+| 1,024 | 51 | 49 | 2 |
+| 2,048 | 51 | 50 | 1 |
+| 4,096 | 51 | 50 | 1 |
+
+At +1.45% the 512-step estimate gives the right warning. The interval of 13.801483 to 13.831613 bar still includes both decisions. At 2,048 steps its lower endpoint reaches 13.816542 bar. That is the first of these six grids to support the warning. At +1.40%, even the 4,096-step bound leaves the decision open. A [separate, tighter solution](../advice/reference.csv) puts the drop about 0.00005334 bar below the limit.
+
+There is also a cost to finding out when to stop. I counted a fresh solution on each grid requested, including earlier attempts. Doubling from 128 steps only when necessary used 27,264 steps across 83 solves. Jumping straight from 128 to 4,096 when necessary used 76,160 steps across 68 solves. Using 4,096 every time cost 208,896 steps over 51 solves. All three rules justified the same 50 decisions. The first approach saved steps but required more separate solves. These are retrospective counts on one model problem. No elapsed times were compared.
+
+[All 306 intervals](../advice/well-bounds.csv) · [Work for each rule](../advice/well-work.csv) · [Independent check on the original equations](../advice/test_well_bounds.py) · [Closing figure](../report/independent/Report.pdf#page=88)
 
 ## Reproduce offline
 
@@ -113,6 +135,6 @@ python3 -S -m lab
 python3 -S -m lab --export lab-output
 ```
 
-[The comparison](compare.py) integrates the finite heat pulse analytically and uses a 60-digit Poisson sum for reservoir pressure. It recalculates 80 targets, validates the stored grid digests and checks 768 links from the 192 sessions to their starting and final calculations on two inputs. The solver histories can be shared by several sessions. The export contains the derived tables, browser data and plots. The stored intervention table is a checked input to this step.
+[The comparison](compare.py) integrates the finite heat pulse analytically and uses a 60-digit Poisson sum for the pressure in the flow model. It recalculates 80 targets, validates the stored grid digests and checks 768 links from the 192 sessions to their starting and final calculations on two inputs. The solver histories can be shared by several sessions. The export contains the derived tables, browser data and plots. The stored intervention table is a checked input to this step.
 
 After [installing the core package](../README.md#quick-start), run `python -m lab --full`. This also recomputes all 364 specialist actions, grades both possible verdicts on each, and checks them against the saved rows. It does not execute participant-written programs, generate new model responses or require credentials. See [verification](../docs/verification.md) for the other studies and the limits of replay.

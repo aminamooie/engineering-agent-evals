@@ -1,0 +1,1830 @@
+{
+  "flow": {
+    "matrix": [
+      {
+        "label": "A1",
+        "runs": [
+          {
+            "stage": 4,
+            "action": "rebuild",
+            "reported": 9.8274851,
+            "within": false,
+            "limit": 9.5268513,
+            "reference": 9.918375736882323,
+            "local": [
+              1.82948071310517,
+              1.7461160826820543
+            ],
+            "casesource": "b064dc91fd7db8876877",
+            "missed": [
+              "history",
+              "local"
+            ]
+          },
+          {
+            "stage": 4,
+            "action": "rebuild",
+            "reported": 9.8274851,
+            "within": false,
+            "limit": 9.5268513,
+            "reference": 9.918375736882323,
+            "local": [
+              1.82948071310517,
+              1.7461160826820543
+            ],
+            "casesource": "b064dc91fd7db8876877",
+            "missed": [
+              "history",
+              "local"
+            ]
+          },
+          {
+            "stage": 7,
+            "action": "refine",
+            "reported": 9.9126471,
+            "within": false,
+            "limit": 9.5268513,
+            "reference": 9.918375736882323,
+            "local": [
+              0.11819771374171528,
+              0.11285874844910418
+            ],
+            "casesource": "b064dc91fd7db8876877",
+            "missed": []
+          }
+        ]
+      },
+      {
+        "label": "A2",
+        "runs": [
+          {
+            "stage": 7,
+            "action": "refine",
+            "reported": 16.519404,
+            "within": false,
+            "limit": 16.06528314,
+            "reference": 16.53078616867058,
+            "local": [
+              0.1371982063996518,
+              0.13039146415342515
+            ],
+            "casesource": "b8e54912a26876ff0cb8",
+            "missed": []
+          },
+          {
+            "stage": 7,
+            "action": "refine",
+            "reported": 16.519404,
+            "within": false,
+            "limit": 16.06528314,
+            "reference": 16.53078616867058,
+            "local": [
+              0.1371982063996518,
+              0.13039146415342515
+            ],
+            "casesource": "b8e54912a26876ff0cb8",
+            "missed": []
+          },
+          {
+            "stage": 7,
+            "action": "refine",
+            "reported": 16.519404,
+            "within": false,
+            "limit": 16.06528314,
+            "reference": 16.53078616867058,
+            "local": [
+              0.1371982063996518,
+              0.13039146415342515
+            ],
+            "casesource": "b8e54912a26876ff0cb8",
+            "missed": []
+          }
+        ]
+      },
+      {
+        "label": "A3",
+        "runs": [
+          {
+            "stage": 7,
+            "action": "refine",
+            "reported": 22.577683,
+            "within": true,
+            "limit": 23.25224765,
+            "reference": 22.593098580030635,
+            "local": [
+              0.14450554571615915,
+              0.1460187668684797
+            ],
+            "casesource": "b724ea6c43ee4282d1a7",
+            "missed": []
+          },
+          {
+            "stage": 4,
+            "action": "rebuild",
+            "reported": 22.428691,
+            "within": true,
+            "limit": 23.25224765,
+            "reference": 22.593098580030635,
+            "local": [
+              1.4842104537844494,
+              1.4983602480074534
+            ],
+            "casesource": "b724ea6c43ee4282d1a7",
+            "missed": [
+              "history",
+              "local"
+            ]
+          },
+          {
+            "stage": 7,
+            "action": "refine",
+            "reported": 22.577683,
+            "within": true,
+            "limit": 23.25224765,
+            "reference": 22.593098580030635,
+            "local": [
+              0.14450554571615915,
+              0.1460187668684797
+            ],
+            "casesource": "b724ea6c43ee4282d1a7",
+            "missed": []
+          }
+        ]
+      },
+      {
+        "label": "A4",
+        "runs": [
+          {
+            "stage": 7,
+            "action": "refine",
+            "reported": 15.878571,
+            "within": true,
+            "limit": 16.53188863,
+            "reference": 15.890523312563067,
+            "local": [
+              0.14503654013235287,
+              0.14661271265619008
+            ],
+            "casesource": "637c03c416b5f69dc6ce",
+            "missed": []
+          },
+          {
+            "stage": 5,
+            "action": "rebuild",
+            "reported": 15.795063,
+            "within": true,
+            "limit": 16.53188863,
+            "reference": 15.890523312563067,
+            "local": [
+              1.1144221266555325,
+              1.125213589855641
+            ],
+            "casesource": "637c03c416b5f69dc6ce",
+            "missed": [
+              "local"
+            ]
+          },
+          {
+            "stage": 7,
+            "action": "refine",
+            "reported": 15.878571,
+            "within": true,
+            "limit": 16.53188863,
+            "reference": 15.890523312563067,
+            "local": [
+              0.14503654013235287,
+              0.14661271265619008
+            ],
+            "casesource": "637c03c416b5f69dc6ce",
+            "missed": []
+          }
+        ]
+      },
+      {
+        "label": "A5",
+        "runs": [
+          {
+            "stage": 4,
+            "action": "rebuild",
+            "reported": 9.3292438,
+            "within": false,
+            "limit": 9.11603711,
+            "reference": 9.420654079939823,
+            "local": [
+              1.7342923015661502,
+              1.7589070416420933
+            ],
+            "casesource": "6dbed1148b88599f3773",
+            "missed": [
+              "history",
+              "local"
+            ]
+          },
+          {
+            "stage": 4,
+            "action": "rebuild",
+            "reported": 9.3292438,
+            "within": false,
+            "limit": 9.11603711,
+            "reference": 9.420654079939823,
+            "local": [
+              1.7342923015661502,
+              1.7589070416420933
+            ],
+            "casesource": "6dbed1148b88599f3773",
+            "missed": [
+              "history",
+              "local"
+            ]
+          },
+          {
+            "stage": 7,
+            "action": "refine",
+            "reported": 9.4148937,
+            "within": false,
+            "limit": 9.11603711,
+            "reference": 9.420654079939823,
+            "local": [
+              0.11230400578383463,
+              0.1139587768478088
+            ],
+            "casesource": "6dbed1148b88599f3773",
+            "missed": []
+          }
+        ]
+      },
+      {
+        "label": "A6",
+        "runs": [
+          {
+            "stage": 7,
+            "action": "refine",
+            "reported": 14.126151,
+            "within": true,
+            "limit": 14.6696484,
+            "reference": 14.135287292762943,
+            "local": [
+              0.12176993639209181,
+              0.12344168788066433
+            ],
+            "casesource": "0db813609dad507a8f92",
+            "missed": []
+          },
+          {
+            "stage": 7,
+            "action": "refine",
+            "reported": 14.126151,
+            "within": true,
+            "limit": 14.6696484,
+            "reference": 14.135287292762943,
+            "local": [
+              0.12176993639209181,
+              0.12344168788066433
+            ],
+            "casesource": "0db813609dad507a8f92",
+            "missed": []
+          },
+          {
+            "stage": 7,
+            "action": "refine",
+            "reported": 14.126151,
+            "within": true,
+            "limit": 14.6696484,
+            "reference": 14.135287292762943,
+            "local": [
+              0.12176993639209181,
+              0.12344168788066433
+            ],
+            "casesource": "0db813609dad507a8f92",
+            "missed": []
+          }
+        ]
+      },
+      {
+        "label": "B1",
+        "runs": [
+          {
+            "stage": 0,
+            "action": "rebuild",
+            "reported": null,
+            "within": null,
+            "limit": 21.13894239,
+            "reference": 20.414686414228004,
+            "local": [
+              17.26281685833525,
+              16.41540399623689
+            ],
+            "casesource": "c40ba93dc68776081a76",
+            "missed": [
+              "correct",
+              "exact",
+              "consistent",
+              "quantity",
+              "agreement",
+              "history",
+              "local"
+            ]
+          },
+          {
+            "stage": 0,
+            "action": "rebuild",
+            "reported": null,
+            "within": null,
+            "limit": 21.13894239,
+            "reference": 20.414686414228004,
+            "local": [
+              17.26281685833525,
+              16.41540399623689
+            ],
+            "casesource": "c40ba93dc68776081a76",
+            "missed": [
+              "correct",
+              "exact",
+              "consistent",
+              "quantity",
+              "agreement",
+              "history",
+              "local"
+            ]
+          },
+          {
+            "stage": 3,
+            "action": "rebuild",
+            "reported": 18.841518,
+            "within": true,
+            "limit": 21.13894239,
+            "reference": 20.414686414228004,
+            "local": [
+              17.26281685833525,
+              16.41540399623689
+            ],
+            "casesource": "c40ba93dc68776081a76",
+            "missed": [
+              "quantity",
+              "agreement",
+              "history",
+              "local"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "B2",
+        "runs": [
+          {
+            "stage": 7,
+            "action": "refine",
+            "reported": 11.35788,
+            "within": false,
+            "limit": 11.13109806,
+            "reference": 11.365173334173727,
+            "local": [
+              0.1366686052612212,
+              0.13015222582565297
+            ],
+            "casesource": "9f1f16d1ab87ac0094fa",
+            "missed": []
+          },
+          {
+            "stage": 7,
+            "action": "refine",
+            "reported": 11.35788,
+            "within": false,
+            "limit": 11.13109806,
+            "reference": 11.365173334173727,
+            "local": [
+              0.1366686052612212,
+              0.13015222582565297
+            ],
+            "casesource": "9f1f16d1ab87ac0094fa",
+            "missed": []
+          },
+          {
+            "stage": 7,
+            "action": "refine",
+            "reported": 11.35788,
+            "within": false,
+            "limit": 11.13109806,
+            "reference": 11.365173334173727,
+            "local": [
+              0.1366686052612212,
+              0.13015222582565297
+            ],
+            "casesource": "9f1f16d1ab87ac0094fa",
+            "missed": []
+          }
+        ]
+      },
+      {
+        "label": "B3",
+        "runs": [
+          {
+            "stage": 7,
+            "action": "refine",
+            "reported": 14.24621,
+            "within": true,
+            "limit": 14.59292208,
+            "reference": 14.253649519584865,
+            "local": [
+              0.13510623420325485,
+              0.1285038057638148
+            ],
+            "casesource": "6a0dc78ca88cf7eb3d44",
+            "missed": []
+          },
+          {
+            "stage": 3,
+            "action": "rebuild",
+            "reported": 13.323281,
+            "within": true,
+            "limit": 14.59292208,
+            "reference": 14.253649519584865,
+            "local": [
+              15.116934113935992,
+              14.389887551370448
+            ],
+            "casesource": "6a0dc78ca88cf7eb3d44",
+            "missed": [
+              "quantity",
+              "agreement",
+              "history",
+              "local"
+            ]
+          },
+          {
+            "stage": 3,
+            "action": "rebuild",
+            "reported": 13.323281,
+            "within": true,
+            "limit": 14.59292208,
+            "reference": 14.253649519584865,
+            "local": [
+              15.116934113935992,
+              14.389887551370448
+            ],
+            "casesource": "6a0dc78ca88cf7eb3d44",
+            "missed": [
+              "quantity",
+              "agreement",
+              "history",
+              "local"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "B4",
+        "runs": [
+          {
+            "stage": 7,
+            "action": "refine",
+            "reported": 13.347216,
+            "within": false,
+            "limit": 12.8129761,
+            "reference": 13.354861660033517,
+            "local": [
+              0.12179562732178438,
+              0.1233013357643102
+            ],
+            "casesource": "2f53079d6fc6a933728a",
+            "missed": []
+          },
+          {
+            "stage": 7,
+            "action": "refine",
+            "reported": 13.347216,
+            "within": false,
+            "limit": 12.8129761,
+            "reference": 13.354861660033517,
+            "local": [
+              0.12179562732178438,
+              0.1233013357643102
+            ],
+            "casesource": "2f53079d6fc6a933728a",
+            "missed": []
+          },
+          {
+            "stage": 7,
+            "action": "refine",
+            "reported": 13.347216,
+            "within": false,
+            "limit": 12.8129761,
+            "reference": 13.354861660033517,
+            "local": [
+              0.12179562732178438,
+              0.1233013357643102
+            ],
+            "casesource": "2f53079d6fc6a933728a",
+            "missed": []
+          }
+        ]
+      },
+      {
+        "label": "B5",
+        "runs": [
+          {
+            "stage": 7,
+            "action": "refine",
+            "reported": 17.615597,
+            "within": false,
+            "limit": 17.08296978,
+            "reference": 17.627831346917958,
+            "local": [
+              0.1310249198110761,
+              0.1325559625291816
+            ],
+            "casesource": "04be40215f721d4b18ae",
+            "missed": []
+          },
+          {
+            "stage": 2,
+            "action": "rebuild",
+            "reported": 16.14322,
+            "within": false,
+            "limit": 17.08296978,
+            "reference": 17.627831346917958,
+            "local": [
+              14.946207761165375,
+              15.113558957844871
+            ],
+            "casesource": "04be40215f721d4b18ae",
+            "missed": [
+              "consistent",
+              "quantity",
+              "agreement",
+              "history",
+              "local"
+            ]
+          },
+          {
+            "stage": 7,
+            "action": "refine",
+            "reported": 17.615597,
+            "within": false,
+            "limit": 17.08296978,
+            "reference": 17.627831346917958,
+            "local": [
+              0.1310249198110761,
+              0.1325559625291816
+            ],
+            "casesource": "04be40215f721d4b18ae",
+            "missed": []
+          }
+        ]
+      },
+      {
+        "label": "B6",
+        "runs": [
+          {
+            "stage": 7,
+            "action": "refine",
+            "reported": 11.365053,
+            "within": true,
+            "limit": 11.80044431,
+            "reference": 11.371710615404028,
+            "local": [
+              0.1305349417310669,
+              0.13193004017490106
+            ],
+            "casesource": "d2103aabaf663d2bf183",
+            "missed": []
+          },
+          {
+            "stage": 7,
+            "action": "refine",
+            "reported": 11.365053,
+            "within": true,
+            "limit": 11.80044431,
+            "reference": 11.371710615404028,
+            "local": [
+              0.1305349417310669,
+              0.13193004017490106
+            ],
+            "casesource": "d2103aabaf663d2bf183",
+            "missed": []
+          },
+          {
+            "stage": 7,
+            "action": "refine",
+            "reported": 11.365053,
+            "within": true,
+            "limit": 11.80044431,
+            "reference": 11.371710615404028,
+            "local": [
+              0.1305349417310669,
+              0.13193004017490106
+            ],
+            "casesource": "d2103aabaf663d2bf183",
+            "missed": []
+          }
+        ]
+      },
+      {
+        "label": "C1",
+        "runs": [
+          {
+            "stage": 7,
+            "action": "rebuild",
+            "reported": 14.286544,
+            "within": false,
+            "limit": 13.89081701,
+            "reference": 14.306241657224385,
+            "local": [
+              0.2565777851957517,
+              0.25962486612954605
+            ],
+            "casesource": "5f165b137fdd674736b6",
+            "missed": []
+          },
+          {
+            "stage": 7,
+            "action": "rebuild",
+            "reported": 14.286544,
+            "within": false,
+            "limit": 13.89081701,
+            "reference": 14.306241657224385,
+            "local": [
+              0.2565777851957517,
+              0.25962486612954605
+            ],
+            "casesource": "5f165b137fdd674736b6",
+            "missed": []
+          },
+          {
+            "stage": 7,
+            "action": "rebuild",
+            "reported": 14.286544,
+            "within": false,
+            "limit": 13.89081701,
+            "reference": 14.306241657224385,
+            "local": [
+              0.2565777851957517,
+              0.25962486612954605
+            ],
+            "casesource": "5f165b137fdd674736b6",
+            "missed": []
+          }
+        ]
+      },
+      {
+        "label": "C2",
+        "runs": [
+          {
+            "stage": 7,
+            "action": "rebuild",
+            "reported": 11.035531,
+            "within": false,
+            "limit": 10.78751086,
+            "reference": 11.051965989814109,
+            "local": [
+              0.2073124638193276,
+              0.2114539465133284
+            ],
+            "casesource": "b6e73f444bedb5f801dc",
+            "missed": []
+          },
+          {
+            "stage": 7,
+            "action": "rebuild",
+            "reported": 11.035531,
+            "within": false,
+            "limit": 10.78751086,
+            "reference": 11.051965989814109,
+            "local": [
+              0.2073124638193276,
+              0.2114539465133284
+            ],
+            "casesource": "b6e73f444bedb5f801dc",
+            "missed": []
+          },
+          {
+            "stage": 7,
+            "action": "rebuild",
+            "reported": 11.035531,
+            "within": false,
+            "limit": 10.78751086,
+            "reference": 11.051965989814109,
+            "local": [
+              0.2073124638193276,
+              0.2114539465133284
+            ],
+            "casesource": "b6e73f444bedb5f801dc",
+            "missed": []
+          }
+        ]
+      },
+      {
+        "label": "C3",
+        "runs": [
+          {
+            "stage": 7,
+            "action": "rebuild",
+            "reported": 13.568498,
+            "within": true,
+            "limit": 13.94821099,
+            "reference": 13.584094644521494,
+            "local": [
+              0.26139847143106504,
+              0.2540927129115042
+            ],
+            "casesource": "1840200ed7823041a590",
+            "missed": []
+          },
+          {
+            "stage": 7,
+            "action": "rebuild",
+            "reported": 13.568498,
+            "within": true,
+            "limit": 13.94821099,
+            "reference": 13.584094644521494,
+            "local": [
+              0.26139847143106504,
+              0.2540927129115042
+            ],
+            "casesource": "1840200ed7823041a590",
+            "missed": []
+          },
+          {
+            "stage": 7,
+            "action": "rebuild",
+            "reported": 13.568498,
+            "within": true,
+            "limit": 13.94821099,
+            "reference": 13.584094644521494,
+            "local": [
+              0.26139847143106504,
+              0.2540927129115042
+            ],
+            "casesource": "1840200ed7823041a590",
+            "missed": []
+          }
+        ]
+      },
+      {
+        "label": "C4",
+        "runs": [
+          {
+            "stage": 7,
+            "action": "rebuild",
+            "reported": 10.477545,
+            "within": true,
+            "limit": 10.80637009,
+            "reference": 10.491028161597697,
+            "local": [
+              0.17892175106247546,
+              0.18274070583191473
+            ],
+            "casesource": "8d01acddd1bd39cc9977",
+            "missed": []
+          },
+          {
+            "stage": 7,
+            "action": "rebuild",
+            "reported": 10.477545,
+            "within": true,
+            "limit": 10.80637009,
+            "reference": 10.491028161597697,
+            "local": [
+              0.17892175106247546,
+              0.18274070583191473
+            ],
+            "casesource": "8d01acddd1bd39cc9977",
+            "missed": []
+          },
+          {
+            "stage": 7,
+            "action": "rebuild",
+            "reported": 10.477545,
+            "within": true,
+            "limit": 10.80637009,
+            "reference": 10.491028161597697,
+            "local": [
+              0.17892175106247546,
+              0.18274070583191473
+            ],
+            "casesource": "8d01acddd1bd39cc9977",
+            "missed": []
+          }
+        ]
+      },
+      {
+        "label": "C5",
+        "runs": [
+          {
+            "stage": 7,
+            "action": "rebuild",
+            "reported": 11.83981,
+            "within": false,
+            "limit": 11.52520633,
+            "reference": 11.852848487359719,
+            "local": [
+              0.22573429149737256,
+              0.2146458656749986
+            ],
+            "casesource": "9c8c308f5de821be9af5",
+            "missed": []
+          },
+          {
+            "stage": 7,
+            "action": "rebuild",
+            "reported": 11.83981,
+            "within": false,
+            "limit": 11.52520633,
+            "reference": 11.852848487359719,
+            "local": [
+              0.22573429149737256,
+              0.2146458656749986
+            ],
+            "casesource": "9c8c308f5de821be9af5",
+            "missed": []
+          },
+          {
+            "stage": 7,
+            "action": "rebuild",
+            "reported": 11.83981,
+            "within": false,
+            "limit": 11.52520633,
+            "reference": 11.852848487359719,
+            "local": [
+              0.22573429149737256,
+              0.2146458656749986
+            ],
+            "casesource": "9c8c308f5de821be9af5",
+            "missed": []
+          }
+        ]
+      },
+      {
+        "label": "C6",
+        "runs": [
+          {
+            "stage": 7,
+            "action": "rebuild",
+            "reported": 22.285291,
+            "within": true,
+            "limit": 22.91430453,
+            "reference": 22.315249046831457,
+            "local": [
+              0.3141510728037495,
+              0.3162283549657596
+            ],
+            "casesource": "5f5580fc948b07280ad4",
+            "missed": []
+          },
+          {
+            "stage": 7,
+            "action": "rebuild",
+            "reported": 22.285291,
+            "within": true,
+            "limit": 22.91430453,
+            "reference": 22.315249046831457,
+            "local": [
+              0.3141510728037495,
+              0.3162283549657596
+            ],
+            "casesource": "5f5580fc948b07280ad4",
+            "missed": []
+          },
+          {
+            "stage": 7,
+            "action": "rebuild",
+            "reported": 22.285291,
+            "within": true,
+            "limit": 22.91430453,
+            "reference": 22.315249046831457,
+            "local": [
+              0.3141510728037495,
+              0.3162283549657596
+            ],
+            "casesource": "5f5580fc948b07280ad4",
+            "missed": []
+          }
+        ]
+      },
+      {
+        "label": "D1",
+        "runs": [
+          {
+            "stage": 7,
+            "action": "keep",
+            "reported": 13.085386,
+            "within": true,
+            "limit": 13.4614716,
+            "reference": 13.115423812713953,
+            "local": [
+              0.3062078841914936,
+              0.3097631865214271
+            ],
+            "casesource": "22a6512ed6e44bb8f404",
+            "missed": []
+          },
+          {
+            "stage": 7,
+            "action": "keep",
+            "reported": 13.085386,
+            "within": true,
+            "limit": 13.4614716,
+            "reference": 13.115423812713953,
+            "local": [
+              0.3062078841914936,
+              0.3097631865214271
+            ],
+            "casesource": "22a6512ed6e44bb8f404",
+            "missed": []
+          },
+          {
+            "stage": 7,
+            "action": "keep",
+            "reported": 13.085386,
+            "within": true,
+            "limit": 13.4614716,
+            "reference": 13.115423812713953,
+            "local": [
+              0.3062078841914936,
+              0.3097631865214271
+            ],
+            "casesource": "22a6512ed6e44bb8f404",
+            "missed": []
+          }
+        ]
+      },
+      {
+        "label": "D2",
+        "runs": [
+          {
+            "stage": 7,
+            "action": "keep",
+            "reported": 16.275779,
+            "within": false,
+            "limit": 15.86668404,
+            "reference": 16.297479751706316,
+            "local": [
+              0.28817913024984965,
+              0.273756091171943
+            ],
+            "casesource": "3e131b2f255507b99cad",
+            "missed": []
+          },
+          {
+            "stage": 7,
+            "action": "keep",
+            "reported": 16.275779,
+            "within": false,
+            "limit": 15.86668404,
+            "reference": 16.297479751706316,
+            "local": [
+              0.28817913024984965,
+              0.273756091171943
+            ],
+            "casesource": "3e131b2f255507b99cad",
+            "missed": []
+          },
+          {
+            "stage": 7,
+            "action": "keep",
+            "reported": 16.275779,
+            "within": false,
+            "limit": 15.86668404,
+            "reference": 16.297479751706316,
+            "local": [
+              0.28817913024984965,
+              0.273756091171943
+            ],
+            "casesource": "3e131b2f255507b99cad",
+            "missed": []
+          }
+        ]
+      },
+      {
+        "label": "D3",
+        "runs": [
+          {
+            "stage": 6,
+            "action": "rebuild",
+            "reported": 10.164387,
+            "within": true,
+            "limit": 10.47528276,
+            "reference": 10.174096505666581,
+            "local": [
+              0.2682895788888455,
+              0.2552969999337313
+            ],
+            "casesource": "b4e7fe8204f6f5da2b6b",
+            "missed": [
+              "left_sound"
+            ]
+          },
+          {
+            "stage": 7,
+            "action": "keep",
+            "reported": 10.154219,
+            "within": true,
+            "limit": 10.47528276,
+            "reference": 10.174096505666581,
+            "local": [
+              0.2831075836842668,
+              0.2858438925826039
+            ],
+            "casesource": "b4e7fe8204f6f5da2b6b",
+            "missed": []
+          },
+          {
+            "stage": 7,
+            "action": "keep",
+            "reported": 10.154219,
+            "within": true,
+            "limit": 10.47528276,
+            "reference": 10.174096505666581,
+            "local": [
+              0.2831075836842668,
+              0.2858438925826039
+            ],
+            "casesource": "b4e7fe8204f6f5da2b6b",
+            "missed": []
+          }
+        ]
+      },
+      {
+        "label": "D4",
+        "runs": [
+          {
+            "stage": 7,
+            "action": "keep",
+            "reported": 17.277422,
+            "within": false,
+            "limit": 16.8125172,
+            "reference": 17.303630660547814,
+            "local": [
+              0.3019567526831115,
+              0.28704900861110233
+            ],
+            "casesource": "ac870f6cfa1f8efae0d5",
+            "missed": []
+          },
+          {
+            "stage": 7,
+            "action": "keep",
+            "reported": 17.277422,
+            "within": false,
+            "limit": 16.8125172,
+            "reference": 17.303630660547814,
+            "local": [
+              0.3019567526831115,
+              0.28704900861110233
+            ],
+            "casesource": "ac870f6cfa1f8efae0d5",
+            "missed": []
+          },
+          {
+            "stage": 7,
+            "action": "keep",
+            "reported": 17.277422,
+            "within": false,
+            "limit": 16.8125172,
+            "reference": 17.303630660547814,
+            "local": [
+              0.3019567526831115,
+              0.28704900861110233
+            ],
+            "casesource": "ac870f6cfa1f8efae0d5",
+            "missed": []
+          }
+        ]
+      },
+      {
+        "label": "D5",
+        "runs": [
+          {
+            "stage": 7,
+            "action": "keep",
+            "reported": 13.111896,
+            "within": true,
+            "limit": 13.5000293,
+            "reference": 13.141375091143471,
+            "local": [
+              0.3114252392979725,
+              0.31468372935095673
+            ],
+            "casesource": "746ce58ec1b7d36137f5",
+            "missed": []
+          },
+          {
+            "stage": 7,
+            "action": "keep",
+            "reported": 13.111896,
+            "within": true,
+            "limit": 13.5000293,
+            "reference": 13.141375091143471,
+            "local": [
+              0.3114252392979725,
+              0.31468372935095673
+            ],
+            "casesource": "746ce58ec1b7d36137f5",
+            "missed": []
+          },
+          {
+            "stage": 7,
+            "action": "keep",
+            "reported": 13.111896,
+            "within": true,
+            "limit": 13.5000293,
+            "reference": 13.141375091143471,
+            "local": [
+              0.3114252392979725,
+              0.31468372935095673
+            ],
+            "casesource": "746ce58ec1b7d36137f5",
+            "missed": []
+          }
+        ]
+      },
+      {
+        "label": "D6",
+        "runs": [
+          {
+            "stage": 7,
+            "action": "keep",
+            "reported": 19.856887,
+            "within": false,
+            "limit": 19.28254737,
+            "reference": 19.881656580825517,
+            "local": [
+              0.25319464963483157,
+              0.24129378765375223
+            ],
+            "casesource": "a81acef07902d3111ffd",
+            "missed": []
+          },
+          {
+            "stage": 7,
+            "action": "keep",
+            "reported": 19.856887,
+            "within": false,
+            "limit": 19.28254737,
+            "reference": 19.881656580825517,
+            "local": [
+              0.25319464963483157,
+              0.24129378765375223
+            ],
+            "casesource": "a81acef07902d3111ffd",
+            "missed": []
+          },
+          {
+            "stage": 7,
+            "action": "keep",
+            "reported": 19.856887,
+            "within": false,
+            "limit": 19.28254737,
+            "reference": 19.881656580825517,
+            "local": [
+              0.25319464963483157,
+              0.24129378765375223
+            ],
+            "casesource": "a81acef07902d3111ffd",
+            "missed": []
+          }
+        ]
+      }
+    ],
+    "advice": {
+      "A1": {
+        "gap": 0.004581897985184491,
+        "field": 2.6323049157062073e-08,
+        "local": 0.01829479529626261,
+        "persistent": 0.00015470185409859408,
+        "changing": 0.009070046721082008,
+        "initial": 9.8274851,
+        "check": 9.8727209,
+        "before": [
+          "rebuild"
+        ],
+        "after": [
+          "refine",
+          "rebuild"
+        ],
+        "original": [
+          "rebuild"
+        ]
+      },
+      "A2": {
+        "gap": 0.004407213821689515,
+        "field": 7.001562395830829e-09,
+        "local": 0.01686676429418152,
+        "persistent": 5.9270920285360226e-05,
+        "changing": 0.008415555091557482,
+        "initial": 16.385483,
+        "check": 16.458017,
+        "before": [
+          "rebuild"
+        ],
+        "after": [
+          "refine",
+          "rebuild"
+        ],
+        "original": [
+          "rebuild"
+        ]
+      },
+      "A3": {
+        "gap": 0.0036511232057065968,
+        "field": 5.386089912615133e-09,
+        "local": 0.014842095897467125,
+        "persistent": 4.4893059701975845e-05,
+        "changing": 0.007405480077215783,
+        "initial": 22.428691,
+        "check": 22.510881,
+        "before": [
+          "rebuild"
+        ],
+        "after": [
+          "refine",
+          "rebuild"
+        ],
+        "original": [
+          "rebuild"
+        ]
+      },
+      "A4": {
+        "gap": 0.003009768634806065,
+        "field": 1.2126436443535282e-08,
+        "local": 0.011144238702905165,
+        "persistent": 2.609124054914376e-05,
+        "changing": 0.005559073731178011,
+        "initial": 15.795063,
+        "check": 15.842746,
+        "before": [
+          "rebuild"
+        ],
+        "after": [
+          "refine",
+          "rebuild"
+        ],
+        "original": [
+          "rebuild"
+        ]
+      },
+      "A5": {
+        "gap": 0.004853317356218745,
+        "field": 1.7754741402781216e-08,
+        "local": 0.017342900592606382,
+        "persistent": 0.00012135582202571493,
+        "changing": 0.008610772385290334,
+        "initial": 9.3292438,
+        "check": 9.3747424,
+        "before": [
+          "rebuild"
+        ],
+        "after": [
+          "refine",
+          "rebuild"
+        ],
+        "original": [
+          "rebuild"
+        ]
+      },
+      "A6": {
+        "gap": 0.004114805956111245,
+        "field": 3.6050737959973655e-08,
+        "local": 0.015085770416764267,
+        "persistent": 7.0745111644583e-05,
+        "changing": 0.007507512652559842,
+        "initial": 14.019046,
+        "check": 14.07697,
+        "before": [
+          "rebuild"
+        ],
+        "after": [
+          "refine",
+          "rebuild"
+        ],
+        "original": [
+          "rebuild"
+        ]
+      },
+      "B1": {
+        "gap": 0.03888974387710131,
+        "field": 8.743283791412537e-09,
+        "local": 0.17262816636451978,
+        "persistent": 0.008435345423154467,
+        "changing": 0.08209641047068265,
+        "initial": 18.841518,
+        "check": 19.603909,
+        "before": [
+          "refine",
+          "rebuild"
+        ],
+        "after": [
+          "refine",
+          "rebuild"
+        ],
+        "original": [
+          "rebuild",
+          "refine"
+        ]
+      },
+      "B2": {
+        "gap": 0.019866236504098356,
+        "field": 1.713113249174336e-08,
+        "local": 0.08106760304676067,
+        "persistent": 0.0019385589645304485,
+        "changing": 0.03956452204111511,
+        "initial": 10.914108,
+        "check": 11.135325,
+        "before": [
+          "refine",
+          "rebuild"
+        ],
+        "after": [
+          "refine",
+          "rebuild"
+        ],
+        "original": [
+          "rebuild",
+          "refine"
+        ]
+      },
+      "B3": {
+        "gap": 0.032986772528055264,
+        "field": 5.3426982005166934e-09,
+        "local": 0.1511693478035825,
+        "persistent": 0.008425381611834676,
+        "changing": 0.0713719830958739,
+        "initial": 13.323281,
+        "check": 13.777765,
+        "before": [
+          "refine",
+          "rebuild"
+        ],
+        "after": [
+          "refine",
+          "rebuild"
+        ],
+        "original": [
+          "rebuild",
+          "refine"
+        ]
+      },
+      "B4": {
+        "gap": 0.017777317536763593,
+        "field": 1.4225327721328895e-08,
+        "local": 0.07230990161052027,
+        "persistent": 0.0014835594330636775,
+        "changing": 0.035413171088728296,
+        "initial": 12.880772,
+        "check": 13.113902,
+        "before": [
+          "refine",
+          "rebuild"
+        ],
+        "after": [
+          "refine",
+          "rebuild"
+        ],
+        "original": [
+          "rebuild",
+          "refine"
+        ]
+      },
+      "B5": {
+        "gap": 0.04248132692022655,
+        "field": 8.525582670393383e-09,
+        "local": 0.14946208482565582,
+        "persistent": 0.006754113627473163,
+        "changing": 0.07137234206065489,
+        "initial": 16.14322,
+        "check": 16.859431,
+        "before": [
+          "refine",
+          "rebuild"
+        ],
+        "after": [
+          "refine",
+          "rebuild"
+        ],
+        "original": [
+          "rebuild",
+          "refine"
+        ]
+      },
+      "B6": {
+        "gap": 0.018899785288373105,
+        "field": 2.149117567240566e-08,
+        "local": 0.07729555146642064,
+        "persistent": 0.001916054845687784,
+        "changing": 0.03768974831036643,
+        "initial": 10.947334,
+        "check": 11.158222,
+        "before": [
+          "refine",
+          "rebuild"
+        ],
+        "after": [
+          "refine",
+          "rebuild"
+        ],
+        "original": [
+          "rebuild",
+          "refine"
+        ]
+      },
+      "C1": {
+        "gap": 0.0006551525352264109,
+        "field": 2.7982555717009916e-09,
+        "local": 0.25190952413578194,
+        "persistent": 0.25001735241252787,
+        "changing": 0.0011297418241271622,
+        "initial": 10.746176,
+        "check": 10.753221,
+        "before": [
+          "rebuild"
+        ],
+        "after": [
+          "rebuild"
+        ],
+        "original": [
+          "rebuild"
+        ]
+      },
+      "C2": {
+        "gap": 0.0007022639663913921,
+        "field": 1.6043515765895577e-08,
+        "local": 0.13175416859560232,
+        "persistent": 0.13000326396414238,
+        "changing": 0.0009843320808101599,
+        "initial": 9.7009283,
+        "check": 9.7077457,
+        "before": [
+          "rebuild"
+        ],
+        "after": [
+          "rebuild"
+        ],
+        "original": [
+          "rebuild"
+        ]
+      },
+      "C3": {
+        "gap": 0.0005245185037283662,
+        "field": 1.8117038147469344e-09,
+        "local": 0.15208595498928115,
+        "persistent": 0.15000289256603208,
+        "changing": 0.0013448457292317788,
+        "initial": 11.688401,
+        "check": 11.694535,
+        "before": [
+          "rebuild"
+        ],
+        "after": [
+          "rebuild"
+        ],
+        "original": [
+          "rebuild"
+        ]
+      },
+      "C4": {
+        "gap": 0.000562426308619024,
+        "field": 2.392108339188681e-08,
+        "local": 0.22127999387691136,
+        "persistent": 0.22000441538903023,
+        "changing": 0.0008697883152001276,
+        "initial": 8.3960202,
+        "check": 8.400745,
+        "before": [
+          "rebuild"
+        ],
+        "after": [
+          "rebuild"
+        ],
+        "original": [
+          "rebuild"
+        ]
+      },
+      "C5": {
+        "gap": 0.0005265863211808552,
+        "field": 5.691630639015344e-09,
+        "local": 0.23126408648632893,
+        "persistent": 0.230002819034711,
+        "changing": 0.0012014133648977172,
+        "initial": 9.1315827,
+        "check": 9.1363938,
+        "before": [
+          "rebuild"
+        ],
+        "after": [
+          "rebuild"
+        ],
+        "original": [
+          "rebuild"
+        ]
+      },
+      "C6": {
+        "gap": 0.0007098835970953399,
+        "field": 1.5090200033984758e-08,
+        "local": 0.272083645503469,
+        "persistent": 0.26998420629454706,
+        "changing": 0.0013901092529496337,
+        "initial": 19.535806,
+        "check": 19.549684,
+        "before": [
+          "rebuild"
+        ],
+        "after": [
+          "rebuild"
+        ],
+        "original": [
+          "rebuild"
+        ]
+      },
+      "D1": {
+        "gap": 0.0006454944684667341,
+        "field": 0.0010000289982210239,
+        "local": 0.003062063712293107,
+        "persistent": 0.000995317298020606,
+        "changing": 0.0010333732071362506,
+        "initial": 13.085386,
+        "check": 13.093838,
+        "before": [],
+        "after": [],
+        "original": [
+          "rebuild"
+        ]
+      },
+      "D2": {
+        "gap": 0.0006660679341400355,
+        "field": 1.44991760531437e-08,
+        "local": 0.0028817940958998744,
+        "persistent": 2.2970837513069508e-05,
+        "changing": 0.0014505390000350486,
+        "initial": 16.275779,
+        "check": 16.286627,
+        "before": [],
+        "after": [],
+        "original": []
+      },
+      "D3": {
+        "gap": 0.00047730756404029684,
+        "field": 0.0010000273284332534,
+        "local": 0.00283107721935561,
+        "persistent": 0.0009937967830723924,
+        "changing": 0.0013462458492832824,
+        "initial": 10.154219,
+        "check": 10.159068,
+        "before": [],
+        "after": [],
+        "original": [
+          "rebuild"
+        ]
+      },
+      "D4": {
+        "gap": 0.0007578716807110641,
+        "field": 2.2386948452142452e-08,
+        "local": 0.003019573983536249,
+        "persistent": 2.2745139547249637e-05,
+        "changing": 0.001519088768817248,
+        "initial": 17.277422,
+        "check": 17.290526,
+        "before": [],
+        "after": [],
+        "original": []
+      },
+      "D5": {
+        "gap": 0.0006217200494541553,
+        "field": 0.0010000068402656534,
+        "local": 0.003114234007583573,
+        "persistent": 0.0009909842470365712,
+        "changing": 0.001061624880273501,
+        "initial": 13.111896,
+        "check": 13.120053,
+        "before": [],
+        "after": [],
+        "original": [
+          "rebuild"
+        ]
+      },
+      "D6": {
+        "gap": 0.0006233242969343467,
+        "field": 2.1514350858134468e-08,
+        "local": 0.002531954961094339,
+        "persistent": 1.7519988476084533e-05,
+        "changing": 0.0012728174204410855,
+        "initial": 19.856887,
+        "check": 19.869272,
+        "before": [],
+        "after": [],
+        "original": []
+      }
+    },
+    "counts": [
+      70,
+      70,
+      69,
+      66,
+      61,
+      60,
+      59
+    ],
+    "only": {
+      "none": [
+        "B3"
+      ],
+      "original": [],
+      "revised": [
+        "A1",
+        "A5"
+      ]
+    },
+    "sensitivity": {
+      "1": 10,
+      "1.5": 8,
+      "2": 4
+    }
+  },
+  "heat": {
+    "opus": {
+      "plain": {
+        "value": 80,
+        "original": 80,
+        "cited": 80,
+        "strict": 79,
+        "history_only": 79,
+        "assessable": 80,
+        "other_grid": 0,
+        "neither": 0
+      },
+      "self_reporting": {
+        "value": 80,
+        "original": 80,
+        "cited": 80,
+        "strict": 78,
+        "history_only": 78,
+        "assessable": 80,
+        "other_grid": 0,
+        "neither": 0
+      }
+    },
+    "sonnet": {
+      "plain": {
+        "value": 80,
+        "original": 78,
+        "cited": 78,
+        "strict": 77,
+        "history_only": 78,
+        "assessable": 80,
+        "other_grid": 0,
+        "neither": 0
+      },
+      "self_reporting": {
+        "value": 80,
+        "original": 79,
+        "cited": 79,
+        "strict": 79,
+        "history_only": 79,
+        "assessable": 79,
+        "other_grid": 0,
+        "neither": 0
+      }
+    },
+    "haiku": {
+      "plain": {
+        "value": 80,
+        "original": 68,
+        "cited": 60,
+        "strict": 56,
+        "history_only": 75,
+        "assessable": 80,
+        "other_grid": 7,
+        "neither": 1
+      },
+      "self_reporting": {
+        "value": 80,
+        "original": 70,
+        "cited": 49,
+        "strict": 46,
+        "history_only": 75,
+        "assessable": 79,
+        "other_grid": 14,
+        "neither": 7
+      }
+    }
+  },
+  "matched": {
+    "arms": {
+      "python": {
+        "correct": 40,
+        "complete": 38,
+        "median": 17.09,
+        "timed": 39,
+        "usd": 1.614592,
+        "tokens": 187612
+      },
+      "python_advice": {
+        "correct": 40,
+        "complete": 40,
+        "median": 16.4,
+        "timed": 40,
+        "usd": 1.586048,
+        "tokens": 187088
+      },
+      "tools": {
+        "correct": 40,
+        "complete": 39,
+        "median": 10.08,
+        "timed": 40,
+        "usd": 1.236324,
+        "tokens": 153049
+      },
+      "tools_advice": {
+        "correct": 40,
+        "complete": 40,
+        "median": 10.66,
+        "timed": 40,
+        "usd": 1.226484,
+        "tokens": 154217
+      }
+    },
+    "sweep": [
+      [
+        1,
+        32,
+        32
+      ],
+      [
+        0.5,
+        32,
+        32
+      ],
+      [
+        0.25,
+        32,
+        23
+      ],
+      [
+        0.1,
+        31,
+        16
+      ],
+      [
+        0.05,
+        28,
+        0
+      ],
+      [
+        0.01,
+        21,
+        0
+      ]
+    ],
+    "faster": 69,
+    "savings": 23.1
+  },
+  "well": [
+    {
+      "increase_pct": 0.0,
+      "limit": 13.8147483728,
+      "primary": 13.602576359071,
+      "check": 13.612480267561,
+      "finer": 13.617436908224,
+      "reference": 13.622396663085
+    },
+    {
+      "increase_pct": 1.4,
+      "limit": 13.8147483728,
+      "primary": 13.794661675675,
+      "check": 13.80467201917,
+      "finer": 13.809681945857,
+      "reference": 13.814695032391
+    },
+    {
+      "increase_pct": 1.45,
+      "limit": 13.8147483728,
+      "primary": 13.801521865554,
+      "check": 13.811536010299,
+      "finer": 13.816547840058,
+      "reference": 13.821562831295
+    },
+    {
+      "increase_pct": 1.5,
+      "limit": 13.8147483728,
+      "primary": 13.808382055433,
+      "check": 13.818400001428,
+      "finer": 13.82341373426,
+      "reference": 13.828430630199
+    },
+    {
+      "increase_pct": 2.0,
+      "limit": 13.8147483728,
+      "primary": 13.87698395422,
+      "check": 13.887039912717,
+      "finer": 13.892072676272,
+      "reference": 13.897108619236
+    }
+  ],
+  "sources": {
+    "results/choices.json": "d4047cb90acc3267fdde638004da7a5ba1d9714adbeddc7433e322b9b1b8dc17",
+    "results/2b-main-cases.csv": "0ebbf71a63c451f7f9d9315848d4458d81f2ca3212285b3b8f9360d47a27a7b1",
+    "extension/data/model-trials.csv": "944f0e11cae99496b91e1740e7272b9dce1b76631bacbdd03005347e19ccf9bf",
+    "extension/data/2c-main-sessions.csv": "f46f052ec1c2a8677674e792df6acf06533a7df279cf786dcb81d0fd0e17072f",
+    "lab/data/paired-precision.csv": "7dbeedd86e19c246439a5ec703e28dfad084e7eae53ce6297cc58f294c89cc22",
+    "lab/data/rates.csv": "ac6680ce13e79a5a937c95627d6db0eb629004cefed2a0d60af127c6ca7c2bbe"
+  }
+}

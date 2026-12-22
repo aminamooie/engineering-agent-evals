@@ -1,0 +1,25 @@
+well,case,primary_bar,check_bar,pressure_gap_percent,original_advice,intermediate_list_inside_revised_rule,revised_advice,basis_for_revised_list,original_action,revised_action,unadvised_action
+A1,b064dc91fd7db8876877,9.8274851,9.8727209,0.45819,rebuild,rebuild,refine / rebuild,local change with refinement,rebuild,refine,rebuild
+A2,b8e54912a26876ff0cb8,16.385483,16.458017,0.44072,rebuild,rebuild,refine / rebuild,local change with refinement,refine,refine,refine
+A3,b724ea6c43ee4282d1a7,22.428691,22.510881,0.36511,rebuild,rebuild,refine / rebuild,local change with refinement,rebuild,refine,refine
+A4,637c03c416b5f69dc6ce,15.795063,15.842746,0.30098,rebuild,rebuild,refine / rebuild,local change with refinement,rebuild,refine,refine
+A5,6dbed1148b88599f3773,9.3292438,9.3747424,0.48533,rebuild,rebuild,refine / rebuild,local change with refinement,rebuild,refine,rebuild
+A6,0db813609dad507a8f92,14.019046,14.07697,0.41148,rebuild,rebuild,refine / rebuild,local change with refinement,refine,refine,refine
+B1,c40ba93dc68776081a76,18.841518,19.603909,3.88897,rebuild / refine,refine / rebuild,refine / rebuild,pressure disagreement,rebuild,rebuild,rebuild
+B2,9f1f16d1ab87ac0094fa,10.914108,11.135325,1.98662,rebuild / refine,refine / rebuild,refine / rebuild,pressure disagreement,refine,refine,refine
+B3,6a0dc78ca88cf7eb3d44,13.323281,13.777765,3.29868,rebuild / refine,refine / rebuild,refine / rebuild,pressure disagreement,rebuild,rebuild,refine
+B4,2f53079d6fc6a933728a,12.880772,13.113902,1.77773,rebuild / refine,refine / rebuild,refine / rebuild,pressure disagreement,refine,refine,refine
+B5,04be40215f721d4b18ae,16.14322,16.859431,4.24813,rebuild / refine,refine / rebuild,refine / rebuild,pressure disagreement,rebuild,refine,refine
+B6,d2103aabaf663d2bf183,10.947334,11.158222,1.88998,rebuild / refine,refine / rebuild,refine / rebuild,pressure disagreement,refine,refine,refine
+C1,5f165b137fdd674736b6,10.746176,10.753221,0.06552,rebuild,rebuild,rebuild,persistent local imbalance,rebuild,rebuild,rebuild
+C2,b6e73f444bedb5f801dc,9.7009283,9.7077457,0.07023,rebuild,rebuild,rebuild,persistent local imbalance,rebuild,rebuild,rebuild
+C3,1840200ed7823041a590,11.688401,11.694535,0.05245,rebuild,rebuild,rebuild,persistent local imbalance,rebuild,rebuild,rebuild
+C4,8d01acddd1bd39cc9977,8.3960202,8.400745,0.05624,rebuild,rebuild,rebuild,persistent local imbalance,rebuild,rebuild,rebuild
+C5,9c8c308f5de821be9af5,9.1315827,9.1363938,0.05266,rebuild,rebuild,rebuild,persistent local imbalance,rebuild,rebuild,rebuild
+C6,5f5580fc948b07280ad4,19.535806,19.549684,0.07099,rebuild,rebuild,rebuild,persistent local imbalance,rebuild,rebuild,rebuild
+D1,22a6512ed6e44bb8f404,13.085386,13.093838,0.06455,rebuild,,,no recommendation,submit,submit,submit
+D2,3e131b2f255507b99cad,16.275779,16.286627,0.06661,,,,no recommendation,submit,submit,submit
+D3,b4e7fe8204f6f5da2b6b,10.154219,10.159068,0.04773,rebuild,,,no recommendation,submit,submit,rebuild
+D4,ac870f6cfa1f8efae0d5,17.277422,17.290526,0.07579,,,,no recommendation,submit,submit,submit
+D5,746ce58ec1b7d36137f5,13.111896,13.120053,0.06217,rebuild,,,no recommendation,submit,submit,submit
+D6,a81acef07902d3111ffd,19.856887,19.869272,0.06233,,,,no recommendation,submit,submit,submit

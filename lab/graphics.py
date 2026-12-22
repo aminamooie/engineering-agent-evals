@@ -257,7 +257,7 @@ def repairs(same: dict[str, list[str]], *, stacked=False) -> str:
         text(20, 459, "Solver means the agent wrote replacement code.", 16, MUTED),
         text(20, 481, "Kept ! marks the two unsupported decisions.", 16, RED),
     ]
-    heat, flow = panel("H", "Heat transfer"), panel("R", "Reservoir flow")
+    heat, flow = panel("H", "Heat transfer"), panel("R", "Fluid flow")
     if stacked:
         body = [*heat, '<g transform="translate(0 365)">', *flow, '</g><g transform="translate(0 505)">', *notes, "</g>"]
     else:

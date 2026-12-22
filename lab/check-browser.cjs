@@ -48,6 +48,8 @@ async function layout(p) {
 
 async function well(p, width) {
   const rates = read("rates.csv");
+  const bounds = read("../../advice/well-bounds.csv");
+  assert.equal(bounds.length,306);
   const menu = read("interventions.csv").filter(
     (r) => r.case === "R2.2" && r.setting !== "main" && r.action === "rebuild",
   );
@@ -56,7 +58,7 @@ async function well(p, width) {
   await p.goto(uri("well.html"));
   assert.equal(await p.inputValue("#slider"), "29");
   const errors = await p.evaluate(
-    ({ rates, menu }) => {
+    ({ rates, menu, bounds }) => {
       const id = (s) => document.getElementById(s);
       const bad = [];
       let idx = -1;
@@ -124,9 +126,45 @@ async function well(p, width) {
         }
         verify(!/NaN|undefined|Infinity/.test(document.body.innerText), "invalid number");
       }
+      const indexRows = [];
+      for (const [i, sample] of rates.entries()) {
+        const field = id("cert-rate");
+        field.value = String(i);
+        field.dispatchEvent(new Event("change"));
+        const lines = Array.from(document.querySelectorAll("#bands li"));
+        const series = bounds.slice(i*6,i*6+6);
+        const left = series.find(e=>e.bounded_verdict!=="withhold");
+        idx=i;
+        verify(lines.length===6 && id("slider").value===String(i),"matching rate");
+        const cap = +sample.limit*1e6;
+        const size = Math.ceil(Math.max(...series.map(e=>Math.abs(+e.estimate_microbar-cap)+ +e.radius_microbar))/10000)*10000;
+        for(const [k,r] of series.entries()) {
+          const row = lines[k], lo=+r.lower_microbar, hi=+r.upper_microbar;
+          verify(row.dataset.steps===r.steps && +r.increase_pct===+sample.increase_pct,"grid or rate");
+          const choice=hi<=cap?"allow":lo>cap?"reject":"withhold";
+          verify(choice===r.bounded_verdict&&row.dataset.decision===choice,"interval decision");
+          verify(row.querySelector("strong").textContent===({allow:"Allow",reject:"Reject",withhold:"Open"})[choice],"decision text");
+          verify(row.querySelector(".brange").textContent===(lo/1e6).toFixed(6)+" – "+(hi/1e6).toFixed(6),"bounds");
+          const track=row.querySelector(".bandtrack").getBoundingClientRect();
+          const bar=row.querySelector("i").getBoundingClientRect();
+          const at=x=>track.left+track.width*(.5+(x-cap)/(2*size));
+          verify(Math.abs(at(lo)-bar.left)<.11 && Math.abs(at(hi)-bar.right)<.11,"interval position");
+          verify(bar.left>=track.left-.1 && bar.right<=track.right+.1,"coverage");
+          verify(row.scrollWidth<=row.clientWidth+1 && id("bounds-display").scrollWidth<=id("bounds-display").clientWidth+1,"row width");
+        }
+        const msg = id("cert-summary").innerText;
+        verify(left?msg.includes(Number(left.steps).toLocaleString("en-US")+" steps"):msg.includes("withhold"),"first bound");
+        indexRows.push([i,left?.steps]);
+      }
+      for (const index of [28,29,30]){
+        const b=document.querySelector('[data-rate-index="'+index+'"]');
+        b.click();
+        verify(id("slider").value===String(index)&&id("cert-rate").value===String(index)&&b.getAttribute("aria-pressed")==="true","preset sync");
+      }
+      verify(indexRows.length===51,"all rates");
       return bad;
     },
-    { rates, menu },
+    { rates, menu, bounds },
   );
   assert.deepEqual(errors.slice(0, 6), [], width + " px. " + JSON.stringify(errors.slice(0, 6)));
   for (const i of [0, 40, 29, 30]) {
@@ -478,7 +516,7 @@ async function follow(p, links) {
       console.log(
         "Passed at",
         width,
-        "px. Three choices, 40 cases, four lessons, heat trace, 102 well verdicts and 96 workflow pairs.",
+        "px. Three choices, 40 cases, four lessons, heat trace, 102 well verdicts, 306 bounded decisions and 96 workflow pairs.",
       );
     }
     assert.deepEqual(problems, []);

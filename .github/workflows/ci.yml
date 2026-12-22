@@ -35,6 +35,10 @@ jobs:
       - name: Verify the standalone lab and circuit example
         run: |
           python -S -m lab
+          python -S -m advice.tally
+          python -S -m advice.agreement --check
+          python -S -m advice.window --check
+          python -S -m advice.certificate --check
           python -m pytest lab examples
           python -m examples.circuit
           python -m lab --full
@@ -49,6 +53,8 @@ jobs:
           "$reader" -m pip check
           "$reader" -m lab --full
           "$reader" -m examples.circuit
+          "$reader" -m advice
+          "$reader" -m report.independent.trace_advice --check
           cd "$RUNNER_TEMP"
           "$reader" -I -m checked_flash < "$GITHUB_WORKSPACE/followup/input.json"
       - name: Tests (no test may reach the network)
@@ -180,3 +186,25 @@ jobs:
             export LAB_BROWSER=chromium
           fi
           npm test
+          node check-evidence.cjs
+
+      - name: Recreate the report, four Haiku studies and offline readers
+        if: matrix.python-version == '3.12'
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: |
+          pyright replication allowance decision confirmation advice report
+          python -m pytest replication allowance decision confirmation advice report
+          python -S -m report.independent.recount . report/independent --check
+          python -m report.independent.trace_advice --check
+          python -m advice
+          python -m advice.controls
+          python -m advice.well_bounds --check
+          python -S -m advice.certificate --check
+          python -m advice.site --check
+          python -m advice.tables --check
+          for study in replication allowance decision confirmation; do
+            python -m "$study" verify
+            python -m "$study" practice
+          done

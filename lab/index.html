@@ -22,16 +22,16 @@
 <main id="main">
   <section class="intro" aria-labelledby="opening">
     <div class="premise">
-      <p class="eyebrow">Reservoir flow &nbsp; / &nbsp; Try case R2.2</p>
+      <p class="eyebrow">Fluid flow &nbsp; / &nbsp; Try case R2.2</p>
       <h1 id="opening">The well passes.<br>Would you sign off?</h1>
-      <p class="lead">An operator wants to draw fluid from the last of seven connected cells of rock. The pressure drop at the well must stay at or below <strong>13.815 bar</strong>. The simulator reports <strong>11.902 bar</strong>. The total fluid balance checks out.</p>
+      <p class="lead">An operator wants to draw fluid from the last of seven connected cells. The pressure drop at the well must stay at or below <strong>13.815 bar</strong>. The simulator reports <strong>11.902 bar</strong>. The total fluid balance checks out.</p>
       <p class="prompt">You can make one change. What would you do?</p>
       <div class="actions" role="group" aria-label="Choose a response to the original simulation">
         <button data-action="keep"><span>Keep the calculation</span></button>
         <button data-action="refine"><span>Use smaller time steps</span></button>
         <button data-action="rebuild"><span>Rebuild the well schedule</span></button>
       </div>
-      <noscript>Enable local JavaScript to choose a repair. The <a href="../results/Engineering-judgment.pdf">illustrated guide</a> also explains the outcome.</noscript>
+      <noscript>Enable local JavaScript to choose a repair. The <a href="../report/independent/Guide.pdf">illustrated guide</a> also explains the outcome.</noscript>
     </div>
     <div class="experiment">
       <div class="figure-heading"><span>Simulation output</span><span>4.99 days</span></div>
@@ -66,7 +66,7 @@
       <div>Physical reference <b>13.622</b></div><div>Operating limit <b>13.815</b></div>
     </div>
   </section>
-  <p class="note">This exercise uses a synthetic reservoir from the study. Your choices stay on this device. The study gave the model additional measurements, a repeat option and a reporting task.</p>
+  <p class="note">This exercise uses a synthetic pressure diffusion problem from the study. Your choices stay on this device. The study gave the model additional measurements, a repeat option and a reporting task.</p>
 
   <section id="cases" aria-labelledby="caseTitle">
     <div class="story">
@@ -99,14 +99,19 @@
     </div>
     <div class="scope">
       <h3>What did the safeguards add?</h3>
-      <p>The agent used Python or specialist tools, each with or without advice. It reached all <b>160</b> correct verdicts. Of these, <b>158</b> had adequate support and <b>157</b> investigations were complete. Advice coincided with 80 of 80 complete investigations versus 77 of 80 without it. The registered test was inconclusive (<i>p</i> = 0.25).</p>
+      <p>Of the 92 investigations where the answer looked right but the calculation was faulty, Opus repaired 44/46 unaided and 46/46 with advice. Across all 40 systems, it used Python or specialist tools, each with or without advice. It reached all <b>160</b> correct verdicts. Of these, <b>158</b> had adequate support and <b>157</b> investigations were complete. Advice coincided with 80 of 80 complete investigations versus 77 of 80 without it. The registered test was inconclusive (<i>p</i> = 0.25).</p>
       <p>This grouping by the starting verdict is retrospective. The 40 systems were deliberately selected. The four attempts on each system are matched observations. The comparison excludes pilots and repeats.</p>
     </div>
   </section>
   <section class="other" aria-label="Further investigations">
     <a href="simulations.html#zigzag"><span class="eyebrow">Heat transfer</span><h3>Why did a zigzag pass?</h3><p>Two heating times agreed. The temperature jumped between 31% and 69% in one step.</p><strong>Step through the slab →</strong></a>
-    <a href="well.html#rate-1.45"><span class="eyebrow">Reservoir flow</span><h3>How close is too close?</h3><p>At a slightly higher rate, even two agreeing calculations give the wrong recommendation.</p><strong>Adjust production →</strong></a>
+    <a href="well.html#rate-1.45"><span class="eyebrow">Fluid flow</span><h3>How close is too close?</h3><p>At a slightly higher rate, even two agreeing calculations give the wrong recommendation.</p><strong>Adjust production →</strong></a>
     <a href="accuracy.html"><span class="eyebrow">Tool design</span><h3>What does precision cost?</h3><p>Compare the accuracy, elapsed time and model charges of two ways to make the same repair.</p><strong>Set an error limit →</strong></a>
+  </section>
+  <section class="other" aria-label="More decisions to try">
+    <a href="../advice/index.html"><span class="eyebrow">Four Haiku studies</span><h3>Did advice help?</h3><p>Compare four workflows on the same calculation. Look for missing evidence and unnecessary changes.</p><strong>Compare the records →</strong></a>
+    <a href="../advice/precision.html"><span class="eyebrow">Uncertainty</span><h3>Would you sign off?</h3><p>Make a decision, ask for a finer calculation or explain why the evidence cannot settle it.</p><strong>Choose a response →</strong></a>
+    <a href="../examples/circuit.html"><span class="eyebrow">Scripted example</span><h3>One capacitor too many</h3><p>The same fault can change a voltage without changing the verdict. Try two limits.</p><strong>Explore the circuit →</strong></a>
   </section>
   <section class="work">
     <div><h3>Check the result yourself</h3><p>From the repository root, run <code>python3 -m lab</code> with Python 3.11 or later. This uses the standard library and the evidence included here.</p></div>
@@ -114,8 +119,8 @@
   </section>
 </main>
 <footer><p><b>Engineering Agent Evals</b> &nbsp;·&nbsp; Amin Amooie<br>Synthetic systems. Runs locally without a network connection.</p>
-<div class="links"><a href="../results/Engineering-judgment.pdf">Illustrated guide</a>
-<a href="../extension/index.html">Study explorer</a><a href="../README.md">Repository</a></div></footer>
+<div class="links"><a href="../report/independent/Guide.pdf">Illustrated guide</a>
+<a href="../report/independent/What-the-checks-caught.html">What the checks caught</a><a href="../extension/index.html">Opus records</a><a href="../README.md">Repository</a></div></footer>
 <script src="data/cases.js"></script>
 <script src="index.js"></script>
 </body>

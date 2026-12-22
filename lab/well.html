@@ -21,10 +21,10 @@
 </div></header>
 <main id="main" class="well">
 <section class="lead" aria-labelledby="question">
- <p class="eyebrow">Reservoir R2.2 &nbsp; / &nbsp; Numerical follow-up</p>
+ <p class="eyebrow">Flow case R2.2 &nbsp; / &nbsp; Numerical follow-up</p>
  <h1 id="question">How much more could the well produce?</h1>
  <p>The original plan met the pressure limit. Suppose the operator wants to take out a little more fluid over the same five days. When the pressure drop is close to the limit, how precise does the calculation need to be?</p>
- <p class="qualification">Only the original rate was in the study. The higher rates are numerical examples calculated afterward. No agent saw them.</p>
+ <p class="qualification">Only the original rate was in the study. The higher rates are numerical examples calculated afterward. No agent saw them. <a href="#confidence">How many steps justify a decision?</a></p>
 </section>
 <noscript>Use the <a href="data/rates.csv">numerical table</a> for the results without JavaScript.</noscript>
 <div id="demo" hidden>
@@ -96,24 +96,67 @@
   <h3>Could another action have worked?</h3>
   <p>Keeping, repeating or refining the original calculation still removes 16% of the fluid from the wrong cell. Rebuilding the schedule fixes that mistake and uses the one intervention. The agent cannot then request a finer calculation or cite the 256-step check instead.</p>
   <p>Every original system had a feasible specialist choice. Of these 51 rates, only +1.45% and +1.50% had none. These deliberately chosen rates tell us how the rule works near a limit. They tell us nothing about how often this happens in the field.</p>
-  <p><a href="index.html#case-R2.2">Compare the four original sessions</a> or <a href="simulations.html#reservoir">trace the withdrawal through the rock</a>.</p>
-  <p class="ask">When the available precision is insufficient, can an agent justify asking for more information or deferring the decision?</p>
+  <p><a href="index.html#case-R2.2">Compare the four original sessions</a> or <a href="simulations.html#reservoir">trace the flow from cell to cell</a>.</p>
+  <p class="ask">When the available precision is insufficient, can an agent justify asking for more information or deferring the decision?</p><p><a href="../advice/precision.html">Try that choice with one refinement left.</a> The new study gives the agent a numerical error radius on fresh systems. Recognizing when to ask for a bound in the first place remains an open question.</p>
  </div>
+</section>
+<section class="caution" aria-labelledby="cert-title" id="confidence">
+ <p class="eyebrow">After the study &nbsp; / &nbsp; Numerical check on the corrected well</p>
+ <h2 id="cert-title">When could you defend the warning?</h2>
+ <p class="cert-intro">At +1.45%, taking 512 steps points to the right decision. Imagine you cannot look up the reference answer. Could you rule out a calculation error large enough to reverse the warning?</p>
+ <div class="cert-split">
+  <div>
+   <p>Here I applied the error bound from a later study. Each dot marks a pressure estimate. The horizontal line through it covers the possible error from time stepping and rounding. If it reaches across the operating limit, the calculation leaves the decision open.</p>
+   <div id="cert-controls" hidden>
+    <label for="cert-rate">Increase in production</label>
+    <select id="cert-rate"></select>
+    <div class="choices" role="group" aria-label="Compare close calls">
+     <button type="button" data-rate-index="28">+1.40%</button><button type="button" data-rate-index="29">+1.45%</button><button type="button" data-rate-index="30">+1.50%</button>
+    </div>
+   </div>
+   <p id="cert-summary" role="status" aria-atomic="true">At +1.45%, the 512-step interval straddles the limit. Of these six calculations, 2,048 steps is the first to put the entire interval above it.</p>
+   <p id="cert-truth" class="hint">The independent physical solution is separate from this test.</p>
+  </div>
+  <div id="bounds-display" hidden>
+   <div class="cert-key"><strong id="cert-tag"></strong><span>Limit &nbsp; 13.8147483728 bar</span></div>
+   <div class="cert-head" aria-hidden="true"><span>Steps</span><div class="cert-axis"><span>Below</span><b>Limit</b><span>Above</span></div><span>Range in bar</span><span>Decision</span></div>
+   <ol id="bands" aria-label="Pressure ranges after correcting the schedule"></ol>
+   <p id="cert-scale" class="hint"></p>
+  </div>
+ </div>
+ <div class="work">
+  <div>
+   <h3>How much computation did a decision need?</h3>
+   <p>Across the 51 rates, 128 steps were enough to support 34 decisions. I then compared three ways to spend more steps. Each settled the same 50 cases correctly. At +1.40%, even the finest calculation left the issue open under this bound.</p>
+   <p>The counts include every earlier attempt, starting each calculation from scratch. Doubling saves steps but starts more solves. These are step counts on one synthetic system. They do not measure elapsed time or model charges.</p>
+  </div>
+  <div class="step-plot" aria-label="Total time steps across 51 settings" role="group">
+    <p><span>Double only when needed</span><b>27,264</b><i style="width:13.05147%"></i><small>83 solves · 128 to 4,096 steps</small></p>
+    <p><span>Jump to 4,096 when needed</span><b>76,160</b><i style="width:36.45833%"></i><small>68 solves · start with 128</small></p>
+    <p><span>Always take 4,096</span><b>208,896</b><i style="width:100%"></i><small>51 solves · one per rate</small></p>
+  </div>
+ </div>
+ <p class="ask">Could an agent decide when to stop without being given the bound?</p>
+ <p><a href="../advice/precision.html">Try the task that did supply one</a>. This six-grid comparison is my calculation after the study. No model took part and no original grades changed.</p>
+ <p class="links"><a href="../advice/well-bounds.csv">306 pressure intervals</a><a href="../advice/well-work.csv">Three stopping rules</a><a href="../advice/well_bounds.py">Rebuild the experiment</a><a href="../report/independent/Report.pdf#page=88">Read the closing example</a></p>
 </section>
 <details class="methods">
  <summary>How I calculated and checked the 51 rates</summary>
  <div>
- <p>I held the injection rate at 98.31 cubic metres per day and the duration at 4.99 days. The original withdrawal was 87.1332 cubic metres per day. Each step of the slider adds 0.05% of that original rate. The operating limit, the rock properties and the second, undisclosed input stay fixed.</p>
+ <p>I held the injection rate at 98.31 cubic metres per day and the duration at 4.99 days. The original withdrawal was 87.1332 cubic metres per day. Each step of the slider adds 0.05% of that original rate. The operating limit, the cell storage and conductance values and the second, undisclosed input stay fixed.</p>
+ <p>A separate calculation using rational numbers puts the actual crossing of the limit for this model between +1.400388337% and +1.400388338%. That is why +1.40% and +1.45% give opposite physical decisions. The last digits check the equations with fixed inputs. A real well would bring other uncertainties. <a href="../advice/reference.csv">See the bounds for all 51 settings.</a></p>
  <p>The specialist tool uses backward Euler time steps. To check the reference, the companion program sums a series for the linear evolution of the seven pressures. To check agreement, divide the absolute difference by the 256-step estimate. The study allows a difference of up to 0.5%. It also tests the pressure histories, the final values and fluid balance. Each repaired calculation passes those numerical tests on both inputs.</p>
+ <p>For the new intervals I kept the corrected schedule and the same pressure equations. In time units of one complete run, multiply all conductances and rates by 4.99, then scale storage, conductance and rates together to obtain integer coefficients. This keeps the pressure history and its bound unchanged. I rounded the bound outward and compared its endpoints with the unrounded limit. The <a href="../decision/PROTOCOL.md">derivation</a> covers time stepping and arithmetic. It assumes the stated inputs and equations. It cannot detect a misplaced withdrawal.</p>
  <p>I calculated margins before rounding. The study reports eight significant digits for the primary result, so the decision exercise uses those digits. The independent solution describes this seven-cell model. No operating data from a field site enter the calculation.</p>
  <p><a href="data/rates.csv" download>51 rates (CSV)</a> · <a href="data/interventions.csv" download>All specialist choices (CSV)</a> · <a href="rates.py" download>Recalculate the curves</a> · <a href="specialist.py" download>Check the original grader</a></p>
  </div>
 </details>
 </main>
 <footer><p><b>Engineering Agent Evals</b> &nbsp;·&nbsp; Amin Amooie<br>Synthetic systems. Runs locally without a network connection.</p>
-<div class="links"><a href="../results/Engineering-judgment.pdf">Illustrated guide</a>
-<a href="../extension/index.html">Study explorer</a><a href="../README.md">Repository</a></div></footer>
+<div class="links"><a href="../report/independent/Guide.pdf">Illustrated guide</a>
+<a href="../report/independent/Report.pdf">Technical report</a><a href="../extension/index.html">Opus records</a><a href="../advice/index.html">Haiku studies</a><a href="../README.md">Repository</a></div></footer>
 <script src="data/well-data.js"></script>
+<script src="../advice/well-bounds.js"></script>
 <script src="well.js"></script>
 </body>
 </html>

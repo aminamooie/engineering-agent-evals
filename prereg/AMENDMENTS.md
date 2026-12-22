@@ -2223,3 +2223,40 @@ rules and separate budget in `confirmation/PROTOCOL.md`. Leave every
 previous observation and test unchanged.
 
 `prereg/haiku-confirmation-79.json SHA-256 = 4ea1382c5f2b668d6180f89b579b646462bf5b6e4b62ea7fd0f6348a9d883343`
+
+## 80. 2026-12-22 UTC, after completion of the four Haiku studies
+
+This entry records results and presentation changes after data collection.
+The schedules, comparisons and grading rules in amendments 76 through 79
+remain as committed before each pilot. Earlier grades and originals are
+unchanged. This entry adds no prospective hypothesis.
+
+The [four studies](../advice/README.md) include 1,312 primary sessions,
+64 pilot sessions and 64 planned repeats. The evidence inventory covers
+26 exported files. Pilot and repeat observations do not enter the primary
+contrasts. I kept all failures. Three interrupted sessions retained their
+grades and charges but have no comparable elapsed time.
+
+The isolated replay matched 613 of 616 executions at first. Two 2E jobs
+timed out during replay and reproduced their original outputs on a further
+check. One 2G job timed out live and ran to completion offline. It remains
+a failed live attempt. Executable submissions and original service
+transactions are separate from the numerical release.
+
+The historical recount, alternative precision thresholds, 65-system
+subset, sample 024 time windows, pressure references, tests of all six
+grids and alternative stopping rules are descriptive or retrospective.
+The circuit is a scripted example. None of these analyses alters the
+conditions under which a historical participant was evaluated.
+
+The [report](../report/independent/Report.pdf), [illustrated introduction](../report/independent/Guide.pdf),
+[interactive cases](../lab/README.md), verification commands and local
+browser checks accompany the evidence. The updated freeze records the
+front page, workflow and this log. Registrations are local records and
+carry no independent proof of their time.
+
+`advice/manifest.json SHA-256 = 7fcdcb5b4cf1caa1527b8c886433acf4e0bcd8096b3d9f1026798084b070a6de`
+
+`report/independent/Guide.pdf SHA-256 = 44e46fd6bcfba7d58323045cfc3801486c14f16ffe90c0e02d72bce81d7775f6`
+
+`report/independent/Report.pdf SHA-256 = c7f1502b58e676bcc462d696a412bfaf39e50d3156a1ecbb1163f6b4acb6f47a`

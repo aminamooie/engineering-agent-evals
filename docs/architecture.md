@@ -6,6 +6,8 @@ The simplest way to try those boundaries is to change the physics while keeping 
 
 ## Run a circuit investigation
 
+[Try the two voltage limits in a browser](../examples/circuit.html) or run the code below. There is no model call. The physical reference and the circuit transformation belong to this example. The action history, budget and replay belong to the common session engine.
+
 After [installing the core package](../README.md#quick-start), run this from the repository root.
 
 ```bash
@@ -76,7 +78,7 @@ In the circuit, `solve` advances the voltage with explicit Euler steps. The inde
 
 $$V(t) = V_s \left(1-\exp[-t/(RC)]\right).$$
 
-It compares both traces against that curve and verifies that each endpoint agrees with its displayed value. The [heat](../src/engrecovery/thermal.py) and [flow](../src/engrecovery/flow.py) modules demonstrate different physical checks. A valid heat curve must cover an adequate observation period. A reservoir can conserve total volume while drawing from the wrong place.
+It compares both traces against that curve and verifies that each endpoint agrees with its displayed value. The [heat](../src/engrecovery/thermal.py) and [flow](../src/engrecovery/flow.py) modules demonstrate different physical checks. A valid heat curve must cover an adequate observation period. A flow model can conserve total volume while drawing from the wrong cell.
 
 ### Design a fault the agent can actually investigate
 
@@ -96,6 +98,8 @@ The current `Pair` interface expects two positive, finite scalar measurements. T
 | Verify a laser-flash measurement and its evidence | [Original evaluation](../src/engevals) and [checked flash adapter](../src/checked_flash) |
 | Require a diagnosis before advice and vary recommendation order | [Diagnosis design](../study1b/DESIGN.md) and [engine](../src/engjudgment) |
 | Compare a submitted program with tool operations | [Workflow boundaries](../environments/README.md), [2C design](../factorial/design.py), [grader](../factorial/study.py) and [timing](../factorial/timing.py) |
+| Allow an investigator to request more precision or defer near a limit | [Decision contract](../decision/PROTOCOL.md), [bound and solver](../decision/bounds.py) and [independent check](../advice/resolution.py) |
+| Compare advice under two response ceilings | [Output allocation](../allowance/PROTOCOL.md) and [paired comparison](../advice/ceiling.py) |
 | Audit recorded output independently | [Numerical reconstruction](../lab/compare.py), [full study checks](../extension/README.md#reproduce-without-an-account) and [evidence limits](provenance.md) |
 
 The later studies use their own schedules, budgets, interfaces and grades. Adding a domain to the recovery harness never enrolls it in those experiments. To make a new comparison, freeze new inputs, assignment rules, fault prevalence, controls, scoring, cost and time boundaries, and planned contrasts in advance.

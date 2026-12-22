@@ -31,6 +31,26 @@ python -m checked_flash < followup/input.json
 
 Expect 40 original systems, 160 primary sessions, 90 of 92 repairs in the right-verdict group, 80 independent physical targets and 364 specialist choices graded both ways. To regenerate the visualization inputs separately, use `python -m lab --export new-directory` with an unused path. Reproducibility checks compare integers and decisions exactly. For recomputed floats they allow small differences in numerical rounding.
 
+## Reproduce the independent report and Haiku studies
+
+From the root of an extracted checkout, the historical recount needs only Python. The advice trace uses the installed project. The numerical follow-up analyses use NumPy. None of the commands below calls a provider or runs a submitted program.
+
+```bash
+python -S -m advice.tally
+python -S -m advice.agreement --check
+python -S -m advice.window --check
+python -S -m advice.certificate --check
+python -S -m report.independent.recount . report/independent --check
+python -m report.independent.trace_advice --check
+python -m advice
+python -m advice.well_bounds --check
+python -m advice.controls
+python -m advice.site --check
+python -m advice.tables --check
+```
+
+The first two commands recount the planned contrasts and the retrospective group of 65 systems from saved physical flags. The next two use independent heat and pressure calculations. They check the one-second histories on heat sample 024, 104 alternative windows, the 51 settings on well R2.2 and 104 pilot and main limits on 13 pressure systems. The report commands rebuild the historical exhibit and trace 72 recommendation lists. The last five reconstruct outcomes, compare [306 numerical intervals](../advice/well-bounds.csv) and [three stopping rules](../advice/well-work.csv) on the earlier well, run the scripted pressure controls and check the offline readers and [workflow tables](../advice/Tables.md). See [what can be verified](provenance.md#follow-up-records).
+
 ## Test the implementation
 
 Activate the same virtual environment. The historical `paid` extra provides the SDK for tests of the interface against offline fixtures. Installing it does not authorize or initiate a paid run.
@@ -41,9 +61,10 @@ python -m pip check
 ruff check .
 ruff format --check .
 pyright
-pyright lab examples
+pyright lab examples replication allowance decision confirmation advice report
 python -m pytest tests followup recovery study1b investigations environments \
-  modelcost diagnostics triage results factorial literature extension lab examples
+  modelcost diagnostics triage results factorial literature extension lab examples \
+  replication allowance decision confirmation advice report
 ```
 
 Bare `pytest` follows the original `testpaths` setting and collects only `tests/`. Use the explicit directory list for the full suite. On memory-constrained machines run those directories individually in sequence. The original macOS isolation tests use `sandbox-exec`, expect a checkout under `/Users/` and must be able to start a child sandbox. Platform-specific tests skip where their operating system is unavailable. A skipped test is outside the coverage of that run.
@@ -95,12 +116,15 @@ With Node.js, npm and Google Chrome installed, use the exact Playwright dependen
 cd lab
 npm ci --ignore-scripts --no-audit --no-fund
 npm test
+node check-evidence.cjs
 ```
 
-If Chrome is unavailable, install Playwright's browser with `./node_modules/.bin/playwright install chromium` and run `LAB_BROWSER=chromium npm test`. On a fresh Linux host the browser may also require system dependencies. The workflow includes a Linux fallback.
+If Chrome is unavailable, install Playwright's browser with `./node_modules/.bin/playwright install chromium` and run `export LAB_BROWSER=chromium` before the two browser commands. On a fresh Linux host the browser may also require system dependencies. The workflow includes a Linux fallback.
 
-The check opens the five pages from disk in an offline browser context. It exercises 320, 390, 768, 1,024 and 1,320 pixel widths, tests both verdicts on all 51 well settings, compares threshold counts, checks the plots and visits the 192 linked sessions. The test fails on external requests and JavaScript errors.
+The first check opens the five original pages from disk in an offline browser context. It exercises 320, 390, 768, 1,024 and 1,320 pixel widths, tests both verdicts on all 51 well settings, verifies 306 error intervals and their decisions, compares threshold counts, checks the plots and visits the 192 linked sessions. The test fails on external requests and JavaScript errors.
 
-## Rebuild the illustrated introduction
+The second check exercises the electrical circuit, the historical comparison, 1,120 primary Haiku sessions under four grading views, 260 assignment reversals, the two scoring rules on all 65 selected cases, 106 thermal windows, six views of the 96 pressure limits and 1,152 paths through the pressure exercise. It compares the interface with the exported records and rejects external requests.
+
+## Rebuild the original two-page introduction
 
 The two-page PDF is already included. To draw another copy, install ReportLab 4.4.9 and the DejaVu Sans, Sans Bold, Serif and Sans Mono TrueType fonts. Set `DEJAVU_DIR` if the fonts are outside the usual Linux or macOS locations. From the repository root run `python -m presentation.build_evidence guide.pdf`. It writes only to a new path. Font and library differences can affect the PDF bytes.

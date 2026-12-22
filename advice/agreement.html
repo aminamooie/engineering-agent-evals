@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>260 correct answers · Engineering Agent Evals</title>
+<link rel="stylesheet" href="../lab/base.css">
+<link rel="stylesheet" href="agreement.css">
+<script defer src="study-data.js"></script>
+<script defer src="agreement.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the investigation</a>
+<header><div class="bar"><a class="logo" href="../lab/index.html">Engineering Agent Evals</a>
+<nav aria-label="Studies"><a href="index.html#2G.004">Haiku</a><a href="assignment.html">Exact tests</a><a href="precision.html">Decision limits</a></nav></div></header>
+<main id="main">
+<div class="intro">
+ <p class="eyebrow">A closer look at 2G &nbsp; / &nbsp; Claude Haiku 5.5</p>
+ <h1>260 correct answers.<br>How much work did they take?</h1>
+ <p class="lede">I found 65 systems where a faulty calculation pointed to the right decision and four workflows all returned it. Had the agent fixed the calculation, or just lived with the error?</p>
+ <p class="links"><a href="#sample">How I selected these cases</a><a href="agreement.csv" download>All 120 systems (CSV)</a></p>
+</div>
+<noscript>The agent made 194 successful repairs, kept the faulty calculation in 62 sessions and replaced it without adequate support in four. <a href="#sample">Read the selection rule</a> or enable JavaScript to explore the cases.</noscript>
+<div id="viewer" hidden>
+ <section aria-label="Change the scoring rule" class="score">
+   <div><p class="caption">What earns credit?</p>
+     <div class="switch" role="group" aria-label="Scoring rule"><button id="answer" aria-pressed="true">Right answer</button><button id="work" aria-pressed="false">Defensible work</button></div>
+   </div>
+   <div class="readout" role="status"><b id="passed"></b><span id="meaning"></span></div>
+ </section>
+ <div class="explorer">
+ <section class="map" aria-labelledby="chart">
+   <h2 id="chart">One tile per system</h2>
+   <p>Each tile holds four decisions. Read across the top for Python and across the bottom for specialist tools. Advice is on the right.</p>
+   <div class="key" aria-hidden="true"><span class="caption">Inside a tile</span>
+     <span>No advice</span><span>Advice</span><span>Python</span><span class="cell">1</span><span class="cell">2</span>
+     <span>Tools</span><span class="cell">3</span><span class="cell">4</span>
+   </div>
+   <div class="legend" id="legend"></div>
+   <div id="matrix" role="group" aria-label="65 matched systems. Use arrow keys to move. Press Enter to select."></div>
+   <p class="hint">Select a tile to see what the agent did. The case numbers follow the order of the first run on each system. Some numbers are absent because this view includes only the selected cases.</p>
+ </section>
+ <article id="detail" aria-labelledby="caseName">
+  <div class="picker"><button type="button" id="prev" aria-label="Previous system">←</button><label for="pick">Case</label><select id="pick"></select><button type="button" id="next" aria-label="Next system">→</button></div>
+  <div aria-live="polite" aria-atomic="true">
+   <p id="domain" class="caption"></p>
+   <h2 id="caseName"></h2>
+   <p id="choice"></p>
+   <dl id="measurements"></dl>
+   <p id="clue"></p>
+   <div id="tracks"></div>
+   <p id="why"></p>
+  </div>
+  <a id="full" href="index.html#2G.004">Open the four records</a>
+ </article>
+ </div>
+</div>
+<section class="notes">
+ <div><p class="eyebrow">Look closer</p><h2>Two wells, opposite patterns</h2></div>
+ <div>
+  <p>All eight sessions approved their respective wells. In each group of four, only one approval had adequate numerical support.</p>
+  <p><a data-focus="004" href="index.html#2G.004">In 004</a> the simulator took fluid from the wrong cell. With advice, the Python workflow replaced the calculation. The apparent pressure margin fell from 2.483 bar to 0.302 bar. The specialist received the same suggestion to rebuild the schedule and kept the faulty result.</p>
+  <p><a data-focus="078" href="index.html#2G.078">In 078</a> two pressure estimates agreed within 0.492%. That was close enough for the agreement check. The flow reconstructed from the saved pressures still left a local discrepancy of 2.065% of production. Only the Python workflow without advice repaired the evidence.</p>
+  <p>These are different sessions. We know what the agent saw and which calculation it used. We cannot tell why it chose to keep one result and replace another.</p>
+ </div>
+</section>
+<section id="sample" class="notes">
+ <div><p class="eyebrow">Selection after collection</p><h2>What the 65 systems tell us</h2></div>
+ <div>
+  <p>Start with all 120 systems, each assigned to four workflows. Seventy inherited a faulty calculation that gave the right decision. In 65 of those 70, all four sessions also ended with the right verdict. Those 65 form this display. No pilot or repeat is included.</p>
+  <p>Of the 260 investigations, <b>194 repaired the evidence</b>. In 62, the agent kept a faulty calculation. In four, it intervened but still lacked support. A score for the verdict alone cannot tell these outcomes apart.</p>
+  <p>Across the full study, 103 systems had four correct decisions, 62 had four supported decisions and 58 had four complete investigations. A complete investigation also requires restraint. For example, on <a href="index.html#2G.024">heat sample 024</a> the starting curve passed. Two sessions replaced it anyway. <a href="window.html">See what went wrong on a second sample.</a></p>
+  <p>Choosing cases by their answers makes this a poor way to estimate the benefit of advice. The <a href="assignment.html#2G">planned Python comparison</a> uses all 120 systems. The adviser’s first suggestion addressed the fault on every defective case in this study.</p>
+  <div class="links"><a href="agreement.py">Recount from the CSV</a><a href="Tables.md">Complete denominators</a><a href="README.md">Methods</a></div>
+ </div>
+</section>
+</main>
+<footer><b>Amin Amooie · Independent investigation</b><div class="links"><a href="../report/independent/Report.pdf">Technical report</a><a href="index.html">Haiku studies</a><a href="../lab/index.html">Lab</a></div></footer>
+</body>
+</html>

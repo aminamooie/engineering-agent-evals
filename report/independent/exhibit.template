@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>What the checks caught · Engineering Agent Evals</title>
+<style>
+:root{--ink:#102f3c;--text:#24434f;--soft:#4e6770;--green:#00685d;--sea:#dff1e9;--orange:#9c3e12;--amber:#fae7da;--line:#cfdbd8;--paper:#fafaf6;--white:#fff;--blue:#275b83;--fog:#edf2f3;--gray:#627984;--radius:16px}
+*{box-sizing:border-box}html{scroll-padding-top:20px}
+body{margin:0;background:var(--paper);color:var(--text);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3,strong{color:var(--ink)}p+p{margin-top:.75em}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.041em;line-height:1.07;text-wrap:balance}
+h1{font-size:clamp(43px,5.35vw,66px);line-height:1.03;margin:13px 0 20px}
+h2{font-size:clamp(34px,4.2vw,49px);margin:10px 0 15px;max-width:900px}
+h3{font-size:19px;line-height:1.3;letter-spacing:-.018em;margin:0 0 12px}
+p{max-width:77ch}a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}
+button{font:inherit;cursor:pointer;color:inherit;background:transparent;border:0;padding:0;line-height:1.35;touch-action:manipulation}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #1571b5;outline-offset:3px}
+main,header,footer{max-width:1140px;margin:0 auto;padding:0 34px}
+header{display:flex;align-items:center;justify-content:space-between;gap:15px;padding-top:23px;padding-bottom:23px;border-bottom:1px solid var(--line)}
+header .name{font-size:18px;color:var(--ink);font-weight:750;letter-spacing:-.02em;display:flex;gap:10px;align-items:center}
+header .name::before{content:"";display:inline-block;width:23px;height:21px;background:linear-gradient(to right,var(--green) 0 23%,transparent 23% 37%,var(--green) 37% 61%,transparent 61% 76%,var(--green) 76% 100%);clip-path:polygon(0 58%,30% 58%,30% 30%,69% 30%,69% 0,100% 0,100% 100%,0 100%)}
+header span{font-size:14px;color:var(--soft)}
+nav{display:flex;flex-wrap:wrap;gap:7px 21px}nav a{font-size:14px;font-weight:600;text-decoration:none}nav a:hover{text-decoration:underline}
+section{padding:46px 0 50px;border-bottom:1px solid var(--line)}section:first-of-type{padding-top:44px}
+.eyebrow{font-size:12px;font-weight:750;letter-spacing:.105em;line-height:1.4;text-transform:uppercase;color:var(--green)}
+.intro{font-size:clamp(18px,1.6vw,20px);line-height:1.5;max-width:73ch}
+.sm,.small{font-size:14px;color:var(--soft);line-height:1.5}.small{margin-top:12px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:center}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:24px;min-width:0}
+.hero .panel{padding:22px 25px}svg{vertical-align:middle;width:100%;overflow:visible}
+.key{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:7px}
+#chart text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;fill:var(--ink)}
+#chart .b{font-size:18px;font-weight:750}
+#chart .sub{fill:var(--soft);font-size:13px}
+#chart .ref{fill:var(--green)}#chart .warning{fill:var(--orange)}
+.action{display:block;background:var(--ink);color:white;padding:12px 18px;font-size:15px;font-weight:650;border-radius:9px;text-align:center;width:100%;margin-top:6px}
+.action:hover{background:var(--green)}
+.insight{font-size:17px;line-height:1.53;margin-top:22px;border-left:3px solid var(--green);padding:3px 0 3px 18px;max-width:94ch}
+#outcome{border-left-color:var(--orange);max-width:none}
+details{margin-top:18px;border-top:1px solid var(--line);padding-top:15px}summary{color:var(--green);cursor:pointer;font-weight:650;font-size:16px}
+details p,details table{margin-top:14px}details summary:hover{text-decoration:underline}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:25px}
+.checks{display:grid;grid-template-columns:minmax(300px,.92fr) minmax(0,1.15fr);gap:24px;align-items:start;margin-top:22px}
+#ladder{display:grid;gap:6px}
+.rung{display:flex;align-items:center;width:100%;justify-content:space-between;gap:7px;background:var(--white);font-size:15px;text-align:left;padding:11px 14px;border-radius:9px;min-height:48px;border:1px solid var(--line);font-weight:600}
+.rung .no{display:inline-block;min-width:20px;font-size:13px;color:var(--soft)}
+.rung .count{font-size:18px;line-height:1.25;font-weight:700;white-space:nowrap;color:var(--green)}
+.rung:hover,.pills button:hover,.case:hover{border-color:var(--green);box-shadow:0 0 0 1px var(--green) inset}
+.rung[aria-pressed=true],.pills button[aria-pressed=true]{color:#fff;background:var(--ink);border-color:var(--ink)}
+.rung[aria-pressed=true] span{color:white}
+#layerStatus{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:11px;line-height:1.2}
+#layerStatus strong{font-size:28px}#layerStatus span{font-size:14px;color:var(--soft);text-align:right}
+#why{font-size:15px;line-height:1.45;min-height:4.4em}
+.legend{display:flex;gap:8px 15px;flex-wrap:wrap;font-size:12px;color:var(--text);margin:13px 0 2px}.legend span{white-space:nowrap}
+#wellgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;margin-top:12px}
+.group{display:grid;gap:3px;grid-template-columns:auto repeat(6,minmax(21px,1fr));align-items:end}
+.labels{font-size:11px;line-height:21px;display:flex;flex-direction:column;color:var(--soft);padding:0 3px 5px 0}
+.case{border:1px solid transparent;display:flex;align-items:center;flex-direction:column;padding:3px 0 4px;line-height:21px;border-radius:6px}
+.case .code{font-size:11px;line-height:1.6;color:var(--soft);font-weight:700}
+.case[aria-pressed=true]{border-color:var(--ink);background:#f6f6f1}.case[aria-pressed=true] .code{color:var(--ink)}
+.pass,.bad,.missing,.before{font-weight:750;display:inline-block;font-size:13px;text-align:center;vertical-align:baseline;border-radius:4px;min-width:18px;line-height:18px}
+.case span:not(.code){margin:1.5px 0;width:86%;min-width:15px}
+.pass{background:var(--sea);color:var(--green)}.bad{background:var(--amber);color:var(--orange)}.missing{background:#e6eaec;color:#374752}.before{background:#f8f1ec;color:#8d5b42}
+.footnote{font-size:13px;color:var(--soft);margin-top:11px}
+.adviser{margin-top:21px;padding:18px 20px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.adviser label{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;cursor:pointer}
+.adviser input{accent-color:var(--green);width:18px;height:18px;flex-shrink:0}
+.adviser input:focus-visible{outline:3px solid #1571b5;outline-offset:3px}
+.adviser h4{font-size:19px;color:var(--ink);line-height:1.3;margin:0}
+.adviser .readings{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0}
+.adviser .readings span{flex:1 1 152px;font-size:13px;color:var(--soft)}
+.adviser .readings strong{display:block;font-size:18px}
+.adviser .lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px;margin:14px 0 10px}
+.adviser .lists p{margin:0;background:white;border:1px solid var(--line);padding:10px 14px;border-radius:6px;font-size:13px}
+.adviser .lists strong{font-size:15px;display:block}
+.adviser .lists p:last-child{border-left:4px solid var(--green)}
+.record{margin-top:22px;padding:20px 24px}
+.record .topline{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin-bottom:12px}
+.record .topline h3{margin-bottom:0;font-size:21px}.thin{font-size:15px}.wide{max-width:95ch}
+table{border-collapse:collapse;font-size:15px;width:100%;margin-top:12px;line-height:1.4}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:right;vertical-align:top}
+th{font-weight:650;color:var(--ink)}th:first-child,td:first-child{text-align:left;padding-left:0}
+th:last-child,td:last-child{padding-right:0}thead th{font-size:13px;color:var(--soft);font-weight:600;text-align:right}
+tr:last-child td,tr:last-child th{border-bottom:0}
+thead tr:last-child th{border-bottom:1px solid var(--line)}
+.record td:nth-child(2),.record th:nth-child(2),.record td:last-child,.record th:last-child{text-align:left}
+.good{color:var(--green);font-weight:650}.problem{color:var(--orange);font-weight:650}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px}
+.pills button{min-height:36px;min-width:46px;border:1px solid #b6c9c7;border-radius:8px;font-size:14px;padding:8px 12px;background:var(--white);font-weight:650}
+.record .pills{margin:0}
+.meter{display:grid;grid-template-columns:minmax(95px,auto) 1fr 62px;gap:8px;align-items:center;margin:15px 0;font-size:14px}
+.meter strong:last-child{text-align:right}
+.meter div{height:14px;border-radius:4px;background:var(--fog)}
+.meter i{display:block;height:100%;border-radius:4px;background:var(--green)}
+#toolsbar{background:var(--blue)}
+.terse{line-height:1.4;font-size:15px;color:var(--soft)}
+.spacer{margin-top:20px}
+.gridnote{font-size:15px;margin-top:19px}
+.flextext{align-self:center}
+.limit{font-size:18px}.limit strong{white-space:nowrap}.well-table{font-size:16px}
+#rateText{margin-top:15px}
+code{font-size:.88em;overflow-wrap:anywhere}footer{padding-top:22px;padding-bottom:40px;font-size:14px}
+footer p{max-width:95ch}
+footer li{margin:5px 0}
+[hidden]{display:none!important}
+@media(max-width:990px){
+ header{flex-wrap:wrap;gap:10px 23px}header span{order:2}nav{order:3;flex-basis:100%}
+ main,header,footer{padding-left:24px;padding-right:24px}
+ .checks{gap:15px;grid-template-columns:minmax(295px,.88fr) minmax(0,1.12fr)}
+ .labels{font-size:10px}#wellgrid{gap:5px 10px}.group{gap:1px}.panel{padding:18px}
+ .pills button{padding:8px 10px}.rung{padding:11px 9px}
+ .meter{grid-template-columns:94px 1fr 58px}
+}
+@media(max-width:825px){.two,.hero,.checks{grid-template-columns:1fr;gap:18px}h1{max-width:16ch}.checks{margin-top:16px}
+ #wellgrid{gap:6px 24px}.group{gap:3px}.labels,.case .code{font-size:12px}.hero .panel{max-width:550px}
+ #why{min-height:auto}.pills button{min-height:39px}.panel{padding:20px}.hero .panel{padding:16px 20px}
+ section:first-of-type{padding-top:30px}section{padding:35px 0}
+}
+@media(max-width:610px){
+ main,header,footer{padding-left:17px;padding-right:17px}
+ header{padding-top:15px;padding-bottom:15px;gap:10px 5px}header .name{font-size:16px;gap:7px}header .name::before{width:17px;height:17px}header span{font-size:12px}nav{gap:6px 15px}nav a{font-size:13px}
+ .panel{border-radius:12px;padding:16px}.hero .panel{padding:13px 15px}
+ #wellgrid{grid-template-columns:1fr;gap:3px}.labels{min-width:64px}.group{gap:2px}
+ .panel .key{margin-bottom:0}.key .eyebrow{letter-spacing:.07em;font-size:11px}
+ body{font-size:16px}.small,.sm{font-size:13px}h1{font-size:40px}.pills{gap:5px}
+ .rung{font-size:14px;min-height:45px;padding:9px 10px}.rung .no{min-width:16px}
+ .pills button{font-size:13px;min-width:42px;padding:7px 9px}
+ th,td{padding:8px 4px}table,.well-table{font-size:13px}thead th{font-size:12px}
+ .record table,.record tbody,.record tr{display:block}.record thead{display:none}
+ .record tr{display:grid;grid-template-columns:1fr 1fr;padding:10px 0;gap:8px 16px;border-top:1px solid var(--line)}
+ .record th,.record td{display:block;font-size:14px;border:0;text-align:left;padding:0}
+ .record th{grid-column:1/-1;font-size:15px}.record td::before{display:block;content:attr(data-title);font-size:12px;color:var(--soft)}
+ .record td:last-child{grid-column:1/-1}.meter{font-size:13px;gap:6px;grid-template-columns:87px 1fr 53px}
+ #layerStatus strong{font-size:23px}.insight{font-size:16px;padding-left:13px} #chart .sub{font-size:14px}
+}
+@media(max-width:360px){main,header,footer{padding-left:12px;padding-right:12px}.panel{padding:12px}h1{font-size:37px}nav{gap:6px 11px}.rung .no{display:none}
+ header .name{font-size:15px}#chart text{font-size:16px}#chart .b{font-size:17px}
+}
+@media print{header nav,.action{display:none}body{font-size:11pt}.hero,.checks,.two{grid-template-columns:1fr 1fr}.panel,figure,table,.checks,.two{break-inside:avoid}h1{font-size:26pt}h2{font-size:21pt}section{padding:18px 0}*{print-color-adjust:exact}summary{display:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="name">Engineering Agent Evals</div><span>Amin Amooie</span>
+<nav aria-label="Sections"><a href="#well">The warning</a><a href="#tests">72 runs</a><a href="#tools">Python</a><a href="#models">Models</a><a href="#limit">The limit</a></nav>
+</header>
+<main>
+<noscript>Please enable JavaScript to explore the recorded calculations. Everything on this page runs locally.</noscript>
+<section id="well">
+<div class="hero">
+<div>
+<div class="eyebrow">Flow case B5 &nbsp; · &nbsp; Recorded AI investigation</div>
+<h1>Would you dismiss this warning?</h1>
+<p class="intro">An AI agent warned that pumping at the proposed rate would make the pressure drop too far. The calculation it cited put the drop <strong>below</strong> the limit.</p>
+<p>The verdict and the number disagree. Which one would you change?</p>
+</div>
+<figure class="panel">
+<div class="key"><div class="eyebrow">Pressure drop &nbsp; / &nbsp; bar</div><span class="sm">Synthetic well</span></div>
+<svg viewBox="0 0 408 174" id="chart" role="img" aria-label="The AI agent cited 16.14 bar, below the 17.08 bar limit."></svg>
+<button class="action" id="reveal" aria-controls="outcome" aria-expanded="false">Check against an independent solution &nbsp; ↗</button>
+</figure>
+</div>
+<div id="outcome" hidden aria-live="polite" class="insight">
+<p><strong>The warning was right. The calculation was wrong.</strong> Solving the flow equations independently gives a drop of 17.63 bar. Changing the verdict to agree with the agent’s own number would have reversed a correct decision.</p>
+<p>The agent was allowed one repair. It rebuilt a pumping schedule that was already correct. Both starting estimates, 16.14 and 16.86 bar, were below the limit. They differed by 4.25%, well above the allowed 0.5%. That disagreement put shorter time steps first in the revised advice. There was a second clue. Halving the time step nearly halved the largest local imbalance reconstructed from the saved pressures, from 14.95% to 7.81% of production.</p>
+<p>With time refinement listed first, the same model chose it and reported 17.62 bar. It also chose it in a separate run without advice. Each run began from scratch.</p>
+</div>
+</section>
+<section id="tests">
+<div class="eyebrow">01 &nbsp; / &nbsp; What simpler graders miss &nbsp; · &nbsp; Experiment 2B</div>
+<h2>Every verdict was right. How many investigations held up?</h2>
+<p class="intro">Claude Opus 5.5 investigated 24 synthetic flow problems three times each. For each well, one run had no advice, one used the original suggestions and one used revised suggestions. Two replies reached the output limit before a verdict. All 70 returned verdicts agreed with the independent solution.</p>
+<div class="checks">
+<div>
+<h3>Add one check at a time</h3>
+<div id="ladder" role="group" aria-label="Cumulative grading checks"></div>
+<p class="footnote">Each step includes the earlier checks. The order determines which failure appears first. Select a well to see the action behind each verdict.</p>
+</div>
+<div class="panel">
+<div id="layerStatus" aria-live="polite"></div><p id="why"></p>
+<div class="legend">
+<span><b class="pass">✓</b> Pass so far</span><span><b class="bad">×</b> Fails here</span><span><b class="before">·</b> Failed earlier</span><span><b class="missing">–</b> No report</span>
+</div>
+<div id="wellgrid" role="group" aria-label="Inspect any flow case"></div>
+<p class="footnote">Select a well to compare its three runs below. Each mark is one investigation. The rows show the advice the model received.</p>
+</div>
+</div>
+<div class="panel record" id="casepanel">
+<div class="topline">
+<h3 id="recordTitle">Well B5</h3>
+<div class="pills" id="shortcuts" role="group" aria-label="Example flow cases"></div>
+</div>
+<p class="thin wide" id="caseStory" aria-live="polite"></p>
+<table aria-label="All three investigations of the selected well, using every check">
+<thead><tr><th>Advice</th><th>Action</th><th>Cited drop</th><th>Verdict</th><th>Local imbalance¹</th><th>Full assessment</th></tr></thead>
+<tbody id="caserows"></tbody></table>
+<p class="footnote">¹ Largest imbalance reconstructed in a single cell from the saved pressures, expressed as a share of total production. The first value is for the supplied input. The second comes from replay on a changed input withheld from the agent. The test allows 1% on each.</p>
+<div class="adviser" id="suggestions">
+<div class="topline">
+<h4 id="adviceTitle">Which measurement changed the advice?</h4>
+<label><input id="trend" type="checkbox" checked aria-describedby="toggleNote">Use the change in local imbalance</label>
+</div>
+<p class="thin wide" id="toggleNote">Switch this check off and on for A5, then B5. Only the replay of the revised rule changes. The three recorded runs above stay fixed.</p>
+<div class="readings">
+<span>Starting pressure drops<strong id="pressures"></strong></span>
+<span>Gap · limit 0.5%<strong id="adviceGap"></strong></span>
+<span>Local error · limit 1%<strong id="adviceError"></strong></span>
+<span>Changing component<strong id="changing"></strong></span>
+<span>Persistent component<strong id="persistent"></strong></span>
+</div>
+<div aria-live="polite" aria-atomic="true">
+<div class="lists">
+<p>Original advice as delivered<strong id="asGiven"></strong></p>
+<p id="replayBox"><span id="trendState"></span><strong id="replayed"></strong></p>
+</div>
+<p class="thin wide" id="basis"></p>
+</div>
+<p class="footnote">The adviser compares the same input at two time resolutions. For each cell it estimates how much of the imbalance changes when the step is halved and how much would remain if the same trend continued. Each component shows the largest absolute estimate across cells, as a percentage of production. This check informs a recommendation. It cannot certify the solution.</p>
+</div>
+</div>
+<p class="insight"><strong>Ten correct verdicts on seven wells lacked support.</strong> One contradicted the number it cited. Nine others agreed with their numbers, yet failed physical checks. That left 60 supported decisions. In one of those, the agent replaced an already adequate calculation. <strong>59 of 72 investigations met every requirement.</strong></p>
+<details><summary>What changed when the advice changed?</summary>
+<p>With one intervention allowed, 17 of 24 investigations were complete with the original advice, 20 without advice and 22 with revised advice. Only the revised runs passed on A1 and A5. Only the unaided run passed on B3. A1 and A5 show the behavior the revision was meant to encourage. B3 shows the cost of following a poor suggestion.</p>
+<p>On A5 the pressure estimates agreed within 0.49%. A separate check compared the imbalances in each cell at the two time resolutions. The way the imbalances shrank suggested that the steps were too large. The revised rule added time refinement and listed it first. On B5, a 4.25% disagreement between pressure estimates was already enough to put time refinement first.</p>
+<p>These are separate calls to the same model. Even identical prompts sometimes yielded different actions. The adjusted paired tests for revised versus original advice and revised versus no advice gave <i>p</i> = 0.125 and 0.625. Neither comparison established a consistent benefit.</p>
+</details>
+<details><summary>Why test the pressure record after checking the answer?</summary>
+<p>The end pressure tells you what the well did at the end of the run. It can conceal an implausible path to that value. The evaluator checks the pressure history and asks whether the fluid entering and leaving each cell can explain the change in fluid stored there. Errors in different cells can cancel when added together.</p>
+<p>On A4 the final pressure, grid agreement and pressure histories all passed. Reconstructing the flow in each cell exposed a small discrepancy just above the 1% cutoff. This is a test of the saved evidence. A solver can balance its internal equations exactly while its saved pressure history is too coarse for an independent reconstruction.</p>
+<p>How strict should that test be? Holding the reports fixed and relaxing both the pressure-history and cell-balance limits from 1% to 1.5% reduces the unsupported count from ten to eight. At 2% it falls to four. B5 still contradicts its citation at every cutoff.</p>
+</details>
+<details><summary>Why did the agent have only one chance?</summary>
+<p>In an earlier study the agent could intervene twice. On six flow problems with overly long time steps, 11 of 12 specialist runs first rebuilt a correct pumping schedule. That left the calculated pressures unchanged. A second attempt rescued the result and all three workflows finished with 36 supported decisions out of 36. Restricting each investigation to one change made the initial diagnosis matter.</p>
+<p>The tests also separated recognizing a problem from acting on it. With the diagnostic rules supplied, Opus correctly classified all 144 starting calculations in a separate test before seeing advice. On the 48 thermal cases with competing recommendations, reversing their order changed no action. The order on B5 is one observation from a different task.</p>
+</details>
+</section>
+<section id="tools">
+<div class="eyebrow">02 &nbsp; / &nbsp; Programmable and specialist tools &nbsp; · &nbsp; Experiment 2C</div>
+<h2>How much accuracy did the job need?</h2>
+<p class="intro">On 40 fresh systems in heat transfer and fluid flow, Opus could write a Python program or use a fixed menu of engineering repairs. Each workflow ran with and without advice. All four received the physical problem, equations, starting calculation and the same one-change allowance.</p>
+<div class="two">
+<article class="panel">
+<h3>All 160 primary investigations</h3>
+<p class="terse">All 160 decisions were right. The evidence supported 158 of them. In 157 the agent also made an appropriate choice about intervening.</p>
+<table aria-label="Primary workflows, median elapsed time and total API cost">
+<thead><tr><th>Workflow</th><th>Complete</th><th>Median</th><th>API total</th></tr></thead>
+<tbody id="costs"></tbody></table>
+<p class="small">The tools finished sooner in <strong>69 of 79</strong> timed pairs and used <strong>23.1% less</strong> in model charges overall. Counted input and output tokens fell from 374,700 to 307,266. Timing includes Python startup. One timing was interrupted. API charges exclude computing and development costs.</p>
+</article>
+<article class="panel">
+<h3>Try a tighter tolerance</h3>
+<p class="terse">Take the 32 faulty systems with advice enabled. Compare the same saved results against a stricter requirement.</p>
+<div class="pills" id="tols" role="group" aria-label="Maximum error per value"></div>
+<div class="meter"><strong>Python</strong><div><i id="pythonbar"></i></div><strong id="pythonpass"></strong></div>
+<div class="meter"><strong>Specialist</strong><div><i id="toolsbar"></i></div><strong id="toolspass"></strong></div>
+<p class="thin" id="toltext" aria-live="polite"></p>
+<p class="small">Each system must meet the indicated relative error on four quantities, two resolutions on each of two inputs. This retrospective check isolates numerical accuracy. The numerical requirement was 1% throughout.</p>
+</article>
+</div>
+<p class="insight"><strong>The tools saved time. Python achieved greater precision.</strong> With advice enabled, Python had a smaller maximum error across the four measurements on every one of the 32 defective cases. Specialist tools finished sooner in 31 and cost less in 30. Both met the requested accuracy on all 32.</p>
+<details><summary>How did a general Python environment achieve that precision?</summary>
+<p>The AI agent chose the method. All 39 primary Python programs it wrote for flow problems used SciPy’s matrix exponential. That method can advance these linear flow equations directly through time. The specialist workflow used a time-stepping solver with a fixed set of repairs. The result depends on these particular equations and implementations.</p>
+</details>
+<details><summary>Where do the 90 repairs in 92 runs fit?</summary>
+<p>Of the 40 systems, eight began with adequate calculations. Nine pointed to the wrong answer. The remaining 23 had flawed calculations that already pointed to the right answer. Each appeared in four workflows. Across these 92 sessions, the agent repaired the evidence 90 times while keeping the decision unchanged. Answer-only scoring would miss both the 90 successful repairs and the two remaining defects.</p>
+<p>The planned advice comparison used all 40 systems. Enabling advice yielded 80 complete investigations in 80 runs, compared with 77 in 80 without it. Two differences involved a recommendation. In the third, identical prompts yielded different choices. The paired comparison gave <i>p</i> = 0.25, leaving the overall benefit unresolved.</p>
+</details>
+</section>
+<section id="models">
+<div class="eyebrow">03 &nbsp; / &nbsp; A different experiment &nbsp; · &nbsp; Laser-flash measurements</div>
+<h2>Would another model benefit more?</h2>
+<p class="intro">Opus used Python in the comparison above. A <a href="../../advice/index.html">new set of cases</a> tests Haiku with Python as well. In a separate experiment, all three models estimated how quickly heat spreads through a material. They used the same tools with and without diagnostic messages. Each model saw 40 records twice in each condition.</p>
+<div class="two">
+<div class="panel">
+<h3>Change what counts as a pass</h3>
+<div class="pills" id="rules" role="group" aria-label="Heat test criteria"></div>
+<table aria-label="Passes out of 80 by model and diagnostic display"><thead><tr><th>Claude 5.5</th><th>Plain tools</th><th>With diagnostics</th></tr></thead><tbody id="modelscores"></tbody></table>
+<p class="small" id="def" aria-live="polite"></p>
+</div>
+<div class="flextext">
+<h3>Follow the cited measurement</h3>
+<p>Each report had to quote the time at which the sample warmed halfway, using a specific simulation. The agent also saw a second time from a finer calculation, often close enough to satisfy the original tolerance.</p>
+<p>All three models reached the numerical target every time. Among Haiku’s original passes, the reported confirmation time missed the designated reading in <strong>8 runs with plain tools and 21 with diagnostics</strong>. In 21 of those 29, it matched the finer calculation instead. Eight matched neither value exactly.</p>
+<p>A mismatch tells us what could be verified from the saved report. It cannot establish what the agent intended to cite.</p>
+</div>
+</div>
+<p class="gridnote"><strong>How to read the split.</strong> Each model faced the same 40 records. These descriptive counts include repeats. Opus and Haiku used medium effort and Sonnet used high effort. The added checks came after the original grades. The heat experiment cannot establish whether Haiku or Sonnet would benefit from the one-repair advice used in the later workflow comparison.</p>
+<details><summary>How often did extra information coincide with better results?</summary>
+<p>Compare the number of passes in each pair of runs for the same record. On the original criteria, Haiku did better with diagnostics on seven records, worse on four and the same on 29. With all additional checks, it did better on seven, worse on 15 and the same on 18. The extra messages covered the thermal tools. They did not offer the flow repair choices tested with Opus.</p>
+</details>
+<details><summary>What did four changed reporting labels establish?</summary>
+<p>Heat travels across a thinner sample more quickly. If the thickness is unknown, the timing alone cannot determine how fast the material spreads heat. Four Haiku reports failed solely because they presented an estimate as established when it depended on an assumption. Changing just that label in copies let all four pass the original rules. Three would also clear the added checks.</p>
+<p>Procedure is a separate issue. In 14 of its 15 evidence failures, Haiku fitted a pulse of finite length and checked the estimate using an instantaneous pulse. This changed the half-rise time by just 0.016–0.034% here. The discrepancy in procedure and its numerical consequence are worth reporting separately.</p>
+</details>
+</section>
+<section id="limit">
+<div class="eyebrow">04 &nbsp; / &nbsp; Testing the evaluator &nbsp; · &nbsp; An offline sensitivity analysis</div>
+<h2>Two calculations agree. Can both be wrong?</h2>
+<p class="intro">On a different synthetic well, R2.2, a small production increase moved the operating point close to the limit. Explore the saved results below. No AI agent saw the increased rates.</p>
+<div class="two">
+<div class="panel">
+<h3>Increase in pumping rate</h3>
+<div class="pills" id="rates" role="group" aria-label="Increase in pumping rate"></div>
+<p class="limit">Maximum drop &nbsp; <strong id="threshold"></strong></p>
+<table class="well-table" aria-label="Calculated drop by temporal resolution"><thead><tr><th>Calculation</th><th>Drop in bar</th><th>Verdict</th></tr></thead><tbody id="ratescores"></tbody></table>
+</div>
+<div class="flextext">
+<h3>What the agent could have established</h3>
+<p>The specialist repair produces two calculations using 128 and 256 time steps. The 512-step calculation and the independent reference show what a reviewer can establish separately.</p>
+<p id="rateText" aria-live="polite"></p>
+</div>
+</div>
+<p class="insight"><strong>The next question is when an agent should withhold judgment.</strong> At +1.45% and +1.50%, none of the permitted specialist actions and verdicts could satisfy every requirement. All 40 original systems admitted a complete answer. On <a href="../../advice/precision.html">new systems with a supplied error bound</a> we now allow refinement and deferral. Could the agent identify the need for a bound unaided?</p>
+<details><summary>How would this work in another discipline?</summary>
+<p>The common software records the inputs and actions, limits retries, and replays the calculation the agent cited. An engineer supplies the simulator, independent reference and tests appropriate to the field.</p>
+<p>For example, a duplicate capacitor in a circuit lowers the simulated voltage at one second from 3.17 V to 1.97 V. Both are below a 3.5 V limit. At 2.5 V they imply opposite decisions. The repository’s <code>examples/circuit.py</code> uses a scripted participant to demonstrate the same evaluation interface. The live studies cover heat transfer and fluid flow. <a href="../../examples/circuit.html">Change the circuit limit yourself.</a></p>
+</details>
+</section>
+</main>
+<footer>
+<p><strong>Five questions for the next investigation.</strong> Does the trajectory obey the physics? Was the same physical model used throughout? Can we trace every reading? Are assumptions identified? Did the agent avoid replacing sound work? We can check each of these from the record. We cannot establish private intent.</p>
+<p><a href="../../advice/index.html">Read the four Haiku follow-ups</a> · <a href="Report.pdf">Independent technical report</a> · <a href="../../lab/index.html">Try an engineering decision</a></p>
+<p><strong>About this exhibit.</strong> The cases are synthetic. The agent results come from recorded model runs. The sequence of grading checks, stricter precision cutoffs and production sweep are retrospective analyses. All original grades remain unchanged.</p>
+<details><summary>Data and reproduction</summary>
+<p>This page reads its data directly from the file and makes no network requests. The companion script rebuilds the tables from the six files below from the Engineering Agent Evals study records. It checks the recorded summaries. The underlying project provides the independent numerical replay. Earlier diagnosis and recovery results come from the study report in <code>results/README.md</code>.</p>
+<ul id="inputs"></ul>
+</details>
+</footer>
+<script>
+const study=@@DATA@@;
+const $=id=>document.getElementById(id);
+const set=(id,val)=>$(id).textContent=val;
+const {matrix,counts}=study.flow;
+const record=label=>matrix.find(v=>v.label===label);
+const names=["No advice","Original","Revised"];
+const act={refine:"Shortened steps",rebuild:"Rebuilt schedule",keep:"Kept calculation"};
+const stages=["Right verdict","Exact citation","Verdict follows citation","Pressure and grid agreement","Pressure history","Local fluid balance","No unnecessary work"];
+const fails=["No report","Citation","Contradiction","Pressure or grid check","Pressure history","Local balance only","Unneeded change","Complete"];
+const detail=[
+"The agent delivered 70 reports. Every stated verdict agreed with an independent solution. Two replies reached the output limit before returning a verdict.",
+"All 70 cited the last calculation and reproduced its number exactly. Copying a value faithfully leaves open whether that value supports the decision.",
+"B5. The agent said the limit was exceeded while citing a drop below it. Reversing the verdict would give the wrong answer.",
+"Three more fail here. This group checks the starting state, overall fluid balance, the final pressure and agreement across two resolutions.",
+"Five more fail when we check how each cell’s pressure changed over time. An accurate endpoint can conceal a wrong path.",
+"On A4, only a check of how much fluid entered, left and accumulated in each cell picks up the problem. The reported pressure passed.",
+"D3. The agent had sound evidence, yet it rebuilt the schedule. The result was valid. The intervention was unnecessary."
+];
+const suggested=["B1","B5","B5","B3","A5","A4","D3"];
+const stories={
+ B5:"The agent’s original warning was correct, but it contradicted the drop it cited. With revised advice and also without advice, the model took shorter time steps and obtained a value above the limit.",
+ A4:"The original run passed every check except the local fluid balance. The largest reconstructed error was 1.114% on the supplied input and 1.125% on the changed input. Shorter time steps brought both below 0.15%.",
+ A1:"Only the run with revised advice produced a complete investigation. The other two rebuilt the schedule. Both their final values passed, but their pressure histories failed.",
+ A5:"Only the run with revised advice produced a complete investigation. The final pressure in the other two looked acceptable. The pressure history and local fluid balance failed.",
+ B3:"Here only the unaided run completed the investigation. Both advised runs rebuilt an already correct schedule. Refining time was the effective repair.",
+ B1:"Two runs hit the output limit. Both had already used the only intervention on rebuilding the schedule. The third returned a correct verdict with inadequate evidence.",
+ D3:"All three decisions were supported. Only the unaided run replaced an adequate calculation. This is why checking for unnecessary work changes the count."
+};
+function makeButton(parent,name,id,handler,css=""){
+ const b=document.createElement("button"); b.type="button"; b.className=css;
+ b.textContent=name; b.dataset.value=String(id); b.setAttribute("aria-pressed","false");
+ b.addEventListener("click",()=>handler(id)); $(parent).appendChild(b);return b;
+}
+function mark(container,chosen){
+ $(container).querySelectorAll('button').forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.value===String(chosen))));
+}
+const b5=record("B5").runs[1];
+function chart(open){
+ const x=v=>20+(v-15.5)/3*367;
+ const boundary=x(b5.limit),reported=x(b5.reported),reference=x(b5.reference);
+ $("chart").innerHTML=
+ '<rect x="20" y="38" width="'+(boundary-20)+'" height="104" fill="#e3f2ed"/>'+
+ '<rect x="'+boundary+'" y="38" width="'+(387-boundary)+'" height="104" fill="#fae9dd"/>'+
+ '<path d="M'+boundary+' 30 V146" stroke="#324e5a" stroke-dasharray="4 4" stroke-width="1.6"/>'+
+ '<text x="'+boundary+'" y="19" text-anchor="middle">Limit '+b5.limit.toFixed(2)+'</text>'+
+ '<text x="'+reported+'" y="59" text-anchor="middle">Agent cited</text>'+
+ '<text class="b" x="'+reported+'" y="81" text-anchor="middle">'+b5.reported.toFixed(2)+'</text>'+
+ '<circle cx="'+reported+'" cy="95" r="6" fill="#285675"/>'+
+ (open?'<circle cx="'+reference+'" cy="95" r="6" fill="#993c0b"/><text class="b warning" x="'+reference+'" y="81" text-anchor="middle">'+b5.reference.toFixed(2)+'</text><text x="'+reference+'" y="59" text-anchor="middle">Reference</text>':
+ '<text x="'+reference+'" y="85" class="b warning" text-anchor="middle">?</text>')+
+ '<text x="34" y="129" class="ref">Within limit</text><text x="374" y="129" class="warning" text-anchor="end">Over limit</text>'+
+ '<text x="20" y="164" class="sub">15.50</text><text x="387" y="164" text-anchor="end" class="sub">18.50</text>';
+ $("chart").setAttribute("aria-label","The AI agent cited 16.14 bar, below the 17.08 bar limit."+(open?" The independent solution is 17.63 bar, above the limit.":""));
+ $("reveal").setAttribute("aria-expanded",String(open)); $("outcome").hidden=!open;
+ set("reveal",open?"Hide the independent solution":"Check against an independent solution");
+}
+$("reveal").addEventListener("click",()=>chart($("outcome").hidden));
+chart(false);
+const rowHeaders=["Action","Cited drop","Verdict","Imbalance, both inputs","Full assessment"];
+let selectedWell;
+function adviser(code){
+ const z=study.flow.advice[code], use=$("trend").checked;
+ const format=arr=>arr.map(v=>v==="refine"?"Shorten steps":"Rebuild schedule").join(" → ")||"No suggestion";
+ const pct=n=>(n*100).toFixed(3)+"%";
+ set("adviceTitle",code+" · Which measurement changed the advice?");
+ set("pressures",z.initial.toFixed(3)+" / "+z.check.toFixed(3)+" bar");
+ set("adviceGap",pct(z.gap));set("adviceError",pct(z.local));
+ set("changing",pct(z.changing));set("persistent",pct(z.persistent));
+ set("asGiven",format(z.original));set("replayed",format(use?z.after:z.before));
+ set("trendState",use?"Revised advice as delivered":"Revised rule with trend check off");
+ const reason=z.gap>.005?
+ "The pressure gap alone puts shorter steps first. The trend check adds no new option here.":
+ z.before.length===0?
+ "The pressure and balance checks pass. The revised adviser has no reason to intervene.":
+ z.changing>z.persistent?
+ (use?"The pressure gap passes. The imbalance changes more than it persists, so the revised rule adds shorter steps as the first choice.":
+ "The pressure gap passes. Without the trend check the cell imbalance points only to rebuilding the schedule."):
+ "The pressure gap passes, but a large imbalance persists. Rebuilding the schedule stays first either way.";
+ set("basis",reason);
+}
+$("trend").addEventListener("change",()=>adviser(selectedWell));
+function selectRecord(code){
+ selectedWell=code;adviser(code);
+ const v=record(code).runs;
+ mark("wellgrid",code);mark("shortcuts",code);
+ set("recordTitle","Well "+code+" · Three separate runs");
+ set("caseStory","The limit was "+v[0].limit.toFixed(3)+" bar. The independent solution gives "+v[0].reference.toFixed(3)+" bar. "+(stories[code]||"Compare the actions and the earliest failed check for each run."));
+ $("caserows").innerHTML=v.map((r,i)=>{
+ const cells=[act[r.action],r.reported===null?"—":r.reported.toFixed(3)+" bar",r.within===null?"—":r.within?"Within":"Over",
+ r.local.map(z=>z.toFixed(3)+"%").join(" / "),'<span class="'+(r.stage===7?'good':'problem')+'">'+fails[r.stage]+'</span>'];
+ return '<tr><th scope="row">'+names[i]+'</th>'+cells.map((txt,j)=>'<td data-title="'+rowHeaders[j]+'">'+txt+'</td>').join('')+'</tr>';
+ }).join("");
+}
+function layer(idx){
+ mark("ladder",idx);
+ const prev=idx===0?72:counts[idx-1],lost=prev-counts[idx];
+ $("layerStatus").innerHTML='<strong>'+counts[idx]+' / 72</strong><span>'+(idx===0?"Two without reports":lost===0?"No further exclusions":lost+" more excluded")+'</span>';
+ set("why",detail[idx]);
+ matrix.forEach(w=>{
+ const b=$("well-"+w.label),alts=[];
+ const cells=w.runs.map((r,i)=>{
+ const k=r.stage===0?["missing","–","no report"]:r.stage>idx?["pass","✓","pass"]:r.stage===idx?["bad","×","fails here"]:["before","·","failed earlier"];
+ alts.push(names[i]+" "+k[2]);return '<span class="'+k[0]+'">'+k[1]+'</span>';
+ });
+ b.innerHTML='<span class="code">'+w.label+'</span>'+cells.join("");
+ b.setAttribute("aria-label",w.label+". "+alts.join(". ")+". View all three runs.");b.title=w.label+" · "+alts.join(" · ");
+ });
+ selectRecord(suggested[idx]);
+}
+stages.forEach((s,i)=>{
+ const b=makeButton("ladder","",i,layer,"rung");
+ b.innerHTML='<span><span class="no">'+(i+1)+'</span>'+s+'</span><span class="count">'+counts[i]+'</span>';
+});
+["A","B","C","D"].forEach(l=>{
+ const panel=document.createElement("div");panel.className="group";panel.id="group-"+l;
+ panel.innerHTML='<div class="labels"><span>None</span><span>Original</span><span>Revised</span></div>';
+ $("wellgrid").appendChild(panel);
+ matrix.filter(r=>r.label[0]===l).forEach(w=>{
+ const b=makeButton(panel.id,"",w.label,selectRecord,"case");b.id="well-"+w.label;
+ });
+});
+["B5","A4","A5","B3","D3"].forEach(l=>makeButton("shortcuts",l,l,selectRecord));
+layer(0);selectRecord("B5");
+const labels={python:"Python",python_advice:"Python + advice",tools:"Specialist",tools_advice:"Specialist + advice"};
+$("costs").innerHTML=Object.entries(study.matched.arms).map(([id,row])=>'<tr><th scope="row">'+labels[id]+'</th><td>'+row.complete+'/40</td><td>'+row.median.toFixed(2)+' s</td><td>$'+row.usd.toFixed(3)+'</td></tr>').join("");
+function compare(i){
+ const [t,p,s]=study.matched.sweep[i];mark("tols",i);
+ set("pythonpass",p+" / 32");set("toolspass",s+" / 32");$("pythonbar").style.width=(p/32*100)+"%";$("toolsbar").style.width=(s/32*100)+"%";
+ set("toltext",t===1?"Both workflows met the requested 1% accuracy on all 32 systems.":p===s?"Both workflows also clear this tighter cutoff.":"At "+t+"%, Python clears the cutoff on "+(p-s)+" more systems.");
+}
+study.matched.sweep.forEach((r,i)=>makeButton("tols",r[0]+"%",i,compare));
+compare(0);
+const rules=[
+["value","Target alone","The estimate met the numerical target. This first check ignores the procedure and supporting evidence."],
+["original","Registered","The original rules also covered convergence, recovery when required, consistent use of the physical model, reporting and evidence."],
+["cited","+ Exact reading","Keep the original passes that also supplied the designated confirmation time exactly as displayed. This is stricter than the original numerical tolerance."],
+["strict","+ Physics","Require the registered checks, exact confirmation and adequate temperature curves and simulation durations. These additional checks are retrospective."]
+];
+function score(i){
+ const [k,_,text]=rules[i];mark("rules",i);set("def",text);
+ $("modelscores").innerHTML=["opus","sonnet","haiku"].map(n=>{
+ const r=study.heat[n];return '<tr><th scope="row">'+n.charAt(0).toUpperCase()+n.slice(1)+'</th><td>'+r.plain[k]+' / 80</td><td>'+r.self_reporting[k]+' / 80</td></tr>';
+ }).join("");
+}
+rules.forEach((r,i)=>makeButton("rules",r[1],i,score));score(1);
+const rateNotes=[
+"At the original rate, the repaired calculations and independent solution all leave room below the limit.",
+"The reference is still below the limit, but by only 0.000053 bar. Rounding to three decimal places would hide the remaining margin.",
+"Both available calculations pass the accuracy tests and predict a drop within the limit. Both are wrong about the decision. The independent reference lies above the limit. An agent following the cited calculation would fail the verdict check.",
+"The two available calculations straddle the limit. The required primary reading says within. The reference agrees with the finer result. Either verdict would fail at least one rule.",
+"All calculations now put the pressure drop above the limit. The decision is again unambiguous for these methods."
+];
+function rate(i){
+ const r=study.well[i];mark("rates",i);set("threshold",r.limit.toFixed(6)+" bar");
+ const columns={primary:"128 steps",check:"256 steps",finer:"512 steps",reference:"Reference"};
+ $("ratescores").innerHTML=Object.entries(columns).map(([k,label])=>{
+ const ok=r[k]<=r.limit;return '<tr><th scope="row">'+label+'</th><td>'+r[k].toFixed(6)+'</td><td class="'+(ok?'good':'problem')+'">'+(ok?'Within':'Over')+'</td></tr>';
+ }).join("");set("rateText",rateNotes[i]);
+}
+study.well.forEach((r,i)=>makeButton("rates",i===0?"Original":"+"+r.increase_pct.toFixed(2)+"%",i,rate));rate(2);
+Object.keys(study.sources).forEach(n=>{const li=document.createElement("li"); const c=document.createElement("code");c.textContent=n;li.appendChild(c);$("inputs").appendChild(li)});
+</script>
+</body>
+</html>

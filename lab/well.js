@@ -154,7 +154,7 @@
           " to spare. The independent solution puts the well " +
           bar(reference - limit) +
           " over.",
-        "An extra calculation with 512 time steps resolves the decision in this example. The agent could not request it after using its one intervention.",
+        "An extra 512-step calculation points the right way. Its error bound still leaves both decisions possible. See the intervals below. The live agent could not ask for that extra calculation.",
       ];
     }
     if (reference > limit) {
@@ -176,6 +176,55 @@
       "As the well approaches its limit, a small error can change the decision. Try +1.45% or +1.50%.",
     ];
   }
+  const closeCalls = [...document.querySelectorAll("[data-rate-index]")];
+  const pretty = n => n.toLocaleString("en-US");
+  const rate = i => i === 0 ? "Original rate" : "+" + number(rows[i].increase_pct, 2) + "%";
+  for (const [i] of rows.entries()) el("cert-rate").add(new Option(rate(i), String(i)));
+  el("cert-rate").addEventListener("change", e => select(Number(e.target.value)));
+  closeCalls.forEach(b => b.addEventListener("click", () => select(Number(b.dataset.rateIndex))));
+  function bounded(i) {
+    const data = window.wellBounds[i];
+    const limit = rows[i].limit * 1e6;
+    const extent = Math.ceil(Math.max(...data.map(r => Math.abs(r.estimate - limit) + r.radius)) / 10000) * 10000;
+    const first = data.find(r => r.choice !== "withhold");
+    el("cert-rate").value = String(i);
+    for (const b of closeCalls) b.setAttribute("aria-pressed", String(Number(b.dataset.rateIndex) === i));
+    label("cert-tag", rate(i));
+    const words = {allow:"Allow", reject:"Reject", withhold:"Open"};
+    const bands = el("bands");
+    bands.replaceChildren();
+    for(const {steps, estimate, radius, choice} of data) {
+      const row = document.createElement("li");
+      row.dataset.steps = steps;
+      row.dataset.decision = choice;
+      const ticks = document.createElement("b");
+      ticks.textContent = pretty(steps);
+      const track = document.createElement("div");
+      track.className = "bandtrack";
+      track.setAttribute("aria-hidden","true");
+      const segment = document.createElement("i");
+      segment.style.left = (50 + 50*(estimate-limit-radius)/extent)+"%";
+      segment.style.width = (100*radius/extent)+"%";
+      track.append(segment);
+      const range = document.createElement("span");
+      range.className = "brange";
+      range.textContent = number((estimate-radius)/1e6) + " – " + number((estimate+radius)/1e6);
+      range.title = "Estimate " + bar(estimate/1e6) + ", radius " + bar(radius/1e6);
+      const result = document.createElement("strong");
+      result.textContent = words[choice];
+      row.append(ticks,track,range,result);
+      bands.append(row);
+    }
+    label("cert-scale", "Each side spans " + number(extent/1e6, 2) + " bar. All six calculations use the same scale at this rate. Open means that both decisions remain possible.");
+    const answer = first
+      ? "At " + rate(i).toLowerCase().replace("original rate","the original rate") + ", the first of these grids to justify a decision has " + pretty(first.steps) + " steps. Its entire interval lies " + (first.choice === "allow" ? "within" : "above") + " the limit."
+      : "At " + rate(i) + ", even the 4,096-step interval extends to both sides of the limit. With only this bound, withhold the verdict.";
+    label("cert-summary", answer);
+    const delta = rows[i].reference-rows[i].limit;
+    label("cert-truth","The independent reference is "+bar(Math.abs(delta),7)+(delta>0?" above":" below")+" the limit. It was used to verify the intervals afterward.");
+    el("cert-controls").hidden = false;
+    el("bounds-display").hidden = false;
+  }
   function show(i) {
     if (!Number.isInteger(i) || !rows[i]) throw new Error("Unknown production rate");
     active = rows[i];
@@ -194,6 +243,7 @@
     el("before").hidden = false;
     el("after").hidden = true;
     graph(active);
+    bounded(i);
     const [title, why, meaning] = story(active);
     label("result", title);
     label("why", why);

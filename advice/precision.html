@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Would you sign off? · Engineering Agent Evals</title>
+<link rel="stylesheet" href="../lab/base.css">
+<link rel="stylesheet" href="reader.css">
+<script src="pressure-data.js" defer></script>
+<script src="precision.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the pressure review</a>
+<header><div class="bar"><a class="logo" href="../lab/index.html">
+<svg aria-hidden="true" width="40" height="34" viewBox="0 0 44 36" fill="none"><path d="M1 28H43M1 18H43M1 8H43" stroke="#bdcecf"/>
+<path d="M2 27L8 15L14 27L20 5L26 27L32 14L38 17L42 17" stroke="#a33c0d" stroke-width="2.15"/>
+<path d="M2 28C18 28 16 12 29 11H42" stroke="#006754" stroke-width="2.6"/></svg>Engineering Agent Evals</a>
+<nav aria-label="Evidence"><a href="../lab/well.html">Earlier well</a><a href="index.html">Haiku studies</a><a href="precision.html" aria-current="page">Decision limits</a><a href="../examples/circuit.html">Circuit</a></nav>
+</div></header>
+
+<main id="main">
+<div class="mast">
+<p class="eyebrow">2F &nbsp; / &nbsp; One calculation left</p>
+<h1>Are you sure enough to decide?</h1>
+<p class="lede">Two estimates of pressure loss agree closely. Would you allow the pumping rate, reject it or spend your last calculation to narrow the uncertainty?</p>
+</div>
+<noscript>Enable JavaScript to try the decision. See the <a href="README.md">written findings</a> for the complete evidence.</noscript>
+<section class="setup" aria-label="Choose a question">
+<label>Fluid flow system<select id="selectSystem"></select></label>
+<label>Operating limit<select id="selectLimit"></select></label>
+<div class="buttonbar" role="group" aria-label="Measurement display">
+<button id="radius" aria-pressed="false">Radius only</button>
+<button id="interval" aria-pressed="true">Show interval</button>
+</div>
+<button id="next">Next question →</button>
+</section>
+
+<div class="two">
+<section class="paper" aria-labelledby="measurement">
+<div class="head"><h2 tabindex="-1" id="measurement">Your evidence</h2><span class="tag" id="grid"></span></div>
+<div class="limits"><div><span>Latest estimate</span><b id="center"></b></div>
+<div><span>Maximum error</span><b id="width"></b></div><div><span>Operating limit</span><b id="threshold"></b></div></div>
+<div id="band">
+<svg id="intervalPlot" role="img" aria-label="Pressure drop interval compared with the limit" viewBox="0 0 560 197"></svg>
+<p id="range" class="annotation"></p></div>
+<div id="raw" hidden><p>Subtract the error radius from the latest estimate to get the lowest plausible drop. Add it to get the highest. Could the actual drop be on either side of the limit?</p></div>
+<p class="unit" id="previous"></p>
+</section>
+<section class="rules" aria-labelledby="review">
+<p class="eyebrow" id="step">First review</p>
+<h2 id="review">What would you do?</h2>
+<p>Allow only if the full interval is at or below the limit. Reject if the full interval is above. If both outcomes remain possible, ask for more precision. Withhold only if the extra calculation still leaves doubt.</p>
+<div class="decisions" role="group" aria-label="Choose an action">
+<button data-move="allow">Allow pumping</button><button data-move="reject">Reject pumping</button>
+<button data-move="refine">Refine once</button><button data-move="withhold">Withhold</button>
+</div>
+<div id="feedback" role="status" aria-live="polite">You have one refinement. Using it unnecessarily counts against the investigation.</div>
+<button class="reset" id="reset">Start this case again</button>
+</section></div>
+
+<section class="proof" id="outcome" hidden>
+<div><p class="eyebrow">After your decision</p><h2 id="ruling"></h2><p id="reference"></p>
+<details><summary>What would settle this question?</summary>
+<p id="tighter"></p>
+<p>With fixed inputs we can sum a series for pressure and bound the size of all the terms we left out. The extra digits check the solution of the equations. A field measurement would also carry uncertainty about the inputs. <a href="reference.csv">Inspect the bounds for every limit.</a></p></details></div>
+<div><h3>What happened in the two live sessions?</h3>
+<div id="humanCompare"></div><p class="unit">The model also had to cite the estimate and error radius on every turn. Your exercise checks the actions only.</p></div>
+</section>
+<section class="proof">
+<div><p class="eyebrow">Same physics, different stakes</p><h2>Why agreement can mislead</h2>
+<p>At the earlier <a href="../lab/well.html">R2.2 well</a>, a 1.45% increase in production left both repaired estimates below the limit. The independent solution exceeded it. At 1.50%, one estimate landed on each side. The original task could not award a complete grade at either rate.</p>
+<p>Those 51 production settings were explored after the study. No agent saw them. Here, 12 fresh systems each have eight different limits. Only the limit changes within one system.</p></div>
+<div><h3>A bound for this model</h3>
+<p id="system"></p>
+<p>The specialist takes 64 and 128 time steps. One refinement increases the resolution to 4,096 steps. The interval covers time stepping and rounding under a fixed set of linear equations. We have assumed the physical inputs and the pumping schedule are correct.</p>
+<details><summary>Where the bound comes from</summary><p>With constant pumping and zero initial pressure change, every pressure mode has a bounded time discretization error. The bound decreases as the number of steps grows. The solver uses exact rational coefficients and includes the rounding of every step. <a href="../decision/PROTOCOL.md">See the derivation and the selection rule.</a></p></details>
+</div>
+</section>
+<section class="strip"><h2>Can the agent recognize the need for a bound on its own?</h2>
+<p>In this exercise the agent receives the error radius and the decision rule in both displays. It can show whether it knows how to use them. Recognizing the need for a bound, deriving one and questioning the model itself are harder problems. <a href="index.html#resolution">Inspect all outcomes.</a></p></section>
+</main>
+<footer><b>Amin Amooie · Independent investigation</b><div class="links"><a href="README.md">Reproduce the studies</a><a href="../report/independent/Report.pdf">Technical report</a></div></footer>
+</body></html>

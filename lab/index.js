@@ -116,7 +116,7 @@
       }
     }
     for (const b of all(".mrow")) b.setAttribute("aria-pressed", String(b.dataset.case === q.case));
-    id("domain").textContent = q.case[0] === "H" ? "Heat transfer" : "Reservoir flow";
+    id("domain").textContent = q.case[0] === "H" ? "Heat transfer" : "Fluid flow";
     id("case-id").textContent = q.case;
     id("selected").textContent = labels[q.stratum];
     const miss = q.records.find((r) => !r.supported);

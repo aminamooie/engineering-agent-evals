@@ -1,0 +1,47 @@
+main{padding:clamp(26px,4vw,58px) 0 1rem}
+.mast{display:grid;gap:14px;margin-bottom:28px}
+h1{font-size:clamp(2.5rem,5.3vw,4.4rem)}
+h2{font-size:clamp(1.94rem,3vw,2.62rem)}
+h3{font-size:clamp(1.4rem,2.2vw,1.9rem)}
+.mast .lede{font-size:clamp(1.14rem,1.9vw,1.43rem);max-width:71ch}
+.setup,.buttonbar,.head{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.setup{gap:12px 24px;padding:16px 0 19px;border-block:1px solid var(--line);margin:16px 0 24px;justify-content:space-between;align-items:flex-end}
+label{font-size:.82rem;color:var(--muted);font-weight:650;display:grid;gap:6px;min-width:0}
+select,button{min-height:44px;background:white;color:var(--text);border:1px solid #9badb4;border-radius:5px;font-weight:570;font-size:.97rem;padding:10px 14px;text-align:center;line-height:1.34}
+select{text-align:left;text-overflow:ellipsis;max-width:100%}
+button:hover:not([disabled]),select:hover{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+button[aria-pressed=true]{color:white;background:var(--text);border-color:var(--text)}
+button[disabled]{opacity:.49;cursor:default}
+.buttonbar{gap:6px}
+#next{background:none;color:var(--green);border-color:transparent}
+.two,.proof,.strip,.compare{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);align-items:start;gap:clamp(22px,3.2vw,48px)}
+.paper{background:#fff;border:1px solid var(--line);padding:clamp(14px,2.2vw,32px);border-radius:7px;min-width:0}
+.head{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:18px}
+.limits{display:flex;justify-content:space-between;gap:12px 8px;flex-wrap:wrap;padding-top:20px}
+.limits>div{display:grid;gap:3px;font-size:.83rem;color:var(--muted)}
+.limits b{font-weight:610;letter-spacing:-.035em;font-size:clamp(1.14rem,1.88vw,1.52rem);color:var(--text)}
+.limits div:last-child b{color:var(--rust)}
+#intervalPlot{width:100%;height:auto;margin:6px auto}
+#raw{padding:30px 0 15px;color:var(--muted)}
+.unit,.annotation{font-size:.91rem;color:var(--muted);text-wrap:pretty}
+.annotation{font-weight:610;color:var(--green)}
+#previous{padding:16px 0 0;margin-top:15px;border-top:1px solid var(--line)}
+.rules h2,.proof h2{margin:8px 0 14px}
+.rules p,.proof p,.strip p{line-height:1.58}
+.rules,.proof>div{min-width:0}
+.decisions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0}
+.decisions button{text-align:left;padding:14px 12px;border-color:var(--green);color:var(--green)}
+.decisions button[aria-pressed=true]{background:var(--green);color:white;opacity:1}
+#feedback{min-height:76px;border-left:3px solid var(--green);padding:12px 15px;background:var(--tint)}
+#feedback.warn{border-color:var(--rust);background:#fae9dc}
+.reset{margin:8px 0 0;padding:4px 0;color:var(--green);border:0;background:transparent;text-decoration:underline;text-underline-offset:3px}
+.proof,.strip{border-top:1px solid var(--line);margin:34px 0;padding:30px 0 0;grid-template-columns:1fr 1fr}
+.proof p+p,.proof h3+p,details p,.proof details,#humanCompare>div{margin-top:14px}
+#humanCompare>div{border-left:3px solid var(--line);padding-left:15px;margin-bottom:.85rem}
+details{border-top:1px solid var(--line);padding-top:.8rem}
+summary{font-weight:650;color:var(--green)}
+.tight{max-width:71ch}
+.strip{border-top:2px solid var(--text)}
+@media(max-width:900px){.two,.proof,.strip,.compare{grid-template-columns:1fr}.setup{gap:12px}.limits b{font-size:1.4rem}.paper{padding:19px}.head{padding-bottom:12px}}
+@media(max-width:600px){.setup{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1fr);align-items:end;gap:10px 6px}.setup .buttonbar{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:1fr 1fr}.setup label{font-size:.74rem}.setup select,.setup button{font-size:.9rem;padding:9px 6px}#next{grid-column:1/-1;min-height:38px;text-align:left;padding-left:0}.limits>div{font-size:.77rem}.limits b{font-size:1rem}.paper{margin:0 -5px;padding:13px}.decisions button{font-size:.91rem}.rules p,.proof p,.strip p{font-size:.96rem}}
+@media(max-width:440px){.limits>div:last-child{width:100%;display:flex;align-items:center;justify-content:space-between}.limits>div{font-size:.84rem}.limits b{font-size:1.06rem}.head .tag{font-size:.71rem}#intervalPlot{margin:12px auto}.unit,.annotation{font-size:.85rem}}

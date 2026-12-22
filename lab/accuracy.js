@@ -11,7 +11,7 @@
     short: "Short observation window",
     near: "Slightly short observation",
     oscillation: "Oscillating temperature",
-    adequate: "Sound reservoir calculation",
+    adequate: "Sound flow calculation",
     misallocated: "Misplaced production",
     large_gap: "Coarse pressure steps",
     small_gap: "Coarse steps near tolerance",

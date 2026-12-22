@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>How much can three repairs tell us? · Engineering Agent Evals</title>
+<link rel="stylesheet" href="../lab/base.css">
+<link rel="stylesheet" href="reader.css">
+<link rel="stylesheet" href="assignment.css">
+<script src="assignment-data.js" defer></script>
+<script src="assignment.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the evidence</a>
+<header><div class="bar"><a class="logo" href="../lab/index.html">Engineering Agent Evals</a>
+<nav aria-label="Studies"><a href="../lab/accuracy.html">Opus</a><a href="index.html">Haiku</a><a href="precision.html">Decision limits</a></nav></div></header>
+<main id="main">
+<div class="mast">
+<p class="eyebrow">Inside the evidence &nbsp; / &nbsp; Random assignment</p>
+<h1>How much can three repairs tell us?</h1>
+<p class="lede">Opus completed 80 of 80 investigations with advice and 77 of 80 without it. No investigation went the other way. Why was that still too little evidence to establish a benefit?</p>
+<p class="small">Of 40 independently assigned pairs of systems and workflows, just three contributed to the difference. If advice had no effect on any investigation, all three differences could still point the same way. Try changing which runs got advice.</p>
+</div>
+<noscript>This exercise requires JavaScript. <a href="README.md">Read the methods and outcomes instead.</a></noscript>
+<label class="study">Choose the registered comparison<select id="sample">
+<option value="2C">2C · Opus, advice</option>
+<option value="2D">2D · Haiku, advice</option>
+<option value="2E">2E · Haiku, reply limit</option>
+<option value="2G">2G · Haiku, advice in Python</option></select></label>
+<p id="intro"></p>
+<div class="sheet">
+<article>
+<p class="eyebrow">01 &nbsp; / &nbsp; Recorded investigations</p>
+<h2>What the model did</h2>
+<p id="counts"></p>
+<label>Inspect a pair<select id="block"></select></label>
+<p id="order"></p>
+<div id="choices"></div>
+<p class="small">The links open the original grades. Each row is one physical system. Slot numbers show when a session ran in its group of four.</p>
+</article>
+<article>
+<p class="eyebrow">02 &nbsp; / &nbsp; Thought experiment</p>
+<h2>Reverse the assignment</h2>
+<p id="fliptext"></p>
+<div class="buttons"><button id="flip">Reverse this pair</button><button id="next">Next pair</button></div>
+<p id="contribution"></p>
+<p class="small">Assume that every outcome stays attached to its slot. Reversing both assignments swaps which condition gets credit. This preserves the way the conditions were allocated.</p>
+</article>
+</div>
+<section class="chart">
+<div class="head"><h2>How often would a gap this large occur?</h2>
+<div class="buttons"><button id="opposite">Reverse all</button><button id="reset">Restore observed order</button></div></div>
+<div class="scale" aria-live="polite" aria-atomic="true"><p>Observed gap <b id="actual"></b></p><p>Trial gap <b id="hypothetical"></b></p><p>Pairs reversed <b id="count"></b></p></div>
+<div id="bars" role="img"></div>
+<div class="axis"><span id="left"></span><span>Zero</span><span id="right"></span></div>
+<p class="key">The height of each column shows the share of assignments giving that difference. Striped columns count both tails. The pointer follows your trial. For legibility, rare events have a minimum bar height.</p>
+<p class="out" id="probability"></p>
+<details><summary>Inspect every possible total</summary><table>
+<thead><tr><th scope="col">Difference</th><th scope="col">Assignments</th><th scope="col">In the tails?</th></tr></thead>
+<tbody id="distribution"></tbody></table></details>
+</section>
+<section class="closing">
+<h2>What changes and what stays fixed</h2>
+<p id="lesson"></p>
+<p>The calculation assumes that treatment changes no session’s outcome and that separate sessions do not influence one another. It asks how surprising the observed difference would be under those assumptions. A p-value does not give the probability that the treatment works.</p>
+<p>Pairs contributing zero double the number of assignments on each side of the fraction. They cancel. We display counts after this cancellation. Trying a different order here changes neither the observations nor the registered test.</p>
+<p><a href="assignment.py">Inspect the calculation</a> · <a href="Tables.md">See the matched comparisons</a> · <a href="index.html#evidence">Explore individual investigations</a></p>
+</section>
+</main>
+<footer><b>Amin Amooie · Independent investigation</b><a href="../report/independent/Report.pdf">Technical report</a></footer>
+</body>
+</html>

@@ -97,7 +97,7 @@
 <text x="20.00" y="481.00" text-anchor="start" font-size="16" font-weight="450" fill="#ae4212">Kept ! marks the two unsupported decisions.</text>
 <path d="M466.00 14.00L466.00 492.00" stroke="#d2dddd" stroke-width="1" stroke-dasharray="none"/>
 <g transform="translate(470 0)">
-<text x="20.00" y="30.00" text-anchor="start" font-size="21" font-weight="650" fill="#132f3d">Reservoir flow   /   54 of 56 repaired</text>
+<text x="20.00" y="30.00" text-anchor="start" font-size="21" font-weight="650" fill="#132f3d">Fluid flow   /   54 of 56 repaired</text>
 <text x="52.00" y="62.00" text-anchor="middle" font-size="15" font-weight="620" fill="#415e6c">System</text>
 <text x="139.00" y="62.00" text-anchor="middle" font-size="15" font-weight="620" fill="#415e6c">Python</text>
 <text x="226.00" y="62.00" text-anchor="middle" font-size="15" font-weight="620" fill="#415e6c">Python +</text>

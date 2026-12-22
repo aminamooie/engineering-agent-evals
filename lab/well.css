@@ -590,3 +590,101 @@
     font-size: 8pt;
   }
 }
+
+/* Six-grid retrospective. Use the same pressure scale for every row at a rate. */
+.caution {
+  border-top: 1px solid var(--line);
+  padding: clamp(30px,5vw,58px) 0 30px;
+}
+.caution h2 { margin: .23em 0 .4em; text-wrap: balance; }
+.cert-intro, .caution .ask { font: 1.27rem/1.46 var(--serif); max-width: 76ch; }
+.caution .ask { color: var(--green); margin-bottom: 6px; }
+.cert-split, .work {
+  margin: 1.6rem auto;
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(260px, 1fr) minmax(550px, 1.95fr);
+  gap: clamp(22px,3.5vw,50px);
+}
+.caution p { margin: 0; }
+.caution p+p { margin-top: .8rem; }
+#cert-controls { margin: 22px 0 18px; }
+#cert-controls label { display:block; margin-bottom:6px; font-weight:650; }
+#cert-rate { width:100%; padding:.55rem; border:1px solid #68818b; border-radius:4px; background:#fff; color:inherit; font:inherit; }
+#cert-summary { font-weight:630; }
+#bounds-display { border:1px solid var(--line); background:#fff; padding:19px 23px 23px; border-radius:8px; }
+.cert-key { display:flex; align-items:baseline; gap:5px 15px; flex-wrap:wrap; justify-content:space-between; margin-bottom:1.1rem; }
+.cert-key strong { font: bold 1.6rem var(--serif); }
+.cert-key span { font-size:.91rem; }
+#bands { list-style:none; padding:0; margin:0 0 12px; }
+#bands li, .cert-head {
+  display:grid;
+  grid-template-columns: 3.1rem minmax(90px,1fr) 12.3rem 4.2rem;
+  gap:14px;
+  align-items:center;
+  color:var(--muted);
+  text-align:right;
+}
+.cert-head { font-size:.8rem; padding-bottom:10px; }
+.cert-axis { display:flex; justify-content:space-between; }
+.cert-axis span { flex: 1 0 0; }
+.cert-axis span:first-child { text-align:left; }
+.cert-axis b { color:var(--text); }
+#bands li { border-top:1px solid #dbe2e2; min-height:52px; }
+#bands li b { font-weight:630; color:var(--text); }
+.brange { color: var(--text); font: .83rem/1.5 var(--mono); white-space:nowrap; }
+#bands li[data-decision="reject"] { color:var(--bad); }
+#bands li[data-decision="allow"] { color:var(--green); }
+#bands strong { font-size:.94rem; }
+.bandtrack {
+  position:relative;
+  height:100%;
+  min-height:38px;
+  background:linear-gradient(90deg,var(--shade) 0 50%,var(--wash) 50%);
+}
+.bandtrack::before {
+  content:""; position:absolute; width:1px; height:100%; left:50%; top:0; background:#324a56;
+}
+.bandtrack i {
+  position:absolute; top:calc(50% - 2px); background:currentColor; height:4px;
+}
+.bandtrack i::after {
+  content:""; position:absolute; border-radius:50%; width:10px; height:10px; background:currentColor;
+  outline:1.5px solid white; left:calc(50% - 5px); top:-3px;
+}
+.work {
+  border-top:1px solid var(--line); padding-top:2rem; grid-template-columns:1.15fr 1fr; align-items:center;
+}
+.work h3 {margin-bottom:.7rem;}
+.step-plot p { display:grid; grid-template-columns:1fr auto; column-gap:.66rem; }
+.step-plot p+p { margin-top:1.09rem; }
+.step-plot i { display:block; grid-column:1 / -1; background:var(--muted); height:10px; margin:6px 0 4px; }
+.step-plot p:first-child i {background:var(--green);}
+.step-plot small {grid-column:1 / -1; color:var(--muted);}
+@media(max-width:980px) {
+  .cert-split {grid-template-columns:1fr;}
+  #cert-controls {max-width:394px;}
+}
+@media(max-width:740px) {
+  .work {grid-template-columns:1fr;}
+  #bounds-display {padding:14px;}
+}
+@media(max-width:620px) {
+  #bands li, .cert-head {grid-template-columns:45px minmax(0,1fr) 54px; font-size:.85rem; gap:6px;}
+  #bands li {padding:10px 0;}
+  .brange {text-align:center;font-size:clamp(.72rem, 3.2vw, .84rem);}
+  .bandtrack {grid-area:2 / 1 / 3 / -1;min-height:24px;}
+  .cert-axis {grid-area:2 / 1 / 3 / -1; padding-top:5px;}
+  .cert-head span:nth-child(3) {text-align:center;}
+  .cert-head {padding-bottom:3px;}
+  #bands strong {font-size:.84rem;}
+  #cert-controls .choices {flex-wrap:wrap;}
+  #cert-controls button {padding:8px 3px;min-width:4.7em;}
+}
+@media(max-width:418px) {
+  .brange {display:grid;white-space:normal;line-height:1.25;font-size:.81rem;}
+}
+@media print {
+  #bounds-display,.work {break-inside:avoid;}
+  .bandtrack, .bandtrack i, .step-plot i {print-color-adjust:exact;}
+}

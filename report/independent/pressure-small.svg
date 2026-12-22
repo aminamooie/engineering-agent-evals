@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="138" viewBox="0 0 350 138" role="img" aria-labelledby="title description">
+<title id="title">Predicted pressure drop in the seven-cell model</title>
+<desc id="description">The agent warned correctly. Its estimate of 16.14 bar lies below the 17.08 bar limit. The reference is 17.63 bar, above the limit.</desc>
+<rect width="350" height="138" fill="#f6f8f7" rx="9"/>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="600" font-size="13">
+<rect x="14" y="56" width="192.15" height="28" fill="#e0eee9"/>
+<rect x="206.15" y="56" width="129.85" height="28" fill="#fae8dd"/>
+<path d="M14 70 H336" stroke="#647981" fill="none"/>
+<circle cx="65.40" cy="70" r="6.5" fill="#274886" stroke="white" stroke-width="1.5"/>
+<path d="M287.75 61 l9 9 -9 9 -9 -9 Z" fill="#006353" stroke="white" stroke-width="1.5"/>
+<path d="M206.15 40 v51" stroke="#993e1c" fill="none" stroke-width="2.4" stroke-dasharray="5 3"/>
+<text x="206.15" y="32" fill="#993e1c">Limit 17.08</text>
+<text x="65.40" y="35" fill="#274886">Agent</text>
+<text x="65.40" y="51" fill="#274886">16.14 bar</text>
+<text x="287.75" y="105" fill="#006353">Reference</text>
+<text x="287.75" y="123" fill="#006353">17.63 bar</text>
+</g>
+<g font-family="Arial, Helvetica, sans-serif" fill="#485e69" font-size="12">
+<text x="17" y="109">Within limit</text>
+<text x="333" y="45" text-anchor="end">Over limit</text>
+</g></svg>

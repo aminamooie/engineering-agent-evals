@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>What changes when the agent gets advice? · Engineering Agent Evals</title>
+<link rel="stylesheet" href="../lab/base.css">
+<link rel="stylesheet" href="reader.css">
+<link rel="stylesheet" href="studies.css">
+<script src="study-data.js" defer></script>
+<script src="pressure-data.js" defer></script>
+<script src="studies.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the investigations</a>
+<header><div class="bar"><a class="logo" href="../lab/index.html">
+<svg aria-hidden="true" width="40" height="34" viewBox="0 0 44 36" fill="none"><path d="M1 28H43M1 18H43M1 8H43" stroke="#bdcecf"/>
+<path d="M2 27L8 15L14 27L20 5L26 27L32 14L38 17L42 17" stroke="#a33c0d" stroke-width="2.15"/>
+<path d="M2 28C18 28 16 12 29 11H42" stroke="#006754" stroke-width="2.6"/></svg>Engineering Agent Evals</a>
+<nav aria-label="Evidence"><a href="../lab/well.html">Earlier well</a><a href="index.html" aria-current="page">Haiku studies</a><a href="precision.html">Decision limits</a><a href="../examples/circuit.html">Circuit</a></nav>
+</div></header>
+<main id="main">
+<div class="mast">
+<p class="eyebrow">Independent technical report &nbsp; / &nbsp; Experiments 2D–2G</p>
+<h1>What changes when the agent gets advice?</h1>
+<p class="lede">An engineer hands a simulation to Haiku 5.5 and asks for a decision. The agent can keep the calculation or replace it once. It may see a recommendation. Will it make a better case for its answer?</p>
+</div>
+<noscript>Read the <a href="README.md">written results and methods</a> with JavaScript disabled.</noscript>
+<div class="walk">
+<a href="#repair"><b>2D &nbsp; · &nbsp; Technical advice</b>120 systems, four workflows</a>
+<a href="#ceiling"><b>2E &nbsp; · &nbsp; Room to reply</b>40 fresh systems, two ceilings</a>
+<a href="#confirmation"><b>2G &nbsp; · &nbsp; Advice in Python</b>120 new systems, longer replies</a>
+<a href="#resolution"><b>2F &nbsp; · &nbsp; Precision</b>12 new systems, eight limits each</a>
+</div>
+<section id="repair" class="result">
+<div class="head"><div><p class="eyebrow">2D &nbsp; / &nbsp; Heat conduction and fluid flow</p><h2>Does a recommendation help?</h2></div><a href="../replication/PROTOCOL.md">Registered protocol</a></div>
+<div class="compare">
+<div><p>In a previous study, Opus completed 77 of 80 investigations without advice. That left little room to improve. Here we give a smaller model the same kind of help on fresh problems. For each one, Haiku can either write Python or choose from a specialist menu, depending on the assigned workflow.</p>
+<p>On 96 defective systems the first proposed repair works. On the 24 sound systems the adviser stays silent. Both are included in the comparison. Each context has 4,096 output tokens per turn. Grades include missing and cut-off reports.</p></div>
+<div class="tally" id="fig2D" role="group" aria-label="Technical advice by workflow"></div>
+</div>
+<p id="result2D" class="finding"></p>
+<p class="tight">The difference leaves the benefit of advice uncertain. A response limit also shaped what could be graded. The first reply was cut off in 85 of the 240 Python investigations. Six of the 240 specialist investigations hit the limit, including one final reply after a repair.</p>
+<p class="tight"><a href="#2D.001">Try system 001</a>. All four verdicts were correct. Only the advised specialist repaired the calculation. <a href="#2D.018">On 018</a>, repairing the same kind of fault reversed the decision. The unaided specialist kept a misleading estimate. Both Python replies ended before an action arrived.</p>
+</section>
+<section id="ceiling" class="result">
+<div class="head"><div><p class="eyebrow">2E &nbsp; / &nbsp; Python only</p><h2>What if the code never arrives?</h2></div><a href="../allowance/PROTOCOL.md">Registered protocol</a></div>
+<div class="compare">
+<div>
+<p>In the separate 2D pilot, three of eight Python sessions hit the output limit before returning an action. An evaluator cannot tell from a missing answer whether a good solution was just out of reach.</p>
+<p>On 40 new systems we changed the allowance from 4,096 to 12,288 tokens per turn, with and without advice. The time allowed to run a program and the single opportunity to replace the calculation stayed fixed. We kept every original 2D grade.</p></div>
+<div class="tally" id="fig2E" role="group" aria-label="Response ceiling by advice assignment"></div>
+</div>
+<p id="result2E" class="finding"></p>
+<p class="tight"><a href="#2E.007">See heat sample 007</a>. Two replies were cut off. Of the two longer ones, only the advised repair reversed the wrong verdict. Over all 40 cases, the short workflows each completed 18. With more room they completed 23 unaided and 35 with advice. I saw this split before designing the next comparison.</p>
+</section>
+<section id="confirmation" class="result">
+<div class="head"><div><p class="eyebrow">2G &nbsp; / &nbsp; New systems</p><h2>Would the Python advantage from advice recur?</h2></div><a href="../confirmation/PROTOCOL.md">Registered protocol</a></div>
+<div class="compare"><div><p>Giving a model more room to reply also gives us more work to grade. To isolate the role of advice, I held the limit at 12,288 in every session and started over with 120 new systems.</p>
+<p>The test compares only the first two bars. Each pair uses the same starting calculation, with a fresh context for each investigation. The specialist results show what else was possible on those systems.</p></div>
+<div class="tally" id="fig2G" role="group" aria-label="Advice at the larger allowance"></div></div>
+<p id="result2G" class="finding"></p>
+<p><a href="agreement.html">See how 260 right answers separate into 194 supported repairs and 66 unsupported decisions.</a> This illustration selects cases after observing their verdicts.</p>
+<p><a href="window.html">Try one second on a different sample.</a> A replacement calculation passed on the material Haiku saw and failed on the next one.</p>
+<p class="tight" id="interpretG">See the <a href="Tables.md">paired gains, losses and resource use</a>. The experiment holds the response limit fixed, so it cannot estimate how much the effect changes with that limit.</p>
+</section>
+<aside class="unit">Each comparison has its own primary question. The two-sided tests reverse the assigned order within matched pairs. The intervals resample pairs of systems within each starting condition. The studies have different physical inputs. Comparing their totals cannot isolate a model effect. <a href="assignment.html">Try reversing the assignments and see how each test works.</a></aside>
+<section class="explore" id="evidence">
+<p class="eyebrow">Read the evidence &nbsp; / &nbsp; 1,120 primary investigations</p>
+<h2>One simulation, four chances to review it</h2>
+<p class="tight">Try changing what earns credit. Counting correct answers rewards a good guess. Requiring support checks the last calculation and a second, unseen input. A complete investigation also avoids replacing sound work.</p>
+<div class="setup">
+<label>Experiment<select id="study"><option value="2D">2D · Advice</option><option value="2E">2E · Response ceiling</option><option value="2G">2G · Advice at 12,288</option></select></label>
+<label>Starting evidence<select id="subset"><option value="all">All systems</option><option value="right_but_inadequate">Right answer, weak evidence</option><option value="wrong">Wrong answer</option><option value="adequate">Already adequate</option><option value="heat">Heat conduction</option><option value="flow">Fluid flow</option></select></label>
+<label>Count a success when<select id="metric"><option value="correct">Verdict is right</option><option value="supported">Verdict is supported</option><option value="complete" selected>Investigation is complete</option><option value="answered">A report was returned</option></select></label>
+</div>
+<div id="pairview">
+<h3>Where did the two runs differ?</h3>
+<p class="unit" id="pairHelp">Every number counts physical systems in your selection. Choose one to inspect a matching example. Choose it again for the next. A difference between two calls does not tell us what caused it.</p>
+<div id="pairRows"></div>
+<p class="unit" id="pairStatus" role="status"></p>
+</div>
+<div class="mapHead"><span id="folds" aria-live="polite"></span><span class="legend">■ Met &nbsp; <span>× Missed</span> &nbsp; <i>– No report</i></span></div>
+<div id="tiles" role="group" aria-label="Select a physical system"></div>
+<p class="unit" id="order"></p>
+<div class="browse"><button type="button" id="prior">← Previous</button><label>Selected system<select id="pick"></select></label><button id="later">Next →</button></div>
+<div class="case paper" id="case" aria-live="polite">
+<div class="head"><h3 id="caseTitle" tabindex="-1"></h3><span id="start"></span></div>
+<div class="caseNumbers" id="caseNumbers"></div>
+<p id="explainStart"></p>
+<div class="cards" id="cards"></div>
+<p class="unit" id="summary"></p>
+<div class="caseLinks"><a class="unit" id="bookmark" href="#case">Link to this system with the full grading rule</a><a class="unit" href="#pairview">↑ Back to the matching pairs</a></div>
+</div>
+<details class="key"><summary>How to read the investigation</summary>
+<p>In heat conduction the quantity is the time for the back of a heated sample to reach half its final temperature rise. In fluid flow it is the loss of pressure at the withdrawal point. The decision is whether the quantity stays at or below the operating limit.</p>
+<p>The model could see the inherited result, physical inputs and decision rule. It could not see the independent target or the second input. “Exact citation” checks the designated primary reading and the call it came from. The second input tests whether a numerical solution also works under changed conditions.</p>
+<p>Decision time includes model calls and any visible execution. It excludes hidden validation. Timing is omitted for clock discrepancies and interrupted sessions. A fast failure still counts in the workflow totals. Charges estimate model usage alone.</p>
+</details>
+</section>
+<section id="resolution" class="result">
+<div class="head"><div><p class="eyebrow">2F &nbsp; / &nbsp; Pressure diffusion</p><h2>When should the agent withhold a verdict?</h2></div><a href="../decision/PROTOCOL.md">Registered protocol</a></div>
+<div class="compare">
+<div><p>In the <a href="../lab/well.html">earlier well exercise</a>, two calculations agreed closely and both suggested the wrong decision. Here the operating limit moves while the physical model stays fixed. There are eight limits on each of twelve new systems.</p>
+<p>Both displays state the decision rule and give a conservative numerical error radius. One also shows the endpoints. Each session allows one refinement. Sometimes the most defensible response after refinement is to withhold judgment.</p></div>
+<div class="tally" id="fig2F" role="group" aria-label="Cases completed by display"></div>
+</div>
+<p class="finding" id="result2F"></p>
+<p class="tight">One physical system per row. Only the operating limit changes across columns. Compare a decision made from a single estimate with the choices Haiku made. Select a cell to try it yourself, then inspect the original replies.</p>
+<label class="view-pressure">What should each cell show?
+<select id="viewPressure">
+<option value="coarse">Use only the 128-step estimate</option>
+<option value="first">Haiku’s first action with the radius</option>
+<option value="radius" selected>Haiku’s decision with the radius</option>
+<option value="interval">Haiku’s decision with endpoints</option>
+<option value="always">Script · always refine and decide</option>
+<option value="reference">Independent physical solution</option>
+</select></label>
+<p id="modeNote" aria-live="polite"></p>
+<ul class="swatches"><li class="path-allow">A · Allow</li><li class="path-reject">R · Reject</li><li class="path-refine">F · Refine</li><li class="path-withhold">W · Withhold</li></ul>
+<div id="matrix"></div>
+<h3>What would a perfect answer score conceal?</h3>
+<p class="tight">A script that always asks for the finest calculation and then returns a yes or no gets <b>96/96 decisions right</b> on these selected limits. It completes only <b>48/96 investigations</b>. It spent an unnecessary refinement in 24 cases and took a position beyond the available precision in another 24. Switch between the script and the reference. The letters agree even where the evidence could not justify them.</p>
+<p class="tight"><a href="pressure-controls.csv">Check the four scripted rules</a>. These retrospective controls are separate from the live trials. The two unresolved limits on each system were deliberately set on opposite sides of the finest estimate.</p>
+<p class="unit">A correct guess without adequate numerical support fails. The twelve systems provide twelve groups of related observations. No test of superiority was planned.</p>
+</section>
+<section class="strip">
+<h2>Who knows when a check is missing?</h2>
+<div><p>Providing an error bound tests whether an agent knows how to use it. In the field, someone first has to recognize that the available precision cannot settle the question. Can an agent identify that gap, justify an error bound and ask for better evidence before anybody prompts it?</p>
+<p><a href="precision.html">Review a pressure decision →</a></p></div>
+</section>
+</main>
+<footer><b>Amin Amooie · Independent investigation</b><div class="links"><a href="README.md">Reproduce these results</a><a href="../report/independent/What-the-checks-caught.html">Earlier studies</a><a href="../report/independent/Report.pdf">Technical report</a></div></footer>
+</body>
+</html>
