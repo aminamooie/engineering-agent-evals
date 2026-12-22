@@ -1,0 +1,31 @@
+# Does repair advice help Haiku when there is room to write Python?
+
+Experiment 2G · 22 December 2026 UTC · Local prospective registration after the 2E main responses
+
+## Why test this once more?
+
+In [2D](../replication/PROTOCOL.md), advice had a small and uncertain average effect at 4,096 tokens per reply. Python sessions often ended before an action arrived. [2E](../allowance/PROTOCOL.md) compared response ceilings. Its main sample also exposed a **descriptive** split. At 4,096 tokens the Python workflow completed 18 of 40 investigations in each advice condition. At 12,288 tokens it completed 23 without suggestions and 35 with them. I saw those counts before designing this follow-up. The split motivated a specific prediction. The same responses cannot test that prediction.
+
+**Primary question.** At the fixed higher allowance, does the revised advice change the probability of a complete investigation in the Python workflow? I predict an improvement. I use a two-sided test because the advice could also hurt. The new test uses only fresh cases. I will report the result in either direction, including an inconclusive result. This is the last live experiment in this series.
+
+## Design fixed before the pilot
+
+Use the inherited [2C tasks and grades](../factorial/study.py), the [revised diagnostic rule](../diagnostics/convergence.py) and Claude Haiku 5.5, adaptive thinking at medium effort. Cross the Python and specialist interfaces with the presence or absence of the same advice. Every session has one possible intervention, the same limit of 12,288 output tokens on **each** reply, and a new context. A specialist can operate on its menu. A Python participant can supply its own calculation under the original program, runtime, isolation and measurement constraints. Neither receives feedback from the grader or the changed physical input. The four conditions, including specialist comparisons, place the new Python result in context.
+
+Use four fresh pilot systems, then 120 new main systems in the 2D proportions. For each position take the first qualifying system from the earlier physical generator starting at index 4,000 within that stratum. Reject reused inputs, including hidden tests, across the prior matched samples. No choice of case based on offered suggestions or participant responses. The 120 systems comprise 24 adequate and 96 defective calculations, with 60 on each side of the decision limit. The full sample includes controls on which the adviser stays silent. Test every possible menu action on both inputs before starting. No participant in this study sees the systems from the 2F pressure exercise.
+
+Keep the four calls on each case together in schedule order. Use a fresh saved random seed, `cc643b17afffa2c1aee7d6957b4b46d8`, drawn once for this design. The schedule independently selects an order for the systems, shuffles two slots per workflow within blocks of four and complements the workflow assignments for the last two systems. For each workflow and adjacent even/odd index pair, one independent orientation selects the slot for advice on the even case. Reverse that orientation on its mate. Each arm occupies each position 30 times. At the end, repeat all four conditions on one preselected system in each of the eight strata. This gives 16 pilot sessions, 480 primary sessions and 32 repetitions.
+
+## One primary contrast
+
+Count success only if the decision is correct and consistent with the exact last primary reading and call, the computation passes on both inputs and an adequate calculation was left intact. Count missing, invalid and truncated submissions as failures. Do not recode a failed program. Use all 120 primary Python pairs. Never count specialist, pilot, repeated or prior-study sessions as observations for this test.
+
+Subtract the unaided completion indicator from the advised one on each system. The effect estimate is their mean, in percentage points. Add the two differences within each assigned pair of systems, giving 60 orientation sums. Under the sharp null of no effect of the Python advice assignment and no interference between separate contexts, sign reversal within these pairs gives the conditional randomization distribution. Use the [exact integer convolution](../factorial/analysis.py) with both absolute tails including ties at 0.05. Report the number of nonzero orientation sums. Each contributes ±1 or ±2. The 95% descriptive interval uses 20,000 whole-pair resamples within stratum with NumPy seed 790012. This interval describes variation across the selected pairs. It does not extend the findings to other tasks.
+
+The specialist arms, paired gains and losses, effects by initial defect and discipline, intervention, correct but unsupported answers, transfer, response truncation, program delivery, precision, timing, usage and repeat stability are **descriptive**. Report these even if the primary contrast is inconclusive. Report no additional confirmatory tests. Do not pool 2D or 2E with these data. This design cannot isolate an interaction between advice and the response allowance. The two allowances were not randomized here. It cannot establish a general advantage for one model, tool or adviser.
+
+## Operation
+
+Keep the [2D accounting and timing boundaries](../replication/PROTOCOL.md), including isolation checks, saving each response before executing a calculation, no automatic retries, and re-executing submitted programs on both inputs. Include failed sessions in costs and grades. Exclude interrupted or clock-flagged sessions from latency alone. Report mean, median and 90th percentile times and matched differences. Local load and provider behavior affect elapsed times.
+
+Use an independent journal and receipts, a USD 0.30 pilot allowance inside a USD 3.00 cumulative limit and the regional reservation at the long-context tariff for 120,000 input and 12,288 output tokens. Refuse an input count above 50,000. Stop on an unsettled hold or unexpected billing. Require a fresh admission for a restart. Review the pilot and bind its digest before the main stage. Require room for the larger of one dollar or 48 times pilot usage, plus one full reservation. No pilot-driven tuning, elective reruns or interim outcome checks. No other live stage runs concurrently. All default tests and replays work offline.

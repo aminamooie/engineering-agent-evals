@@ -2211,3 +2211,15 @@ Use one separate pilot system. Fixed schedule and descriptive endpoints
 in `decision/PROTOCOL.md`. No changes to the earlier comparisons.
 
 `prereg/haiku-decision-78.json SHA-256 = 614847b0ec30c924c9626b838401426226e79d3701dc496f0e8ccd99d38af27e`
+
+## 79. 2026-12-22 UTC, after the 2E responses, before the new pilot
+
+Among the 40 systems in 2E, at the larger reply ceiling, 23 unaided and
+35 advised Python investigations met every requirement. This was an
+exploratory split. Test the advice effect in Python on 120 new systems
+at the larger ceiling. Include specialist arms and independent repeats
+for description. Freeze the cases, order, one primary comparison, stop
+rules and separate budget in `confirmation/PROTOCOL.md`. Leave every
+previous observation and test unchanged.
+
+`prereg/haiku-confirmation-79.json SHA-256 = 4ea1382c5f2b668d6180f89b579b646462bf5b6e4b62ea7fd0f6348a9d883343`
