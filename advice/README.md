@@ -6,7 +6,7 @@ That is [system 001](index.html#2D.001). On [system 018](index.html#2D.018), the
 
 These are live observations on synthetic problems. I wanted to know how much help the model got from a recommendation, how much the interface constrained its answer and whether it could recognize when more precision was needed.
 
-[Open the four-workflow reader](index.html) · [Try a pressure decision](precision.html) · [Read the illustrated report from page 68](../report/independent/Report.pdf#page=68) · [Explore the exact tests](assignment.html) · [All workflow tables](Tables.md) · [Verify locally](#reproduce-the-counts)
+[Open the four-workflow reader](index.html) · [Try a pressure decision](precision.html) · [Read the paper](../report/independent/Paper.pdf#page=6) · [Haiku appendices](../report/independent/Report.pdf#page=58) · [Interactive checks](../report/independent/limits.html) · [Explore the exact tests](assignment.html) · [All workflow tables](Tables.md) · [Verify locally](#reproduce-the-counts)
 
 ## Four separate questions
 
@@ -146,6 +146,12 @@ The limits were chosen relative to the readings and their radii. The two unresol
 
 [Compare the six views](index.html#resolution) · [Reproduce the scripts](controls.py) · [384 checks](pressure-controls.csv) · [192 live sessions](data/decision/main.json.gz) · [Independent bounds](reference.csv)
 
+### Would an imperfect decision rule also pass?
+
+Yes. Across the two presentations of 96 questions, **every fixed multiplier from 67% through 109% of the stated error radius reproduced every action path**. The largest normalized distance that required refinement or deferral was 2/3. The smallest that permitted a decision was about 1.10. The examples left the distinction untested.
+
+I created 96 closer limits after collecting the results. Scripts using 75% and 109% of the radius each matched just 48 prescribed paths. No agent saw these new limits. [Try the thresholds](../report/independent/limits.html#threshold) or inspect the [control cases](../report/independent/controls-2f.csv) and [Figure S60](../report/independent/Report.pdf#page=71).
+
 ## 2G · Does the Python result hold up on new systems?
 
 Haiku completed **87 of 120 Python investigations without advice and 97 of 120 with it**. On 21 systems only the advised session succeeded. On 11 only the unaided session did. On the rest, both succeeded (76) or both failed (12). These are separate sessions on the same inputs.
@@ -178,7 +184,7 @@ Of the 480 primary sessions, 473 produced reports. All 840 main-stage model repl
 
 On 004 the schedule withdrew fluid from the wrong cells. The two advised sessions received the same suggestion to rebuild it. Only the Python session replaced the faulty calculation. The apparent margin fell from 2.483 bar to 0.302 bar. On 078 the inherited pressure estimates agreed within 0.492%. Local balance reconstructed from the pressure history missed by 2.065% of production. Here the unaided Python session was the only one to make a repair.
 
-I selected these illustrations after seeing the results. Across [all 120 systems](agreement.csv), four decisions were correct on 103, four decisions were supported on 62 and four investigations were complete on 58.
+I selected these illustrations after seeing the results. Across [all 120 systems](agreement.csv), all four verdicts were correct on 103. **On 41 of those 103 systems, at least one correct verdict lacked adequate support.** All four were supported on 62 systems. On 58 systems all four met every requirement, including restraint. This describes agreement across the four workflows. The treatment comparison above uses all 120 matched Python pairs. [View each system](../report/independent/limits.html#agreement) or [check the four grades per system](../report/independent/systems-2g.csv).
 
 Seventy systems started with faulty evidence that pointed to the right verdict. Of 280 investigations on them, 207 repaired the evidence. On 65 of the 70 systems, **all four sessions also ended with the right answer**. Within these 260 investigations, the agent repaired the evidence in **194**, kept a faulty result in **62**, and tried to replace it without achieving support in **four**. The same perfect answer score hides both useful work and unreliable calculations. Conditioning on returned answers makes this an illustration of the scoring problem. Use all 120 systems for the advice comparison.
 

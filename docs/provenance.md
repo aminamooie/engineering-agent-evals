@@ -2,6 +2,8 @@
 
 The standalone edition starts with experimental source `22716baa3600c84e32f9a3d7b4163710fa857e2c`, through [amendment 74](../prereg/AMENDMENTS.md). [Amendment 75](../prereg/AMENDMENTS.md#75-2026-12-21-utc-after-all-reported-data-collection) documents the teaching material and the three presentation entries in the historical freeze. All of the numerical studies covered by that edition had closed. Three new Haiku protocols follow it in the log.
 
+The [ten-page paper](../report/independent/Paper.pdf), [complete report](../report/independent/Report.pdf) and [source archive](../report/independent/Source.zip) accompany the same experimental records. Amendment 82 records the post-study comparison across 120 systems and the uncertainty controls. The 96 new limits are scripted probes. No model saw them and no grades changed.
+
 The [independent technical report](../report/independent/Report.pdf) and [interactive walkthrough](../report/independent/README.md) distinguish the original comparisons from the new follow-ups. The live tests use a synthetic slab and a one-dimensional, seven-cell pressure diffusion model. Storage and conductance are specified directly. Original protocols, case identifiers, participant messages and source titles retain the terminology used when they were written. The circuit is a separate scripted demonstration.
 
 ## What can be checked from this copy?

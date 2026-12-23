@@ -197,6 +197,7 @@ jobs:
           pyright replication allowance decision confirmation advice report
           python -m pytest replication allowance decision confirmation advice report
           python -S -m report.independent.recount . report/independent --check
+          python -S -m report.independent.limits --check
           python -m report.independent.trace_advice --check
           python -m advice
           python -m advice.controls

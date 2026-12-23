@@ -2275,3 +2275,58 @@ original digest remains in amendment 80. This is an editorial update
 after data collection.
 
 `report/independent/Report.pdf SHA-256 = 6cb119473403745774bf75d2b8d087ba15a729bc96a43ff0a0eebeec53892b4d`
+
+## 82. 2026-12-23 UTC, evidence behind agreement and decision thresholds
+
+After completing all model sessions, I asked two questions about the
+existing records. These are retrospective analyses. They leave the
+original criteria, protocols, runs and grades unchanged.
+
+- In 2G all four workflows were right on 103 of 120 physical systems.
+  On 41 of the 103, at least one answer lacked support. All four were
+  supported on 62 systems and all four were complete on 58. This grouping
+  cannot estimate the effect of advice.
+- In 2F each of 96 questions appeared in two displays. Every fixed
+  multiplier from 67% through 109% of the given error radius reproduces
+  all recorded action paths. The largest normalized distance requiring
+  refinement or deferral was 2/3. The smallest for a definite answer
+  was 9077/8252. Both inequalities hold throughout that interval.
+  I added 96 scripted questions near the boundary. The policies using
+  75% and 109% each matched 48 prescribed paths. No model saw these
+  limits. Agreement on the originals cannot identify the policy used.
+
+The [paper](../report/independent/Paper.pdf) cites the illustrated
+[report](../report/independent/Report.pdf). The guide and source archive
+belong to the same edition. The 88-page version remains identified by
+entry 81. The new report adds a comparison of the scripted controls
+in Figure S60. Its source coordinates are checked against the CSV.
+
+The added verification command is
+`python -S -m report.independent.limits --check`.
+Among the historical freeze entries only the README, this log and the
+CI workflow receive updated file digests. Original release hashes and
+all underlying physical evidence remain in their prior entries.
+
+`report/independent/Guide.pdf SHA-256 = 41980a034713d77a3adce4bd443ed037f853e3bceba8376792a43d6f3ac4b2e4`
+
+`report/independent/Paper.pdf SHA-256 = d59e778df5fbbcc6f423e0550c7098fc781d314adefa96f517054f7c70eede2a`
+
+`report/independent/Report.pdf SHA-256 = 4a2605cff48e2b904c36febcb28195de2e5913bca67ec708e95bd3a09174b1a9`
+
+`report/independent/Source.zip SHA-256 = 288973323e221226f97215e2c19e7ceb8d64318dd0131999da4040b3c1582c29`
+
+`report/independent/limits.py SHA-256 = beffc275c2342e93237b1d5f9f68373013adf5aa3676f6b90a4188cfd892ab72`
+
+`report/independent/limits.json SHA-256 = 07b52c0d8a08169b969b65df3e10a34d5ea19e7e768a69d227b4f841daad2739`
+
+`report/independent/limits.html SHA-256 = 193624707f6b3b6132559fd51367572f9c96ba12f2a27e5dbf97e2d6072dbc60`
+
+`report/independent/limits.template SHA-256 = afd8f193998a7b7237d32fdaadb974b945a69b306c4ffe3a5eaec6adff8feaec`
+
+`report/independent/systems-2g.csv SHA-256 = ac15854f683af397c781c62542fae7c6f9df94b0e31236d0f29cc9df354c08c4`
+
+`report/independent/controls-2f.csv SHA-256 = f2a927d192cc356043b2dc36003eeaa7fb9579a7b8332e9ffc8cb83c575579ad`
+
+`report/independent/multipliers-2f.csv SHA-256 = f502953ee24668380500c8ce9f2c6bf23ed2e8065722c0a4c79767d8ab915d40`
+
+`report/independent/What-the-checks-caught.html SHA-256 = 904da0ee476d1be1af780d0571d50321a1f49ddcceb0a5e54307e4c112cc74a9`

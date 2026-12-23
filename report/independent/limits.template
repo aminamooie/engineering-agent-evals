@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What agreement can hide · Engineering Agent Evals</title>
+<style>
+:root{color-scheme:light;--ink:#122e40;--dim:#485d69;--sea:#006756;--foam:#e4f3ed;--rust:#983d16;--ochre:#a44419;--tint:#fcf0e4;--rule:#c3d3cf;--bg:#f6f7f3;--white:#fff;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,sans-serif}
+a{color:var(--sea);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:var(--rust)}
+button,select,input{font:inherit;color:inherit}
+button,select{padding:.48em .8em;border-radius:5px;background:#fff;border:1px solid #b2c6c2;cursor:pointer;max-width:100%}
+button:hover,select:hover{background:var(--foam);border-color:var(--sea)}
+:focus-visible{outline:3px solid #b35612;outline-offset:3px}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+main,header,footer{max-width:1100px;margin:auto;padding-inline:clamp(16px,5vw,52px)}
+header,footer,.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+header,footer{padding-block:24px;font-size:.88rem}
+nav{display:flex;gap:19px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--rule)}
+footer{margin-top:40px;padding-bottom:45px;border-top:1px solid var(--rule)}
+main{padding-top:clamp(20px,6vw,68px)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.1;font-family:Georgia,serif;font-weight:500;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(2.5rem,6.3vw,4.9rem);margin:14px 0 20px}
+h2{font-size:clamp(1.9rem,3.6vw,2.6rem);margin:7px 0 16px}
+h3{font-size:1.45rem}
+.lead{font-size:clamp(1.12rem,2.1vw,1.4rem);max-width:69ch}
+p{max-width:76ch}p+p{margin-top:11px}
+.eyebrow,.caseid{font:600 .81rem/1.4 var(--mono);color:var(--sea);letter-spacing:.055em;text-transform:uppercase}
+.split{display:grid;grid-template-columns:1.04fr 1fr;gap:24px;align-items:start;margin-top:28px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:9px;padding:clamp(15px,3vw,26px);min-width:0}
+.small,figcaption,details{font-size:.91rem;color:var(--dim)}
+.small a{font-weight:550}
+section{margin-top:42px;padding-top:32px;border-top:1px solid var(--rule);scroll-margin-top:12px}
+#matrix{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin:18px 0}
+#matrix button{position:relative;border:1px solid transparent;padding:0;min-height:28px;aspect-ratio:1;border-radius:4px;display:grid;place-items:center;font:600 .87rem var(--mono)}
+.good{background:var(--foam);color:#00574b}
+.weak{background:var(--tint);color:var(--rust)}
+.other{background:#e9edf0;color:#385163}
+#matrix button[aria-pressed=true],#matrix button:hover{background:var(--ink);color:white}
+#matrix button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:0;z-index:1}
+#matrix button:focus-visible{z-index:2}
+#matrix button:disabled{opacity:.24;cursor:default}
+.legend{display:grid;gap:9px}
+.legend div{display:flex;align-items:center;gap:10px;font-size:.87rem}
+.swatch{display:inline-block;min-width:2.4em;padding:.22em 0;text-align:center;font-weight:600;border-radius:4px}
+#detail{border-top:4px solid var(--sea)}
+#detail h3{margin-top:9px}
+.case{padding:11px 0;border-top:1px solid var(--rule);font-size:.92rem;line-height:1.4}
+.case b{display:block}
+.result{display:block;margin-top:5px;font-size:.86rem;color:var(--dim)}
+.tag{font-size:.79rem;border-radius:3px;padding:4px 7px;font-weight:600}
+#cases{margin:14px 0 10px}
+#next{font-size:.88rem}
+select{font-size:.85rem}
+.callout{margin:24px 0 12px;background:var(--foam);padding:16px 21px;border-left:3px solid var(--sea);font-size:1rem}
+#ruler{margin-top:23px}
+#ruler label{font-weight:600}
+#readout{font:500 2.2rem Georgia,serif;color:var(--sea)}
+#scale{display:block;width:100%;accent-color:var(--sea);margin:14px 0 0;cursor:pointer}
+.ticks{font: .76rem var(--mono);color:var(--dim);display:flex;justify-content:space-between;margin:3px 0 20px}
+.key{font-size:.9rem;display:flex;flex-wrap:wrap;gap:8px}
+.graph{display:grid;grid-template-columns:1fr 1fr;gap:26px;padding:24px 0 14px}
+output{font-variant-numeric:tabular-nums}
+.bar{height:18px;background:#e9efef;overflow:hidden;border-radius:2px;margin:8px 0 4px}
+.fill{height:100%;width:100%;background:var(--sea)}
+#testBar{background:var(--ochre)}
+.graph strong{font-size:1.1rem}
+#comment{max-width:none;margin-top:12px}
+h3+.small,.small+p{margin-top:8px}
+details{padding-top:12px;margin:17px 0}
+summary{cursor:pointer;color:var(--sea);font-weight:600}
+details p{margin-top:10px}
+.foot{margin:28px 0 0;line-height:2}
+@media(max-width:860px){.split{grid-template-columns:1fr}#matrix{grid-template-columns:repeat(12,1fr)}#matrix button{aspect-ratio:auto;min-height:32px}}
+@media(max-width:530px){body{font-size:16px}.graph{grid-template-columns:1fr;gap:15px}#matrix{grid-template-columns:repeat(8,1fr)}#matrix button{min-height:30px}header{padding-top:16px}section{margin-top:28px;padding-top:22px}.case .row{gap:4px}#ruler label{width:100%}.key button{padding:.53em .63em}}
+@media print{header,footer,.key,#scale,.ticks,#next,select{display:none}section{break-before:page;margin:0;padding:0}.split{grid-template-columns:1fr 1fr;gap:8px}body{font-size:11pt}.card{break-inside:avoid;padding:12px}#matrix button{min-height:1.2em}*{print-color-adjust:exact}}
+</style></head>
+<body>
+<header><a href="../../lab/index.html">Engineering Agent Evals</a><nav><a href="#agreement">Agreement</a><a href="#threshold">Uncertainty</a><a href="Paper.pdf">Paper</a><a href="Report.pdf">Full report</a></nav></header>
+<main>
+<div class="eyebrow">Amin Amooie &nbsp; / &nbsp; Two checks on the evaluation</div>
+<h1>What agreement can hide</h1>
+<p class="lead">Four AI workflows agree. Is their answer supported? An agent follows every example correctly. Have we learned which rule it used?</p>
+<noscript><p>The findings and source tables are available below. Enable local JavaScript to select cases and change the error bound.</p></noscript>
+<section id="agreement">
+<div class="eyebrow">01 &nbsp; / &nbsp; Four workflows on the same problem · Study 2G</div>
+<h2>One answer, four ways to reach it</h2>
+<p>I gave Claude Haiku 5.5 a simulation and one chance to repair it. It could write Python or use engineering tools. I tested each workflow with and without advice. On 103 of 120 systems all four verdicts were correct. <strong>On 41 of those 103 systems at least one answer lacked adequate evidence.</strong></p>
+<div class="split">
+<div class="card">
+<div class="row"><h3>120 systems</h3><select aria-label="Highlight systems" id="filter"><option value="all">Show all</option><option value="weak">41 with a gap</option><option value="good">62 fully supported</option><option value="other">17 other systems</option></select></div>
+<p class="small">Select a square. Its number counts how many of the four correct verdicts were supported.</p>
+<div id="matrix" role="group" aria-label="Select a physical system"></div>
+<div class="legend">
+<div><span class="swatch weak">1–3</span> 41 systems with at least one unsupported answer</div>
+<div><span class="swatch good">4</span> 62 systems with four supported answers</div>
+<div><span class="swatch other">–</span> 17 systems with fewer than four correct verdicts</div>
+</div>
+</div>
+<div class="card" id="detail">
+<div class="row"><span id="caseid" class="caseid"></span><button id="next" type="button">Next system →</button></div>
+<div aria-live="polite">
+<h3 id="subject"></h3><p id="status" class="small"></p>
+<div id="cases"></div>
+<a id="deeper" href="../../advice/index.html#2G.001">Inspect calculations and actions →</a>
+</div>
+</div>
+</div>
+<div class="callout"><strong>Start with the first slab.</strong> All four workflows predicted it would heat in time. Two trusted a simulation that ended too soon. The Python repair yielded two estimates that disagreed by 0.616%, beyond the permitted 0.5%. Only the advised specialist extended the simulation and satisfied every check.</div>
+<p class="small">A complete investigation also avoids replacing a sound calculation. Of the 62 systems with four supported answers, 58 had four complete investigations. This retrospective count groups outcomes by physical system. It cannot measure the effect of advice.</p>
+<p class="small"><a href="systems-2g.csv">120 systems and grades</a> · <a href="../../advice/agreement.html">The separate 65-system subset</a> · <a href="Paper.pdf#page=7">Paper, p. 7</a> · <a href="Report.pdf#page=66">Report, Appendix P</a></p>
+</section>
+<section id="threshold">
+<div class="eyebrow">02 &nbsp; / &nbsp; A test of the test · Study 2F</div>
+<h2>Would a different rule pass?</h2>
+<p>Haiku received a pressure estimate, an error bound and a limit. If the interval still crossed the limit after refinement, the agent had to withhold judgment. It followed the prescribed actions in all 192 sessions, including 48 deferrals. These were 96 questions, each displayed twice.</p>
+<p>Now replay the same decisions with a script. Shrink or widen the stated error radius. A match means the script follows the entire sequence of actions, including whether to refine.</p>
+<div id="ruler" class="card">
+<div class="row"><label for="scale">Share of the supplied error radius</label><output id="readout" for="scale">75%</output></div>
+<input type="range" id="scale" min="50" max="125" step="1" value="75">
+<div class="ticks"><span>50%</span><span>125%</span></div>
+<div class="key"><button data-k="67">67%</button><button data-k="75">75%</button><button data-k="100">100% · stated rule</button><button data-k="109">109%</button><button data-k="110">110%</button></div>
+<div aria-live="polite">
+<div class="graph">
+<div><div class="row"><b>Original questions</b><strong id="liveScore"></strong></div><div class="bar"><div class="fill" id="liveBar"></div></div><div class="small">Matched the actions Haiku took</div></div>
+<div><div class="row"><b>New boundary questions</b><strong id="testScore"></strong></div><div class="bar"><div class="fill" id="testBar"></div></div><div class="small">Matched the stated rule on scripted cases</div></div>
+</div>
+<p id="comment"></p>
+</div>
+<details><summary>Why do so many rules agree?</summary><p>Divide the distance to the limit by the supplied radius. The largest ratio that called for refinement or deferral was 2/3. The smallest ratio for a firm decision was 9077/8252, about 1.10. Any fixed multiplier from 0.67 through 1.09 lies strictly between the two. This covers the entire interval, including fractions of a percentage point.</p>
+<p>For the new checks I placed limits on both sides of each estimate at 0.90 and 1.05 times the radius, rounded to the nearest microbar. That is four limits at each of two resolutions on twelve systems. At equality the upper endpoint permits approval, while the lower endpoint must strictly exceed the limit for rejection.</p></details>
+</div>
+<div class="callout"><strong>Every fixed multiplier from 67% through 109% reproduces all 96 original action paths.</strong> The new limits expose some differences, but leave a smaller range of rules indistinguishable. No model saw the new questions. This tests what the experiment can establish about behavior, without inferring private reasoning.</div>
+<p class="small"><a href="multipliers-2f.csv">All slider values</a> · <a href="controls-2f.csv">96 scripted controls</a> · <a href="Paper.pdf#page=9">Paper, p. 9</a> · <a href="Report.pdf#page=71">Report, Figure S60</a></p>
+</section>
+<div class="foot small">Reproduce both checks locally with <a href="limits.py">limits.py</a>. The recorded grades are unchanged. <a href="What-the-checks-caught.html">Explore the earlier Opus evidence →</a></div>
+</main>
+<footer><span>Amin Amooie · Independent research</span><nav><a href="Guide.pdf">One-page guide</a><a href="Paper.pdf">Paper</a><a href="Report.pdf">Full report</a><a href="limits.json">Summary data</a></nav></footer>
+<script id="evidence" type="application/json">__LIMITS__</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('evidence').textContent);
+const by=id=>document.getElementById(id);
+const conditions=['Python','Python + advice','Specialist tools','Tools + advice'];
+const kinds={adequate:'A sound pressure calculation',large_gap:'Disagreeing pressure estimates',misallocated:'Withdrawal in the wrong cell',near:'Heating simulation just short of the required duration',oscillation:'An oscillating temperature curve',short:'A heating simulation cut short',small_gap:'Close pressure estimates',steady:'A sound heat calculation'};
+const labels={attempted:'The repair fell short',extra:'An unnecessary replacement',kept:'Kept a faulty calculation',missing:'No final report',repaired:'Repaired the evidence',sound:'Retained adequate evidence',wrong:'An incorrect verdict'};
+const group=r=>r.correct!==4?'other':(r.supported===4?'good':'weak');
+const btns=data.rows.map((r,i)=>{
+ const b=document.createElement('button');b.type='button';b.className=group(r);b.textContent=r.correct===4?r.supported:'–';
+ b.setAttribute('aria-label',r.case+', '+r.correct+' correct, '+r.supported+' supported, '+r.complete+' complete');
+ b.title=b.getAttribute('aria-label');b.addEventListener('click',()=>pick(i));by('matrix').append(b);return b;
+});
+let current=0;
+function pick(i){
+ current=i;const r=data.rows[i];btns.forEach((b,j)=>{b.setAttribute('aria-pressed',String(i===j))});
+ by('caseid').textContent='System '+r.case;
+ by('subject').textContent=kinds[r.stratum];
+ by('status').textContent=[r.correct+' correct',r.supported+' supported',r.complete+' complete'].join(' · ');
+ by('deeper').href='../../advice/index.html#'+r.case;
+ const list=by('cases');list.replaceChildren();
+ r.values.forEach((v,j)=>{
+  const [correct,supported,complete]=v[0].split('/').map(Number);
+  const section=document.createElement('div');section.className='case';
+  const row=document.createElement('div');row.className='row';
+  const name=document.createElement('b');name.textContent=conditions[j];
+  const badge=document.createElement('span');badge.className='tag '+(complete?'good':correct?'weak':'other');
+  badge.textContent=complete?'Complete':supported?'Supported, extra work':correct?'Correct, unsupported':v[1]==='missing'?'No report':'Incorrect';
+  row.append(name,badge);
+  const desc=document.createElement('span');desc.className='result';desc.textContent=labels[v[1]];
+  section.append(row,desc);list.append(section);
+ });
+}
+by('filter').onchange=()=>{
+ const filter=by('filter').value;
+ btns.forEach((b,i)=>{b.disabled=filter!=='all'&&group(data.rows[i])!==filter});
+ if(btns[current].disabled)pick(btns.findIndex(b=>!b.disabled));
+};
+by('next').onclick=()=>{
+ let k=(current+1)%btns.length;
+ while(btns[k].disabled)k=(k+1)%btns.length;
+ pick(k);
+};
+function scale(p){
+ const [orig,control]=data.sweep[p-50];
+ by('readout').textContent=p+'%';by('scale').value=p;
+ document.querySelectorAll('button[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.k)===p)));
+ for(const [name,n] of [['live',orig],['test',control]]){
+  by(name+'Score').textContent=n+' / 96';by(name+'Bar').style.width=n/96*100+'%';
+ }
+ let text;
+ if(p===100)text='At 100% the script uses the specified radius. It matches the new controls by construction.';
+ else if(orig<96)text='At this setting even the original examples distinguish the script from the required actions.';
+ else if(control===96)text='The radius differs from the prescribed value, but neither set of examples separates the rules at this setting.';
+ else text=p<100?'A smaller radius permits decisions too early on some of the new limits. The original questions miss this.':'A larger radius triggers extra refinements or deferrals on some of the new limits. The original questions miss this.';
+ by('comment').textContent=text;
+}
+by('scale').oninput=e=>scale(Number(e.target.value));
+document.querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>scale(Number(b.dataset.k)));
+pick(0);scale(75);
+</script>
+</body></html>

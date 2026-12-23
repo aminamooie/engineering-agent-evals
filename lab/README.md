@@ -123,7 +123,7 @@ At +1.45% the 512-step estimate gives the right warning. The interval of 13.8014
 
 There is also a cost to finding out when to stop. I counted a fresh solution on each grid requested, including earlier attempts. Doubling from 128 steps only when necessary used 27,264 steps across 83 solves. Jumping straight from 128 to 4,096 when necessary used 76,160 steps across 68 solves. Using 4,096 every time cost 208,896 steps over 51 solves. All three rules justified the same 50 decisions. The first approach saved steps but required more separate solves. These are retrospective counts on one model problem. No elapsed times were compared.
 
-[All 306 intervals](../advice/well-bounds.csv) · [Work for each rule](../advice/well-work.csv) · [Independent check on the original equations](../advice/test_well_bounds.py) · [Closing figure](../report/independent/Report.pdf#page=88)
+[All 306 intervals](../advice/well-bounds.csv) · [Work for each rule](../advice/well-work.csv) · [Independent check on the original equations](../advice/test_well_bounds.py) · [Closing figure](../report/independent/Report.pdf#page=72)
 
 ## Reproduce offline
 

@@ -321,7 +321,7 @@ footer li{margin:5px 0}
 </main>
 <footer>
 <p><strong>Five questions for the next investigation.</strong> Does the trajectory obey the physics? Was the same physical model used throughout? Can we trace every reading? Are assumptions identified? Did the agent avoid replacing sound work? We can check each of these from the record. We cannot establish private intent.</p>
-<p><a href="../../advice/index.html">Read the four Haiku follow-ups</a> · <a href="Report.pdf">Independent technical report</a> · <a href="../../lab/index.html">Try an engineering decision</a></p>
+<p><a href="../../advice/index.html">Read the four Haiku follow-ups</a> · <a href="limits.html">Check agreement on Haiku</a> · <a href="Paper.pdf">Paper</a> · <a href="Report.pdf">Full report</a> · <a href="../../lab/index.html">Try an engineering decision</a></p>
 <p><strong>About this exhibit.</strong> The cases are synthetic. The agent results come from recorded model runs. The sequence of grading checks, stricter precision cutoffs and production sweep are retrospective analyses. All original grades remain unchanged.</p>
 <details><summary>Data and reproduction</summary>
 <p>This page reads its data directly from the file and makes no network requests. The companion script rebuilds the tables from the six files below from the Engineering Agent Evals study records. It checks the recorded summaries. The underlying project provides the independent numerical replay. Earlier diagnosis and recovery results come from the study report in <code>results/README.md</code>.</p>

@@ -51,6 +51,14 @@ python -m advice.tables --check
 
 The first two commands recount the planned contrasts and the retrospective group of 65 systems from saved physical flags. The next two use independent heat and pressure calculations. They check the one-second histories on heat sample 024, 104 alternative windows, the 51 settings on well R2.2 and 104 pilot and main limits on 13 pressure systems. The report commands rebuild the historical exhibit and trace 72 recommendation lists. The last five reconstruct outcomes, compare [306 numerical intervals](../advice/well-bounds.csv) and [three stopping rules](../advice/well-work.csv) on the earlier well, run the scripted pressure controls and check the offline readers and [workflow tables](../advice/Tables.md). See [what can be verified](provenance.md#follow-up-records).
 
+### Check agreement and uncertainty
+
+From the repository root run `python3 -S -m report.independent.limits --check`. Python's standard library suffices. The check reads the four workflow records on each system, verifies their outcome labels against `advice/agreement.csv` and excludes repeats. For the pressure study it checks each estimate and radius against the recorded citation, verifies both displays and constructs 96 scripted questions. Each path includes the first decision and any second action. The script checks the [data files](../report/independent/limits.json) and [reader](../report/independent/limits.html) without rewriting them. Omit `--check` to rebuild them after an intentional change.
+
+### Rebuild the paper and its companion report
+
+[Download the source ZIP](../report/independent/Source.zip), extract it in a new directory and run `bash build.sh` there. The included README identifies the TeX packages. The script invokes pdfLaTeX with shell escape disabled. It builds `Article/Paper.pdf`, `Report/main.pdf` and `Guide/Guide.pdf`. The distributed copies are [Paper.pdf](../report/independent/Paper.pdf), [Report.pdf](../report/independent/Report.pdf) and [Guide.pdf](../report/independent/Guide.pdf). The full report has a [linked appendix guide](../report/independent/Report.pdf#page=26). A different TeX installation may affect pagination and PDF metadata. This build does not execute generated programs or contact a provider.
+
 ## Test the implementation
 
 Activate the same virtual environment. The historical `paid` extra provides the SDK for tests of the interface against offline fixtures. Installing it does not authorize or initiate a paid run.

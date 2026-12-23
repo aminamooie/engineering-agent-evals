@@ -8,7 +8,7 @@ I started with a heat transfer test that an AI agent passed every time. Then I l
 
 I built Engineering Agent Evals to turn physics into tests for AI agents. It records what the agent saw, which calculations it trusted and what it changed. You can replay those steps, compare the evidence with an independent physical solution and see whether a repair was necessary.
 
-[**Try a decision below**](#try-it-in-two-minutes) · [One-page guide](report/independent/Guide.pdf) · [Technical report](report/independent/Report.pdf) · [Run the checks](#quick-start) · [Add a new problem](#build-your-own-evaluation)
+[**Try a decision below**](#try-it-in-two-minutes) · [One-page guide](report/independent/Guide.pdf) · [10-page paper](report/independent/Paper.pdf) · [72-page report](report/independent/Report.pdf) · [Run the checks](#quick-start) · [Add a new problem](#build-your-own-evaluation)
 
 ## Would you trust this warning?
 
@@ -199,11 +199,17 @@ I tested **Haiku 5.5** on 120 new systems, with one chance to replace the calcul
 
 With a common limit of 4,096 output tokens per response, Haiku completed 181/240 investigations with specialist tools and 109/240 with Python. The model hit the limit in 85 Python investigations and six specialist investigations. In [one case](advice/index.html#2D.018), the advised specialist corrected an unsafe approval. Neither Python reply got as far as returning an action.
 
-On 40 fresh systems, increasing the Python response ceiling from 4,096 to 12,288 tokens raised completion from **36/80 to 58/80** (p = 0.000168). The number of replies cut off before the agent could act fell from 33 to zero. In [one heating test](advice/index.html#2E.007), the extra space let the advised agent return a calculation that reversed an incorrect decision.
+On 40 fresh systems, increasing the Python response ceiling from 4,096 to 12,288 tokens raised completion from **36/80 to 58/80** (p = 0.000168). The number of replies cut off before the agent could act fell from 33 to zero. Among those 33 matched comparisons, 22 more investigations finished successfully at the higher limit. The remaining 47 comparisons gave two gains and two losses. In [one heating test](advice/index.html#2E.007), the extra space let the advised agent return a calculation that reversed an incorrect decision.
 
 I then held the larger allowance fixed on [120 new systems](advice/index.html#confirmation). With advice, Python returned **one fewer right verdict** (112 versus 113) but completed **ten more investigations** (97 versus 87). Only the advised session succeeded on 21 systems, and only the unaided one on 11. This result leaves a benefit plausible and a small loss possible (p = 0.176).
 
-[Inspect 65 faulty simulations that suggested the right answer and drew four correct verdicts each](advice/agreement.html). In those 260 investigations the agent fixed 194 faulty calculations, left 62 alone and tried four repairs that still fell short. An answer-only score gives every one of them full marks.
+### What if all four workflows agree?
+
+All four workflows gave the right answer on 103 of 120 systems. **On 41 of those 103, at least one answer lacked adequate support.** The first slab illustrates why. Every workflow predicted that the slab would heat in time. Two used simulations that stopped too soon. A third produced estimates that disagreed by more than the permitted tolerance. Only one investigation passed every check.
+
+On 62 systems all four answers had adequate support. On 58 they also met the requirement to leave sound work alone. [Inspect the 120 systems](report/independent/systems-2g.csv) or [open the interactive comparison from a local copy](report/independent/limits.html#agreement). These are descriptive counts after the experiment. They do not establish an effect of advice.
+
+[Inspect a separate subset of 65 faulty simulations that suggested the right answer and drew four correct verdicts each](advice/agreement.html). In those 260 investigations the agent fixed 194 faulty calculations, left 62 alone and tried four repairs that still fell short. An answer-only score gives every one of them full marks.
 
 [Compare the live workflows](advice/index.html) · [Read the outcomes and limitations](advice/README.md) · [Try a pressure decision](advice/precision.html)
 
@@ -230,9 +236,10 @@ From the repository root with **Python 3.11–3.13**, the fastest check needs on
 ```bash
 python3 -m lab
 python3 -S -m advice.tally
+python3 -S -m report.independent.limits --check
 ```
 
-The first command checks 14 source tables, reconstructs 164 temperatures from four original tool calls, verifies 80 physical targets, recounts the matched sessions, checks the recorded menu of specialist actions and rebuilds the numerical inputs to the exhibits in memory. It also verifies 1,171 original files byte for byte. The second recounts the Haiku outcomes, including missing reports, and reproduces the three registered comparisons from the saved physical checks. The [reproduction guide](lab/README.md) identifies what each command can verify and which original execution records are outside this repository.
+The first command checks 14 source tables, reconstructs 164 temperatures from four original tool calls, verifies 80 physical targets, recounts the matched sessions, checks the recorded menu of specialist actions and rebuilds the numerical inputs to the exhibits in memory. It also verifies 1,171 original files byte for byte. The second recounts the Haiku outcomes, including missing reports, and reproduces the three registered comparisons from the saved physical checks. The third checks the 120 systems, both presentations of all 96 pressure questions and the new scripted controls. The [reproduction guide](lab/README.md) identifies what each command can verify and which original execution records are outside this repository.
 
 For the numerical solvers, install into a clean environment. The installation needs package access unless dependencies are already available locally. All commands below run offline after installation.
 
@@ -271,13 +278,25 @@ The participant sees observations and available actions. A domain supplies numer
 
 ## When is a decision too close to call?
 
-Two accurate calculations can support the wrong decision near a threshold. The [new pressure exercise](advice/precision.html) supplies a numerical error bound and a rule for using it. Haiku followed it in all **192 live sessions**, including 48 warranted decisions to withhold judgment. These were 96 questions shown in two formats on twelve systems.
+Two calculations can meet an accuracy requirement and still put an operating point on the wrong side of a limit. In [a new pressure exercise](advice/precision.html) I supplied an error bound and a decision rule. Haiku made the prescribed choices in all **192 live sessions**, including all 48 that required withholding judgment. The 96 questions were each shown twice, using different displays.
+
+**Would another rule have passed?** In an [offline replay](report/independent/Paper.pdf#page=9), every fixed multiplier from **67% through 109%** of the supplied error radius reproduced all 96 original action paths. The original questions could establish how the agent behaved on these examples. They could not identify the exact threshold it used.
+
+I then placed 96 new limits close to the decision boundary. A script using 75% of the stated radius acted too early. Another using 109% sometimes asked for more precision when a decision was already justified. Each matched only **48 of 96** prescribed paths. These were scripted controls. No model saw the new limits. [Vary the radius in the local reader](report/independent/limits.html#threshold) or [inspect the individual paths](report/independent/controls-2f.csv).
 
 [Compare that with a scripted shortcut](advice/index.html#resolution). Always asking for the finest calculation and forcing a yes or no produced 96/96 correct verdicts on those selected questions. Only **48/96 investigations** passed. It did unnecessary work on 24 and gave answers that exceeded the available precision on another 24.
 
 I also took the later error bound back to [the earlier well](lab/well.html#confidence). At **+1.45%**, 512 steps give the right warning. Among six grids I checked, it takes 2,048 to justify it using this bound. At **+1.40%**, even 4,096 leave the decision open. These are [retrospective calculations](advice/well-bounds.csv) with fixed inputs. No agent took part.
 
 The harder test is still open. **Can an agent notice the need for a bound on its own, defend that bound and ask for better evidence when the decision is too close?**
+
+## Paper and supporting evidence
+
+**Amin Amooie. *When Should an AI Agent Repair a Simulation? Evaluating AI Agents in Heat Transfer and Fluid Flow.* December 2026.** Independent technical paper and companion report.
+
+- [One-page introduction](report/independent/Guide.pdf) and [10-page paper](report/independent/Paper.pdf) for the central argument and matched comparisons.
+- [72-page technical report](report/independent/Report.pdf) with a [linked appendix index](report/independent/Report.pdf#page=26), protocols, numerical checks and examples. The final [decision about pressure](report/independent/Report.pdf#page=72) revisits the opening case.
+- [LaTeX source for all three documents](report/independent/Source.zip) and [reproduction instructions](docs/verification.md#rebuild-the-paper-and-its-companion-report).
 
 ## Author and provenance
 

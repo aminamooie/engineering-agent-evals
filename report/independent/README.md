@@ -4,7 +4,22 @@ I’m Amin Amooie. I started this independent investigation with a fairly ordina
 
 My first grader gave the agent full marks. In one report, two calculations agreed on the heating time to within **0.04 milliseconds**. When I looked at how the temperature changed, the agreement fell apart. One simulation jumped past the temperature the material should ever reach. The agent had spotted the oscillations and used the result anyway. My grader had missed that distinction.
 
-[One-page guide](Guide.pdf) · [Independent technical report](Report.pdf) · [Open the recorded cases locally](What-the-checks-caught.html)
+## When Should an AI Agent Repair a Simulation?
+
+*Amin Amooie · December 2026 · Independent technical paper and companion report*
+
+[One-page guide](Guide.pdf) · [10-page paper](Paper.pdf) · [72-page report](Report.pdf) · [LaTeX sources](Source.zip)
+
+| Question | Paper | Full report |
+|---|---|---|
+| Why trust a warning that contradicts the agent’s own calculation? | [p. 1](Paper.pdf#page=1) | [The flow investigations](Report.pdf#page=15) |
+| What did the evaluator measure? | [pp. 2–3](Paper.pdf#page=2) | [Methods and physical checks](Report.pdf#page=5) |
+| Did the agent repair faulty evidence or replace sound work? | [pp. 4–5](Paper.pdf#page=4) | [The matched experiment](Report.pdf#page=17) |
+| Could the model finish its program? What changed with advice? | [pp. 6–7](Paper.pdf#page=6) | [Four studies with Haiku](Report.pdf#page=58) |
+| What would justify deferring a decision? | [pp. 8–9](Paper.pdf#page=8) | [The error bound](Report.pdf#page=63) and [its limits](Report.pdf#page=71) |
+| What can another engineer reproduce? | [p. 10](Paper.pdf#page=10) | [Appendix guide](Report.pdf#page=26) and [study records](Report.pdf#page=70) |
+
+Download the repository and open the [original cases](What-the-checks-caught.html) or the [new tests of agreement](limits.html) in a browser. They work offline. The PDFs link to the intended repository paths. To rebuild them, extract the source ZIP, then run `bash build.sh` with pdfLaTeX installed.
 
 ## When the warning and the number disagree
 
@@ -65,7 +80,9 @@ For Opus, three of the assigned pairs contributed to the difference between 77 a
 
 I ran separate [Haiku comparisons](../../advice/README.md). One varied the space available to return a Python program. Completion rose from 36/80 to 58/80 at the larger allowance. To test whether advice helped Python at that setting, I held the reply limit fixed on 120 new systems and registered that prediction before running the model. Completion went from **87/120 to 97/120**. The Python sessions with advice returned one fewer correct decision, yet ten more investigations passed. Neither this test (p = 0.176) nor the earlier Opus comparison (p = 0.25) established a systematic gain from advice.
 
-[Look at 65 of those new systems](../../advice/agreement.html). Each faulty calculation initially suggested the right answer and every workflow returned it. The agent repaired the underlying calculation in 194 of 260 sessions. In the remaining 66 an answer-only score would have counted an unsupported verdict as a success. The subset illustrates what the score conceals. The comparison above uses all 120 systems.
+All four workflows reached the right answer on 103 of 120 systems. On **41 of those 103**, at least one answer lacked adequate evidence. There were five systems with just one supported answer, 17 with two, 19 with three and 62 with all four. Four of the last group involved unnecessary work. That leaves 58 systems where every investigation was complete. The [case selector](limits.html#agreement) reads one row per system. The [source table](systems-2g.csv) gives correctness, support and completion for each workflow in that order.
+
+[Look at a separate subset of 65 of those new systems](../../advice/agreement.html). Each faulty calculation initially suggested the right answer and every workflow returned it. The agent repaired the underlying calculation in 194 of 260 sessions. In the remaining 66 an answer-only score would have counted an unsupported verdict as a success. The subset illustrates what the score conceals. The comparison above uses all 120 systems.
 
 In [one of the sound controls](../../advice/window.html), the agent introduced a problem by replacing a calculation that was already adequate. Try transferring the same one-second observation window to a slower sample.
 
@@ -77,7 +94,11 @@ In [the new decision task](../../advice/precision.html), the agent can request o
 
 Haiku followed this rule on all 96 questions under both displays. I also tried a script that always asks for a finer calculation and issues a verdict. Its 96 verdicts agreed with the physical reference. Only 48 investigations passed. Half the failures involved unnecessary work and half involved a decision beyond the precision of the available measurement. These [post-study controls](../../advice/pressure-controls.csv) use the same questions and no model.
 
-I brought the same bound back to [the earlier well](../../lab/well.html#confidence). At +1.45%, a calculation with 512 steps already gives the correct warning. Of six grids, the first that supports it with this bound uses 2,048 steps. At +1.40%, even 4,096 steps leave the decision unresolved. These extra calculations are [the closing illustration](Report.pdf#page=88). No model saw the answers.
+**A check on my own decision rule.** Every fixed multiplier from 67% through 109% of the supplied radius reproduced all 96 action paths, in either display. I compared the distance to the limit with the supplied radius. The largest ratio for refinement or deferral was 2/3 and the smallest for a firm decision was 9077/8252. The gap covers every value in that range, including fractions of a percentage point. A perfect result on these examples cannot identify the exact rule used.
+
+I placed additional limits at approximately 0.90 and 1.05 radii on either side of each estimate, on each of two grids for twelve systems. On these [96 scripted questions](controls-2f.csv), both 75% and 109% matched only 48 prescribed paths each. [Change the multiplier](limits.html#threshold) or inspect the [76 integer settings](multipliers-2f.csv). No agent saw these new limits.
+
+I brought the same bound back to [the earlier well](../../lab/well.html#confidence). At +1.45%, a calculation with 512 steps already gives the correct warning. Of six grids, the first that supports it with this bound uses 2,048 steps. At +1.40%, even 4,096 steps leave the decision unresolved. These extra calculations are [the closing illustration](Report.pdf#page=72). No model saw the answers.
 
 Would an agent know it needed such a bound before anyone offered it one?
 
@@ -89,8 +110,9 @@ After downloading the repository, open [What-the-checks-caught.html](What-the-ch
 python3 report/independent/recount.py . report/independent --check
 python3 -m lab
 python3 -m report.independent.trace_advice --check
+python3 -S -m report.independent.limits --check
 ```
 
-The first command recounts observations and checks the embedded data. The second reconstructs physical quantities and checks them against the available records. The third recreates all 72 advice lists. The [full replay](../../README.md#quick-start) runs the original specialist solvers too. The [source notes](../../docs/provenance.md) explain which data are available.
+The first command recounts observations and checks the embedded data. The second reconstructs physical quantities and checks them against the available records. The third recreates all 72 advice lists. The fourth checks the system counts, action paths, new limits and the data embedded in the second exhibit. The [full replay](../../README.md#quick-start) runs the original specialist solvers too. The [source notes](../../docs/provenance.md) explain which data are available.
 
 This is an independent technical report. I’m sharing it to make the methods usable and the results open to scrutiny. My aim is to help people ask the same questions of an agent working in a field they know well.

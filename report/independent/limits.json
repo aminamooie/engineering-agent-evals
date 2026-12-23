@@ -1,0 +1,32 @@
+{
+  "2F": {
+    "max_distance_in_radii_for_refine_or_withhold": "2/3",
+    "min_distance_in_radii_for_binary_verdict": "9077/8252",
+    "original_limits": 96,
+    "recorded_sessions": 192,
+    "scripted_limits": 96,
+    "scripted_matches": {
+      "100": 96,
+      "109": 48,
+      "75": 48
+    },
+    "verified_continuous_percent_interval_inclusive": [
+      67,
+      109
+    ]
+  },
+  "2G": {
+    "all_four_complete": 58,
+    "all_four_correct": 103,
+    "all_four_supported": 62,
+    "at_least_one_unsupported_given_four_correct": 41,
+    "supported_out_of_four_given_four_correct": [
+      0,
+      5,
+      17,
+      19,
+      62
+    ],
+    "systems": 120
+  }
+}
