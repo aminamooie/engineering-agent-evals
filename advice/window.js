@@ -35,9 +35,9 @@
     const end=v.end_s,live=end===1,visible=sample==="visible";
     const duration=end.toFixed(3)+" s";
     write("seconds", duration);
-    switcher.setAttribute("aria-valuetext",duration+(live?", original duration":""));
+    switcher.setAttribute("aria-valuetext",duration+(live?", as recorded":""));
     write("source",live?"Recorded program output":"Reference calculation");
-    write("properties","Thickness "+(props.thickness_m*1000).toFixed(3)+" mm  ·  Diffusivity "+(props.diffusivity_m2_s*1e6).toFixed(3)+" mm²/s  ·  Pulse "+(props.pulse_s*1000).toFixed(3)+" ms");
+    write("properties","Thickness "+(props.thickness_m*1000).toFixed(3)+" mm  ·  Diffusivity "+(props.diffusivity_m2_s*1e6).toFixed(3)+" mm²/s  ·  Flash "+(props.pulse_s*1000).toFixed(3)+" ms");
     const points=table.trace.map((z,i)=>[i/256,z]),last=[end,v.final_rise];
     const data=live?table.recorded.map((z,i)=>[i/256,z]):[...points.filter(q=>q[0]<end),last];
     plot("before",data);
@@ -51,21 +51,21 @@
     get("dots").replaceChildren(...displayed.map(([t,r])=>svg("circle",{cx:x(t),cy:y(r),r:3.5})));
     get("label").setAttribute("x",Math.min(478,x(end)));
     write("label",percent(v.final_rise,2)+" reached");
-    write("origin",live?"Recorded at one second. The circles mark every sixteenth reading on the finer grid. The dashed continuation comes from an independent solution.":
-      "Illustrative reference calculation. Changing the end time also changes the step size on both grids. Haiku supplied only the one-second calculation.");
-    write("howhalf","Half the observed rise is "+percent(v.final_rise/2,2)+" of the eventual rise. The target is 50%.");
+    write("origin",live?"This is what Haiku’s program returned. The circles mark every sixteenth reading at the finer resolution. The dashed line continues the curve with the reference, an independent solution.":
+      "I calculated this curve from the reference. The two resolutions keep their number of steps and spread them over the new recording time. Haiku’s program recorded for one second only.");
+    write("howhalf","Half of the highest reading is "+percent(v.final_rise/2,2)+" of the final rise. It should be 50%.");
     const passed=v.agreement<=.005&&v.error<=.01&&v.window_bias<=.01;
     get("decision").closest(".data").dataset.status=passed?"within":"short";
-    write("decision",passed?"Timing checks pass":"The record ends too early");
+    write("decision",passed?"The time passes the checks":"The recording ends too early");
     for(const [field,n] of [["first",v.first_s],["second",v.second_s],["true",v.truth_s]])write(field,(n*1000).toFixed(2)+" ms");
     for (const [field,z,tolerance] of [["agreement",v.agreement,.005],["bias",v.error,.01],["window",v.window_bias,.01]]) {
       const fails=z>tolerance;
       get(field).classList.toggle("warn",fails);
-      write(field,percent(z,field==="agreement"?4:3)+(fails?" · high":""));
+      write(field,percent(z,field==="agreement"?4:3)+(fails?" · too high":""));
     }
-    write("lesson",!passed?"The grids agree, but the time to reach halfway is biased. Try watching longer.":
-       (live&&visible?"The original sample passes. Switch to the changed sample and leave the time at one second.":"The record now supports a timing estimate. This display does not change the agent’s grade."));
-    write("desc",(visible?"Original":"Changed")+" input, "+duration+". Temperature has reached "+percent(v.final_rise,2)+" of its eventual rise. The larger timing error is "+percent(v.error,3)+".");
+    write("lesson",!passed?"The two resolutions agree, but both half-rise times are off. Try a longer recording.":
+       (live&&visible?"This slab passes. Switch to the second slab and leave the recording time at one second.":"The recording is long enough for an accurate time."));
+    write("desc",(visible?"Slab Haiku saw":"Second slab")+", "+duration+". The back has reached "+percent(v.final_rise,2)+" of its final rise. The larger error of the half-rise time is "+percent(v.error,3)+".");
   }
   switcher.addEventListener("input",update);
   for(const k of ["visible","hidden"])get(k).onclick=()=>{sample=k;update();};

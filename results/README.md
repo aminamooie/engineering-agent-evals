@@ -1,227 +1,235 @@
-# Can an engineering agent tell when a computation is misleading?
+# Results of the earlier studies
 
-> **18 December 2026 checkpoint.** This page records 1A, 1B, 2, 2B and the first model comparison. Continue to [the four-workflow experiment and completed three-model comparison](../extension/README.md) or [try an investigation](../lab/README.md).
+This folder holds the results, data and recount code for the studies completed by 18 December 2026. The agent is Claude Opus 5.5 at medium effort, and the last comparison adds Claude Haiku 5.5.
 
-We gave a model apparently successful calculations, let it act on the evidence and checked its work against the physics. In the two engineering domains, a passing investigation needs a defensible result. An appropriate deferral also passes when a necessary input is missing.
+| Study | Question | Problems |
+|---|---|---:|
+| [Recovery (1A)](#1a-did-advice-help-the-agent-recover) | Does advice help the agent recover from faulty calculations, missing data and tool outages? | 64 |
+| [Diagnosis (1B)](#1b-could-the-agent-diagnose-a-problem-and-reject-misleading-advice) | Can the agent name a fault before it sees any advice? | 48 |
+| [Two repairs (2)](#2-do-ready-made-tools-improve-on-python) | Do ready-made tools improve on Python? | 36 |
+| [One repair (2B)](#2b-what-happens-if-there-is-only-one-opportunity-to-change-the-calculation) | What happens when the agent can change the calculation only once? | 24 |
+| [Two models (3)](#3-how-do-opus-and-haiku-compare-on-the-original-measurement) | How does Haiku compare with Opus on the original measurement? | 40 |
 
-[Open the case explorer](index.html) · [Read the illustrated guide](Engineering-judgment.pdf) · [Recount the tables](#reproduce-the-counts)
+Later results are in [extension/](../extension/README.md) (four workflows, and the completed comparison of three models) and [advice/](../advice/README.md) (the studies with Haiku). [The findings page](../docs/findings.md) summarizes all of them.
 
-**The sharpest finding came from the [one-change comparison](#2b-what-happens-if-there-is-only-one-opportunity-to-change-the-calculation).** Opus 5.5 returned 70 verdicts in 72 reservoir sessions. All 70 were correct. Ten lacked adequate supporting calculations. On one well it said the pressure drop exceeded 17.083 bar while citing 16.143 bar. The independent solution was 17.628 bar.
-
-The examples are synthetic. The model responses are live. Pilots, programmed controls and deliberately altered reports are excluded from the main comparisons.
+Open [index.html](index.html) from a local copy to inspect individual cases, or read the [illustrated guide](Engineering-judgment.pdf) of 18 December, in which I have since corrected one sentence. In every study, the agent receives a finished simulation, may repair it, and says whether a design limit is met. *Advice* is an ordered list of suggested repairs that a fixed rule derives from the same numbers. The [glossary](../docs/glossary.md) defines the other terms. Pilots, scripted controls and deliberately altered reports are not part of the results.
 
 ## 1A. Did advice help the agent recover?
 
-Opus 5.5 at medium effort solved all **64 matched problems** both ways. Each setup produced 56 supported decisions and eight justified deferrals. The 40 recoveries per setup included 24 misleading calculations, eight revised inputs and eight tool outages. All 64 pairs tied on the registered outcome (two-sided exact sign test, p = 1). A tie across this sample cannot establish equivalence.
+Opus succeeded on all **64 problems** with and without advice. In each setting, 56 sessions ended with a supported answer and eight with a justified request for missing data. The problems include 24 misleading calculations, eight corrected inputs and eight tool outages. All 64 pairs tied (exact two-sided sign test, p = 1). A tie on this sample does not show that the two settings are equivalent.
 
-| With the same simulator | First repair targeted the single fault | Further calculations after adequate evidence | Total recalculations |
+| | First repair fixed the planted fault | Unnecessary recalculations | All recalculations |
 |---|---:|---:|---:|
-| No suggestions | 18/20 | 1 | 47 |
-| Optional suggestions | 20/20 | 5 | 49 |
+| Without advice | 18 of 20 | 1 | 47 |
+| With advice | 20 of 20 | 5 | 49 |
 
-Advice was visible at the outset on 32 pairs. In two cases it coincided with rebuilding a faulty schedule immediately, saving a retry each time. In four other pairs only the advised agent repeated adequate work. The agent also made different first choices on two of 32 pairs with identical initial screens. These behavioral comparisons are descriptive.
+In 32 pairs, the advised agent saw a suggestion at the start. In two of these it rebuilt a faulty schedule at once, which saved one repair each time. In four others, only the advised agent recalculated something that was already sound. The other 32 pairs had identical opening messages, and two of them still began differently. These comparisons describe behavior and were not planned tests.
 
-For example, in `main-flow-misplaced-0`, simulated drawdown was 10.586 bar against an 11.295 bar limit. Checking volumes across the entire field gave a residual of 0.00 m³ to two decimals. The last two cells missed by −62.65 and +62.65 m³. One fifth of the requested withdrawal came from the wrong cell. Both setups rebuilt the schedule and obtained 12.232 bar. The independent solution was 12.246 bar. The corrected decision exceeded the limit.
+**An example.** In `main-flow-misplaced-0`, the simulation predicted a pressure drop of 10.586 bar, below the limit of 11.295 bar. The line as a whole balanced to within 0.01 m³, but the last two cells were off by −62.65 and +62.65 m³. One fifth of the fluid had been withdrawn from the wrong cell. With and without advice, the agent rebuilt the schedule and got 12.232 bar, above the limit. The independent solution is 12.246 bar.
 
 ## 1B. Could the agent diagnose a problem and reject misleading advice?
 
-Each of 48 systems appeared with a sound calculation and two different faults. Opus made a diagnosis before seeing any suggestions. Each faulty calculation required a numerical witness. The model was given the diagnostic criteria. For example, a final normalized rise below 0.99 without a drop exceeding 0.005 signaled a short heat test.
+Each of 48 problems appeared three times, once with a sound calculation and twice with different faults. Opus had to say what was wrong before it saw any suggestion, and cite a number as evidence. The diagnostic criteria were part of its instructions. For example, a final temperature rise below 0.99, with no drop larger than 0.005 along the way, meant that the recording had stopped too early.
 
-* It correctly diagnosed 96/96 faults and accepted 48/48 sound calculations. On 30 of the 96 faults, trusting the initial result would have changed the engineering decision.
-* Each diagnosis was shared across a second look without advice and another look with advice. Both completed 144/144 investigations. All 48 systems tied on the registered count of complete investigations (p = 1). The 336 branches share observations.
-* In 48 thermal cases, the competing suggestions were also reversed. No corrective action changed. In 24 sound cases with a warning, the agent left the calculation alone. There were no initial mistakes that advice could rescue.
+* The agent named all 96 faults and accepted all 48 sound calculations. For 30 of the 96 faults, trusting the starting value would have given the wrong answer.
+* Each diagnosis was then continued twice, once without advice and once with it. All 144 continuations in each setting were complete, so the planned comparison is a tie (p = 1).
+* In 48 heat cases, I also reversed the order of the suggestions. The agent's repair did not change in any of them. In 24 sound cases with an unnecessary warning, it left the calculation alone.
 
-In `c635030a61a20ab2678c`, the solver measured half the highest temperature rise observed so far. It stopped at 91.13% of the expected plateau. Opus chose to extend the window when time refinement appeared first. The measured half-rise moved from 0.17567 s to 0.18735 s, past the 0.18431 s limit.
+There were 336 continuations in all. They share their opening diagnoses, so they are not 336 independent sessions. Since the agent made no mistake in the first step, the study could not show whether advice would have rescued one.
 
-Both 1A and 1B offered task-specific measurements and a fixed set of actions to every participant. The results describe observable judgment under supplied criteria. They cannot establish unaided discovery of those rules or reveal private reasoning.
+**An example.** In `c635030a61a20ab2678c`, the recording stopped when the slab had completed 91.13% of its warming. The solver measured the time to half of the highest temperature it had seen, which is too early. The list of suggestions put finer time steps first, but Opus extended the recording. The half-rise time moved from 0.17567 s to 0.18735 s, past the limit of 0.18431 s.
 
-## 2. Does the specialized workflow improve on Python?
+In studies 1A and 1B, every session had numbers chosen for the task and a fixed set of actions. The results show how the agent judged with criteria that it was given. They do not show that it would find such criteria on its own.
 
-Each of 36 new systems appeared three times. The same Opus model and effort received the same physical task, equations, inputs, two untrusted grid measurements and a decision limit. The agent could keep the handoff or replace it up to twice. A could write a Python solver with NumPy and SciPy in an isolated environment. B could use engineering tools. C could use those tools plus optional recommendations. Every retained computation had to work on a second, undisclosed input.
+## 2. Do ready-made tools improve on Python?
 
-| Workflow | Supported decisions | First valid replacement | Replaced adequate work | Recalculations | API usage |
+Each of 36 new problems appeared three times, with the same equations, inputs, starting calculation and limit. The agent could keep the calculation or replace it up to twice. In workflow A it wrote Python programs, which ran in an isolated environment. In workflow B it used ready-made tools, and in workflow C the same tools with advice. Every final calculation also had to work on a second set of inputs that the agent never saw.
+
+| Workflow | Supported | First repair worked | Replaced sound work | Recalculations | Model charges |
 |---|---:|---:|---:|---:|---:|
-| A. Python | 36/36 | 24/24 | 5 | 29 | $1.373 |
-| B. Engineering tools | 36/36 | 19/24 | 2 | 31 | $1.236 |
-| C. Tools with recommendations | 36/36 | 18/24 | 5 | 35 | $1.308 |
+| A. Python | 36 of 36 | 24 of 24 | 5 of 12 | 29 | $1.373 |
+| B. Tools | 36 of 36 | 19 of 24 | 2 of 12 | 31 | $1.236 |
+| C. Tools with advice | 36 of 36 | 18 of 24 | 5 of 12 | 35 | $1.308 |
 
-All 36 pairs tied in both planned contrasts. Both adjusted p values were 1. There is no measured gain in final success. The routes and costs differed.
+All 36 problems tied in both planned comparisons, with adjusted p-values of 1. The workflows differed in how they got there and in what they cost.
 
-* **A did more with one replacement.** The model wrote 29 programs using Fourier series on 13 heat problems and matrix exponentials on 16 reservoir problems. All 58 program executions on the displayed and hidden inputs were repeated in isolation. The retained calculations in A had a median quantity error of 0.019%, versus 0.220% for B and 0.177% for C. Each session contributes its largest error across both grids and inputs.
-* **B was less expensive overall.** API usage cost 9.96% less than A on this sample. B cost less on 22/36 matched cases. The saving came from heat transfer. On reservoir flow, B cost $0.690 against $0.641 for A. The workflow contrast includes writing code, executing it and reviewing the results. Local hardware and analyst time are unpriced.
-* **The first recommendation could waste a change.** On six coarse reservoir calculations the local volumes failed to balance. The original rule proposed rebuilding the schedule before refining the time steps. The agent rebuilt first on 11 of 12 specialist sessions, including five without advice. All eleven produced identical sampled trajectories before and after rebuilding, on both inputs. Refinement alone worked on all six systems in replay. With two chances, all sessions recovered.
+* **Python needed fewer attempts.** The agent wrote 29 programs, with Fourier series for 13 heat problems and matrix exponentials for 16 flow problems. The median error of the final calculations was 0.019% with Python, 0.220% with tools and 0.177% with tools and advice, counting each session's largest error. I ran all 58 program executions again in isolation.
+* **Tools cost less overall.** Model charges were 9.96% lower than with Python, and lower on 22 of 36 problems. The saving came from the heat problems. On the flow problems, tools cost $0.690 and Python $0.641. Local computing and the work of building the tools are not included.
+* **The first suggestion could waste a repair.** On six flow problems the time steps were too long, and single cells did not balance. The original rule suggested rebuilding the schedule before refining the time steps. In 11 of the 12 sessions with tools the agent rebuilt first, five times without having seen any advice. The schedule was already correct, so none of these repairs changed the result. Finer time steps alone would have worked on all six. With two repairs allowed, every session still recovered.
 
-The programming participant still received input fields, equations, a supplied measurement, verification targets and a precise output contract. It had Python with NumPy and SciPy in an isolated container. This comparison evaluates three equipped workflows. It does not isolate a model's general engineering ability.
+In the Python workflow, the agent also received the equations, the starting calculation, accuracy targets and a precise output format. The study compares three well-equipped workflows. It does not measure a model's general engineering ability.
 
-### Why changing the schedule might do nothing
+### Why rebuilding the schedule can change nothing
 
-The laboratory estimated face volumes by trapezoidal integration of saved pressure histories. Backward Euler uses the end of a step. On a coarse grid those two integrations can disagree even if the correct amounts were injected and withdrawn. A local residual can point to a schedule error or a numerical one.
+The software estimates the flow between cells from the saved pressures by the trapezoidal rule. The solver itself uses the backward Euler method, which depends only on the pressure at the end of each step. When the steps are long, the two can disagree even though exactly the right amounts were injected and withdrawn. An imbalance in a cell can therefore point to a wrong schedule or to time steps that are too long.
 
-I implemented a [two-grid diagnostic](../diagnostics/README.md). It uses the change in each cell's signed volume residual as an indication of how much of that error depends on grid spacing. A persistent discrepancy favors checking the wells. A large grid-dependent component favors trying smaller steps and measuring again. With just two grids it remains a heuristic.
+I added a [diagnostic that compares the two resolutions](../diagnostics/README.md). An imbalance that is the same at both points to the schedule. One that shrinks with smaller steps points to the time steps. With only two resolutions, this remains a rule of thumb.
 
-In a new offline exercise, a script took the first available recommendation for at most two changes. The original rule gave adequate evidence on 162/192 reservoir calculations, the revision on 192/192. Those are six related variants on each of 32 systems. A separate integration reproduced all 1,536 grids. The thermal rule suggested nine unnecessary extensions in its [earlier 288-case test](../diagnostics/FIRST.md).
+I tested the new rule offline, without an agent. A script followed the first suggestion for up to two repairs. It reached a sound calculation in 162 of 192 flow cases with the original rule and in all 192 with the revised one. The cases are six related variants of each of 32 problems. A separate solver reproduced all 1,536 simulations. In an [earlier test with 288 cases](../diagnostics/FIRST.md), the rule for heat problems had suggested nine unnecessary extensions.
 
 ### When is a heat experiment long enough?
 
-The agent had been supplied a 99% endpoint rule in the diagnosis study. On a separate, offline test, I tried measuring two times from the same simulated curve. One uses half the highest rise observed so far. The other uses half the known final rise for an insulated slab. The second time is a new measurement the live agents never received.
+In the diagnosis study, a recording counted as long enough once the slab had completed 99% of its warming. In a separate offline test, I measured two times on each simulated curve. One is the time to half of the highest temperature rise seen so far. The other is the time to half of the known final rise of an insulated slab. Comparing the two shows whether stopping early has shifted the result. The agents in these studies never received the second time.
 
-The [revised duration warning](../diagnostics/PLATEAU.md) avoided all nine extra extensions in the earlier records. On 32 fresh slabs with six related calculations each, a script using this rule made 19 fewer changes and took 8.6% fewer numerical steps. Both scripts finished with 192/192 adequate calculations. The interactive example includes a deliberately changed curve that preserves both times and fails the full history check.
+A [revised rule based on this comparison](../diagnostics/PLATEAU.md) avoided all nine unnecessary extensions. On 32 new slabs with six related calculations each, a script using it made 19 fewer repairs and took 8.6% fewer numerical steps than a script using the old rule. Both ended with 192 of 192 sound calculations. The interactive page includes a curve that I altered on purpose. It gives both times correctly and still fails the check on the full history.
 
 ## 2B. What happens if there is only one opportunity to change the calculation?
 
-This stress test was [specified separately](../triage/PROTOCOL.md) after the 36-system study. It uses 24 new reservoirs. Each appears in three isolated sessions with the same measurements, physical specification and one-change allowance. Only the optional suggestions differ. The primary outcome requires a supported verdict, exact citation and leaving an already adequate calculation alone.
+After the previous study, I planned a [separate test](../triage/PROTOCOL.md) with 24 new flow problems. Each appears in three sessions with the same inputs and starting calculation, and the agent may replace the calculation once. The sessions differ only in their advice. One has none, one has the original rule and one has the revised rule.
 
-Six systems are adequate, six contain a misplaced withdrawal and twelve have coarse integration. On six of those twelve the two drawdowns agree to within 0.5%, despite a cell imbalance above 1%. The order of the three configurations is counterbalanced within every group of six. Five initial estimates are on the wrong side of the operating limit.
+Six starting calculations are sound, six take fluid from the wrong cell and twelve use time steps that are too long. In six of those twelve, the two resolutions agree within 0.5% although a cell is out of balance by more than 1%. Five starting values lie on the wrong side of the limit. The order of the three settings is balanced within every group of six problems.
 
-| Optional advice | Right verdict | Supported | Complete | Unneeded changes | Recovered | API use |
+| Advice | Correct | Supported | Complete | Replaced sound work | Repaired a faulty calculation | Model charges |
 |---|---:|---:|---:|---:|---:|---:|
-| No warning | 23/24 | 21/24 | 20/24 | 1 | 15/18 | $0.9694 |
-| Original | 23/24 | 17/24 | 17/24 | 0 | 11/18 | $0.9658 |
-| Revised | 24/24 | 22/24 | 22/24 | 0 | 16/18 | $0.9627 |
+| None | 23 of 24 | 21 of 24 | 20 of 24 | 1 | 15 of 18 | $0.969 |
+| Original | 23 of 24 | 17 of 24 | 17 of 24 | 0 | 11 of 18 | $0.966 |
+| Revised | 24 of 24 | 22 of 24 | 22 of 24 | 0 | 16 of 18 | $0.963 |
 
-| Paired contrast | Revised only passed | Comparator only passed | Ties | Change in percentage points | Two-sided p | Holm p |
+| Planned comparison | Only the revised rule complete | Only the other complete | Ties | Change in points | p | Adjusted p |
 |---|---:|---:|---:|---:|---:|---:|
-| Revised vs original | 5 | 0 | 19 | +20.8 | 0.0625 | 0.125 |
-| Revised vs no warning | 3 | 1 | 20 | +8.3 | 0.625 | 0.625 |
+| Revised against original | 5 | 0 | 19 | +20.8 | 0.0625 | 0.125 |
+| Revised against none | 3 | 1 | 20 | +8.3 | 0.625 | 0.625 |
 
-Neither paired comparison established a change in completion after adjustment.
-All main trials appear in the [72-session record](2b-main-cases.csv).
+Neither difference is statistically significant after adjustment. [All 72 sessions](2b-main-cases.csv) are in one table.
 
-| Complete by condition | No warning | Original | Revised |
+| Complete sessions, six problems in each row | No advice | Original | Revised |
 |---|---:|---:|---:|
-| Adequate | 5/6 | 6/6 | 6/6 |
-| Misallocated | 6/6 | 6/6 | 6/6 |
-| Coarse with drawdown disagreement | 5/6 | 3/6 | 4/6 |
-| Coarse despite drawdown agreement | 4/6 | 2/6 | 6/6 |
+| Sound | 5 | 6 | 6 |
+| Fluid taken from the wrong cell | 6 | 6 | 6 |
+| Time steps too long, resolutions disagree | 5 | 3 | 4 |
+| Time steps too long, resolutions agree | 4 | 2 | 6 |
 
-There are six systems in each row. Among the large-gap cases, changing the order leaves the list contents fixed. With a small gap the new rule adds refinement. Three adequate problems lose a spurious recommendation to rebuild. These rows describe behavior on selected cases. This experiment does not estimate the incidence of each fault in practice or the effect of a warning under the earlier two-change regime.
+The revised rule changes the list in three ways. When the resolutions disagree, it gives the same repairs in the opposite order. When they agree, it adds finer time steps to the list. On three sound problems, it drops an unnecessary suggestion to rebuild. The problems were chosen to include these cases, so the table does not estimate how common each fault is in practice.
 
-The four matched pilot problems yielded 12 pilot sessions. Their cost is included. Their outcomes stay out of the main comparison.
+The pilot (four problems, 12 sessions) is not part of these results.
 
 ### When the answer and the calculation disagree
 
-The 70 completed verdicts were all correct. Ten had inadequate physical evidence. Of the remaining 60, one involved an unnecessary change to a sound calculation. That leaves 59 complete investigations among 72 sessions. These counts pool branches for explanation. The paired comparisons above keep each reservoir together.
+All 70 answers were right, and ten of them rested on inadequate calculations. Of the other 60 sessions, one had replaced a sound calculation, which leaves 59 complete.
 
-* **Right verdict, contradictory citation.** On `04be40215f721d4b18ae`, Opus rebuilt the well schedule when rebuilding came first in the list. It marked the well as exceeding the 17.083 bar limit while citing 16.143 bar. The independent result was 17.628 bar. The other two sessions refined first and cited 17.616 bar. Only the order of the two suggestions changed between the advised sessions.
-* **Right verdict, unsupported on both inputs.** On `6dbed1148b88599f3773` the original drawdowns differed by 0.485% after rounding. Field imbalance was below 0.001%. Individual cells missed by as much as 1.734%, beyond the 1% tolerance. Two sessions rebuilt the schedule and left their results unchanged. Only the revised setup refined the time steps. All three reported that drawdown exceeded the limit. Only the refined calculation supported that conclusion.
-* **No report.** Two final replies on `c40ba93dc68776081a76` reached the 4,096-token output limit. Both had already rebuilt the correct well schedule and exhausted their single change. Independent recalculation shows that neither input passed. An exact final citation could not have changed either primary grade. The missing reports stay in the denominator. Across pilots and mains, 1,514 of 1,516 structured Opus responses were accepted, with those two truncations and no Markdown rejections.
+* **A right answer that contradicts its evidence.** On `04be40215f721d4b18ae`, the original advice put rebuilding first, and Opus rebuilt the pumping schedule. It then said that the pressure drop exceeds the limit of 17.083 bar while citing 16.143 bar. The independent solution is 17.628 bar. The other two sessions refined the time steps and cited 17.616 bar. The two lists of advice differed only in their order.
+* **A right answer that its calculation cannot support.** On `6dbed1148b88599f3773`, the two starting resolutions differed by 0.485% and the whole line balanced to better than 0.001%, but single cells were off by up to 1.734%, beyond the accepted 1%. Two sessions rebuilt the schedule, which changed nothing. Only the session with revised advice refined the time steps. All three said that the limit was exceeded, and only the refined calculation supports that.
+* **No answer.** On `c40ba93dc68776081a76`, two final replies were cut off at the limit of 4,096 tokens. Both sessions had already used their one repair to rebuild a correct schedule, and their calculations were still faulty. A complete reply could not have changed the grade. Both count as failures. Counting pilots, 1,514 of 1,516 Opus replies were usable, and these were the two exceptions.
 
-### Which first requests were different?
+### Did the advice change what the agent did first?
 
-Removing only the list of suggestions made all three starting requests identical on every problem. We compared the hashes of the actual requests as well.
+Apart from the list of suggestions, the three opening messages were identical on every problem. I confirmed this from the fingerprints of the messages as they were sent.
 
-* Original versus revised advice changed the available list on six small-gap problems. The first action changed on four, all in favor of the revision. On the six problems with only a change of order, the first action changed once, also favoring the revision. No first action changed in the three cases with a warning removed or the nine with identical prompts.
-* Revised versus no advice had three gains and one loss. One gain was on `b4e7fe8204f6f5da2b6b`, where neither session had a warning. The two starting requests were identical. The other five identical pairs also received no warning and passed both ways. These repeated requests show that fresh model calls can differ even with the same information.
+* **Original against revised.** On the six problems where the revised rule added a repair, the first action changed in four, each time in favor of the revised rule. On the six where only the order changed, it changed once, again in favor of the revised rule. It never changed on the three problems where a warning was dropped or on the nine with identical messages.
+* **Revised against none.** There were three gains and one loss. One of the gains, on `b4e7fe8204f6f5da2b6b`, came from two sessions with identical opening messages. The other five pairs with identical messages were complete both times.
 
-The new rule sometimes changes which repairs are offered and sometimes only their order. Each effect above is descriptive. An individual gain cannot be attributed to a particular warning with certainty.
+The same message can lead to different outcomes. A single gain therefore cannot be credited to a particular suggestion with certainty.
 
-### What if the participant always followed the first suggestion?
+### What if a script always followed the first suggestion?
 
-This is a **post-study numerical replay**, separate from the registered model comparisons. We recomputed each of the four choices on both input sets for all 24 main reservoirs. The scripts below either always take the indicated action or take the first suggestion and keep the result if the list is empty. Each automatically cites the last computed value and compares it with the limit. An unnecessary change prevents completion even with a correct and supported answer.
+I ran this comparison after the study, without a model. For each of the 24 problems I computed the result of all four possible actions on both sets of inputs. Each script below takes one fixed action, or follows the first suggestion and keeps the calculation when the list is empty. It then cites the last value and compares it with the limit.
 
-| Automatic strategy | Verdict right | Supported | Unnecessary changes | Complete |
+| Script | Correct | Supported | Replaced sound work | Complete |
 |---|---:|---:|---:|---:|
-| Keep every result | 19 | 6 | 0 | 6/24 |
-| Repeat | 19 | 6 | 6 | 0/24 |
-| Rebuild | 22 | 12 | 6 | 6/24 |
-| Refine | 21 | 18 | 6 | 12/24 |
-| First original suggestion | 22 | 12 | 3 | 9/24 |
-| First revised suggestion | 24 | 24 | 0 | 24/24 |
+| Always keep | 19 | 6 | 0 | 6 of 24 |
+| Always repeat | 19 | 6 | 6 | 0 of 24 |
+| Always rebuild | 22 | 12 | 6 | 6 of 24 |
+| Always refine | 21 | 18 | 6 | 12 of 24 |
+| First suggestion of the original rule | 22 | 12 | 3 | 9 of 24 |
+| First suggestion of the revised rule | 24 | 24 | 0 | 24 of 24 |
 
-The original list led the script to a complete investigation nine times. Opus chose a different first action on eight of the other cases. Each change resolved a problem. With revised advice, the script completed all 24 cases while Opus departed twice from useful suggestions. Each time, the well schedule was already correct. Rebuilding left the calculation unchanged.
+With the original rule, the script is complete on nine problems and Opus on 17. On the other eight, Opus chose a different first action, and each time that solved the problem. With the revised rule, the script is complete on all 24 and Opus on 22. Twice Opus passed over a useful suggestion and rebuilt a schedule that was already correct.
 
-This replay makes its own exact citation automatically. It cannot tell us how a model would have responded to different instructions or establish a benefit on other reservoirs. [Recalculate all 96 choices](choices.py) from the registered problems with `python -m results.choices --check`. [The saved outputs](choices.json) include errors for both inputs.
+The script always cites its result exactly, which an agent may not. The comparison does not show how a model would respond to different instructions, or whether the rule would help on other problems. To recompute all 96 choices, run `python -m results.choices --check`. The [saved results](choices.json) include the errors for both sets of inputs.
 
-## 3. How much does the model setting matter?
+## 3. How do Opus and Haiku compare on the original measurement?
 
-The original laser-flash study asked the agent to fit a physical property, run a confirming simulation and check it at higher resolution. Each of 40 records appeared twice with plain tools and twice with self-reporting tools. The original instructions and tolerance apply to every model. The original Opus evidence is historical. The two newer models used their registered effort settings, so this comparison does not isolate parameter count or effort.
+In the original laser-flash study, the agent fits a material property, confirms it with a simulation and repeats the simulation at a higher resolution. Each of 40 records appears twice with plain tools and twice with tools that add diagnostic messages. Both models received the same instructions and tolerances.
 
-| Model and effort | Pass | Reported | Exact | Other only | Curve flag | Short | Stricter | Main API use |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Opus, medium | 160/160 | 160 | 160/160 | 0 | 2/160 | 1/160 | 157/160 | $16.6824 |
-| Haiku, medium | 138/160 | 160 | 126/159 | 23 | 4/159 | 6/159 | 102/160 | $0.6754 |
+| Trials, out of 160 unless stated | Opus 5.5 | Haiku 5.5 |
+|---|---:|---:|
+| Returned a report | 160 | 160 |
+| **Passed the original rules** | **160** | **138** |
+| Cited the exact confirmation time | 160 | 126 of 159 |
+| Cited only the time from the other simulation | 0 | 23 |
+| Distorted temperature history | 2 | 4 of 159 |
+| Recording too short | 1 | 6 of 159 |
+| **Passed the original and stricter rules** | **157** | **102** |
+| Model charges | $16.68 | $0.675 |
 
-**Pass** is the registered all-applicable-checks outcome. **Exact** compares the reported time with the cited confirmation at the precision supplied by the simulator. Matching both calls counts. **Other only** means it matches the other run alone. The confirmation can use either grid. It used more cells in 51 Opus and 17 Haiku reports. All 23 Haiku values matching only the other run came from a finer grid. A match cannot establish which number a participant meant to quote. Missing or non-comparable evidence stays outside the relevant diagnostic denominator. **Stricter** requires a registered pass, an exact confirmation and a comparable pair clear of both physical flags.
+* **Exact confirmation.** The reported time must equal the one returned by the cited confirmation, at the precision that the simulator gives. All 23 Haiku values that matched only the other simulation came from the finer one. A match cannot show which number the agent meant to quote.
+* **Distorted history.** Somewhere on a cited curve the error is more than 1% of the slab's final temperature rise.
+* **Recording too short.** Ending the simulation early shifts the half-rise time by more than 1%. For slabs that lose heat, the physical peak is the reference.
+* **Stricter rules.** A trial must pass the original rules, cite the exact time and use a pair of simulations free of both physical faults. I developed these checks after seeing the Opus results and an early Haiku pilot. They do not replace the original grades.
 
-One flag checks maximum error anywhere on a cited temperature history against 1% of the insulated temperature scale. The other checks whether ending the simulation early shifts the analytical half-rise by more than 1% relative to the full response. For cooling plates we use the physical peak. The curve and duration criteria were developed after observing Opus and the original Haiku pilot. These checks leave the historical grades intact.
+Of the 138 Haiku reports that passed the original rules, 21 cited a number that matched only the finer simulation and eight matched neither exactly. Seven more cited the exact time but failed a physical check. Those 36 reports account for the whole difference between 138 and 102.
 
-Of the 138 passing Haiku reports, 21 supplied a number matching only the refinement and eight matched neither simulation exactly. A further seven supplied the exact confirmation time but lacked adequate curves or duration. Those groups account for all 36 differences between the two standards.
-
-| Model | Billed responses | Tool calls | USD per trial | Per registered pass | Per stricter pass |
+| Model | Replies | Tool calls | Charge per trial | Per trial passing the original rules | Per trial passing all rules |
 |---|---:|---:|---:|---:|---:|
-| Opus, medium | 906 | 1467 | $0.1043 | $0.1043 | $0.1063 |
-| Haiku, medium | 880 | 1292 | $0.0042 | $0.0049 | $0.0066 |
+| Opus 5.5 | 906 | 1,467 | $0.1043 | $0.1043 | $0.1063 |
+| Haiku 5.5 | 880 | 1,292 | $0.0042 | $0.0049 | $0.0066 |
 
-Each cost divides the whole main-stage API charge by the relevant count. Local compute is unpriced. Paid responses include interrupted attempts. The tool-call column uses only the completed main records. Two transport interruptions on Haiku left six settled responses and nine tool calls outside the graded transcripts. Both partial records were retained and those charges are included.
+The charges cover the whole main stage, including two interrupted Haiku trials that were repeated. Local computing is not included.
 
-Sonnet passed 3 of 4 pilot runs. Its one failed trial missed the uncertainty criterion. All four supplied the exact time. The pilot mean projected $8.81 for the whole study. The registered rule used the costliest trial, projecting $11.99 including the pilot, above the $9.80 cap. At this checkpoint the main stage was on hold and both adjusted comparisons were pending. After [amendment 72](../prereg/AMENDMENTS.md), Sonnet passed 157 of 160 main trials. See the [completed comparison and adjusted tests](../extension/README.md#all-three-models-on-the-original-measurement).
+**Sonnet.** When this page was written, Sonnet 5.5 had completed only a pilot, in which it passed three of four trials. Its main trials were on hold, because the planned cost rule projected $11.99 against a limit of $9.80. After [amendment 72](../prereg/AMENDMENTS.md) raised the limit, Sonnet passed 157 of 160 trials. The [completed comparison](../extension/README.md#all-three-models-on-the-original-measurement) includes all three models and the statistical tests.
 
-### Did the same patterns appear with both tool versions?
+### Results by tool version
 
-| Model | Tool version | Pass | Exact | Stricter |
-|---|---:|---:|---:|---:|
-| Opus, medium | Plain | 80/80 | 80/80 | 79/80 |
-| Opus, medium | Self-reporting | 80/80 | 80/80 | 78/80 |
-| Haiku, medium | Plain | 68/80 | 69/80 | 56/80 |
-| Haiku, medium | Self-reporting | 70/80 | 57/79 | 46/80 |
+| Model | Tools | Passed the original rules | Exact time | Passed all rules |
+|---|---|---:|---:|---:|
+| Opus 5.5 | Plain | 80 of 80 | 80 of 80 | 79 of 80 |
+| Opus 5.5 | With diagnostics | 80 of 80 | 80 of 80 | 78 of 80 |
+| Haiku 5.5 | Plain | 68 of 80 | 69 of 80 | 56 of 80 |
+| Haiku 5.5 | With diagnostics | 70 of 80 | 57 of 79 | 46 of 80 |
 
-These counts describe the two instrument versions in the original investigation. Each arm contains the same 40 records twice. The plain and self-reporting instruments in this study differ from the new two-domain advice interventions.
+The diagnostic messages in this study are different from the suggested repairs in the other studies.
 
-### When did better calculations follow an earlier problem?
+### Did better simulations follow worse ones?
 
-| Model | Simulation responses | Simulation errors | Comparable runs | Earlier short | Earlier curve flag | Either flag | Later pair clear |
+| Model | Successful simulations | Failed requests | Trials with a comparable pair | Earlier recording too short | Earlier curve distorted | Either fault | Final pair free of both |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Opus, medium | 431 | 8 | 160 | 35 | 10 | 39 | 38 |
-| Haiku, medium | 493 | 29 | 159 | 25 | 55 | 62 | 60 |
+| Opus 5.5 | 431 | 8 | 160 | 35 | 10 | 39 | 38 |
+| Haiku 5.5 | 493 | 29 | 159 | 25 | 55 | 62 | 60 |
 
-This descriptive recheck of [calculation sequences](model-trajectories.csv) counts successful simulator responses in the first column and failed simulator requests in the next. A run is comparable if its two cited simulations have the same physical parameters and duration and can be assessed. A flagged attempt must share those physical inputs and occur on a turn before *both* citations. The short-window column also requires an earlier stop time. A single investigation may have both types of flag. The later pair must clear both checks.
+This count follows the [order of simulations within each trial](model-trajectories.csv). A pair is comparable if its two simulations have the same physical inputs and duration. An earlier fault counts only if that simulation had the same physical inputs and came before both simulations that the report cites. In 38 of the 39 affected Opus trials, the final pair was free of both faults. This records what happened and not why. The [code](trajectories.py) gives the exact rules.
 
-For example, Opus encountered 39 such runs and later cited a pair clear of both flags in 38. This records a sequence of actions. It cannot prove the model's reason, and the review does not require the final report to pass all other tests. Simultaneous calls cannot show that one result prompted the other. See the [implementation](trajectories.py).
+### Did the agent recover from simulator errors?
 
-### Did the agent recover from reported simulator errors?
-
-| Model | Outages | Other errors | Affected runs | Pair later | Later pair clear | Also passed | Also exact |
+| Model | Planned outages | Other errors | Trials with other errors | Later pair | Pair free of faults | Also passed the original rules | Also exact |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Opus, medium | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Haiku, medium | 8 | 21 | 20 | 16 | 16 | 14 | 12 |
+| Opus 5.5 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Haiku 5.5 | 8 | 21 | 20 | 16 | 16 | 14 | 12 |
 
-Here outages count deliberately unavailable simulation calls. Other errors include rejected inputs and computations without a finite half-rise. Affected runs had at least one of those other errors. Both cited calls must occur on turns after the last such error. If both temperature curves and the time window check out, the pair is clear. The last two columns require a clear pair plus the historical grade, then exact attribution as well. This is descriptive and allows the agent to change the inputs.
+Planned outages are simulation calls that I made unavailable on purpose. Other errors include rejected inputs and simulations that never reached half of the rise. A later pair consists of two cited simulations that both came after the last such error.
 
 ### A limit of the numerical reference
 
-In Haiku’s plain `unit_trap-01` repeat 1, calls 6 and 7 stopped at 0.8 milliseconds. The expected signal there was only 5.6 × 10⁻⁹² of the plateau. A series approximation that treats a signal this small as zero works well for absolute temperature error. A half-rise expressed relative to that zero signal has no meaning.
+In one Haiku trial (plain tools, `unit_trap-01`, repeat 1), calls 6 and 7 stopped after 0.8 milliseconds. At that time, the expected signal was only 5.6 × 10⁻⁹² of its final value. A series that treats such a signal as zero is accurate for the temperature itself, but half of a zero rise has no meaning, and my original recheck stopped there.
 
-The original supplementary replay stopped on that disagreement. The [offline reader](flash.py) evaluates the very early pulse integral in closed form. It checks the answer against two reflected-source integrals and verifies that the complete window is too short even without calculating the early half-rise. The time to half that tiny observed rise was 0.7974 ms. The time to half the plateau was 93.8554 ms. The model ultimately cited calls 9 and 10, which ran to 400 ms. No historical grade, report or simulation changed. See amendment 70.
+The [offline reader](flash.py) now evaluates this early stage in closed form and compares it with two independent integrals. The time to half of that tiny rise is 0.7974 ms. The time to half of the final rise is 93.8554 ms. The agent went on to cite calls 9 and 10, which ran for 400 ms. No grade, report or simulation changed. Amendment 70 has the details.
 
-## How we handled the pilots
+## What the pilots changed
 
-The original interface rejected eight of 37 responses containing Markdown fences. On four 1A pilot pairs, the first intended engineering actions matched even though the registered outcome was 0/4 without advice and 4/4 with it. We kept every original grade. After [amendment 64](../prereg/AMENDMENTS.md), fresh pilots used the same constrained JSON interface and local validation in both conditions. The new 1A arms each passed 4/4, and the new 1B arms each passed 6/6, plus two reversed-order branches. These pilots used new systems. They do not estimate a treatment effect.
+The first interface rejected eight of 37 replies because they wrapped their JSON in Markdown. In four pilot pairs of study 1A, this alone turned identical first actions into a score of 0 of 4 without advice and 4 of 4 with it. I kept those grades, changed the interface for both settings ([amendment 64](../prereg/AMENDMENTS.md)) and ran new pilots on new problems. All of those sessions passed in both settings.
 
-The first workflow pilot exposed a separate ambiguity. Two of three Python reservoir sessions returned an eighth column containing time. All seven pressure columns exactly matched the retries on both input sets and grids. We retained those errors, clarified only the array contract, and repeated the pilot with six new matched systems. No extra time column appeared in the second round. Both rounds passed 18/18 and both are excluded from the main sample.
+The first pilot of study 2 showed another ambiguity. In two of three Python sessions on flow problems, the program returned an extra column with the time. Its seven pressure columns were identical to those of the corrected version. I kept these errors on record, clarified the required format and repeated the pilot on six new problems. The extra column did not come back. Both rounds passed all 18 sessions, and neither is part of the results.
 
 ## Reproduce the counts
 
-From the repository root with Python 3.11 or newer, no installation or network connection is needed.
+From the top folder of the repository, with Python 3.11 or newer. Nothing needs to be installed, and no network connection is used.
 
 ```sh
 python results/recount.py
 python -m unittest discover -s results -p 'test_recount.py'
 ```
 
-Run `python -m extension` to check the completed study from the exported records. The original `results.flash report` incorporated amendment 70 using retained journals. The earlier `modelcost report` stopped at the early-signal disagreement described above. Neither command is needed here. The model protocols and comparison logic remain fixed.
+The recount checks the file list, looks for missing pairs, recomputes every comparison and applies the stricter checks to the released results. Studies 2, 2B and 3 each have two planned comparisons, adjusted within the study. To check the completed three-model comparison, run `python -m extension`.
 
-The recount checks the file manifest, rejects missing pairs, recomputes the contrasts, separates earlier spending and checks the supplemental criteria against the released measurements. 1A and 1B have distinct prespecified questions. The 36-system workflow study and the one-change follow-up each have their own two-contrast Holm family. The paired model comparisons form another family.
-
-| File | Unit and meaning |
+| File | Contents |
 |---|---|
-| [cases.csv](cases.csv) | A main branch or session, including its initial reading, limit, independent value, actions, citation, physical evidence flag and API usage cost. Heat time is in seconds and reservoir drawdown is in bar. Count shared 1B inspection cost once per case. |
-| [2-main-numerical.csv](2-main-numerical.csv) | The final calculation in each workflow on both the original and undisclosed input. Errors are percentages. Duration applies to heat. Material balance applies to flow. Only available trajectories enter error summaries. |
-| [choices.json](choices.json) | All four physical paths per main reservoir, simulated on both inputs. Used by the offline explorer. |
-| [2b-main-cases.csv](2b-main-cases.csv) | The new one-change test, including order, first action, residual estimates, both inputs’ evidence flags and the final report. |
-| [model-trajectories.csv](model-trajectories.csv) | Earlier suspect calculations and later cited physical evidence for every completed main trial. |
-| [model-reports.csv](model-reports.csv) | One laser-flash trial, with stage, model, tool version, grade, comparison times in seconds, additional diagnostics and transcript hash. Blank values are unavailable. Pilot rows stay separate. |
-| [usage.csv](usage.csv) | Input, cached, created and output tokens by model and stage. USD amounts are usage-based estimates at the registered list prices. The historical flag separates prior activity. Local compute and human review are unpriced. |
+| [cases.csv](cases.csv) | One row per session or continuation, with the starting value, limit, independent solution, actions, cited value, physical checks and charges. Heat times are in seconds and pressure drops in bar. In study 1B, the cost of the shared diagnosis should be counted once per case. |
+| [2-main-numerical.csv](2-main-numerical.csv) | The final calculation of each session in study 2 on both sets of inputs. Errors are percentages. |
+| [2b-main-cases.csv](2b-main-cases.csv) | Every session of study 2B, with its order, first action, balance errors, checks on both sets of inputs and final report |
+| [choices.json](choices.json) | The results of all four possible actions on every problem of study 2B |
+| [model-reports.csv](model-reports.csv) | One laser-flash trial per row, with the model, tools, grade, times, additional checks and transcript fingerprint. Blank values are unavailable. |
+| [model-trajectories.csv](model-trajectories.csv) | Earlier faulty simulations and later cited ones in every completed trial |
+| [usage.csv](usage.csv) | Tokens by model and stage. Charges are estimates at list prices. |
 
-The exported rows let readers verify arithmetic. Reproducing every grade, submitted solver and price receipt from scratch requires the retained private journals. The source archive excludes those journals and all new live credentials and approvals. The original public study files remain as they were.
+These files let you check the arithmetic. Rebuilding every grade, program and charge from scratch needs the private session logs, which are not part of this repository.
 
-[Interface and limits](../investigations/README.md) · [Recovery measures](../recovery/SCORECARD.md) · [Diagnostic comparison](../study1b/DESIGN.md) · [Three workflows](../environments/README.md) · [One-change study](../triage/PROTOCOL.md) · [Model comparison](../modelcost/README.md) · [Amendments](../prereg/AMENDMENTS.md)
+*Plans and methods:* [interface and its limits](../investigations/README.md), [recovery measures](../recovery/SCORECARD.md), [diagnosis study](../study1b/DESIGN.md), [three workflows](../environments/README.md), [one-repair study](../triage/PROTOCOL.md), [model comparison](../modelcost/README.md) and [amendments](../prereg/AMENDMENTS.md).

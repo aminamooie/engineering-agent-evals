@@ -162,23 +162,35 @@ def paths() -> dict[str, Counter[str]]:
     return totals
 
 
+TITLES = {"2D": "short replies", "2E": "reply length", "2G": "long replies"}
+WORKFLOWS = {
+    "python": "Python",
+    "python_advice": "Python with advice",
+    "tools": "Tools",
+    "tools_advice": "Tools with advice",
+    "python_long": "Python, longer replies",
+    "python_long_advice": "Python, longer, with advice",
+}
+DISPLAYS = {"radius": "Error bound only", "interval": "Range printed as well"}
+
+
 def main() -> None:
-    print("Haiku 5.5 | main samples only | uses recorded physical checks")
+    print("Claude Haiku 5.5, main sessions only. The grades use the recorded results of the physical checks.")
     for name, path in (("2D", "main-sessions.csv"), ("2E", "allowance/main-sessions.csv"), ("2G", "confirmation/main-sessions.csv")):
         outcome = compare(list(csv.DictReader(read(path).decode().splitlines())), allowance=name == "2E", confirmation=name == "2G")
-        print(f"\n{name}  {'workflow':23s}  trials  answered  correct  supported  complete  cut off")
+        print(f"\nStudy {name}, {TITLES[name]}")
+        print(f"    {'workflow':28s}  sessions  answered  correct  supported  complete  cut off")
         for arm, v in outcome["counts"].items():
-            print(
-                f"    {arm:23s}  {v['n']:6}  {v['answered']:8}  {v['correct']:7}  {v['supported']:9}  {v['complete']:8}  {v['truncated']:7}"
-            )
-        effect = "advice in Python" if name == "2G" else "advice" if name == "2D" else "higher token limit"
-        print(
-            f"Additional completions with {effect}: {outcome['added']:+d}/{outcome['per_level']}. Two-sided p = {float(outcome['p']):.6g}."
-        )
-    print("\n2F  Applying the supplied uncertainty rule")
+            grades = f"{v['answered']:8}  {v['correct']:7}  {v['supported']:9}  {v['complete']:8}  {v['truncated']:7}"
+            print(f"    {WORKFLOWS[arm]:28s}  {v['n']:8}  {grades}")
+        effect = "advice, in Python" if name == "2G" else "advice" if name == "2D" else "longer replies"
+        gain = f"{outcome['added']:+d}/{outcome['per_level']}"
+        print(f"    Complete sessions gained with {effect}: {gain} (two-sided p = {float(outcome['p']):.6g}).")
+    print("\nStudy 2F, withholding judgment")
     for label, c in paths().items():
-        print(f"    {label:12s}  {c['complete']}/96 complete, {c['warranted_withholding']}/24 warranted deferrals")
-    print("\nRun python -m advice for numerical verification, timing and usage.")
+        withheld = f"Judgment withheld where the rule asks for it: {c['warranted_withholding']}/24"
+        print(f"    {DISPLAYS[label]:28s}  {c['complete']}/96 complete. {withheld}")
+    print("\nTo repeat the physical checks as well, install the package and run python -m advice.")
 
 
 if __name__ == "__main__":

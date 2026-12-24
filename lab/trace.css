@@ -211,6 +211,7 @@ input {
 }
 .recovery p:not(.eyebrow) {
   max-width: 81ch;
+  margin-bottom: 0.9rem;
 }
 .recovery img {
   display: block;

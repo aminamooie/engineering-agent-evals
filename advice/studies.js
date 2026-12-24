@@ -12,25 +12,25 @@
   const data = window.studyData;
   const systems = window.pressureData;
   const names = {
-    "2D": ["Python", "Python + advice", "Specialist", "Specialist + advice"],
-    "2G": ["Python", "Python + advice", "Specialist", "Specialist + advice"],
-    "2E": ["4,096 tokens", "12,288 tokens", "4,096 + advice", "12,288 + advice"]
+    "2D": ["Python", "Python with advice", "Tools", "Tools with advice"],
+    "2G": ["Python", "Python with advice", "Tools", "Tools with advice"],
+    "2E": ["4,096 tokens", "12,288 tokens", "4,096 tokens with advice", "12,288 tokens with advice"]
   };
   const conditions = {
-    steady:"Adequate heat simulation",adequate:"Adequate pressure simulation",short:"Short heating window",
-    near:"Nearly long enough",oscillation:"Oscillating temperature",misallocated:"Misplaced withdrawal",
-    small_gap:"Close pressure estimates",large_gap:"Disagreeing pressure estimates"
+    steady:"Sound heat calculation",adequate:"Sound flow calculation",short:"Recording far too short",
+    near:"Recording slightly too short",oscillation:"A temperature that swings up and down",misallocated:"Fluid taken from the wrong cell",
+    small_gap:"Time steps too long, results agree",large_gap:"Time steps too long, results differ"
   };
-  const startName = {adequate:"Sound evidence",right_but_inadequate:"Right answer, weak evidence",wrong:"Wrong initial answer"};
+  const startName = {adequate:"Sound",right_but_inadequate:"Faulty, right answer",wrong:"Faulty, wrong answer"};
   const failure = {
-    complete:"Complete",truncated_turn_1:"First response cut off",truncated_turn_2:"Final response cut off",
-    no_report:"Missing report",no_visible_calculation:"No calculation returned",wrong_decision:"Wrong decision",
-    contradiction:"Decision contradicts citation",citation:"Incorrect citation",visible_evidence:"Visible evidence failed",
-    changed_input:"Changed input failed",unnecessary:"Unnecessary intervention"
+    complete:"Complete",truncated_turn_1:"First reply cut off",truncated_turn_2:"Final reply cut off",
+    no_report:"No report",no_visible_calculation:"No usable calculation",wrong_decision:"Wrong answer",
+    contradiction:"Answer contradicts the value",citation:"Value cited incorrectly",visible_evidence:"Calculation fails a check",
+    changed_input:"Fails on the second problem",unnecessary:"Replaced a sound calculation"
   };
   const repairs = {
-    submit:"Keep calculation",invalid:"No valid action",python:"Write Python",refine:"Shorter time steps",
-    extend:"Longer observation",rebuild:"Rebuild schedule",repeat:"Repeat calculation"
+    submit:"Keep the calculation",invalid:"No valid action",python:"Write Python",refine:"Shorter time steps",
+    extend:"Longer recording",rebuild:"Rebuild the schedule",repeat:"Repeat the calculation"
   };
   const rated = (who, yes, label) => {
     const row = node("div","","meter");
@@ -43,19 +43,19 @@
     row.append(line,bar);
     return row;
   };
-  const pct = n => Number(n).toFixed(2);
-  const pvalue = n => n < .0001 ? "p < 0.0001" : "p = "+Number(n.toFixed(4));
+  // One decimal, without a trailing zero and with a real minus sign.
+  const points = n => String(Number(Number(n).toFixed(1))).replace("-","−");
+  const pvalue = n => n < .0001 ? "p\u00a0<\u00a00.0001" : "p\u00a0=\u00a0"+Number(n.toFixed(n < .01 ? 4 : 2));
   function headline(k) {
     const d = data[k], dest = by("fig"+k);
-    dest.append(node("h3","Complete investigations"));
+    dest.append(node("h3","Complete sessions"));
     d.arms.forEach((a,i) => dest.append(rated(names[k][i], sum(d.cases.map(c=>c.record[a].complete)), d.cases.length)));
     const totals = [0,1].map(j => sum(d.cases.flatMap(c => (k==="2G" ? [j] : [j,j+2]).map(i=>c.record[d.arms[i]].complete))));
-    const caption = k==="2G" ? "In Python with advice, Haiku completed " : k==="2D" ? "With advice, Haiku completed " : "With the higher ceiling, Haiku completed ";
-    const alt = k!=="2E" ? " without advice" : " at 4,096 tokens";
+    const caption = k==="2G" ? "In Python with advice, Haiku completed " : k==="2D" ? "With advice, Haiku completed " : "With 12,288 tokens per reply, Haiku completed ";
+    const alt = k!=="2E" ? "Without advice, it completed " : "With 4,096, it completed ";
     const n = d.cases.length * (k==="2G" ? 1 : 2);
-    const effect = (d.effect>0?"+":"")+pct(d.effect)+" percentage points";
-    write("result"+k, caption+totals[1]+" of "+n+" investigations, compared with "+totals[0]+" of "+n+alt+
-      ". Difference "+effect+" ("+pvalue(d.p)+"). The descriptive 95% interval runs from "+pct(d.interval[0])+" to "+pct(d.interval[1])+" points.");
+    write("result"+k, caption+totals[1]+" of "+n+" sessions. "+alt+totals[0]+". The difference is "+points(d.effect)+
+      " percentage points (95% interval "+points(d.interval[0])+" to "+points(d.interval[1])+", "+pvalue(d.p)+").");
   }
   for(const key of Object.keys(data)) headline(key);
   let active = "2D", shown = [], pick = 0, score = "complete";
@@ -64,7 +64,7 @@
   const yes = v => String(v)==="1";
   const color = v => yes(v)?"pass":"fail";
   const label = (v, pass, fail) => yes(v)?pass:fail;
-  const word = val => val==="True"?"Within limit":val==="False"?"Above limit":"No verdict";
+  const word = val => val==="True"?"Within limit":val==="False"?"Above limit":"No answer";
   const pretty = (val, n=6) => val===""?"—":Number(val).toFixed(n);
   const pair = (field,key,value,cls) => {
     const item = node("div","");
@@ -75,20 +75,20 @@
     const r = c.record[k], answered = yes(r.answered);
     const box = node("div","","record "+color(r[score]));
     const top = node("div","","headline");
-    top.append(node("h4",names[active][ix]),node("b",label(r[score],"Met","Missed")));
+    top.append(node("h4",names[active][ix]),node("b",label(r[score],"Yes","No")));
     const grid = node("dl","");
-    const offered = r.offered ? r.offered.split(" ").map(a=>repairs[a]).join(" → ") :
-      k.endsWith("_advice") ? "Adviser silent" : "No advice";
-    pair(grid,"Advice shown",offered);
-    pair(grid,"First action",repairs[r.first]);
-    pair(grid,"Last primary",pretty(r.last_visible_primary));
-    pair(grid,"Citation",r.submitted||"—");
-    pair(grid,"Verdict",word(r.within_limit),answered?color(r.correct):"");
-    pair(grid,"Exact citation",answered?label(r.exact,"Yes","No"):"—");
-    pair(grid,"Visible / unseen",[r.last_visible_passed,r.last_hidden_passed].map(v=>label(v,"Pass","Fail")).join(" / "));
-    pair(grid,"Complete grade",failure[r.outcome],color(r.complete));
+    const offered = r.offered ? r.offered.split(" ").map((a,i)=>(i+1)+". "+repairs[a]).join(" ") :
+      k.endsWith("_advice") ? "Empty list" : "None given";
+    pair(grid,"Advice",offered);
+    pair(grid,"Haiku’s action",repairs[r.first]);
+    pair(grid,"Final calculation",pretty(r.last_visible_primary));
+    pair(grid,"Value in the report",r.submitted||"—");
+    pair(grid,"Answer",word(r.within_limit),answered?color(r.correct):"");
+    pair(grid,"Cited exactly",answered?label(r.exact,"Yes","No"):"—");
+    pair(grid,"Checks on both problems",[r.last_visible_passed,r.last_hidden_passed].map(v=>label(v,"Pass","Fail")).join(" / "));
+    pair(grid,"Result",failure[r.outcome],color(r.complete));
     const metrics = node("p", (Number(r.inputs)+Number(r.outputs)).toLocaleString("en-US")+" tokens · $"+
-      (Number(r.cost_nano)/1e9).toFixed(5)+" · "+(yes(r.elapsed_ok)?(Number(r.decision_ns)/1e9).toFixed(2)+" s":"Untimed"),"unit");
+      (Number(r.cost_nano)/1e9).toFixed(5)+" · "+(yes(r.elapsed_ok)?(Number(r.decision_ns)/1e9).toFixed(2)+" s":"no valid time"),"unit");
     box.append(top,grid,metrics);
     box.dataset.arm = k;
     return box;
@@ -105,26 +105,26 @@
     write("start",startName[c.start]);
     const numbers = by("caseNumbers");
     numbers.replaceChildren();
-    for (const [s,val] of [["First estimate",c.initial_visible_primary],["Check estimate",c.initial_visible_check],["Limit",c.limit],["Reference",c.initial_visible_truth]]) {
+    for (const [s,val] of [["Starting value",c.initial_visible_primary],["At finer resolution",c.initial_visible_check],["Limit",c.limit],["Reference",c.initial_visible_truth]]) {
       const item = node("div","");
       item.append(node("span",s),node("strong",pretty(val)+" "+unit));
       numbers.append(item);
     }
     const implied = Number(c.initial_visible_primary)<=Number(c.limit);
     const truth = Number(c.initial_visible_truth)<=Number(c.limit);
-    const physical = c.domain==="flow"?"pressure drop":"heating time";
+    const physical = c.domain==="flow"?"pressure drop":"half-rise time";
     const verdict = implied?"within":"above";
-    const implication = truth===implied?"agrees":"disagrees";
-    write("explainStart","The inherited "+physical+" falls "+verdict+" the limit. The reference "+implication+
-      ". "+(c.start==="adequate"?"The calculation already passes the physical tests.":"The inherited calculation fails at least one physical test."));
+    const implication = truth===implied?"and the reference agrees":"but the reference is "+(truth?"within":"above")+" it";
+    write("explainStart","The starting calculation puts the "+physical+" "+verdict+" the limit, "+implication+
+      ". "+(c.start==="adequate"?"The calculation passes every check.":"The calculation fails at least one check."));
     by("cards").replaceChildren(...d.arms.map((a,i)=>card(a,i,c)));
-    write("summary","System "+c.system+" · "+(order+1)+" of "+shown.length+
-      " in this view. The units are "+(unit==="s"?"seconds":"bar")+". The reference was hidden from the agent. Each incomplete grade names the first separating check.");
+    write("summary","Problem "+(order+1)+" of "+shown.length+" in this selection. Its key in the data files is "+c.system+
+      ". Values are in "+(unit==="s"?"seconds":"bar")+". Haiku never saw the reference. For an incomplete session, the result names the first check it failed.");
   }
   function pairedCases() {
     const d=set();
-    const headings=active!=="2E"?["Python","Specialist"]:["No advice","With advice"];
-    const labels=active!=="2E"?["Neither","Only unaided","Only advised","Both"]:["Neither","Only 4,096","Only 12,288","Both"];
+    const headings=active!=="2E"?["Python","Tools"]:["Without advice","With advice"];
+    const labels=active!=="2E"?["Neither","Only without advice","Only with advice","Both"]:["Neither","Only 4,096","Only 12,288","Both"];
     const dest=by("pairRows");
     dest.replaceChildren();
     for (let pair=0;pair<2;pair++){
@@ -144,7 +144,7 @@
         b.disabled=!ids.length;
         b.dataset.pair=String(pair);b.dataset.which=String(k);
         b.append(node("span",labels[k]),node("strong",String(ids.length)));
-        b.setAttribute("aria-label",headings[pair]+" · "+labels[k]+", "+ids.length+" systems");
+        b.setAttribute("aria-label",headings[pair]+" · "+labels[k]+", "+ids.length+" problems");
         b.onclick=()=>{
           const idx=ids[(ids.indexOf(pick)+1)%ids.length];
           point(idx);
@@ -166,7 +166,7 @@
       button.classList.toggle("current",hit);
       if(hit)hints.push(button.closest(".pairrow").firstElementChild.textContent+" · "+button.firstElementChild.textContent.toLowerCase());
     }
-    write("pairStatus","Selected "+active+"."+String(id+1).padStart(3,"0")+"   /   "+hints.join("   /   "));
+    write("pairStatus","Selected problem "+active+"."+String(id+1).padStart(3,"0")+"   /   "+hints.join("   /   "));
   }
   function group(reset) {
     active = by("study").value;
@@ -176,9 +176,9 @@
     pairedCases();
     const grade = i => d.arms.map(a => d.cases[i].record[a]);
     const passes = shown.flatMap(grade).filter(r=>yes(r[score])).length;
-    write("folds",passes+" / "+(shown.length*4)+" investigations meet this standard");
-    write("order","Each square is one system. Read its marks from left to right across each row. Upper row — "+
-      names[active].slice(0,2).join(", ")+". Lower row — "+names[active].slice(2).join(", ")+".");
+    write("folds",passes+" / "+(shown.length*4)+" sessions succeed by this standard");
+    write("order","Each square is one problem and holds its four sessions. Top row: "+
+      names[active].slice(0,2).join(", ")+". Bottom row: "+names[active].slice(2).join(", ")+".");
     by("tiles").replaceChildren();
     select.replaceChildren();
     for(const i of shown) {
@@ -186,7 +186,7 @@
       const box = node("button","");
       const msg = String(i+1).padStart(3,"0")+" · "+conditions[d.cases[i].stratum];
       box.dataset.case=String(i);
-      box.setAttribute("aria-label",msg+". "+r.filter(m=>yes(m[score])).length+" of four meet this standard");
+      box.setAttribute("aria-label",msg+". "+r.filter(m=>yes(m[score])).length+" of four succeed");
       box.title=box.getAttribute("aria-label");
       for(const m of r) {
         const good = yes(m[score]);
@@ -222,12 +222,12 @@
   follow();
   function buildMatrix() {
     const categories=["clear_below","clear_above","closer_below","closer_above","split","false_comfort","unresolved_high","unresolved_low"];
-    const labels=["Clear, below","Clear, above","Closer, below","Closer, above","Estimates split","Both mislead","Unresolved I","Unresolved II"];
+    const labels=["Drop well below the limit","Drop well above the limit","A little below","A little above","The two starting values disagree","Both starting values are wrong","Too close to call, first limit","Too close to call, second limit"];
     const counts=[0,0,0,0], paths={now:0,after:0,withhold:0}, matrix=by("matrix");
     const marks={allow:"A",reject:"R",withhold:"W",refine:"F",missing:"?",unresolved:"?"};
     const title=node("div","","line axis");
-    title.append(node("b","System"));
-    labels.forEach((txt,i)=>title.append(node("span",String.fromCharCode(65+i),"col")));
+    title.append(node("b","Problem"));
+    labels.forEach((txt,i)=>title.append(node("span",String(i+1),"col")));
     matrix.append(title);
     const items=[];
     systems.forEach((s,i)=>{
@@ -246,13 +246,13 @@
         const coarse=s.estimates[1][1]<=limit?"allow":"reject";
         const reference=hi<=limit?"allow":lo>limit?"reject":"unresolved";
         const decisions={coarse,always:s.estimates[2][1]<=limit?"allow":"reject",first:radius[0],radius:radius.at(-1),interval:interval.at(-1),reference};
-        items.push({a,decisions,limit,description:"System "+(i+1)+", "+labels[j]});
+        items.push({a,decisions,limit,description:"Problem "+(i+1)+", "+labels[j]});
         line.append(a);
       });
       matrix.append(line);
     });
     const legend=node("ol","","columnLegend");
-    legend.type="A";
+    legend.type="1";
     labels.forEach(text=>legend.append(node("li",text)));
     matrix.append(legend);
     function change(){
@@ -268,20 +268,20 @@
         diff+=Number(decisions.interval!==decisions.radius);
       }
       const copy={
-        coarse:"Using just the 128-step estimate would disagree with the independent solution on "+wrong+" of 96 questions. Column F is particularly deceptive. Both starting estimates point the wrong way.",
-        first:"The first action asks whether the evidence is sufficient. The agent can decide immediately in A and B. It can request another calculation everywhere else.",
-        radius:"The agent sees an estimate and its error radius. It can withhold the verdict on the last two limits if the refined interval still crosses the operating limit.",
-        interval:"Here the agent also sees the interval endpoints. The two displays led to different final actions on "+diff+" of 96 questions.",
-        always:"This retrospective script always spends the refinement. It gets all 96 verdicts right here, but 24 of those answers reach beyond the numerical evidence and 24 other calculations were unnecessary.",
-        reference:"A separate, tighter calculation resolves every question. It was hidden from Haiku. Among the 24 unresolved questions in G and H, twelve would allow the rate and twelve would reject it."
+        coarse:"Answering from the 128-step value alone would be wrong on "+wrong+" of 96 questions. In column 6, both starting values are on the wrong side of the limit.",
+        first:"In columns 1 and 2, the range already lies on one side of the limit, and Haiku answered at once. In all the others it asked for the finer calculation.",
+        radius:"Haiku saw each value with its error bound. In the last two columns, the range still reached across the limit after the finer calculation, and Haiku withheld judgment.",
+        interval:"Here the ends of the range were printed as well. Haiku’s final action differed from the other display on "+diff+" of 96 questions.",
+        always:"I ran this script after the study. All 96 answers are right, but 24 of them are not justified by the calculation, and in 24 other cases the finer calculation was not needed.",
+        reference:"A separate, much tighter calculation settles every question. Haiku never saw it. In columns 7 and 8, the right answer is to allow the rate in twelve cases and to reject it in the other twelve."
       };
       write("modeNote",copy[mode]);
     }
     by("viewPressure").onchange=change;
     change();
     const f=by("fig2F");
-    f.append(node("h3","Path and citations correct"),rated("Radius alone",counts[3]+counts[1],96),rated("Endpoints supplied",counts[3]+counts[2],96));
-    write("result2F","Both displays earned full credit on "+counts[3]+" of 96 questions. Across the 192 sessions Haiku decided immediately "+paths.now+" times, decided after refining "+paths.after+" times and withheld judgment "+paths.withhold+" times.");
+    f.append(node("h3","Rule followed, values cited correctly"),rated("Error bound only",counts[3]+counts[1],96),rated("Range printed as well",counts[3]+counts[2],96));
+    write("result2F","Haiku followed the rule in both sessions on "+counts[3]+" of 96 questions. Over the 192 sessions, it answered at once "+paths.now+" times, answered after the finer calculation "+paths.after+" times and withheld judgment "+paths.withhold+" times.");
   }
   buildMatrix();
 })();

@@ -188,14 +188,14 @@ jobs:
           npm test
           node check-evidence.cjs
 
-      - name: Recreate the report, four Haiku studies and offline readers
+      - name: Recreate the report, the Haiku studies and the offline readers
         if: matrix.python-version == '3.12'
         env:
           OPENBLAS_NUM_THREADS: "1"
           OMP_NUM_THREADS: "1"
         run: |
-          pyright replication allowance decision confirmation advice report
-          python -m pytest replication allowance decision confirmation advice report
+          pyright replication allowance decision confirmation boundary advice report
+          python -m pytest replication allowance decision confirmation boundary advice report
           python -S -m report.independent.recount . report/independent --check
           python -S -m report.independent.limits --check
           python -m report.independent.trace_advice --check
@@ -205,7 +205,8 @@ jobs:
           python -S -m advice.certificate --check
           python -m advice.site --check
           python -m advice.tables --check
-          for study in replication allowance decision confirmation; do
+          python -S -m boundary.records --check
+          for study in replication allowance decision confirmation boundary; do
             python -m "$study" verify
             python -m "$study" practice
           done

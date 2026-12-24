@@ -115,7 +115,7 @@ async function history(p) {
     assert.equal(reduced,list(row.intermediate_list_inside_revised_rule));
     assert.equal(prior,list(row.original_advice));
     assert.equal(full!==reduced,key.startsWith("A"));
-    assert(title.startsWith("Well "+key+" "));
+    assert(title.startsWith("Problem "+key+" "));
     const group=raw.flow.matrix.find(g=>g.label===key);
     assert(group && display.length===3);
     for(let i=0;i<3;i++){
@@ -230,7 +230,7 @@ async function results(p, thorough) {
             if (card.classList.contains("pass")!==yes || b.children[j].classList.contains("pass")!==yes ||
               info[2]!== (row.last_visible_primary===""?"—":Number(row.last_visible_primary).toFixed(6)) ||
               info[3]!== (row.submitted||"—") ||
-              info[4]!== (row.within_limit==="True"?"Within limit":row.within_limit==="False"?"Above limit":"No verdict"))
+              info[4]!== (row.within_limit==="True"?"Within limit":row.within_limit==="False"?"Above limit":"No answer"))
               errors.push(row.session+" "+key);
           }
         }

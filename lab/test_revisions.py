@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 
 import pytest
 
@@ -84,7 +85,10 @@ def test_summary_counts_come_from_the_products():
         for k in ("repair-map.json", "trace-data.js", "flash-checks.csv", "paired-precision.csv", "rates.csv")
     }
     actual = report(products)
-    assert all(v in actual for v in ("90 / 92", "36 / 36", "31 / 32", "31/32", "16/32", "69/79", "23.1%", "+1.45%", "+1.50%"))
+    for text in ("90 of 92", "36 of 36", "157 of 160", "69 of 79", "Python 31 of 32, tools 16 of 32", "23.1%", "+1.45%", "+1.50%"):
+        assert text in actual
+    assert re.search(r"Sound +31 of 32\n", actual)
     groups = json.loads(products["repair-map.json"])
     groups["same"]["H2.1"][0] = "kept"
-    assert "89 / 92" in report({**products, "repair-map.json": json.dumps(groups)})
+    changed = report({**products, "repair-map.json": json.dumps(groups)})
+    assert "89 of 92" in changed and "156 of 160" in changed

@@ -11,84 +11,83 @@
 <link rel="stylesheet" href="accuracy.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to the investigation</a>
+<a class="skip" href="#main">Skip to the comparison</a>
 <header><div class="bar">
  <a class="logo" href="index.html"><svg width="41" height="35" viewBox="0 0 44 36" fill="none" aria-hidden="true">
  <path d="M1 28H43 M1 18H43 M1 8H43" stroke="#bdcecf" stroke-width="1"/>
  <path d="M2 27L8 15L14 27L20 5L26 27L32 14L38 17L42 17" stroke="#b14412" stroke-width="2.15" stroke-linejoin="round"/>
  <path d="M2 28C18 28 16 12 29 11H42" stroke="#006754" stroke-width="2.6" /></svg>Engineering Agent Evals</a>
- <nav aria-label="Laboratory"><a href="index.html">Try a case</a> <a href="simulations.html">Simulations</a> <a href="well.html">Well limits</a> <a href="accuracy.html" aria-current="page">Accuracy &amp; cost</a> <a href="index.html#cases">Evidence</a></nav>
+ <nav aria-label="Pages"><a href="index.html">One flow problem</a> <a href="simulations.html">Heat and flow</a> <a href="well.html">Close to the limit</a> <a href="accuracy.html" aria-current="page">Precision and cost</a> <a href="../advice/index.html">Haiku studies</a> <a href="index.html#pages">All pages</a></nav>
 </div></header>
 <main id="main">
 <section class="titleline">
-  <div><p class="eyebrow">Experiment 2C &nbsp; / &nbsp; Comparing workflows</p>
+  <div><p class="eyebrow">Study 2C &nbsp; / &nbsp; Python and ready-made tools</p>
   <h1>How accurate is<br>accurate enough?</h1></div>
-  <p class="lede">An engineer can ask a specialist tool to repeat a calculation at higher resolution, or write a different solver in Python. What did the extra flexibility buy, and what did it cost?</p>
+  <p class="lede">To replace a faulty calculation, Opus either wrote its own Python program or picked a repair from a short menu of ready-made tools. What did the extra freedom of Python buy, and what did it cost?</p>
 </section>
 <section class="precision">
   <div class="question">
-    <p class="tag">A retrospective test</p>
-    <h2>Set the maximum error</h2>
-    <p>Start with the 32 defective calculations where both workflows received advice. Each repair produced four values, two for the original problem and two for a changed input. Count a repair only if <b>all four</b> fall within your tolerance.</p>
-    <div id="limits" role="group" aria-label="Maximum permissible relative error"></div>
-    <p class="fine">The registered quantity cutoff was 1%. Moving this control tests the saved calculations. The agent never saw the tighter requirements, and the registered grades stay fixed.</p>
+    <p class="tag">Checked after the study</p>
+    <h2>How much error would you accept?</h2>
+    <p>These are the 32 faulty starting calculations, in the sessions with advice. Every repair produced four values: two resolutions on the problem itself, and two on a second problem with different inputs. A repair counts only if <b>all four</b> are within the error you accept.</p>
+    <div id="limits" role="group" aria-label="Largest relative error you accept"></div>
+    <p class="fine">The study accepted 1%. The tighter limits are my own check of the saved calculations. The agent never saw them, and they change no grades.</p>
   </div>
   <figure class="assessment">
-    <figcaption>Pairs within <b id="threshold"></b> of the reference</figcaption>
+    <figcaption>Repairs within <b id="threshold"></b> of the reference</figcaption>
     <div id="passing" aria-live="polite"></div>
     <p id="explain"></p>
-    <p class="fine">Each square represents one system. Both workflows use the same order. Select any square to inspect the calculation.</p>
+    <p class="fine">Each square is one problem, in the same order in both rows. Select a square to compare the two repairs. The reference is an independent solution that the agent never sees.</p>
     <noscript>Open the <a href="data/paired-precision.csv">paired results</a> for a static record.</noscript>
   </figure>
 </section>
 <section class="facts">
-  <div><b>32 / 32</b><p>Python had a smaller maximum quantity error in every advised repair.</p></div>
-  <div><b>69 / 79</b><p>Specialist tools finished sooner in 69 timed pairs across both advice levels.</p></div>
-  <div><b>23.1%</b><p>Lower total API charges for the specialist workflows across the 80 primary pairs.</p></div>
+  <div><b>32 / 32</b><p>With advice, Python had the smaller error in every one of the 32 repairs.</p></div>
+  <div><b>69 / 79</b><p>Sessions with tools finished sooner in 69 of 79 timed pairs, with and without advice.</p></div>
+  <div><b>23.1%</b><p>Sessions with tools cost 23.1% less than those with Python, over all 80 pairs.</p></div>
 </section>
 <section id="pair" aria-labelledby="pair-title">
-  <div class="line"><div><p class="eyebrow">Side by side &nbsp; / &nbsp; 96 recorded pairs</p><h2 id="pair-title">Follow one calculation</h2></div>
+  <div class="line"><div><p class="eyebrow">Side by side &nbsp; / &nbsp; 96 recorded pairs</p><h2 id="pair-title">Compare one pair</h2></div>
     <div class="pick">
-      <label>Cases<select id="sample"><option value="faults">Advised repairs</option><option value="main">All primary pairs</option><option value="repeat">Repeat pairs</option></select></label>
-      <label>Case and advice<select id="record"></select></label>
+      <label>Pairs<select id="sample"><option value="faults">Repairs with advice</option><option value="main">All 80 main pairs</option><option value="repeat">16 repeats</option></select></label>
+      <label>Problem<select id="record"></select></label>
     </div>
   </div>
   <div class="panel">
     <div class="summary" aria-live="polite">
       <p id="mode" class="tag"></p><h3 id="subject"></h3>
       <p id="target"></p><p id="reading"></p>
-      <div class="links"><a id="open-py" href="../extension/index.html">See Python →</a><a id="open-tools" href="../extension/index.html">See specialist →</a></div>
+      <div class="links"><a id="open-py" href="../extension/index.html">Session with Python →</a><a id="open-tools" href="../extension/index.html">Session with tools →</a></div>
     </div>
     <div class="results">
       <table>
         <caption>Measurements on the selected pair</caption>
-        <thead><tr><th scope="col">Metric</th><th scope="col">Python</th><th scope="col">Specialist</th></tr></thead>
+        <thead><tr><th scope="col">Measure</th><th scope="col">Python</th><th scope="col">Tools</th></tr></thead>
         <tbody id="scores"></tbody>
       </table>
-      <p class="fine">The report cites the primary value on the original input. Each input has two calculations. Its worst error is the larger of the two relative errors. The overall maximum covers all four. A dash means timing was lost on restart.</p>
+      <p class="fine">The agent cites one value for the problem it sees. For grading, that problem and a second one are each calculated at two resolutions, and the table shows the largest error in each group. A dash means that the time was lost when a session was restarted.</p>
     </div>
   </div>
 </section>
 <section class="methods">
-  <div><h2>Why the difference?</h2>
-    <p>With Python, the agent could replace the solver. For example, it could compute the pressure evolution of the seven cells from a matrix exponential. The specialist tool used a fixed method that approximated the evolution with a finite number of time steps. A smaller step usually helps, but it still leaves a numerical error.</p>
-    <p>Try <a href="#pair-H2.1-1-0">H2.1 with advice</a>. On the changed input alone, the specialist’s larger error was 0.24464%, just below Python’s 0.24672%. Include the original input and the ordering reverses. The specialist’s error there reached 0.25094%.</p>
+  <div><h2>Why is Python more accurate?</h2>
+    <p>In Python, the agent could change the method. For the seven cells, for example, it could use a matrix exponential, which has no error from time steps. The ready-made tools use a fixed method that moves forward in time steps. Smaller steps usually help, but they always leave some error.</p>
+    <p>The gap is not always large. Look at <a href="#pair-H2.1-1-0">H2.1 with advice</a>. On the second problem alone, tools did slightly better, with a largest error of 0.24464% against 0.24672% for Python. On the problem the agent saw, however, the error with tools reached 0.25094%, so Python had the smaller error over both.</p>
   </div>
-  <div><h2>What did we time?</h2>
-    <p>Elapsed time covered a decision, including model calls, any solver work and container setup. It excluded later validation. One of 80 primary pairs lacked a usable time because of a restart. Python cost $3.200640 in aggregate and specialist tools cost $2.462808, at the study’s model prices. These figures exclude the cost of building tools and providing the infrastructure.</p>
-    <p>The 16 repeats are available in the selector and excluded from those totals. All times describe this setup. <a href="../extension/index.html#timing">Inspect the study’s timing results</a>.</p>
+  <div><h2>What do time and cost include?</h2>
+    <p>The time covers everything up to the answer: the model calls, the calculations and the start of the container. It leaves out the grading. One of the 80 pairs has no usable time, because a session was restarted. At the model prices of the study, the 80 Python sessions cost $3.200640 in total and the 80 with tools $2.462808. That leaves out the cost of building the tools and of the computers.</p>
+    <p>You can select the 16 repeats above, but they are not part of these totals. The times apply to this setup only. <a href="../extension/index.html#timing">More on timing</a></p>
   </div>
 </section>
 <section class="recovery">
-  <h2>Does the same tradeoff appear with Haiku?</h2>
-  <p>In a separate study with a larger response allowance, specialist sessions finished sooner in 202 of 239 timed pairs. With advice on 96 defective systems, Python met the requested 1% numerical cutoff on 80 and the specialist tools on 93. At a retrospective 0.1%, the same calculations met it on 66 and 36 respectively.</p>
-  <p>These are checks on the numerical values for both inputs. Missing results count as failures. The numbers include calculations the model kept. The models faced different systems, instructions and response limits. <a href="../advice/Tables.md">Compare all workflows</a> or <a href="../advice/agreement.html">check what the right answers conceal</a>.</p>
+  <h2>Is it the same with Haiku?</h2>
+  <p>Only in part. In the later study with long replies, Haiku also finished sooner with tools, in 202 of 239 timed pairs. But at the 1% that the study accepts, tools were ahead. With advice on 96 faulty starting calculations, the final calculation was within 1% on 93 with tools and on 80 with Python. At 0.1%, the order reverses, with 36 for tools and 66 for Python.</p>
+  <p>These counts use the values on both problems. A missing result counts as a failure, and a starting calculation that the agent kept counts like any other. The two models worked on different problems, with different instructions and reply limits, so the numbers do not compare the models with each other. <a href="../advice/Tables.md">Tables for all four workflows</a> or <a href="../advice/agreement.html">65 problems with four right answers</a></p>
 </section>
-<div class="links data-links"><a href="data/paired-precision.csv" download>All pairs (CSV)</a><a href="data/paired-precision.json">Grouped results</a><a href="compare.py">Independent calculations</a><a href="well.html#rate-1.45">When precision changes a verdict →</a></div>
+<div class="links data-links"><a href="data/paired-precision.csv" download>All pairs (CSV)</a><a href="data/paired-precision.json">Grouped results (JSON)</a><a href="compare.py">Code behind this page</a><a href="well.html#rate-1.45">When precision changes the answer →</a></div>
 </main>
-<footer><p><b>Engineering Agent Evals</b> &nbsp;·&nbsp; Amin Amooie<br>Synthetic systems. Runs locally without a network connection.</p>
-<div class="links"><a href="../report/independent/Guide.pdf">Illustrated guide</a><a href="../report/independent/Paper.pdf">Paper</a><a href="../report/independent/limits.html">Test agreement</a>
-<a href="../report/independent/Report.pdf">Technical report</a><a href="../extension/index.html">Opus records</a><a href="../advice/index.html">Haiku studies</a><a href="../README.md">Repository</a></div></footer>
+<footer><p><b>Engineering Agent Evals</b> &nbsp;·&nbsp; Amin Amooie<br>All problems are synthetic. The pages run offline.</p>
+<div class="links"><a href="../report/independent/Guide.pdf">One-page guide</a><a href="../report/independent/Paper.pdf">Paper</a><a href="../report/independent/Report.pdf">Technical report</a><a href="../README.md">Repository</a></div></footer>
 <script src="data/comparison.js"></script>
 <script src="accuracy.js"></script>
 </body>

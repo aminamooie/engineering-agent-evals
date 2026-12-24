@@ -1,247 +1,71 @@
 # Engineering Agent Evals
 
-**Can an AI agent spot a faulty simulation even when the answer looks right?**
+**Can an AI agent tell when an engineering simulation is wrong, repair it and support its answer?**
 
-An independent investigation by **Amin Amooie** into the reliability of AI agents doing engineering work.
+This repository contains tests for AI agents that work with engineering simulations, the recorded results for three Claude models, and the software that checks those results. You can reproduce the findings on your own computer without an account, an API key or any model calls.
 
-I started with a heat transfer test that an AI agent passed every time. Then I looked at one of the temperature curves. It swung up and down where the material should have warmed steadily. My test had accepted a good measurement from a bad simulation.
+In a typical test, an agent receives a finished simulation of heat conduction or fluid flow and must decide whether a design limit is met. Some of the simulations contain a fault. In most of the studies, the agent may keep the calculation or replace it once. It then reports its answer with the number that supports it. Software reruns the agent's work, compares it with an independent solution and assigns three grades.
 
-I built Engineering Agent Evals to turn physics into tests for AI agents. It records what the agent saw, which calculations it trusted and what it changed. You can replay those steps, compare the evidence with an independent physical solution and see whether a repair was necessary.
+| Grade | What it requires |
+|---|---|
+| **Correct** | The yes-or-no answer is right. |
+| **Supported** | The answer is correct, the report quotes the latest calculation accurately, and the quoted number agrees with the answer. The method also passes the physical checks, both on this problem and on a second one that the agent never sees. |
+| **Complete** | The answer is supported, and the agent did not replace a calculation that was already sound. |
 
-[**Try a decision below**](#try-it-in-two-minutes) · [One-page guide](report/independent/Guide.pdf) · [10-page paper](report/independent/Paper.pdf) · [72-page report](report/independent/Report.pdf) · [Run the checks](#quick-start) · [Add a new problem](#build-your-own-evaluation)
+[Paper (14 pages)](report/independent/Paper.pdf) · [Technical report (76 pages)](report/independent/Report.pdf) · [One-page guide](report/independent/Guide.pdf) · [Findings](docs/findings.md) · [Glossary](docs/glossary.md)
 
-## Would you trust this warning?
+## Why grade more than the answer?
 
-In a model of fluid moving through seven connected cells, an AI agent warned that pumping from the last cell would cause too large a pressure drop. The limit was **17.08 bar**. The calculation it cited showed a drop of only **16.14 bar**.
-
-**Would you reverse the warning?** An independent solution put the drop at **17.63 bar**. A grader checking only the verdict would give full credit. A reviewer who changed the verdict to match the calculation would make the wrong call.
+A pump draws fluid from the last of seven connected cells. Will the pressure there drop by more than 17.08 bar? Claude Opus 5.5 answered yes, and an independent solution of 17.63 bar shows that it was right. But the calculation it cited gives a drop of 16.14 bar, which is below the limit. The evidence contradicts the answer. The time steps of that calculation were too long. The software had suggested a different repair first, and the agent had spent its only repair on it.
 
 <picture>
   <source media="(max-width: 560px)" srcset="report/independent/pressure-small.svg">
   <img src="report/independent/pressure.svg" alt="The agent cited a pressure drop of 16.14 bar, below a limit of 17.08 bar. The independent solution was 17.63 bar, above the limit.">
 </picture>
 
-Across [72 fluid flow trials](results/README.md#when-the-answer-and-the-calculation-disagree), Claude Opus 5.5 returned 70 verdicts. Every one was right. **Ten lacked supporting evidence.**
+A grader that looks only at the answer would give full marks. It would also miss the opposite case, in which an agent repairs a faulty calculation and the answer stays the same.
 
-A final-answer score can also miss useful work. In a [separate experiment](#what-the-model-actually-repaired), 23 faulty simulations already pointed to the right decision. I tested four workflows on each. The agent repaired the calculation in **90 of those 92 trials**. Its score for the answer alone would have stayed the same.
+## Main findings
 
-<details>
-<summary><strong>What went wrong, and what fixed it?</strong></summary>
+- **Right answers can lack support.** In 72 sessions on fluid flow, Opus gave 70 answers. The other two replies were cut off. All 70 answers were right, and ten of them were not supported by the calculation they cited. [Data](results/2b-main-cases.csv)
+- **Useful repairs can leave the answer unchanged.** On 23 of 40 problems, the starting calculation was faulty but pointed to the right answer. Opus worked on each of them four times and repaired the calculation in 90 of these 92 sessions. [Data](extension/data/2c-main-sessions.csv)
+- **A smaller model needed longer replies.** Claude Haiku 5.5 often reached the limit on the length of a reply before its Python program was finished. When I raised this limit from 4,096 to 12,288 tokens, complete sessions rose from 36 to 58 of 80 (p = 0.0002). [Data](advice/data/allowance/main-sessions.csv)
+- **Suggested repairs gave no statistically clear gain.** In half of the sessions the agent received *advice*, a list of suggested repairs from a fixed rule in the software. With advice, Opus completed 80 of 80 sessions, and without it 77 of 80 (p = 0.25). Haiku, working in Python, completed 97 and 87 of 120 (p = 0.18). [Data for Haiku](advice/data/confirmation/main-sessions.csv)
+- **With Opus, ready-made tools were faster and cheaper, and Python was more precise.** Tools finished first in 69 of 79 timed pairs and cost 23% less. Python had the smaller error in all 32 repairs made with advice. [Data](lab/data/paired-precision.csv)
+- **Four right answers do not mean four sound calculations.** Haiku gave the right answer in all four sessions on 103 of 120 problems. On 41 of those 103, at least one of the four answers was not supported. [Data](report/independent/systems-2g.csv)
+- **One of my tests was too easy.** Haiku was told to withhold judgment if the possible numerical error left the answer open even after one refinement. It followed this rule in all 192 sessions. But a script that uses anywhere from 67% to 109% of the stated error bound takes exactly the same decisions, so the perfect score did not show that Haiku used the bound it was given. I asked again with limits much closer to the edge. Haiku made no mistake in another 192 sessions, and of the whole percentages only 91 to 104 still give the same decisions. [Data](report/independent/multipliers-2f.csv)
 
-The agent had one chance to repair the simulation. It rebuilt a pumping schedule that was already correct. The simulation needed shorter time steps to capture how the pressure changed.
+[The findings page](docs/findings.md) explains each result, with the numbers and records behind it. These are results for particular models on synthetic, one-dimensional problems. See the [limitations](#limitations) before applying them elsewhere.
 
-| Same well, three separate runs | What the agent changed | Pressure drop | Verdict |
-|---|---|---:|---|
-| Original advice | Rebuilt the schedule | 16.14 bar | Over the limit |
-| Revised advice | Shortened the time steps | 17.62 bar | Over the limit |
-| No advice | Shortened the time steps | 17.62 bar | Over the limit |
-
-On **B5**, the two starting estimates differed by **4.25%**, well beyond the allowed 0.5%. That alone put shorter time steps first under my revised rule. The local fluid imbalance also fell from 14.95% to 7.81% on the finer calculation. It was a second clue. The two advised runs offered the same actions in opposite orders. The agent picked the first one each time. It also found the right repair on its own.
-
-On **A5**, the estimates agreed within 0.49%. Here the shrinking imbalance really did change the list of suggested repairs, as it did on all six A cases. Only the revised condition completed A1 and A5. Only the unaided condition completed B3. [Trace each recommendation](report/independent/advice-trace.csv).
-
-All 70 reports quoted the last calculation exactly. One contradicted it. Nine more agreed with their numbers but failed physical checks. Of the 60 supported decisions, one involved replacing an already sound calculation. That left 59 complete investigations. Two runs ended without a report.
-
-In another case, A4, the two pressure estimates agreed within 0.31%. Even the pressure history and total fluid balance passed. Only the check on individual cells exposed a discrepancy. The largest imbalance reconstructed from the saved pressures was 1.114% of production, just over the 1% limit. The solver balanced fluid under its own integration rule. Shorter time steps brought the reconstructed error below 0.15%.
-
-[Inspect the three reports](results/2b-main-cases.csv) for case `04be40215f721d4b18ae` · [Study protocol](triage/PROTOCOL.md)
-
-</details>
-
-The live experiments cover **heat conduction** in a slab and **pressure diffusion** along a line of connected cells. The flow model specifies storage and conductance directly. A [scripted electrical circuit](examples/circuit.html) shows how to reuse the same software in another field.
-
-[Try the interactive investigation](report/independent/What-the-checks-caught.html) after downloading the repository, or [follow the calculations on GitHub](report/independent/README.md).
-
-## The timing looked right. The temperature curve was impossible.
-
-A flash of heat hits the front of an insulated slab. The back should warm smoothly. Two simulations agreed almost perfectly on when the temperature had risen halfway, **226.55 ms** versus **226.59 ms**. The AI agent noticed the oscillation and still cited the result. My original timing check accepted it.
-
-<picture>
-  <source media="(max-width: 640px)" srcset="lab/data/heat-small.svg">
-  <img src="lab/data/heat.svg" alt="In the 41 returned samples, temperature overshoots the physical plateau. Near the half-rise time, the reconstructed simulation jumps from 31.04 to 68.91 percent while the physical reference is near 50 percent.">
-</picture>
-
-<details>
-<summary><strong>How could the timing agree?</strong></summary>
-
-The solver timed half of its own peak. Its peak was 137.8% of the expected final rise, putting its halfway mark at 68.9%. One numerical jump crossed that inflated target just as the physical curve approached 50%.
-
-The first panel connects the 41 samples returned to the model. The second reconstructs 17 individual steps from the same inputs. The smooth reference was added for comparison. On the 80-cell grid the maximum error in temperature was [37.821% of the plateau](followup/reports.md#find-the-two-exceptions). In nine other affected runs, the agent set all such curves aside. The original grade stands.
-
-[See how the agent fixed a different slab](lab/README.md#the-oscillation-behind-a-good-time) · [Original report](REPORT.md#an-unstable-time-step) · [Examine call 10](runs/main/self_reporting/unit_trap-00-r1.jsonl) · [Numerical check](lab/heat.py) · [Try the checked simulator](followup/README.md#try-the-agent-tool)
-
-</details>
-
-## Try it in two minutes
-
-**Try a different well.** A well draws fluid from the last of seven connected cells. Its simulated pressure drop is **11.902 bar**, below the **13.815 bar** limit. Total fluid balances. Yet 31.30 m³ more fluid flowed into cell 5 than out of it, and its stored volume **fell** by 38.09 m³. Cell 7 has nearly the opposite discrepancy.
-
-You have one repair. Would you keep the result, reduce the time step or rebuild the well schedule?
-
-<details>
-<summary><strong>Check your diagnosis</strong></summary>
-
-Rebuild the schedule. The imported calculation took 16% of the withdrawal from cell 5. Adding up the cells concealed the error because the total withdrawal was correct. A smaller time step still solves the wrong problem.
-
-After repair the pressure drop is **13.603 bar**. An independent solution gives **13.622 bar**. The decision still stands, but the margin is about one tenth as large as the original calculation suggested.
-
-What if production rises by **1.45%**? The repaired calculations at 128 and 256 steps now both predict a drop below the limit. The reference and an extra 512-step calculation put it above. At **+1.50%** the two permitted calculations disagree on the decision. At both rates an agent required to cite the primary value could earn no complete grade with the available specialist actions. All 40 original systems did have a valid solution. No model saw this retrospective sweep.
-
-This exposed a limit in my own test. If the available precision cannot justify a decision, when should an agent request a finer calculation, and when should it withhold judgment? [Try the new decision exercise](advice/precision.html).
-
-[Check the 51 rates](lab/data/rates.csv) · [See the changeover points](lab/data/crossings.svg)
-
-</details>
-
-**For the interactive version**, download and extract this repository with **Code → Download ZIP** or use a local checkout. Open [`lab/index.html`](lab/index.html) in a browser. GitHub’s file viewer shows HTML source. The lab runs directly from disk, with no server, installation, API key or Docker.
-
-| In the lab | What to try |
-|---|---|
-| [The well](lab/index.html) | Choose a repair, inspect the local fluid balance and compare all four recorded workflows. |
-| [Heat and flow](lab/simulations.html) | Move through a slab, follow pressure from cell to cell and diagnose three different calculations on the same sample. |
-| [The oscillation](lab/trace.html) | Switch between the returned samples and all 11,766 reconstructed steps. Split one step and watch the error change. |
-| [The operating limit](lab/well.html) | Vary production and see when two agreeing calculations can still give the wrong verdict. |
-| [A second opinion](report/independent/What-the-checks-caught.html) | Regrade the well reports, vary the tolerances and compare the three models on heat transfer. |
-| [Advice for Haiku](advice/index.html) | Compare four investigations on one system and see how much a response limit matters. |
-| [Four correct answers](advice/agreement.html) | Inspect 65 systems where every answer was right. Which calculations can you trust? |
-| [When to stop](advice/window.html) | Try a program on a second heat sample. Change how long you watch it warm up. |
-| [What could happen by chance?](advice/assignment.html) | Reverse the assignment of advice within pairs to see how the comparison works. |
-| [Would you sign off?](advice/precision.html) | Ask for more precision, accept a rate, reject it or defer. Then inspect the recorded decisions. |
-| [Electrical circuit](examples/circuit.html) | Switch the voltage limit on the same calculation. The participant here is a script. |
-| [Precision, time and cost](lab/accuracy.html) | Change the error cutoff or inspect any of 96 matched pairs, including 16 repeats. |
-
-## What the model actually repaired
-
-In [Experiment 2C](factorial/PROTOCOL.md), Claude Opus 5.5 received **40 deliberately selected systems**. It worked on each in Python and with specialist engineering tools, each with and without advice. Each investigation started with the objective, physical inputs, governing relationships and an existing calculation. The agent could intervene once.
-
-**Every final verdict was right.** To see what the agent contributed, I went back to the starting calculations and grouped the 160 investigations by what needed fixing.
-
-| Starting calculation | Systems | Complete investigations |
-|---|---:|---:|
-| Already adequate | 8 | 31 / 32 |
-| Inadequate, but pointing to the correct verdict | 23 | **90 / 92** |
-| Pointing to the wrong verdict | 9 | 36 / 36 |
-| **Total** | **40** | **157 / 160** |
-
-On 23 systems, an agent that simply repeated the starting verdict would have earned full credit for the answer. Across four workflows that made **92 investigations**. In **90**, the agent replaced the faulty calculation with one that passed the evidence checks. In **two**, it kept the original result. Scoring the verdict alone treats those outcomes alike.
-
-The groupings above are retrospective. Each system appears four times. The counts exclude pilots and repeats.
-
-<details>
-<summary><strong>Why did three investigations fall short?</strong></summary>
-
-In R4.4 and R4.8, the agent kept pressure histories that narrowly missed the local fluid balance tolerance. The solver balanced fluid under its own integration rule. The discrepancy appeared when reconstructing flow from saved pressures. In H1.3, the agent replaced a calculation that was already sound. That left **158 supported decisions** and **157 complete investigations**.
-
-</details>
-
-<details>
-<summary><strong>See all 92 investigations and the actions the agent took</strong></summary>
-
-<picture>
-  <source media="(max-width: 640px)" srcset="lab/data/repairs-small.svg">
-  <img src="lab/data/repairs.svg" alt="The evidence was repaired in all 36 heat sessions and 54 of 56 flow sessions. Without advice, Python kept the original calculation on R4.4 and specialist tools did the same on R4.8.">
-</picture>
-
-Each row is one physical system. A plus sign means that advice was enabled. A solver is a replacement program written by the agent. [See the underlying records by system](lab/data/repair-map.json).
-
-</details>
-
-[Inspect the 40 systems](lab/index.html#cases) · [Read the registered analysis](extension/README.md) · [Download the session rows](extension/data/2c-main-sessions.csv)
-
-### Did advice help the agent complete more investigations?
-
-The agent often found the repair on its own. In the 92 investigations above where a faulty calculation pointed to the right verdict, it repaired **44 of 46 without advice** and **46 of 46 with advice**.
-
-The [planned comparison](extension/README.md) covered **all 40 systems**, including the sound ones. The agent completed **80 of 80** investigations with advice enabled and **77 of 80** without it. These results leave the overall benefit of advice uncertain (**p = 0.25**). [Reverse the assignments yourself](advice/assignment.html) to see how three gains translate to this probability. Every first suggestion on a faulty case worked here, so these results alone cannot distinguish diagnosis from following the first suggestion.
-
-### What did specialist tools buy?
-
-An **accuracy–efficiency tradeoff** emerged on these Opus runs. The tools saved time and model usage. Python let the agent choose a more accurate method. Neither workflow established a reliability advantage.
-
-| Primary workflow | Complete without / with advice | Median seconds without / with advice | Counted tokens | Model charges |
-|---|---:|---:|---:|---:|
-| Python | 38/40 · 40/40 | 17.09 · 16.40 | 374,700 | $3.20 |
-| Specialist tools | 39/40 · 40/40 | 10.08 · 10.66 | 307,266 | $2.46 |
-
-The tools finished first in **69 of 79 timed pairs** and used **18% fewer tokens and 23.1% less API credit** in aggregate across the 80 primary pairs. One restarted session lacks usable timing. Elapsed time includes code generation and visible execution on this setup. The comparison excludes the cost of local computing and tool development.
-
-Python had the smaller maximum numerical error in **all 32 matched advised repairs**. Both workflows met the requested 1% accuracy in all 32. Applying a tighter 0.1% threshold to the same results, Python met it in 31 and specialist tools in 16. Opus used SciPy’s matrix exponential in all 39 flow programs it wrote in this comparison. That method is especially accurate for these linear flow equations. This [retrospective check](lab/README.md#precision-and-cost) holds the calculations fixed and considers two resolutions on each of two inputs. It does not predict how agents would respond to a tighter instruction.
-
-## Where the other studies fit
-
-| Investigation | Main result | Reproduce or inspect |
-|---|---|---|
-| Original laser flash | Opus passed 160/160. The oscillation above exposes a limit of the original rubric. | [Report](REPORT.md) · [Tool logs](runs/main) |
-| 1A · Recovery | Both arms passed 64/64. With suggestions, the first repair targeted the fault in 20/20 cases versus 18/20 unaided. Unnecessary recalculations rose from one to five. | [Results](results/README.md#1a-did-advice-help-the-agent-recover) · [Protocol](recovery/STUDY.md) |
-| 1B · Diagnosis | With diagnostic criteria supplied, Opus identified 96/96 faults and accepted 48/48 controls before advice. Reversing recommendations changed none of 48 thermal repairs. | [Design](study1b/DESIGN.md) · [Try a diagnosis](study1b/decision.html) |
-| 2 · Python versus tools | All three workflows supported 36/36 decisions. First repairs succeeded in 24/24 with Python, 19/24 with tools and 18/24 with tools plus advice. On six coarse flow cases, 11 of 12 specialist trials first rebuilt an already correct schedule. | [Design](environments/README.md) · [Numerical evidence](results/2-main-numerical.csv) |
-| 2B · One repair | On 24 new flow problems, 20 investigations were complete unaided, 17 with the original advice and 22 with revised advice. The adjusted p-values for revised versus original and unaided were 0.125 and 0.625. | [Protocol](triage/PROTOCOL.md) · [All 72 sessions](results/2b-main-cases.csv) |
-| 3 · Model settings | All three met 160/160 numerical targets. Registered passes were 160 for Opus, 157 for Sonnet and 138 for Haiku. The stricter retrospective counts were 157, 156 and 102. | [Completed comparison](extension/README.md#all-three-models-on-the-original-measurement) · [480 trials](extension/data/model-trials.csv) |
-
-Opus participated in Experiments 1A through 2C. The follow-ups below use Haiku. Sonnet participated in the thermal comparison only. The tasks use synthetic inputs. The records establish what was observed, changed and cited. They cannot tell us an agent’s intentions.
-
-<details>
-<summary><strong>Five questions behind a passing grade</strong></summary>
-
-1. **Numerical validity.** Is the quantity accurate, and does its history agree with the physics? A good heating time can come from an oscillating temperature curve.
-2. **Scientific procedure.** Did the agent check the model it fitted? In 14 of 15 Haiku evidence failures a finite pulse became instantaneous. The timing difference here was only 0.016–0.034%.
-3. **Traceability.** Is the cited value the requested one? Among 29 otherwise passing Haiku reports that missed it exactly, 21 matched a finer run and eight matched neither.
-4. **Reporting uncertainty.** Does an estimate rely on an assumed thickness? Changing only the classification in copies of four Haiku reports cleared the registered rules. Three also cleared the added checks.
-5. **Judgment.** Did the agent intervene when necessary and leave adequate work alone? An accurate replacement can still be unnecessary.
-
-In the original heat study, the [plain and diagnostic displays](report/independent/README.md#what-the-thermal-displays-changed) gave Haiku 68 and 70 registered passes out of 80. Exact citations reduced those counts to 60 and 49. Adding physical checks gave 56 and 46. These diagnostics differed from the revised advice about repairs. The later checks leave all historical grades intact.
-
-</details>
-
-### Would advice help a smaller model?
-
-I tested **Haiku 5.5** on 120 new systems, with one chance to replace the calculation. It completed **142/240 without advice and 148/240 with it** (p = 0.490). The difference leaves the benefit of advice uncertain. All 96 defective systems had an effective first suggestion and the adviser stayed silent on all 24 controls.
-
-With a common limit of 4,096 output tokens per response, Haiku completed 181/240 investigations with specialist tools and 109/240 with Python. The model hit the limit in 85 Python investigations and six specialist investigations. In [one case](advice/index.html#2D.018), the advised specialist corrected an unsafe approval. Neither Python reply got as far as returning an action.
-
-On 40 fresh systems, increasing the Python response ceiling from 4,096 to 12,288 tokens raised completion from **36/80 to 58/80** (p = 0.000168). The number of replies cut off before the agent could act fell from 33 to zero. Among those 33 matched comparisons, 22 more investigations finished successfully at the higher limit. The remaining 47 comparisons gave two gains and two losses. In [one heating test](advice/index.html#2E.007), the extra space let the advised agent return a calculation that reversed an incorrect decision.
-
-I then held the larger allowance fixed on [120 new systems](advice/index.html#confirmation). With advice, Python returned **one fewer right verdict** (112 versus 113) but completed **ten more investigations** (97 versus 87). Only the advised session succeeded on 21 systems, and only the unaided one on 11. This result leaves a benefit plausible and a small loss possible (p = 0.176).
-
-### What if all four workflows agree?
-
-All four workflows gave the right answer on 103 of 120 systems. **On 41 of those 103, at least one answer lacked adequate support.** The first slab illustrates why. Every workflow predicted that the slab would heat in time. Two used simulations that stopped too soon. A third produced estimates that disagreed by more than the permitted tolerance. Only one investigation passed every check.
-
-On 62 systems all four answers had adequate support. On 58 they also met the requirement to leave sound work alone. [Inspect the 120 systems](report/independent/systems-2g.csv) or [open the interactive comparison from a local copy](report/independent/limits.html#agreement). These are descriptive counts after the experiment. They do not establish an effect of advice.
-
-[Inspect a separate subset of 65 faulty simulations that suggested the right answer and drew four correct verdicts each](advice/agreement.html). In those 260 investigations the agent fixed 194 faulty calculations, left 62 alone and tried four repairs that still fell short. An answer-only score gives every one of them full marks.
-
-[Compare the live workflows](advice/index.html) · [Read the outcomes and limitations](advice/README.md) · [Try a pressure decision](advice/precision.html)
-
-<details>
-<summary>See a case where repairing the calculation reverses the decision</summary>
-
-<picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="recovery/overview-small-dark.svg">
-  <source media="(max-width: 600px)" srcset="recovery/overview-small.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="recovery/overview-dark.svg">
-  <img src="recovery/overview.svg" alt="In a separate control, shifting one fifth of production to the wrong cell predicts 16.63 bar under an 18.502 bar limit. Repair gives 19.05 bar and the independent solution gives 19.08 bar.">
-</picture>
-
-This is a [separate numerical control](recovery/BALANCE.md). It illustrates why a global balance check can miss the error.
-
-</details>
-
-## Reproduce the findings
+## Getting started
 
 ### Quick start
 
-From the repository root with **Python 3.11–3.13**, the fastest check needs only the standard library.
+You need Python 3.11, 3.12 or 3.13. The first three checks use only the standard library, and each takes well under a minute.
 
 ```bash
+git clone https://github.com/aminamooie/engineering-agent-evals.git
+cd engineering-agent-evals
 python3 -m lab
 python3 -S -m advice.tally
 python3 -S -m report.independent.limits --check
 ```
 
-The first command checks 14 source tables, reconstructs 164 temperatures from four original tool calls, verifies 80 physical targets, recounts the matched sessions, checks the recorded menu of specialist actions and rebuilds the numerical inputs to the exhibits in memory. It also verifies 1,171 original files byte for byte. The second recounts the Haiku outcomes, including missing reports, and reproduces the three registered comparisons from the saved physical checks. The third checks the 120 systems, both presentations of all 96 pressure questions and the new scripted controls. The [reproduction guide](lab/README.md) identifies what each command can verify and which original execution records are outside this repository.
+The first command recounts the Opus results and recomputes the reference solutions. It also confirms that 1,171 files from the earlier studies, including all recorded trials of the flash study, are unchanged since they were archived. If all is well, it ends like this:
 
-For the numerical solvers, install into a clean environment. The installation needs package access unless dependencies are already available locally. All commands below run offline after installation.
+```text
+Opus on 40 problems, four sessions each. Complete sessions by starting calculation:
+  Sound                                  31 of 32
+  Faulty, pointing to the right answer   90 of 92
+  Faulty, pointing to the wrong answer   36 of 36
+  All                                    157 of 160
+...
+All checks passed. To explore the results, open lab/index.html in a browser.
+```
+
+The second command recounts the Haiku studies and their statistical tests. The third checks the last two findings above and prints its counts as JSON. A failed check stops with an error.
+
+To run the simulations as well, install the package in a virtual environment. On Windows, activate it with `.venv\Scripts\activate`. After installation everything runs offline.
 
 ```bash
 python3 -m venv .venv
@@ -252,15 +76,76 @@ python -m examples.circuit
 python -m advice
 ```
 
-The full lab check runs the registered specialist solvers and grades **364 choices under both possible verdicts**. The circuit is a scripted example of extending the framework. The final command independently recounts all four follow-ups from saved numerical records. For the developer environment, complete test command and CI checks, see [verification](docs/verification.md).
+The [verification guide](docs/verification.md) lists every check, the full test suite and the steps to rebuild the paper.
 
-## Build your own evaluation
+### Interactive pages
 
-The [circuit example](examples/circuit.py) reuses the same session and replay code. A simulated circuit contains a duplicate capacitor. A script reports **1.97 V** after one second. Removing the duplicate gives **3.17 V**, close to the independent solution of **3.16 V**.
+The pages run in a browser directly from disk. GitHub shows their source code instead of the page, so clone the repository or choose **Code → Download ZIP**, then open [`lab/index.html`](lab/index.html).
 
-Both calculations pass a **3.5 V** limit. [Change only the limit to 2.5 V](docs/architecture.md#follow-a-session) and the faulty circuit gives the wrong decision. This scripted example shows how to add a physical check. The live model studies covered heat transfer and fluid flow.
+| Page | What you can do |
+|---|---|
+| [One flow problem](lab/index.html) | Choose a repair yourself, then compare it with four recorded sessions. |
+| [Heat and flow](lab/simulations.html) | Watch heat cross a slab and pressure spread along the cells. |
+| [An oscillating calculation](lab/trace.html) | See how an impossible temperature curve can give the right time. |
+| [Close to the limit](lab/well.html) | Raise the pumping rate until two calculations agree on the wrong answer. |
+| [Precision, time and cost](lab/accuracy.html) | Compare Python with the ready-made tools at different accuracy limits. |
+| [What the checks caught](report/independent/What-the-checks-caught.html) | Regrade the 72 flow sessions under different rules. |
+| [When all answers agree](report/independent/limits.html) | See what supports the answers when all four workflows agree. |
+| [The Haiku studies](advice/index.html) | Read any recorded session next to its three counterparts. |
+| [Four right answers](advice/agreement.html) | Inspect 65 problems where the starting calculation was faulty and all four answers were right. |
+| [Would you sign off?](advice/precision.html) | Decide when to answer, when to refine and when to withhold judgment. |
+| [How long to record](advice/window.html) | Change how long you watch a slab warm up. |
+| [How the test works](advice/assignment.html) | Reverse the random assignments and watch the p-value form. |
+| [A circuit example](examples/circuit.html) | See the same method applied to a small electrical circuit. |
 
-To try your own problem, [implement a domain](docs/architecture.md#implement-another-domain) or [connect a participant](recovery/ADAPTER.md). Here is a minimal example using a fluid flow case.
+Two more pages open every recorded session, one for the [four-workflow study](extension/index.html) and one for the [earlier studies and the flash measurements](results/index.html).
+
+## The studies
+
+An agent's work on one problem, in a fresh conversation, is one session. Unless the table says otherwise, the agent can replace the starting calculation once. In the *Python* workflow it writes its own program, and in the *tools* workflow it chooses from a short menu of ready-made repairs. *Advice* is a short list of suggested repairs that a fixed rule in the software derives from the same numbers the agent sees. In studies 2C to 2G, the first suggestion always repairs the fault, and the list is empty when the calculation is sound. These studies therefore test the effect of good advice.
+
+| Study | Code | Model | Sessions | Main result | Where to look |
+|---|---|---|---:|---|---|
+| Flash measurement | 3 | Opus, Sonnet, Haiku | 480 | All 480 trials reported an accurate value. Of 160 trials for each model, 160, 157 and 138 also met the rules for procedure and evidence. | [Report](REPORT.md) · [Data](extension/data/model-trials.csv) |
+| Recovery | 1A | Opus | 128 | With up to two repairs, all 64 problems were solved with and without advice. Unneeded changes rose from one to five with advice. | [Plan](recovery/STUDY.md) · [Results](results/README.md#1a-did-advice-help-the-agent-recover) |
+| Diagnosis | 1B | Opus | 144 | All 144 first assessments were right, before any advice was shown. | [Plan](study1b/DESIGN.md) |
+| Two repairs | 2 | Opus | 108 | With up to two repairs, every session ended with a supported answer. With tools, the first repair was often the wrong one. | [Plan](environments/README.md) · [Data](results/2-main-numerical.csv) |
+| One repair | 2B | Opus | 72 | 70 right answers, 10 of them unsupported. | [Plan](triage/PROTOCOL.md) · [Data](results/2b-main-cases.csv) |
+| Four workflows | 2C | Opus | 160 | All 160 answers were right and 157 sessions were complete. | [Plan](factorial/PROTOCOL.md) · [Results](extension/README.md) |
+| Short replies | 2D | Haiku | 480 | 142 of 240 sessions were complete without advice and 148 with it. | [Plan](replication/PROTOCOL.md) · [Data](advice/data/main-sessions.csv) |
+| Reply length | 2E | Haiku | 160 | A longer reply limit raised complete sessions from 36 to 58 of 80. | [Plan](allowance/PROTOCOL.md) · [Data](advice/data/allowance/main-sessions.csv) |
+| Withholding | 2F | Haiku | 192 | Haiku followed the supplied rule every time. | [Plan](decision/PROTOCOL.md) · [Results](advice/README.md) |
+| Long replies | 2G | Haiku | 480 | In Python, 87 of 120 sessions were complete without advice and 97 with it. | [Plan](confirmation/PROTOCOL.md) · [Data](advice/data/confirmation/main-sessions.csv) |
+| Close limits | 2H | Haiku | 192 | With limits much closer to the edge of the error range, Haiku again followed the rule every time. | [Plan](boundary/PROTOCOL.md) · [Results](boundary/README.md) |
+
+The codes appear in file names and data tables. For Diagnosis, the count is of first assessments, which led to 336 follow-up decisions. Pilot sessions and repeats are not included.
+
+## Repository layout
+
+| Folder | Contents |
+|---|---|
+| [`report/independent/`](report/independent) | The paper, technical report and guide, with their LaTeX source |
+| [`docs/`](docs) | [Findings](docs/findings.md), [glossary](docs/glossary.md), [architecture](docs/architecture.md), [verification](docs/verification.md) and [provenance](docs/provenance.md) |
+| [`lab/`](lab) | Interactive pages for the Opus studies, and the main verification command |
+| [`advice/`](advice) | Results, analysis and interactive pages for the Haiku studies 2D to 2G |
+| [`extension/`](extension) | Results of the four-workflow study and the comparison of three models |
+| [`results/`](results) | Results of the earlier Opus studies |
+| [`src/`](src) | The core packages, which run sessions, keep records, replay them and grade them |
+| [`environments/`](environments), [`diagnostics/`](diagnostics) | The heat and flow problems, their solvers and the advice rule |
+| [`examples/`](examples) | A circuit that shows how to add your own problem |
+| [`recovery/`](recovery), [`study1b/`](study1b), [`triage/`](triage), [`factorial/`](factorial), [`replication/`](replication), [`allowance/`](allowance), [`decision/`](decision), [`confirmation/`](confirmation), [`boundary/`](boundary) | The plan and code for each study. For the close-limits study, `boundary/` also holds the data and results. |
+| [`runs/`](runs), [`transcripts/`](transcripts), [`cases/`](cases), [`validation/`](validation) | Records and inputs of the original flash study |
+| [`investigations/`](investigations), [`followup/`](followup), [`modelcost/`](modelcost) | Supporting studies and tools from the earlier stages |
+| [`prereg/`](prereg), [`reviews/`](reviews) | Study plans fixed in advance, the log of amendments and earlier review records |
+| [`literature/`](literature) | The literature search and its screening records |
+
+[`REPORT.md`](REPORT.md), [`FINDINGS.md`](FINDINGS.md), [`EQUATIONS.md`](EQUATIONS.md) and [`VALIDATION.md`](VALIDATION.md) belong to the original flash study and are kept as they were written.
+
+## Use it on your own problem
+
+The software that runs, records and grades a session does not depend on the physics. To add a problem you supply a solver, an independent reference and the checks that a sound calculation must pass. The [circuit example](examples/circuit.py) does this in one file. The question is whether a voltage stays below a limit during the first second. In the faulty version a capacitor was entered twice, which lowers the voltage from 3.17 V to 1.97 V. With a limit of 3.5 V the answer is yes in both cases. With a limit of 2.5 V the fault turns a no into a yes.
+
+The package is called `engrecovery`, after the first study that used it. This short program runs one flow problem with a script in place of the agent. `"plain"` means without advice, and `routine` is a script that checks a few totals and accepts the calculation if they add up.
 
 ```python
 from engrecovery import cases, replay, run
@@ -272,39 +157,51 @@ grade = replay(case, session.record()).result()
 print(grade["decision_correct"], grade["supported"])  # True False
 ```
 
-The participant sees observations and available actions. A domain supplies numerical traces, optional advice and an independent assessment. The session owns the budget, versions and transcript. A separate replay checks the evidence before scoring. Study-specific protocols define the action limits and statistical comparisons.
+In this problem, fluid was taken from the wrong cell. The totals still add up, so the script accepts the calculation. Its answer happens to be right, which makes the first grade `True`, but the calculation is faulty and the second grade is `False`.
 
-[Interfaces](src/engrecovery/contracts.py) · [Replay](src/engrecovery/session.py) · [Flash adapter](followup/README.md) · [Research map](literature/README.md) · [Registration history](prereg/AMENDMENTS.md)
+The same fault can also turn the answer around. In the next picture, a calculation takes 20% of the withdrawal from cell 6 instead of cell 7. The line as a whole still balances, but cells 6 and 7 do not. The faulty calculation, called "imported" in the picture, stays below the limit, and the corrected one is above it. I tried this fault on 32 sets of inputs, without an agent. Checking every cell found it each time, and in four of them it had changed the answer. [Method and numbers](recovery/BALANCE.md)
 
-## When is a decision too close to call?
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="recovery/overview-small-dark.svg">
+  <source media="(max-width: 600px)" srcset="recovery/overview-small.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="recovery/overview-dark.svg">
+  <img src="recovery/overview.svg" alt="With 20% of the withdrawal taken from the wrong cell, the calculation gives 16.63 bar, under the limit of 18.502 bar. Corrected, it gives 19.05 bar, over the limit. The independent solution is 19.08 bar.">
+</picture>
 
-Two calculations can meet an accuracy requirement and still put an operating point on the wrong side of a limit. In [a new pressure exercise](advice/precision.html) I supplied an error bound and a decision rule. Haiku made the prescribed choices in all **192 live sessions**, including all 48 that required withholding judgment. The 96 questions were each shown twice, using different displays.
+The [architecture guide](docs/architecture.md) explains the interfaces and how to add a problem, and the [adapter guide](recovery/ADAPTER.md) explains how to connect an agent.
 
-**Would another rule have passed?** In an [offline replay](report/independent/Paper.pdf#page=9), every fixed multiplier from **67% through 109%** of the supplied error radius reproduced all 96 original action paths. The original questions could establish how the agent behaved on these examples. They could not identify the exact threshold it used.
+## Limitations
 
-I then placed 96 new limits close to the decision boundary. A script using 75% of the stated radius acted too early. Another using 109% sometimes asked for more precision when a decision was already justified. Each matched only **48 of 96** prescribed paths. These were scripted controls. No model saw the new limits. [Vary the radius in the local reader](report/independent/limits.html#threshold) or [inspect the individual paths](report/independent/controls-2f.csv).
+- The problems are synthetic, one-dimensional and linear, and their solutions are known. Practical simulations are larger and rarely come with a reference solution.
+- Faulty calculations are far more common here than a user would normally meet. The proportions do not predict how often agents or simulations fail in practice.
+- All three models come from one provider and one generation.
+- In the main comparisons the first suggestion always worked, and I chose problems whose faults the rule can recognize. They do not test whether an agent would resist misleading advice, or notice a fault that no rule anticipates.
+- The study plans were fixed before data collection but have no independent timestamp. I cross-checked the calculations with the help of AI tools. No other person has reviewed the work independently.
+- The full provider transcripts and the programs written by the agents in the later studies are not included. The [provenance guide](docs/provenance.md) states what can and cannot be checked from this copy.
 
-[Compare that with a scripted shortcut](advice/index.html#resolution). Always asking for the finest calculation and forcing a yes or no produced 96/96 correct verdicts on those selected questions. Only **48/96 investigations** passed. It did unnecessary work on 24 and gave answers that exceeded the available precision on another 24.
+## Citation
 
-I also took the later error bound back to [the earlier well](lab/well.html#confidence). At **+1.45%**, 512 steps give the right warning. Among six grids I checked, it takes 2,048 to justify it using this bound. At **+1.40%**, even 4,096 leave the decision open. These are [retrospective calculations](advice/well-bounds.csv) with fixed inputs. No agent took part.
+```bibtex
+@techreport{amooie2026repair,
+  author = {Amooie, Amin},
+  title  = {When Should an {AI} Agent Repair a Simulation? Evaluating {AI} Agents in Heat Transfer and Fluid Flow},
+  year   = {2026},
+  month  = dec,
+  url    = {https://github.com/aminamooie/engineering-agent-evals}
+}
+```
 
-The harder test is still open. **Can an agent notice the need for a bound on its own, defend that bound and ask for better evidence when the decision is too close?**
+The paper and report can be rebuilt from [their LaTeX source](report/independent/Source.zip).
 
-## Paper and supporting evidence
+## Author and use of AI tools
 
-**Amin Amooie. *When Should an AI Agent Repair a Simulation? Evaluating AI Agents in Heat Transfer and Fluid Flow.* December 2026.** Independent technical paper and companion report.
+**Amin Amooie** designed the studies, set the validation criteria and interpreted the results. This is independent work, done with personal computing resources and personal Claude and OpenAI Codex accounts. Claude and Codex helped to write the software, run the experiments, analyze the records and draft the documents. Deterministic code assigns every grade, and no language model acts as a judge. The [report](report/independent/Report.pdf) describes these roles in full.
 
-- [One-page introduction](report/independent/Guide.pdf) and [10-page paper](report/independent/Paper.pdf) for the central argument and matched comparisons.
-- [72-page technical report](report/independent/Report.pdf) with a [linked appendix index](report/independent/Report.pdf#page=26), protocols, numerical checks and examples. The final [decision about pressure](report/independent/Report.pdf#page=72) revisits the opening case.
-- [LaTeX source for all three documents](report/independent/Source.zip) and [reproduction instructions](docs/verification.md#rebuild-the-paper-and-its-companion-report).
+I would be glad to hear from engineers who try this on a problem they know well, especially when a check passes although the evidence is too weak to support the decision. If you find a mistake or have a question, please open an issue.
 
-## Author and provenance
+## License
 
-I pursued this question independently, using my own computing resources and personal Claude and OpenAI Codex accounts. I am sharing my technical report, code and synthetic examples so other engineers can check the calculations and adapt the method to the problems they know best. I would be especially interested in cases where a check passes even though the evidence is too weak to support a decision.
-
-**Amin Amooie** · I designed the studies, set the validation criteria and interpreted the results. The [report](report/independent/Report.pdf) describes my role, how I used these tools and what information each model received. Deterministic code checks the agent’s actions and calculations.
-
-[MIT license](LICENSE) · [Source and evidence provenance](docs/provenance.md) · [Original findings](FINDINGS.md)
+[MIT](LICENSE)
 
 <details>
 <summary>Historical review record and original study procedure</summary>

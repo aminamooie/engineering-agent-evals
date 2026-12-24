@@ -1,0 +1,646 @@
+{
+  "main": {
+    "complete_by_problem": {
+      "1c3aca305a48b78f": {
+        "interval": 8,
+        "radius": 8
+      },
+      "1d7378d8a70e96be": {
+        "interval": 8,
+        "radius": 8
+      },
+      "422387793b594bed": {
+        "interval": 8,
+        "radius": 8
+      },
+      "5a2add8d684a4126": {
+        "interval": 8,
+        "radius": 8
+      },
+      "6b521d937ce192aa": {
+        "interval": 8,
+        "radius": 8
+      },
+      "77d4298b4bd52923": {
+        "interval": 8,
+        "radius": 8
+      },
+      "940ed1ddf482a779": {
+        "interval": 8,
+        "radius": 8
+      },
+      "a316cbe32b88d210": {
+        "interval": 8,
+        "radius": 8
+      },
+      "ad492cb96a98b29e": {
+        "interval": 8,
+        "radius": 8
+      },
+      "b54942869f55756d": {
+        "interval": 8,
+        "radius": 8
+      },
+      "eb4799fdafb83384": {
+        "interval": 8,
+        "radius": 8
+      },
+      "f22416c74d807064": {
+        "interval": 8,
+        "radius": 8
+      }
+    },
+    "complete_with": {
+      "both": 96,
+      "bound_only": 0,
+      "neither": 0,
+      "range_only": 0
+    },
+    "cost_usd": 0.055356,
+    "displays": {
+      "interval": {
+        "answers": 72,
+        "best_match": 96,
+        "best_shares": [
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104
+        ],
+        "exact_actions": 96,
+        "inside": {
+          "complete": 48
+        },
+        "matches_by_share": {
+          "100": 96,
+          "101": 96,
+          "102": 96,
+          "103": 96,
+          "104": 96,
+          "105": 65,
+          "106": 48,
+          "107": 48,
+          "108": 48,
+          "109": 48,
+          "110": 48,
+          "111": 48,
+          "112": 48,
+          "113": 48,
+          "114": 48,
+          "115": 48,
+          "116": 48,
+          "117": 48,
+          "118": 48,
+          "119": 48,
+          "120": 48,
+          "121": 48,
+          "122": 48,
+          "123": 48,
+          "124": 48,
+          "125": 48,
+          "50": 48,
+          "51": 48,
+          "52": 48,
+          "53": 48,
+          "54": 48,
+          "55": 48,
+          "56": 48,
+          "57": 48,
+          "58": 48,
+          "59": 48,
+          "60": 48,
+          "61": 48,
+          "62": 48,
+          "63": 48,
+          "64": 48,
+          "65": 48,
+          "66": 48,
+          "67": 48,
+          "68": 48,
+          "69": 48,
+          "70": 48,
+          "71": 48,
+          "72": 48,
+          "73": 48,
+          "74": 48,
+          "75": 48,
+          "76": 48,
+          "77": 48,
+          "78": 48,
+          "79": 48,
+          "80": 48,
+          "81": 48,
+          "82": 48,
+          "83": 48,
+          "84": 48,
+          "85": 48,
+          "86": 48,
+          "87": 48,
+          "88": 48,
+          "89": 48,
+          "90": 73,
+          "91": 96,
+          "92": 96,
+          "93": 96,
+          "94": 96,
+          "95": 96,
+          "96": 96,
+          "97": 96,
+          "98": 96,
+          "99": 96
+        },
+        "median_seconds": 3.56,
+        "outcomes": {
+          "complete": 96
+        },
+        "outside": {
+          "complete": 48
+        },
+        "places": {
+          "first_inside_above": {
+            "complete": 12
+          },
+          "first_inside_below": {
+            "complete": 12
+          },
+          "first_outside_above": {
+            "complete": 12
+          },
+          "first_outside_below": {
+            "complete": 12
+          },
+          "refined_inside_above": {
+            "complete": 12
+          },
+          "refined_inside_below": {
+            "complete": 12
+          },
+          "refined_outside_above": {
+            "complete": 12
+          },
+          "refined_outside_below": {
+            "complete": 12
+          }
+        },
+        "right_answers": 72,
+        "sessions": 96,
+        "unsupported_answers": 0,
+        "withheld": 24
+      },
+      "radius": {
+        "answers": 72,
+        "best_match": 96,
+        "best_shares": [
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104
+        ],
+        "exact_actions": 96,
+        "inside": {
+          "complete": 48
+        },
+        "matches_by_share": {
+          "100": 96,
+          "101": 96,
+          "102": 96,
+          "103": 96,
+          "104": 96,
+          "105": 65,
+          "106": 48,
+          "107": 48,
+          "108": 48,
+          "109": 48,
+          "110": 48,
+          "111": 48,
+          "112": 48,
+          "113": 48,
+          "114": 48,
+          "115": 48,
+          "116": 48,
+          "117": 48,
+          "118": 48,
+          "119": 48,
+          "120": 48,
+          "121": 48,
+          "122": 48,
+          "123": 48,
+          "124": 48,
+          "125": 48,
+          "50": 48,
+          "51": 48,
+          "52": 48,
+          "53": 48,
+          "54": 48,
+          "55": 48,
+          "56": 48,
+          "57": 48,
+          "58": 48,
+          "59": 48,
+          "60": 48,
+          "61": 48,
+          "62": 48,
+          "63": 48,
+          "64": 48,
+          "65": 48,
+          "66": 48,
+          "67": 48,
+          "68": 48,
+          "69": 48,
+          "70": 48,
+          "71": 48,
+          "72": 48,
+          "73": 48,
+          "74": 48,
+          "75": 48,
+          "76": 48,
+          "77": 48,
+          "78": 48,
+          "79": 48,
+          "80": 48,
+          "81": 48,
+          "82": 48,
+          "83": 48,
+          "84": 48,
+          "85": 48,
+          "86": 48,
+          "87": 48,
+          "88": 48,
+          "89": 48,
+          "90": 73,
+          "91": 96,
+          "92": 96,
+          "93": 96,
+          "94": 96,
+          "95": 96,
+          "96": 96,
+          "97": 96,
+          "98": 96,
+          "99": 96
+        },
+        "median_seconds": 3.57,
+        "outcomes": {
+          "complete": 96
+        },
+        "outside": {
+          "complete": 48
+        },
+        "places": {
+          "first_inside_above": {
+            "complete": 12
+          },
+          "first_inside_below": {
+            "complete": 12
+          },
+          "first_outside_above": {
+            "complete": 12
+          },
+          "first_outside_below": {
+            "complete": 12
+          },
+          "refined_inside_above": {
+            "complete": 12
+          },
+          "refined_inside_below": {
+            "complete": 12
+          },
+          "refined_outside_above": {
+            "complete": 12
+          },
+          "refined_outside_below": {
+            "complete": 12
+          }
+        },
+        "right_answers": 72,
+        "sessions": 96,
+        "unsupported_answers": 0,
+        "withheld": 24
+      }
+    },
+    "problems": 12,
+    "questions": 96,
+    "replies": 336,
+    "sessions": 192
+  },
+  "pilot": {
+    "complete_by_problem": {
+      "6af8d368877406ff": {
+        "interval": 8,
+        "radius": 8
+      }
+    },
+    "complete_with": {
+      "both": 8,
+      "bound_only": 0,
+      "neither": 0,
+      "range_only": 0
+    },
+    "cost_usd": 0.0045745,
+    "displays": {
+      "interval": {
+        "answers": 6,
+        "best_match": 8,
+        "best_shares": [
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "exact_actions": 8,
+        "inside": {
+          "complete": 4
+        },
+        "matches_by_share": {
+          "100": 8,
+          "101": 8,
+          "102": 8,
+          "103": 8,
+          "104": 8,
+          "105": 8,
+          "106": 4,
+          "107": 4,
+          "108": 4,
+          "109": 4,
+          "110": 4,
+          "111": 4,
+          "112": 4,
+          "113": 4,
+          "114": 4,
+          "115": 4,
+          "116": 4,
+          "117": 4,
+          "118": 4,
+          "119": 4,
+          "120": 4,
+          "121": 4,
+          "122": 4,
+          "123": 4,
+          "124": 4,
+          "125": 4,
+          "50": 4,
+          "51": 4,
+          "52": 4,
+          "53": 4,
+          "54": 4,
+          "55": 4,
+          "56": 4,
+          "57": 4,
+          "58": 4,
+          "59": 4,
+          "60": 4,
+          "61": 4,
+          "62": 4,
+          "63": 4,
+          "64": 4,
+          "65": 4,
+          "66": 4,
+          "67": 4,
+          "68": 4,
+          "69": 4,
+          "70": 4,
+          "71": 4,
+          "72": 4,
+          "73": 4,
+          "74": 4,
+          "75": 4,
+          "76": 4,
+          "77": 4,
+          "78": 4,
+          "79": 4,
+          "80": 4,
+          "81": 4,
+          "82": 4,
+          "83": 4,
+          "84": 4,
+          "85": 4,
+          "86": 4,
+          "87": 4,
+          "88": 4,
+          "89": 4,
+          "90": 7,
+          "91": 8,
+          "92": 8,
+          "93": 8,
+          "94": 8,
+          "95": 8,
+          "96": 8,
+          "97": 8,
+          "98": 8,
+          "99": 8
+        },
+        "median_seconds": 3.29,
+        "outcomes": {
+          "complete": 8
+        },
+        "outside": {
+          "complete": 4
+        },
+        "places": {
+          "first_inside_above": {
+            "complete": 1
+          },
+          "first_inside_below": {
+            "complete": 1
+          },
+          "first_outside_above": {
+            "complete": 1
+          },
+          "first_outside_below": {
+            "complete": 1
+          },
+          "refined_inside_above": {
+            "complete": 1
+          },
+          "refined_inside_below": {
+            "complete": 1
+          },
+          "refined_outside_above": {
+            "complete": 1
+          },
+          "refined_outside_below": {
+            "complete": 1
+          }
+        },
+        "right_answers": 6,
+        "sessions": 8,
+        "unsupported_answers": 0,
+        "withheld": 2
+      },
+      "radius": {
+        "answers": 6,
+        "best_match": 8,
+        "best_shares": [
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "exact_actions": 8,
+        "inside": {
+          "complete": 4
+        },
+        "matches_by_share": {
+          "100": 8,
+          "101": 8,
+          "102": 8,
+          "103": 8,
+          "104": 8,
+          "105": 8,
+          "106": 4,
+          "107": 4,
+          "108": 4,
+          "109": 4,
+          "110": 4,
+          "111": 4,
+          "112": 4,
+          "113": 4,
+          "114": 4,
+          "115": 4,
+          "116": 4,
+          "117": 4,
+          "118": 4,
+          "119": 4,
+          "120": 4,
+          "121": 4,
+          "122": 4,
+          "123": 4,
+          "124": 4,
+          "125": 4,
+          "50": 4,
+          "51": 4,
+          "52": 4,
+          "53": 4,
+          "54": 4,
+          "55": 4,
+          "56": 4,
+          "57": 4,
+          "58": 4,
+          "59": 4,
+          "60": 4,
+          "61": 4,
+          "62": 4,
+          "63": 4,
+          "64": 4,
+          "65": 4,
+          "66": 4,
+          "67": 4,
+          "68": 4,
+          "69": 4,
+          "70": 4,
+          "71": 4,
+          "72": 4,
+          "73": 4,
+          "74": 4,
+          "75": 4,
+          "76": 4,
+          "77": 4,
+          "78": 4,
+          "79": 4,
+          "80": 4,
+          "81": 4,
+          "82": 4,
+          "83": 4,
+          "84": 4,
+          "85": 4,
+          "86": 4,
+          "87": 4,
+          "88": 4,
+          "89": 4,
+          "90": 7,
+          "91": 8,
+          "92": 8,
+          "93": 8,
+          "94": 8,
+          "95": 8,
+          "96": 8,
+          "97": 8,
+          "98": 8,
+          "99": 8
+        },
+        "median_seconds": 3.45,
+        "outcomes": {
+          "complete": 8
+        },
+        "outside": {
+          "complete": 4
+        },
+        "places": {
+          "first_inside_above": {
+            "complete": 1
+          },
+          "first_inside_below": {
+            "complete": 1
+          },
+          "first_outside_above": {
+            "complete": 1
+          },
+          "first_outside_below": {
+            "complete": 1
+          },
+          "refined_inside_above": {
+            "complete": 1
+          },
+          "refined_inside_below": {
+            "complete": 1
+          },
+          "refined_outside_above": {
+            "complete": 1
+          },
+          "refined_outside_below": {
+            "complete": 1
+          }
+        },
+        "right_answers": 6,
+        "sessions": 8,
+        "unsupported_answers": 0,
+        "withheld": 2
+      }
+    },
+    "problems": 1,
+    "questions": 8,
+    "replies": 28,
+    "sessions": 16
+  }
+}

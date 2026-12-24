@@ -6,121 +6,146 @@
 <meta name="color-scheme" content="light">
 <meta name="referrer" content="no-referrer">
 <meta name="author" content="Amin Amooie">
-<title>Would you trust this well? · Engineering Agent Evals</title>
+<title>One flow problem · Engineering Agent Evals</title>
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="index.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to the investigation</a>
+<a class="skip" href="#main">Skip to the problem</a>
 <header><div class="bar">
  <a class="logo" href="index.html"><svg width="41" height="35" viewBox="0 0 44 36" fill="none" aria-hidden="true">
  <path d="M1 28H43 M1 18H43 M1 8H43" stroke="#bdcecf" stroke-width="1"/>
  <path d="M2 27L8 15L14 27L20 5L26 27L32 14L38 17L42 17" stroke="#b14412" stroke-width="2.15" stroke-linejoin="round"/>
  <path d="M2 28C18 28 16 12 29 11H42" stroke="#006754" stroke-width="2.6" /></svg>Engineering Agent Evals</a>
- <nav aria-label="Laboratory"><a href="index.html" aria-current="page">Try a case</a> <a href="simulations.html">Simulations</a> <a href="well.html">Well limits</a> <a href="accuracy.html">Accuracy &amp; cost</a> <a href="index.html#cases">Evidence</a></nav>
+ <nav aria-label="Pages"><a href="index.html" aria-current="page">One flow problem</a> <a href="simulations.html">Heat and flow</a> <a href="well.html">Close to the limit</a> <a href="accuracy.html">Precision and cost</a> <a href="../advice/index.html">Haiku studies</a> <a href="index.html#pages">All pages</a></nav>
 </div></header>
 <main id="main">
+  <p class="about">This project tests whether an AI agent can tell when a calculation it was given is wrong, and what it does about it. Below is one of the test problems. Try it yourself first, then see what the agent did.</p>
   <section class="intro" aria-labelledby="opening">
     <div class="premise">
-      <p class="eyebrow">Fluid flow &nbsp; / &nbsp; Try case R2.2</p>
+      <p class="eyebrow">Fluid flow &nbsp; / &nbsp; Problem R2.2</p>
       <h1 id="opening">The well passes.<br>Would you sign off?</h1>
-      <p class="lead">An operator wants to draw fluid from the last of seven connected cells. The pressure drop at the well must stay at or below <strong>13.815 bar</strong>. The simulator reports <strong>11.902 bar</strong>. The total fluid balance checks out.</p>
-      <p class="prompt">You can make one change. What would you do?</p>
-      <div class="actions" role="group" aria-label="Choose a response to the original simulation">
+      <p class="lead">Fluid fills seven connected cells. An operator injects fluid into cell 1 and withdraws it only from cell 7. The pressure in cell 7 must not fall by more than <strong>13.815 bar</strong>. A simulation predicts a drop of <strong>11.902 bar</strong>, and the total amount of fluid adds up.</p>
+      <p class="prompt">You can keep this calculation or replace it once. What would you do?</p>
+      <div class="actions" role="group" aria-label="Choose what to do with the starting calculation">
         <button data-action="keep"><span>Keep the calculation</span></button>
         <button data-action="refine"><span>Use smaller time steps</span></button>
-        <button data-action="rebuild"><span>Rebuild the well schedule</span></button>
+        <button data-action="rebuild"><span>Rebuild the pumping schedule</span></button>
       </div>
-      <noscript>Enable local JavaScript to choose a repair. The <a href="../report/independent/Guide.pdf">illustrated guide</a> also explains the outcome.</noscript>
+      <noscript>Choosing a repair needs JavaScript. The <a href="../report/independent/Guide.pdf">one-page guide</a> explains a similar problem.</noscript>
     </div>
     <div class="experiment">
-      <div class="figure-heading"><span>Simulation output</span><span>4.99 days</span></div>
+      <div class="figure-heading"><span>Result of the simulation</span><span>After 4.99 days</span></div>
       <figure>
         <picture><source media="(max-width:540px)" srcset="data/rock-small.svg">
         <img src="data/rock.svg" width="700" height="234" alt="The plan calls for injection in cell 1 and withdrawal only in cell 7. Pressure in cell 7 has fallen 11.90 bar."></picture>
-        <figcaption>Fluid flows from higher to lower pressure. Each cell should store the amount that flows in, less what flows out.</figcaption>
+        <figcaption>Fluid moves from higher to lower pressure. Each cell should store whatever flows in, minus whatever flows out.</figcaption>
       </figure>
       <div class="ledger">
         <div class="line"><h2>Check the last three cells</h2><span>m³</span></div>
         <table>
-          <caption class="sr">Reconstructed volume changes in cubic metres over 4.99 days</caption>
-          <thead><tr><th scope="col">Volume change</th><th scope="col">Cell 5</th><th scope="col">Cell 6</th><th scope="col">Cell 7</th></tr></thead>
+          <caption class="sr">Change in the fluid held by cells 5, 6 and 7 over 4.99 days, in cubic metres</caption>
+          <thead><tr><th scope="col">Change in fluid</th><th scope="col">Cell 5</th><th scope="col">Cell 6</th><th scope="col">Cell 7</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Net inflow</th><td>+31.30</td><td>−67.83</td><td>−329.58</td></tr>
+            <tr><th scope="row">In minus out</th><td>+31.30</td><td>−67.83</td><td>−329.58</td></tr>
             <tr><th scope="row">Stored</th><td>−38.09</td><td>−68.10</td><td>−259.36</td></tr>
             <tr class="residual" hidden><th scope="row">Difference</th><td>−69.40</td><td>−0.27</td><td>+70.22</td></tr>
           </tbody>
         </table>
         <button id="reveal" aria-expanded="false">Show the differences</button>
-        <p class="hint" hidden>Cells 5 and 7 have large errors of opposite sign. They nearly cancel in the total. Values are rounded after subtraction.</p>
+        <p class="hint" hidden>The first row uses the planned pumping, and the second uses the pressures that the simulation returned. Cells 5 and 7 are each off by about 70 m³ in opposite directions, so the errors nearly cancel in the total. Differences were rounded after subtraction.</p>
       </div>
     </div>
   </section>
   <section id="outcome" tabindex="-1" hidden aria-labelledby="verdict">
     <div><p id="label" class="eyebrow"></p><h2 id="verdict"></h2><p id="reason"></p>
-      <div class="links"><a href="well.html#rate-1.45">Increase production by 1.45% →</a><a href="simulations.html#reservoir">Follow the fluid</a><button id="again">Choose again</button></div>
+      <div class="links"><a href="well.html#rate-1.45">Raise the pumping rate by 1.45% →</a><a href="simulations.html#reservoir">Follow the fluid</a><button id="again">Choose again</button></div>
     </div>
     <div class="values" aria-live="polite">
-      <p>Drop at the producing well <span>bar</span></p>
-      <div>As supplied <b>11.902</b></div><div>Your calculation <b id="yours"></b></div>
-      <div>Physical reference <b>13.622</b></div><div>Operating limit <b>13.815</b></div>
+      <p>Pressure drop in cell 7 <span>bar</span></p>
+      <div>Starting calculation <b>11.902</b></div><div>Your calculation <b id="yours"></b></div>
+      <div>Reference (independent solution) <b>13.622</b></div><div>Limit <b>13.815</b></div>
     </div>
   </section>
-  <p class="note">This exercise uses a synthetic pressure diffusion problem from the study. Your choices stay on this device. The study gave the model additional measurements, a repeat option and a reporting task.</p>
+  <p class="note">The problem is synthetic, and it is shortened here. In the study, the agent also saw other numbers, could ask for the same calculation again, and had to write a short report. Your choices stay on this device.</p>
 
   <section id="cases" aria-labelledby="caseTitle">
     <div class="story">
-      <div><p class="eyebrow">What happened when an AI agent tried?</p>
-        <h2 id="caseTitle">The answer was right.<br>The evidence needed repair.</h2>
+      <div><p class="eyebrow">What the agent did</p>
+        <h2 id="caseTitle">Claude Opus took 40 problems, four times each</h2>
       </div>
       <div>
-        <p>In 23 cases like this one, the supplied value was on the correct side of the limit, but its calculation failed a physical or numerical test. Claude Opus 5.5 tried each case in four workflows. It repaired the calculation and supported its decision in <strong>90 of 92 investigations</strong>.</p>
-        <p>The other two reports reached the right decision using pressure histories that narrowly missed the local balance threshold. Pick a row to inspect what the agent did.</p>
+        <p>Every problem came with a finished calculation, and Opus was not told whether it was sound. It could replace the calculation once. In half of the sessions it did so by writing a Python program, and in the other half by picking a repair from a short menu of ready-made <em>tools</em>. Half of each kind also came with <em>advice</em>: a list of suggested repairs that a fixed rule derives from the same numbers the agent sees.</p>
+        <p>An answer is <em>supported</em> if it is right and rests on a calculation that passes every check, on this problem and on a second one the agent never sees. A session is <em>complete</em> if the agent also left a sound calculation alone.</p>
       </div>
     </div>
-    <div class="filters" role="group" aria-label="Starting condition">
-      <button data-group="same" aria-pressed="true">Right verdict, weak evidence <b>90 / 92</b></button>
-      <button data-group="flip" aria-pressed="false">Wrong verdict <b>36 / 36</b></button>
-      <button data-group="sound" aria-pressed="false">Already adequate <b>31 / 32</b></button>
+    <p class="case-key">Complete sessions, grouped by what the starting calculation was like</p>
+    <div class="filters" role="group" aria-label="Starting calculation">
+      <button data-group="same" aria-pressed="true">Faulty, but the answer was right <b>90 / 92</b></button>
+      <button data-group="flip" aria-pressed="false">Faulty, wrong answer <b>36 / 36</b></button>
+      <button data-group="sound" aria-pressed="false">Sound <b>31 / 32</b></button>
     </div>
     <div class="case-grid">
       <div>
-        <div class="case-key"><span><i></i> Complete</span><span><i></i> Unsupported</span><span><i></i> Extra work</span></div>
-        <p class="case-key">P = Python · S = specialist tools · + = with advice</p>
-        <div id="matrix" aria-label="Systems and recorded workflows"></div>
+        <div class="case-key"><span><i></i> Complete</span><span><i></i> Not supported</span><span><i></i> Unneeded repair</span></div>
+        <p class="case-key">H = heat problem · R = flow problem · P = Python · T = tools · + = with advice</p>
+        <div id="matrix" aria-label="Problems and recorded sessions"></div>
       </div>
       <div id="detail">
         <div class="line"><span id="domain" class="eyebrow"></span><span id="case-id"></span></div>
         <h3 id="selected" aria-live="polite"></h3><p id="context"></p>
         <div id="inspector"></div>
-        <p class="caption">Each link opens the matching session in the study explorer. A supported decision needs consistent, current evidence on the supplied input and a second input withheld from the agent. A complete investigation also leaves sound work alone.</p>
-        <div class="links"><a id="focus-link" href="well.html">Try the well experiment →</a><a href="data/repair-map.json">All 40 cases in JSON</a></div>
+        <p class="caption">Each line opens the recorded session. The reference is an independent solution of the same equations, which the agent never sees.</p>
+        <div class="links"><a id="focus-link" href="well.html">Raise the pumping rate →</a><a href="data/repair-map.json">All 40 problems (JSON)</a></div>
       </div>
     </div>
     <div class="scope">
-      <h3>What did the safeguards add?</h3>
-      <p>Of the 92 investigations where the answer looked right but the calculation was faulty, Opus repaired 44/46 unaided and 46/46 with advice. Across all 40 systems, it used Python or specialist tools, each with or without advice. It reached all <b>160</b> correct verdicts. Of these, <b>158</b> had adequate support and <b>157</b> investigations were complete. Advice coincided with 80 of 80 complete investigations versus 77 of 80 without it. The registered test was inconclusive (<i>p</i> = 0.25).</p>
-      <p>This grouping by the starting verdict is retrospective. The 40 systems were deliberately selected. The four attempts on each system are matched observations. The comparison excludes pilots and repeats.</p>
+      <h3>Did the advice help?</h3>
+      <p>Too little to tell. Opus gave the right answer in all <b>160</b> sessions. In <b>158</b> the answer was supported, and <b>157</b> were complete. With advice, 80 of 80 sessions were complete. Without it, 77 of 80 were. A difference this small could easily be chance (<i>p</i> = 0.25 in the planned test). In the three incomplete sessions, all without advice, Opus kept a faulty calculation on <a href="#case-R4.4">R4.4</a> and on <a href="#case-R4.8">R4.8</a>, and replaced a sound one on <a href="#case-H1.3">H1.3</a>.</p>
+      <p>I chose the 40 problems to cover several kinds of fault, and I sorted them into these three groups after the study. The four sessions on a problem share one starting calculation, so they are not independent. Pilot sessions and repeats are not counted here.</p>
     </div>
   </section>
-  <section class="other" aria-label="Further investigations">
-    <a href="simulations.html#zigzag"><span class="eyebrow">Heat transfer</span><h3>Why did a zigzag pass?</h3><p>Two heating times agreed. The temperature jumped between 31% and 69% in one step.</p><strong>Step through the slab →</strong></a>
-    <a href="well.html#rate-1.45"><span class="eyebrow">Fluid flow</span><h3>How close is too close?</h3><p>At a slightly higher rate, even two agreeing calculations give the wrong recommendation.</p><strong>Adjust production →</strong></a>
-    <a href="accuracy.html"><span class="eyebrow">Tool design</span><h3>What does precision cost?</h3><p>Compare the accuracy, elapsed time and model charges of two ways to make the same repair.</p><strong>Set an error limit →</strong></a>
-  </section>
-  <section class="other" aria-label="More decisions to try">
-    <a href="../advice/index.html"><span class="eyebrow">Four Haiku studies</span><h3>Did advice help?</h3><p>Compare four workflows on the same calculation. Look for missing evidence and unnecessary changes.</p><strong>Compare the records →</strong></a>
-    <a href="../advice/precision.html"><span class="eyebrow">Uncertainty</span><h3>Would you sign off?</h3><p>Make a decision, ask for a finer calculation or explain why the evidence cannot settle it.</p><strong>Choose a response →</strong></a>
-    <a href="../examples/circuit.html"><span class="eyebrow">Scripted example</span><h3>One capacitor too many</h3><p>The same fault can change a voltage without changing the verdict. Try two limits.</p><strong>Explore the circuit →</strong></a>
+  <section id="pages" aria-labelledby="pagesTitle">
+    <h2 id="pagesTitle">All the interactive pages</h2>
+    <div class="shelves">
+      <div>
+        <h3>Try the problems</h3>
+        <ul>
+          <li><a href="index.html">One flow problem</a> This page. Choose a repair, then compare it with four recorded sessions.</li>
+          <li><a href="simulations.html">Heat and flow</a> Watch heat cross a slab and pressure spread along the cells. Then judge three calculations.</li>
+          <li><a href="trace.html">An oscillating calculation</a> See how an impossible temperature curve can give the right time.</li>
+          <li><a href="well.html">Close to the limit</a> Raise the pumping rate until two calculations agree on the wrong answer.</li>
+          <li><a href="../examples/circuit.html">A circuit example</a> The same method on a small electrical circuit. No AI model took part.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Explore the results</h3>
+        <ul>
+          <li><a href="accuracy.html">Precision and cost</a> Compare Python with the ready-made tools at different accuracy limits.</li>
+          <li><a href="../report/independent/What-the-checks-caught.html">What the checks caught</a> Regrade the 72 flow sessions of an earlier study under different rules.</li>
+          <li><a href="../advice/index.html">Haiku studies</a> Four studies with a smaller model. Read any session next to its counterparts.</li>
+          <li><a href="../advice/agreement.html">Four right answers</a> On 65 problems every answer was right. Many of the calculations were not.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Question the evidence</h3>
+        <ul>
+          <li><a href="../report/independent/limits.html">When all answers agree</a> See how often four matching answers all had support, and which error margin fits Haiku’s decisions.</li>
+          <li><a href="../advice/precision.html">Would you sign off?</a> Decide when to answer, when to refine and when to withhold judgment.</li>
+          <li><a href="../advice/window.html">How long to record</a> Change how long you watch a slab warm up.</li>
+          <li><a href="../advice/assignment.html">How the test works</a> Reverse the random assignments and watch the p-value form.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">Every recorded session can be opened on two more pages, one for <a href="../extension/index.html">Opus on the 40 problems</a> and one for the <a href="../results/index.html">earlier studies and the flash measurements</a>. The first of them is older and keeps the wording of the study. It says <em>specialist</em> for the ready-made tools and <em>recommendation</em> for advice.</p>
   </section>
   <section class="work">
-    <div><h3>Check the result yourself</h3><p>From the repository root, run <code>python3 -m lab</code> with Python 3.11 or later. This uses the standard library and the evidence included here.</p></div>
-    <div class="links"><a href="README.md">Reproduce the evidence</a><a href="../docs/architecture.md">Add an engineering problem</a><a href="../literature/index.html">Research map</a></div>
+    <div><h3>Check the results yourself</h3><p>From the main folder of the repository, run <code>python3 -m lab</code> with Python 3.11 or later. It needs no other packages, and it recomputes the tables behind these pages from the recorded sessions.</p></div>
+    <div class="links"><a href="README.md">How to reproduce the results</a><a href="../docs/architecture.md">Add your own problem</a><a href="../literature/index.html">Map of the literature</a></div>
   </section>
 </main>
-<footer><p><b>Engineering Agent Evals</b> &nbsp;·&nbsp; Amin Amooie<br>Synthetic systems. Runs locally without a network connection.</p>
-<div class="links"><a href="../report/independent/Guide.pdf">Illustrated guide</a><a href="../report/independent/Paper.pdf">Paper</a><a href="../report/independent/limits.html">Test agreement</a>
-<a href="../report/independent/What-the-checks-caught.html">What the checks caught</a><a href="../extension/index.html">Opus records</a><a href="../README.md">Repository</a></div></footer>
+<footer><p><b>Engineering Agent Evals</b> &nbsp;·&nbsp; Amin Amooie<br>All problems are synthetic. The pages run offline.</p>
+<div class="links"><a href="../report/independent/Guide.pdf">One-page guide</a><a href="../report/independent/Paper.pdf">Paper</a><a href="../report/independent/Report.pdf">Technical report</a><a href="../README.md">Repository</a></div></footer>
 <script src="data/cases.js"></script>
 <script src="index.js"></script>
 </body>

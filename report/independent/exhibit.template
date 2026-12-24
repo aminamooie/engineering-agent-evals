@@ -21,7 +21,7 @@ main,header,footer{max-width:1140px;margin:0 auto;padding:0 34px}
 header{display:flex;align-items:center;justify-content:space-between;gap:15px;padding-top:23px;padding-bottom:23px;border-bottom:1px solid var(--line)}
 header .name{font-size:18px;color:var(--ink);font-weight:750;letter-spacing:-.02em;display:flex;gap:10px;align-items:center}
 header .name::before{content:"";display:inline-block;width:23px;height:21px;background:linear-gradient(to right,var(--green) 0 23%,transparent 23% 37%,var(--green) 37% 61%,transparent 61% 76%,var(--green) 76% 100%);clip-path:polygon(0 58%,30% 58%,30% 30%,69% 30%,69% 0,100% 0,100% 100%,0 100%)}
-header span{font-size:14px;color:var(--soft)}
+header .name{text-decoration:none}
 nav{display:flex;flex-wrap:wrap;gap:7px 21px}nav a{font-size:14px;font-weight:600;text-decoration:none}nav a:hover{text-decoration:underline}
 section{padding:46px 0 50px;border-bottom:1px solid var(--line)}section:first-of-type{padding-top:44px}
 .eyebrow{font-size:12px;font-weight:750;letter-spacing:.105em;line-height:1.4;text-transform:uppercase;color:var(--green)}
@@ -106,7 +106,7 @@ footer p{max-width:95ch}
 footer li{margin:5px 0}
 [hidden]{display:none!important}
 @media(max-width:990px){
- header{flex-wrap:wrap;gap:10px 23px}header span{order:2}nav{order:3;flex-basis:100%}
+ header{flex-wrap:wrap;gap:10px 23px}nav{order:3;flex-basis:100%}
  main,header,footer{padding-left:24px;padding-right:24px}
  .checks{gap:15px;grid-template-columns:minmax(295px,.88fr) minmax(0,1.12fr)}
  .labels{font-size:10px}#wellgrid{gap:5px 10px}.group{gap:1px}.panel{padding:18px}
@@ -120,7 +120,7 @@ footer li{margin:5px 0}
 }
 @media(max-width:610px){
  main,header,footer{padding-left:17px;padding-right:17px}
- header{padding-top:15px;padding-bottom:15px;gap:10px 5px}header .name{font-size:16px;gap:7px}header .name::before{width:17px;height:17px}header span{font-size:12px}nav{gap:6px 15px}nav a{font-size:13px}
+ header{padding-top:15px;padding-bottom:15px;gap:10px 5px}header .name{font-size:16px;gap:7px}header .name::before{width:17px;height:17px}nav{gap:6px 15px}nav a{font-size:13px}
  .panel{border-radius:12px;padding:16px}.hero .panel{padding:13px 15px}
  #wellgrid{grid-template-columns:1fr;gap:3px}.labels{min-width:64px}.group{gap:2px}
  .panel .key{margin-bottom:0}.key .eyebrow{letter-spacing:.07em;font-size:11px}
@@ -143,18 +143,19 @@ footer li{margin:5px 0}
 </head>
 <body>
 <header>
-<div class="name">Engineering Agent Evals</div><span>Amin Amooie</span>
-<nav aria-label="Sections"><a href="#well">The warning</a><a href="#tests">72 runs</a><a href="#tools">Python</a><a href="#models">Models</a><a href="#limit">The limit</a></nav>
+<a class="name" href="../../lab/index.html">Engineering Agent Evals</a>
+<nav aria-label="Pages"><a href="../../lab/index.html">One flow problem</a><a href="../../lab/simulations.html">Heat and flow</a><a href="../../lab/well.html">Close to the limit</a><a href="../../lab/accuracy.html">Precision and cost</a><a href="../../advice/index.html">Haiku studies</a><a href="../../lab/index.html#pages">All pages</a></nav>
 </header>
 <main>
-<noscript>Please enable JavaScript to explore the recorded calculations. Everything on this page runs locally.</noscript>
+<noscript>This page needs JavaScript to show the recorded calculations. It works offline.</noscript>
 <section id="well">
 <div class="hero">
 <div>
-<div class="eyebrow">Flow case B5 &nbsp; · &nbsp; Recorded AI investigation</div>
+<div class="eyebrow">What the checks caught &nbsp; · &nbsp; Flow problem B5</div>
 <h1>Would you dismiss this warning?</h1>
-<p class="intro">An AI agent warned that pumping at the proposed rate would make the pressure drop too far. The calculation it cited put the drop <strong>below</strong> the limit.</p>
-<p>The verdict and the number disagree. Which one would you change?</p>
+<p class="intro">An AI agent warned that the proposed pumping rate would lower the pressure too far. But the calculation it cited put the pressure drop <strong>below</strong> the limit.</p>
+<p>The answer and the number disagree. Which one would you change?</p>
+<p class="sm">On this page: <a href="#tests">72 sessions, one check at a time</a> · <a href="#tools">Python or tools</a> · <a href="#models">three models</a> · <a href="#limit">close to the limit</a></p>
 </div>
 <figure class="panel">
 <div class="key"><div class="eyebrow">Pressure drop &nbsp; / &nbsp; bar</div><span class="sm">Synthetic well</span></div>
@@ -163,168 +164,168 @@ footer li{margin:5px 0}
 </figure>
 </div>
 <div id="outcome" hidden aria-live="polite" class="insight">
-<p><strong>The warning was right. The calculation was wrong.</strong> Solving the flow equations independently gives a drop of 17.63 bar. Changing the verdict to agree with the agent’s own number would have reversed a correct decision.</p>
-<p>The agent was allowed one repair. It rebuilt a pumping schedule that was already correct. Both starting estimates, 16.14 and 16.86 bar, were below the limit. They differed by 4.25%, well above the allowed 0.5%. That disagreement put shorter time steps first in the revised advice. There was a second clue. Halving the time step nearly halved the largest local imbalance reconstructed from the saved pressures, from 14.95% to 7.81% of production.</p>
-<p>With time refinement listed first, the same model chose it and reported 17.62 bar. It also chose it in a separate run without advice. Each run began from scratch.</p>
+<p><strong>The warning was right. The calculation was wrong.</strong> An independent solution of the same equations gives a pressure drop of 17.63 bar. Changing the answer to match the agent’s own number would have turned a right answer into a wrong one.</p>
+<p>The agent was allowed one repair. The advice listed two, rebuilding the pumping schedule first and shortening the time steps second. The agent rebuilt the schedule, which was already correct. The real fault was that the time steps were too long. The two starting values, 16.14 and 16.86 bar, differed by 4.25%, far more than the 0.5% that the study accepts. There was a second clue. With time steps half as long, the largest imbalance in any cell fell from 14.95% to 7.81% of the withdrawal.</p>
+<p>In a second session, a revised list of suggestions put shorter time steps first. The same model followed it and reported 17.62 bar. It also chose shorter time steps in a third session, without any advice.</p>
 </div>
 </section>
 <section id="tests">
-<div class="eyebrow">01 &nbsp; / &nbsp; What simpler graders miss &nbsp; · &nbsp; Experiment 2B</div>
-<h2>Every verdict was right. How many investigations held up?</h2>
-<p class="intro">Claude Opus 5.5 investigated 24 synthetic flow problems three times each. For each well, one run had no advice, one used the original suggestions and one used revised suggestions. Two replies reached the output limit before a verdict. All 70 returned verdicts agreed with the independent solution.</p>
+<div class="eyebrow">1 &nbsp; / &nbsp; One repair &nbsp; · &nbsp; Study 2B</div>
+<h2>Every answer was right. How many sessions hold up?</h2>
+<p class="intro">Claude Opus 5.5 worked on 24 synthetic flow problems, three times each: once without advice, once with the original list of suggested repairs and once with a revised list. Two replies were cut off before they gave an answer. The other 70 answers were all right.</p>
 <div class="checks">
 <div>
 <h3>Add one check at a time</h3>
 <div id="ladder" role="group" aria-label="Cumulative grading checks"></div>
-<p class="footnote">Each step includes the earlier checks. The order determines which failure appears first. Select a well to see the action behind each verdict.</p>
+<p class="footnote">Each step keeps the earlier checks, and a session is marked at the first check it fails. Select a step to see who fails there.</p>
 </div>
 <div class="panel">
 <div id="layerStatus" aria-live="polite"></div><p id="why"></p>
 <div class="legend">
-<span><b class="pass">✓</b> Pass so far</span><span><b class="bad">×</b> Fails here</span><span><b class="before">·</b> Failed earlier</span><span><b class="missing">–</b> No report</span>
+<span><b class="pass">✓</b> Passes so far</span><span><b class="bad">×</b> Fails here</span><span><b class="before">·</b> Failed earlier</span><span><b class="missing">–</b> No report</span>
 </div>
-<div id="wellgrid" role="group" aria-label="Inspect any flow case"></div>
-<p class="footnote">Select a well to compare its three runs below. Each mark is one investigation. The rows show the advice the model received.</p>
+<div id="wellgrid" role="group" aria-label="Choose a flow problem"></div>
+<p class="footnote">Each mark is one session, and the rows show which advice it had. In problems A1 to A6 the time steps are too long although the two resolutions agree. In B1 to B6 they are too long and the resolutions differ. In C1 to C6 fluid comes from the wrong cell. D1 to D6 are sound. Select a problem to compare its three sessions below.</p>
 </div>
 </div>
 <div class="panel record" id="casepanel">
 <div class="topline">
-<h3 id="recordTitle">Well B5</h3>
-<div class="pills" id="shortcuts" role="group" aria-label="Example flow cases"></div>
+<h3 id="recordTitle">Problem B5</h3>
+<div class="pills" id="shortcuts" role="group" aria-label="Examples"></div>
 </div>
 <p class="thin wide" id="caseStory" aria-live="polite"></p>
-<table aria-label="All three investigations of the selected well, using every check">
-<thead><tr><th>Advice</th><th>Action</th><th>Cited drop</th><th>Verdict</th><th>Local imbalance¹</th><th>Full assessment</th></tr></thead>
+<table aria-label="All three sessions on the selected problem, with every check">
+<thead><tr><th>Advice</th><th>Action</th><th>Cited drop</th><th>Answer</th><th>Imbalance¹</th><th>Result</th></tr></thead>
 <tbody id="caserows"></tbody></table>
-<p class="footnote">¹ Largest imbalance reconstructed in a single cell from the saved pressures, expressed as a share of total production. The first value is for the supplied input. The second comes from replay on a changed input withheld from the agent. The test allows 1% on each.</p>
+<p class="footnote">¹ The largest imbalance in any single cell between the fluid that enters, leaves and is stored, as a share of the withdrawal. The first value is for the problem the agent saw. The second is for a second problem with different inputs, which the agent never saw. The study accepts 1% on each.</p>
 <div class="adviser" id="suggestions">
 <div class="topline">
-<h4 id="adviceTitle">Which measurement changed the advice?</h4>
-<label><input id="trend" type="checkbox" checked aria-describedby="toggleNote">Use the change in local imbalance</label>
+<h4 id="adviceTitle">Why did the suggestions change?</h4>
+<label><input id="trend" type="checkbox" checked aria-describedby="toggleNote">Use the added check</label>
 </div>
-<p class="thin wide" id="toggleNote">Switch this check off and on for A5, then B5. Only the replay of the revised rule changes. The three recorded runs above stay fixed.</p>
+<p class="thin wide" id="toggleNote">The revised rule adds one check: does the imbalance shrink when the time step is halved? Switch the check off and on for A5, then for B5, and watch the revised list. The recorded sessions above do not change.</p>
 <div class="readings">
-<span>Starting pressure drops<strong id="pressures"></strong></span>
-<span>Gap · limit 0.5%<strong id="adviceGap"></strong></span>
-<span>Local error · limit 1%<strong id="adviceError"></strong></span>
-<span>Changing component<strong id="changing"></strong></span>
-<span>Persistent component<strong id="persistent"></strong></span>
+<span>Two starting values<strong id="pressures"></strong></span>
+<span>Their difference (up to 0.5% accepted)<strong id="adviceGap"></strong></span>
+<span>Largest imbalance (up to 1% accepted)<strong id="adviceError"></strong></span>
+<span>Part that shrinks with the step<strong id="changing"></strong></span>
+<span>Part that stays<strong id="persistent"></strong></span>
 </div>
 <div aria-live="polite" aria-atomic="true">
 <div class="lists">
-<p>Original advice as delivered<strong id="asGiven"></strong></p>
+<p>Original list<strong id="asGiven"></strong></p>
 <p id="replayBox"><span id="trendState"></span><strong id="replayed"></strong></p>
 </div>
 <p class="thin wide" id="basis"></p>
 </div>
-<p class="footnote">The adviser compares the same input at two time resolutions. For each cell it estimates how much of the imbalance changes when the step is halved and how much would remain if the same trend continued. Each component shows the largest absolute estimate across cells, as a percentage of production. This check informs a recommendation. It cannot certify the solution.</p>
+<p class="footnote">The rule compares the same problem at two resolutions. For each cell it estimates how much of the imbalance shrinks when the time step is halved and how much would stay if the trend continued. The values shown are the largest over all cells, as a percentage of the withdrawal. They help to choose a suggestion. They do not prove that a solution is right.</p>
 </div>
 </div>
-<p class="insight"><strong>Ten correct verdicts on seven wells lacked support.</strong> One contradicted the number it cited. Nine others agreed with their numbers, yet failed physical checks. That left 60 supported decisions. In one of those, the agent replaced an already adequate calculation. <strong>59 of 72 investigations met every requirement.</strong></p>
-<details><summary>What changed when the advice changed?</summary>
-<p>With one intervention allowed, 17 of 24 investigations were complete with the original advice, 20 without advice and 22 with revised advice. Only the revised runs passed on A1 and A5. Only the unaided run passed on B3. A1 and A5 show the behavior the revision was meant to encourage. B3 shows the cost of following a poor suggestion.</p>
-<p>On A5 the pressure estimates agreed within 0.49%. A separate check compared the imbalances in each cell at the two time resolutions. The way the imbalances shrank suggested that the steps were too large. The revised rule added time refinement and listed it first. On B5, a 4.25% disagreement between pressure estimates was already enough to put time refinement first.</p>
-<p>These are separate calls to the same model. Even identical prompts sometimes yielded different actions. The adjusted paired tests for revised versus original advice and revised versus no advice gave <i>p</i> = 0.125 and 0.625. Neither comparison established a consistent benefit.</p>
+<p class="insight"><strong>Ten right answers, on seven problems, were not supported.</strong> One contradicted the number it cited. The other nine agreed with their numbers, but the calculation failed a check. That leaves 60 supported answers. In one of those sessions, the agent had replaced a sound calculation. <strong>So 59 of 72 sessions were complete.</strong></p>
+<details><summary>What changed when the suggestions changed?</summary>
+<p>With the original list, 17 of 24 sessions were complete. Without advice it was 20, and with the revised list 22. On A1 and A5, only the session with the revised list was complete. On B3, only the one without advice was. A1 and A5 show what the revision was meant to achieve. B3 shows what it can cost to follow a poor suggestion.</p>
+<p>On A5, the two starting values differ by about 0.49%, which the study accepts. The added check compares the imbalance in each cell at the two resolutions. The way it shrank pointed to time steps that were too long, so the revised list put shorter steps first. On B5, the two starting values differ by 4.25%, and that was enough by itself.</p>
+<p>Every session is a separate conversation with the same model, and even identical instructions sometimes led to different actions. In paired tests, adjusted for making two comparisons, the revised list was not reliably better than the original list (<i>p</i> = 0.125) or than no advice (<i>p</i> = 0.625).</p>
 </details>
-<details><summary>Why test the pressure record after checking the answer?</summary>
-<p>The end pressure tells you what the well did at the end of the run. It can conceal an implausible path to that value. The evaluator checks the pressure history and asks whether the fluid entering and leaving each cell can explain the change in fluid stored there. Errors in different cells can cancel when added together.</p>
-<p>On A4 the final pressure, grid agreement and pressure histories all passed. Reconstructing the flow in each cell exposed a small discrepancy just above the 1% cutoff. This is a test of the saved evidence. A solver can balance its internal equations exactly while its saved pressure history is too coarse for an independent reconstruction.</p>
-<p>How strict should that test be? Holding the reports fixed and relaxing both the pressure-history and cell-balance limits from 1% to 1.5% reduces the unsupported count from ten to eight. At 2% it falls to four. B5 still contradicts its citation at every cutoff.</p>
+<details><summary>Why check more than the final pressure?</summary>
+<p>The final pressure can be right even if the way there is not. The grader therefore also checks how the pressure changed over time, and whether the fluid entering and leaving each cell explains the change in the fluid stored there. A check of the total is not enough, because errors in different cells can cancel.</p>
+<p>On A4, the final pressure, the agreement of the two resolutions and the pressure over time all passed. Only the balance of single cells showed an error, just above the accepted 1%. This check uses the saved pressures. A program can balance its own equations exactly and still save pressures that are too coarse to confirm it.</p>
+<p>Would a looser limit change the picture? If the pressure over time and the balance of each cell may be off by 1.5% instead of 1%, eight answers remain unsupported instead of ten. At 2%, four remain. B5 contradicts the number it cites at any limit.</p>
 </details>
-<details><summary>Why did the agent have only one chance?</summary>
-<p>In an earlier study the agent could intervene twice. On six flow problems with overly long time steps, 11 of 12 specialist runs first rebuilt a correct pumping schedule. That left the calculated pressures unchanged. A second attempt rescued the result and all three workflows finished with 36 supported decisions out of 36. Restricting each investigation to one change made the initial diagnosis matter.</p>
-<p>The tests also separated recognizing a problem from acting on it. With the diagnostic rules supplied, Opus correctly classified all 144 starting calculations in a separate test before seeing advice. On the 48 thermal cases with competing recommendations, reversing their order changed no action. The order on B5 is one observation from a different task.</p>
+<details><summary>Why only one repair?</summary>
+<p>In an earlier study, the agent could make two changes. On six flow problems with time steps that were too long, 11 of 12 sessions with tools first rebuilt a schedule that was already right, which leaves the pressures as they are. The second change then saved the result, and in each of the three workflows all 36 answers were supported. With only one change, the first diagnosis matters.</p>
+<p>The studies also separate recognizing a fault from acting on it. In the diagnosis study, Opus judged all 144 starting calculations correctly before it saw any advice, using rules it had been given. On 48 heat problems whose lists held competing suggestions, reversing the order changed none of its actions. B5 is a single case from a different task.</p>
 </details>
 </section>
 <section id="tools">
-<div class="eyebrow">02 &nbsp; / &nbsp; Programmable and specialist tools &nbsp; · &nbsp; Experiment 2C</div>
+<div class="eyebrow">2 &nbsp; / &nbsp; Python or ready-made tools &nbsp; · &nbsp; Study 2C</div>
 <h2>How much accuracy did the job need?</h2>
-<p class="intro">On 40 fresh systems in heat transfer and fluid flow, Opus could write a Python program or use a fixed menu of engineering repairs. Each workflow ran with and without advice. All four received the physical problem, equations, starting calculation and the same one-change allowance.</p>
+<p class="intro">On 40 new heat and flow problems, Opus either wrote a Python program or picked a repair from a short menu of ready-made tools. It did each with and without advice. All four sessions on a problem started from the same inputs, equations and calculation, and each could change the calculation once.</p>
 <div class="two">
 <article class="panel">
-<h3>All 160 primary investigations</h3>
-<p class="terse">All 160 decisions were right. The evidence supported 158 of them. In 157 the agent also made an appropriate choice about intervening.</p>
-<table aria-label="Primary workflows, median elapsed time and total API cost">
-<thead><tr><th>Workflow</th><th>Complete</th><th>Median</th><th>API total</th></tr></thead>
+<h3>All 160 main sessions</h3>
+<p class="terse">All 160 answers were right, 158 of them were supported, and 157 sessions were complete.</p>
+<table aria-label="Complete sessions, median time and total cost by workflow">
+<thead><tr><th>Workflow</th><th>Complete</th><th>Median time</th><th>Total cost</th></tr></thead>
 <tbody id="costs"></tbody></table>
-<p class="small">The tools finished sooner in <strong>69 of 79</strong> timed pairs and used <strong>23.1% less</strong> in model charges overall. Counted input and output tokens fell from 374,700 to 307,266. Timing includes Python startup. One timing was interrupted. API charges exclude computing and development costs.</p>
+<p class="small">Sessions with tools finished sooner in <strong>69 of 79</strong> timed pairs and cost <strong>23.1% less</strong> in model charges. They used 307,266 tokens instead of 374,700. The times include starting Python. One session was interrupted and has no valid time. The charges leave out computing and development.</p>
 </article>
 <article class="panel">
-<h3>Try a tighter tolerance</h3>
-<p class="terse">Take the 32 faulty systems with advice enabled. Compare the same saved results against a stricter requirement.</p>
-<div class="pills" id="tols" role="group" aria-label="Maximum error per value"></div>
+<h3>Ask for more accuracy</h3>
+<p class="terse">These are the 32 problems with a faulty starting calculation, in the sessions with advice. The saved results are compared with a tighter limit.</p>
+<div class="pills" id="tols" role="group" aria-label="Largest error accepted"></div>
 <div class="meter"><strong>Python</strong><div><i id="pythonbar"></i></div><strong id="pythonpass"></strong></div>
-<div class="meter"><strong>Specialist</strong><div><i id="toolsbar"></i></div><strong id="toolspass"></strong></div>
+<div class="meter"><strong>Tools</strong><div><i id="toolsbar"></i></div><strong id="toolspass"></strong></div>
 <p class="thin" id="toltext" aria-live="polite"></p>
-<p class="small">Each system must meet the indicated relative error on four quantities, two resolutions on each of two inputs. This retrospective check isolates numerical accuracy. The numerical requirement was 1% throughout.</p>
+<p class="small">On each problem, four values have to be within the limit: two resolutions for the problem itself and two for the second problem. The study asked for 1%. I applied the tighter limits afterward.</p>
 </article>
 </div>
-<p class="insight"><strong>The tools saved time. Python achieved greater precision.</strong> With advice enabled, Python had a smaller maximum error across the four measurements on every one of the 32 defective cases. Specialist tools finished sooner in 31 and cost less in 30. Both met the requested accuracy on all 32.</p>
-<details><summary>How did a general Python environment achieve that precision?</summary>
-<p>The AI agent chose the method. All 39 primary Python programs it wrote for flow problems used SciPy’s matrix exponential. That method can advance these linear flow equations directly through time. The specialist workflow used a time-stepping solver with a fixed set of repairs. The result depends on these particular equations and implementations.</p>
+<p class="insight"><strong>Tools were faster, and Python was more precise.</strong> With advice, Python had the smaller error on every one of the 32 problems, taking the largest of the four values each time. Tools finished sooner on 31 of them and cost less on 30. Both met the 1% limit on all 32.</p>
+<details><summary>Why was Python more precise?</summary>
+<p>The agent chose the method itself. All 39 programs that it wrote for flow problems in the main sessions use the matrix exponential from SciPy, which solves these linear equations without any error from time steps. The ready-made tools use a solver that moves forward in time steps. The result holds for these equations and these tools, not for Python in general.</p>
 </details>
-<details><summary>Where do the 90 repairs in 92 runs fit?</summary>
-<p>Of the 40 systems, eight began with adequate calculations. Nine pointed to the wrong answer. The remaining 23 had flawed calculations that already pointed to the right answer. Each appeared in four workflows. Across these 92 sessions, the agent repaired the evidence 90 times while keeping the decision unchanged. Answer-only scoring would miss both the 90 successful repairs and the two remaining defects.</p>
-<p>The planned advice comparison used all 40 systems. Enabling advice yielded 80 complete investigations in 80 runs, compared with 77 in 80 without it. Two differences involved a recommendation. In the third, identical prompts yielded different choices. The paired comparison gave <i>p</i> = 0.25, leaving the overall benefit unresolved.</p>
+<details><summary>What would counting right answers miss?</summary>
+<p>Of the 40 starting calculations, eight were sound, nine pointed to the wrong answer, and 23 were faulty but pointed to the right answer. Those 23 problems account for 92 sessions. In 90 of them, the agent repaired the calculation although the answer stayed the same. A count of right answers shows neither the 90 repairs nor the two calculations that remained faulty.</p>
+<p>The planned comparison of advice used all 40 problems. With advice, all 80 sessions were complete, and without it 77 were. In two of the three differences, the agent had received a suggestion. In the third the list was empty, so both sessions had the same instructions and still turned out differently. The paired test gave <i>p</i> = 0.25, so it remains open whether advice helped.</p>
 </details>
 </section>
 <section id="models">
-<div class="eyebrow">03 &nbsp; / &nbsp; A different experiment &nbsp; · &nbsp; Laser-flash measurements</div>
-<h2>Would another model benefit more?</h2>
-<p class="intro">Opus used Python in the comparison above. A <a href="../../advice/index.html">new set of cases</a> tests Haiku with Python as well. In a separate experiment, all three models estimated how quickly heat spreads through a material. They used the same tools with and without diagnostic messages. Each model saw 40 records twice in each condition.</p>
+<div class="eyebrow">3 &nbsp; / &nbsp; Three models &nbsp; · &nbsp; The flash study</div>
+<h2>How do other models compare?</h2>
+<p class="intro">Everything above is about Opus. This section goes back to the first study, in which Opus, Sonnet and Haiku each estimated how quickly heat spreads through a material. They used the same tools, once with plain output and once with extra diagnostic messages. Each model worked on 40 records, twice in each version. For Haiku on repair problems, see the <a href="../../advice/index.html">Haiku studies</a>.</p>
 <div class="two">
 <div class="panel">
 <h3>Change what counts as a pass</h3>
 <div class="pills" id="rules" role="group" aria-label="Heat test criteria"></div>
-<table aria-label="Passes out of 80 by model and diagnostic display"><thead><tr><th>Claude 5.5</th><th>Plain tools</th><th>With diagnostics</th></tr></thead><tbody id="modelscores"></tbody></table>
+<table aria-label="Passes out of 80 by model, with plain output and with diagnostics"><thead><tr><th>Claude 5.5</th><th>Plain tools</th><th>With diagnostics</th></tr></thead><tbody id="modelscores"></tbody></table>
 <p class="small" id="def" aria-live="polite"></p>
 </div>
 <div class="flextext">
-<h3>Follow the cited measurement</h3>
-<p>Each report had to quote the time at which the sample warmed halfway, using a specific simulation. The agent also saw a second time from a finer calculation, often close enough to satisfy the original tolerance.</p>
-<p>All three models reached the numerical target every time. Among Haiku’s original passes, the reported confirmation time missed the designated reading in <strong>8 runs with plain tools and 21 with diagnostics</strong>. In 21 of those 29, it matched the finer calculation instead. Eight matched neither value exactly.</p>
-<p>A mismatch tells us what could be verified from the saved report. It cannot establish what the agent intended to cite.</p>
+<h3>Is the cited number the right one?</h3>
+<p>Each report had to give the half-rise time from one particular simulation. The agent also saw a second time from a finer simulation, and that was often close enough to pass under the original rules.</p>
+<p>All three models reported an accurate estimate every time. Among the trials that Haiku passed, however, the half-rise time in the report was not exactly the required one in <strong>8 trials with plain tools and 21 with diagnostics</strong>. In 21 of those 29, it was the time from the finer simulation. The other eight matched neither.</p>
+<p>A mismatch shows what a reader can verify from the report. It does not show what the agent meant to cite.</p>
 </div>
 </div>
-<p class="gridnote"><strong>How to read the split.</strong> Each model faced the same 40 records. These descriptive counts include repeats. Opus and Haiku used medium effort and Sonnet used high effort. The added checks came after the original grades. The heat experiment cannot establish whether Haiku or Sonnet would benefit from the one-repair advice used in the later workflow comparison.</p>
-<details><summary>How often did extra information coincide with better results?</summary>
-<p>Compare the number of passes in each pair of runs for the same record. On the original criteria, Haiku did better with diagnostics on seven records, worse on four and the same on 29. With all additional checks, it did better on seven, worse on 15 and the same on 18. The extra messages covered the thermal tools. They did not offer the flow repair choices tested with Opus.</p>
+<p class="gridnote"><strong>How to read these counts.</strong> All models worked on the same 40 records, and the counts include repeats. Opus and Haiku ran at medium effort and Sonnet at high effort. I added the stricter rules after the original grades. The study does not show whether Haiku or Sonnet would benefit from the suggested repairs used in the later studies.</p>
+<details><summary>Did the diagnostic messages help Haiku?</summary>
+<p>For each record, I compared the number of passes with and without the messages. Under the original rules, Haiku did better with them on seven records, worse on four and the same on 29. With all the added checks, it did better on seven, worse on 15 and the same on 18. The messages described the heat simulations. They were not the suggested repairs of the later studies.</p>
 </details>
-<details><summary>What did four changed reporting labels establish?</summary>
-<p>Heat travels across a thinner sample more quickly. If the thickness is unknown, the timing alone cannot determine how fast the material spreads heat. Four Haiku reports failed solely because they presented an estimate as established when it depended on an assumption. Changing just that label in copies let all four pass the original rules. Three would also clear the added checks.</p>
-<p>Procedure is a separate issue. In 14 of its 15 evidence failures, Haiku fitted a pulse of finite length and checked the estimate using an instantaneous pulse. This changed the half-rise time by just 0.016–0.034% here. The discrepancy in procedure and its numerical consequence are worth reporting separately.</p>
+<details><summary>How much do labels and procedure matter?</summary>
+<p>Heat crosses a thin slab sooner than a thick one. If the thickness is unknown, the time alone cannot tell how fast the material spreads heat. Four Haiku reports failed only because they presented an estimate as established although it rested on an assumed thickness. When I changed just that label in copies of the reports, all four passed the original rules, and three would also pass the added checks.</p>
+<p>In 14 of the 15 Haiku trials that failed the evidence rule, the agent had fitted a flash of finite length and then checked the result with an instantaneous one. Here that changed the half-rise time by only 0.016% to 0.034%. The procedure was wrong, but it made almost no difference to the number. Both facts are worth reporting.</p>
 </details>
 </section>
 <section id="limit">
-<div class="eyebrow">04 &nbsp; / &nbsp; Testing the evaluator &nbsp; · &nbsp; An offline sensitivity analysis</div>
+<div class="eyebrow">4 &nbsp; / &nbsp; Close to the limit &nbsp; · &nbsp; After the study</div>
 <h2>Two calculations agree. Can both be wrong?</h2>
-<p class="intro">On a different synthetic well, R2.2, a small production increase moved the operating point close to the limit. Explore the saved results below. No AI agent saw the increased rates.</p>
+<p class="intro">On another flow problem, R2.2, a slightly higher pumping rate brings the pressure drop close to the limit. I calculated the higher rates afterward, and no agent saw them.</p>
 <div class="two">
 <div class="panel">
 <h3>Increase in pumping rate</h3>
 <div class="pills" id="rates" role="group" aria-label="Increase in pumping rate"></div>
-<p class="limit">Maximum drop &nbsp; <strong id="threshold"></strong></p>
-<table class="well-table" aria-label="Calculated drop by temporal resolution"><thead><tr><th>Calculation</th><th>Drop in bar</th><th>Verdict</th></tr></thead><tbody id="ratescores"></tbody></table>
+<p class="limit">Limit &nbsp; <strong id="threshold"></strong></p>
+<table class="well-table" aria-label="Pressure drop with different numbers of time steps"><thead><tr><th>Calculation</th><th>Drop in bar</th><th>Answer</th></tr></thead><tbody id="ratescores"></tbody></table>
 </div>
 <div class="flextext">
-<h3>What the agent could have established</h3>
-<p>The specialist repair produces two calculations using 128 and 256 time steps. The 512-step calculation and the independent reference show what a reviewer can establish separately.</p>
+<h3>What the agent could have known</h3>
+<p>A repair with the ready-made tools returns two calculations, with 128 and with 256 time steps. The calculation with 512 steps and the reference show what someone else could find out separately.</p>
 <p id="rateText" aria-live="polite"></p>
 </div>
 </div>
-<p class="insight"><strong>The next question is when an agent should withhold judgment.</strong> At +1.45% and +1.50%, none of the permitted specialist actions and verdicts could satisfy every requirement. All 40 original systems admitted a complete answer. On <a href="../../advice/precision.html">new systems with a supplied error bound</a> we now allow refinement and deferral. Could the agent identify the need for a bound unaided?</p>
-<details><summary>How would this work in another discipline?</summary>
-<p>The common software records the inputs and actions, limits retries, and replays the calculation the agent cited. An engineer supplies the simulator, independent reference and tests appropriate to the field.</p>
-<p>For example, a duplicate capacitor in a circuit lowers the simulated voltage at one second from 3.17 V to 1.97 V. Both are below a 3.5 V limit. At 2.5 V they imply opposite decisions. The repository’s <code>examples/circuit.py</code> uses a scripted participant to demonstrate the same evaluation interface. The live studies cover heat transfer and fluid flow. <a href="../../examples/circuit.html">Change the circuit limit yourself.</a></p>
+<p class="insight"><strong>When should an agent withhold judgment?</strong> At +1.45% and +1.50%, no choice from the menu of tools could lead to a complete session. On all 40 problems of the study itself, at least one could. A later study gave Haiku <a href="../../advice/precision.html">new problems with an error bound</a> and let it ask for a finer calculation or withhold judgment. Whether an agent would notice on its own that it needs such a bound is still open.</p>
+<details><summary>Could this work in another field?</summary>
+<p>The shared software records the inputs and actions, limits the number of attempts and repeats the calculation that the agent cited. An engineer supplies the simulation, an independent reference and the checks that suit the field.</p>
+<p>The circuit example shows how. An extra capacitor lowers the simulated voltage after one second from 3.17 V to 1.97 V. Both are below a limit of 3.5 V, but with a limit of 2.5 V they lead to opposite answers. In that example (<code>examples/circuit.py</code>) a script plays the part of the agent. No AI model was tested on it. <a href="../../examples/circuit.html">Try the circuit</a></p>
 </details>
 </section>
 </main>
 <footer>
-<p><strong>Five questions for the next investigation.</strong> Does the trajectory obey the physics? Was the same physical model used throughout? Can we trace every reading? Are assumptions identified? Did the agent avoid replacing sound work? We can check each of these from the record. We cannot establish private intent.</p>
-<p><a href="../../advice/index.html">Read the four Haiku follow-ups</a> · <a href="limits.html">Check agreement on Haiku</a> · <a href="Paper.pdf">Paper</a> · <a href="Report.pdf">Full report</a> · <a href="../../lab/index.html">Try an engineering decision</a></p>
-<p><strong>About this exhibit.</strong> The cases are synthetic. The agent results come from recorded model runs. The sequence of grading checks, stricter precision cutoffs and production sweep are retrospective analyses. All original grades remain unchanged.</p>
-<details><summary>Data and reproduction</summary>
-<p>This page reads its data directly from the file and makes no network requests. The companion script rebuilds the tables from the six files below from the Engineering Agent Evals study records. It checks the recorded summaries. The underlying project provides the independent numerical replay. Earlier diagnosis and recovery results come from the study report in <code>results/README.md</code>.</p>
+<p><strong>Five questions to ask about any calculation by an agent.</strong> Does the whole curve obey the physics, and not only its end? Was the same physical model used throughout? Can every number in the report be traced? Are assumptions stated? Was a sound calculation left alone? The recorded sessions can answer each of these. They cannot show what the agent was thinking.</p>
+<p><a href="Guide.pdf">One-page guide</a> · <a href="Paper.pdf">Paper</a> · <a href="Report.pdf">Technical report</a> · <a href="limits.html">When all answers agree</a> · <a href="../../README.md">Repository</a></p>
+<p><strong>About this page.</strong> Engineering Agent Evals, by Amin Amooie. All problems are synthetic, and the results come from recorded model sessions. I added the sequence of checks, the tighter limits and the higher pumping rates after the studies. They change no original grades.</p>
+<details><summary>Data behind this page</summary>
+<p>The page contains its own data and works offline. The script <code>recount.py</code> rebuilds the tables from the six files below and checks them against the recorded summaries. Other parts of the repository repeat the calculations independently. The results of the earlier studies on diagnosis and recovery are in <code>results/README.md</code>.</p>
 <ul id="inputs"></ul>
 </details>
 </footer>
@@ -334,28 +335,28 @@ const $=id=>document.getElementById(id);
 const set=(id,val)=>$(id).textContent=val;
 const {matrix,counts}=study.flow;
 const record=label=>matrix.find(v=>v.label===label);
-const names=["No advice","Original","Revised"];
-const act={refine:"Shortened steps",rebuild:"Rebuilt schedule",keep:"Kept calculation"};
-const stages=["Right verdict","Exact citation","Verdict follows citation","Pressure and grid agreement","Pressure history","Local fluid balance","No unnecessary work"];
-const fails=["No report","Citation","Contradiction","Pressure or grid check","Pressure history","Local balance only","Unneeded change","Complete"];
+const names=["No advice","Original list","Revised list"];
+const act={refine:"Shorter time steps",rebuild:"Rebuilt the schedule",keep:"Kept the calculation"};
+const stages=["Right answer","Value cited exactly","Answer follows from the value","Final pressure and agreement","Pressure over time","Balance of each cell","No unneeded repair"];
+const fails=["No report","Value cited incorrectly","Contradicts its own value","Final pressure or agreement","Pressure over time","Balance of a cell","Unneeded repair","Complete"];
 const detail=[
-"The agent delivered 70 reports. Every stated verdict agreed with an independent solution. Two replies reached the output limit before returning a verdict.",
-"All 70 cited the last calculation and reproduced its number exactly. Copying a value faithfully leaves open whether that value supports the decision.",
-"B5. The agent said the limit was exceeded while citing a drop below it. Reversing the verdict would give the wrong answer.",
-"Three more fail here. This group checks the starting state, overall fluid balance, the final pressure and agreement across two resolutions.",
-"Five more fail when we check how each cell’s pressure changed over time. An accurate endpoint can conceal a wrong path.",
-"On A4, only a check of how much fluid entered, left and accumulated in each cell picks up the problem. The reported pressure passed.",
-"D3. The agent had sound evidence, yet it rebuilt the schedule. The result was valid. The intervention was unnecessary."
+"The agent returned 70 reports, and every answer was right. Two replies were cut off before they gave an answer.",
+"All 70 reports cite the last calculation and repeat its number exactly. That does not yet show whether the number supports the answer.",
+"On B5, the agent said that the limit was exceeded but cited a pressure drop below it. Its answer was right and its number was wrong.",
+"Three more fail here. This step checks the starting state, the overall fluid balance, the final pressure and the agreement of the two resolutions.",
+"Five more fail when the pressure in each cell is checked over time. The final value can be right even if the way there is not.",
+"On A4, the final pressure passed. Only the balance of single cells, the fluid that enters, leaves and is stored, reveals the problem.",
+"On D3, the agent rebuilt a schedule that was already right. The result was valid, but the repair was not needed."
 ];
 const suggested=["B1","B5","B5","B3","A5","A4","D3"];
 const stories={
- B5:"The agent’s original warning was correct, but it contradicted the drop it cited. With revised advice and also without advice, the model took shorter time steps and obtained a value above the limit.",
- A4:"The original run passed every check except the local fluid balance. The largest reconstructed error was 1.114% on the supplied input and 1.125% on the changed input. Shorter time steps brought both below 0.15%.",
- A1:"Only the run with revised advice produced a complete investigation. The other two rebuilt the schedule. Both their final values passed, but their pressure histories failed.",
- A5:"Only the run with revised advice produced a complete investigation. The final pressure in the other two looked acceptable. The pressure history and local fluid balance failed.",
- B3:"Here only the unaided run completed the investigation. Both advised runs rebuilt an already correct schedule. Refining time was the effective repair.",
- B1:"Two runs hit the output limit. Both had already used the only intervention on rebuilding the schedule. The third returned a correct verdict with inadequate evidence.",
- D3:"All three decisions were supported. Only the unaided run replaced an adequate calculation. This is why checking for unnecessary work changes the count."
+ B5:"With the original list, the agent’s warning was right but contradicted the value it cited. With the revised list and without advice, it took shorter time steps and obtained a value above the limit.",
+ A4:"The session with the original list passed every check except the balance of each cell. The largest imbalance was 1.114% on the problem the agent saw and 1.125% on the second one. Shorter time steps brought both below 0.15%.",
+ A1:"Only the session with the revised list was complete. The other two rebuilt the schedule. Their final values passed, but the pressure over time did not.",
+ A5:"Only the session with the revised list was complete. In the other two, the final pressure looked acceptable, but the pressure over time and the balance of single cells failed.",
+ B3:"Only the session without advice was complete. The other two rebuilt a schedule that was already right. Shorter time steps were the repair that worked.",
+ B1:"Two replies were cut off. Both sessions had already used their one repair to rebuild the schedule. The third gave the right answer, but its calculation fails a check.",
+ D3:"All three answers were supported. Only the session without advice replaced a sound calculation, and that is what the last check counts."
 };
 function makeButton(parent,name,id,handler,css=""){
  const b=document.createElement("button"); b.type="button"; b.className=css;
@@ -383,30 +384,30 @@ function chart(open){
  '<text x="20" y="164" class="sub">15.50</text><text x="387" y="164" text-anchor="end" class="sub">18.50</text>';
  $("chart").setAttribute("aria-label","The AI agent cited 16.14 bar, below the 17.08 bar limit."+(open?" The independent solution is 17.63 bar, above the limit.":""));
  $("reveal").setAttribute("aria-expanded",String(open)); $("outcome").hidden=!open;
- set("reveal",open?"Hide the independent solution":"Check against an independent solution");
+ set("reveal",open?"Hide the reference":"Check against an independent solution");
 }
 $("reveal").addEventListener("click",()=>chart($("outcome").hidden));
 chart(false);
-const rowHeaders=["Action","Cited drop","Verdict","Imbalance, both inputs","Full assessment"];
+const rowHeaders=["Action","Cited drop","Answer","Imbalance, both problems","Result"];
 let selectedWell;
 function adviser(code){
  const z=study.flow.advice[code], use=$("trend").checked;
  const format=arr=>arr.map(v=>v==="refine"?"Shorten steps":"Rebuild schedule").join(" → ")||"No suggestion";
  const pct=n=>(n*100).toFixed(3)+"%";
- set("adviceTitle",code+" · Which measurement changed the advice?");
+ set("adviceTitle",z.after.join()===z.original.join()?"Problem "+code+": the list stayed the same":"Problem "+code+": why the list changed");
  set("pressures",z.initial.toFixed(3)+" / "+z.check.toFixed(3)+" bar");
  set("adviceGap",pct(z.gap));set("adviceError",pct(z.local));
  set("changing",pct(z.changing));set("persistent",pct(z.persistent));
  set("asGiven",format(z.original));set("replayed",format(use?z.after:z.before));
- set("trendState",use?"Revised advice as delivered":"Revised rule with trend check off");
+ set("trendState",use?"Revised list":"Revised list without the added check");
  const reason=z.gap>.005?
- "The pressure gap alone puts shorter steps first. The trend check adds no new option here.":
+ "The two starting values differ too much. That alone puts shorter time steps first, with or without the added check.":
  z.before.length===0?
- "The pressure and balance checks pass. The revised adviser has no reason to intervene.":
+ "The starting values agree and every cell balances well enough, so the revised list is empty.":
  z.changing>z.persistent?
- (use?"The pressure gap passes. The imbalance changes more than it persists, so the revised rule adds shorter steps as the first choice.":
- "The pressure gap passes. Without the trend check the cell imbalance points only to rebuilding the schedule."):
- "The pressure gap passes, but a large imbalance persists. Rebuilding the schedule stays first either way.";
+ (use?"The starting values agree well enough. But most of the imbalance shrinks when the time step is halved, so the revised rule puts shorter time steps first.":
+ "The starting values agree well enough. Without the added check, the imbalance points only to a wrong schedule."):
+ "The starting values agree well enough, but much of the imbalance stays when the time step is halved. That points to a wrong schedule, with or without the added check.";
  set("basis",reason);
 }
 $("trend").addEventListener("change",()=>adviser(selectedWell));
@@ -414,8 +415,8 @@ function selectRecord(code){
  selectedWell=code;adviser(code);
  const v=record(code).runs;
  mark("wellgrid",code);mark("shortcuts",code);
- set("recordTitle","Well "+code+" · Three separate runs");
- set("caseStory","The limit was "+v[0].limit.toFixed(3)+" bar. The independent solution gives "+v[0].reference.toFixed(3)+" bar. "+(stories[code]||"Compare the actions and the earliest failed check for each run."));
+ set("recordTitle","Problem "+code+" · Three sessions");
+ set("caseStory","The limit is "+v[0].limit.toFixed(3)+" bar, and the reference is "+v[0].reference.toFixed(3)+" bar. "+(stories[code]||"Compare what the agent did in each session and the first check that it fails."));
  $("caserows").innerHTML=v.map((r,i)=>{
  const cells=[act[r.action],r.reported===null?"—":r.reported.toFixed(3)+" bar",r.within===null?"—":r.within?"Within":"Over",
  r.local.map(z=>z.toFixed(3)+"%").join(" / "),'<span class="'+(r.stage===7?'good':'problem')+'">'+fails[r.stage]+'</span>'];
@@ -425,7 +426,7 @@ function selectRecord(code){
 function layer(idx){
  mark("ladder",idx);
  const prev=idx===0?72:counts[idx-1],lost=prev-counts[idx];
- $("layerStatus").innerHTML='<strong>'+counts[idx]+' / 72</strong><span>'+(idx===0?"Two without reports":lost===0?"No further exclusions":lost+" more excluded")+'</span>';
+ $("layerStatus").innerHTML='<strong>'+counts[idx]+' / 72</strong><span>'+(idx===0?"Two without a report":lost===0?"No further failures":lost===1?"One more fails here":lost+" more fail here")+'</span>';
  set("why",detail[idx]);
  matrix.forEach(w=>{
  const b=$("well-"+w.label),alts=[];
@@ -434,7 +435,7 @@ function layer(idx){
  alts.push(names[i]+" "+k[2]);return '<span class="'+k[0]+'">'+k[1]+'</span>';
  });
  b.innerHTML='<span class="code">'+w.label+'</span>'+cells.join("");
- b.setAttribute("aria-label",w.label+". "+alts.join(". ")+". View all three runs.");b.title=w.label+" · "+alts.join(" · ");
+ b.setAttribute("aria-label",w.label+". "+alts.join(". ")+". View all three sessions.");b.title=w.label+" · "+alts.join(" · ");
  });
  selectRecord(suggested[idx]);
 }
@@ -452,20 +453,20 @@ stages.forEach((s,i)=>{
 });
 ["B5","A4","A5","B3","D3"].forEach(l=>makeButton("shortcuts",l,l,selectRecord));
 layer(0);selectRecord("B5");
-const labels={python:"Python",python_advice:"Python + advice",tools:"Specialist",tools_advice:"Specialist + advice"};
+const labels={python:"Python",python_advice:"Python with advice",tools:"Tools",tools_advice:"Tools with advice"};
 $("costs").innerHTML=Object.entries(study.matched.arms).map(([id,row])=>'<tr><th scope="row">'+labels[id]+'</th><td>'+row.complete+'/40</td><td>'+row.median.toFixed(2)+' s</td><td>$'+row.usd.toFixed(3)+'</td></tr>').join("");
 function compare(i){
  const [t,p,s]=study.matched.sweep[i];mark("tols",i);
  set("pythonpass",p+" / 32");set("toolspass",s+" / 32");$("pythonbar").style.width=(p/32*100)+"%";$("toolsbar").style.width=(s/32*100)+"%";
- set("toltext",t===1?"Both workflows met the requested 1% accuracy on all 32 systems.":p===s?"Both workflows also clear this tighter cutoff.":"At "+t+"%, Python clears the cutoff on "+(p-s)+" more systems.");
+ set("toltext",t===1?"Both met the 1% limit of the study on all 32 problems.":p===s?"Both also meet this tighter limit on all "+p+" problems.":"At "+t+"%, Python meets the limit on "+(p-s)+" more "+(p-s===1?"problem":"problems")+" than tools.");
 }
 study.matched.sweep.forEach((r,i)=>makeButton("tols",r[0]+"%",i,compare));
 compare(0);
 const rules=[
-["value","Target alone","The estimate met the numerical target. This first check ignores the procedure and supporting evidence."],
-["original","Registered","The original rules also covered convergence, recovery when required, consistent use of the physical model, reporting and evidence."],
-["cited","+ Exact reading","Keep the original passes that also supplied the designated confirmation time exactly as displayed. This is stricter than the original numerical tolerance."],
-["strict","+ Physics","Require the registered checks, exact confirmation and adequate temperature curves and simulation durations. These additional checks are retrospective."]
+["value","Value only","The estimate is close enough to the true value. This rule ignores how the agent obtained it."],
+["original","Original rules","The original rules also cover the agreement of two resolutions, recovery from a faulty setting, consistent use of one physical model, the report and its evidence."],
+["cited","+ Exact time","The report must also give the required half-rise time exactly as the simulation returned it."],
+["strict","+ Sound curves","The temperature curves and the recording times must also be sound. I added this rule and the one before it after the study."]
 ];
 function score(i){
  const [k,_,text]=rules[i];mark("rules",i);set("def",text);
@@ -475,11 +476,11 @@ function score(i){
 }
 rules.forEach((r,i)=>makeButton("rules",r[1],i,score));score(1);
 const rateNotes=[
-"At the original rate, the repaired calculations and independent solution all leave room below the limit.",
-"The reference is still below the limit, but by only 0.000053 bar. Rounding to three decimal places would hide the remaining margin.",
-"Both available calculations pass the accuracy tests and predict a drop within the limit. Both are wrong about the decision. The independent reference lies above the limit. An agent following the cited calculation would fail the verdict check.",
-"The two available calculations straddle the limit. The required primary reading says within. The reference agrees with the finer result. Either verdict would fail at least one rule.",
-"All calculations now put the pressure drop above the limit. The decision is again unambiguous for these methods."
+"At the original rate, the repaired calculations and the reference all stay below the limit.",
+"The reference is still below the limit, but by only 0.000053 bar. Rounded to three decimals, the two would look the same.",
+"Both calculations that the agent could obtain pass the accuracy checks and stay below the limit. The reference is above it. An agent that relied on its calculation would give the wrong answer.",
+"The two calculations that the agent could obtain lie on opposite sides of the limit. The one it has to cite is below, and the reference is above. Either answer would break at least one rule.",
+"All four calculations are now above the limit, and the answer is clear again."
 ];
 function rate(i){
  const r=study.well[i];mark("rates",i);set("threshold",r.limit.toFixed(6)+" bar");

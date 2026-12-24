@@ -68,7 +68,7 @@
       for (const i of close ? (w < 465 ? [1769, 1777, 1785] : [1769, 1773, 1777, 1781, 1785]) : [0, 1, 2, 3]) {
         label(close ? x(i) : x((i * to) / 3), d + 19, close ? i : i * 0.5);
       }
-      label((a + b) / 2, h - 4, close ? "Solver step" : "Elapsed time (s)");
+      label((a + b) / 2, h - 4, close ? "Time step" : "Elapsed time (s)");
       let raw = [],
         other = [],
         physical = [];
@@ -126,10 +126,10 @@
       "description",
       {
         detail:
-          "At these 17 steps the physical curve and the split-step calculation almost coincide. The original calculation alternates between two temperatures. The broken line marks the reference.",
-        all: "All 11,766 steps are plotted. Rapid alternation produces the wide orange band. The slider reads individual steps. The reference is calculated at every step, including the final partial step.",
+          "Over these 17 steps, the original calculation jumps between two temperatures. The version with one step split in two almost coincides with the reference, which is the broken line.",
+        all: "This view shows all 11,766 steps. The rapid jumps merge into a wide orange band. Use the slider to read single steps.",
         sample:
-          "Orange points show the 41 observations returned to Opus. The smooth physical reference was added for comparison. All rises are fractions of the expected final rise.",
+          "The orange points are the 41 readings that Opus received. I added the smooth reference for comparison. All values are percentages of the final rise.",
       }[scale],
     );
     slider.min = from;

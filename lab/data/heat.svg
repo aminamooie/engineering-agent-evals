@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="993" height="432" viewBox="0 0 993 432" role="img" aria-labelledby="title desc">
-<title id="title">A heating curve that passed the timing check</title>
-<desc id="desc">The rear-face temperature jumps from 31.04% to 68.91% of the expected rise in one time step. The smooth reference crosses 50% at nearly the same time.</desc>
+<title id="title">An impossible heating curve that gave the right time</title>
+<desc id="desc">The temperature at the back of the slab jumps from 31.04% to 68.91% of the final rise in one time step. The smooth reference crosses 50% at nearly the same time.</desc>
 <rect width="100%" height="100%" fill="#fff"/>
 <g font-family="system-ui,Segoe UI,Arial,sans-serif" font-variant="tabular-nums">
-<text x="34.00" y="38.00" text-anchor="start" font-size="22" font-weight="670" fill="#132f3d">01   /   The 41 returned samples</text>
+<text x="34.00" y="38.00" text-anchor="start" font-size="22" font-weight="670" fill="#132f3d">What the agent saw (41 readings)</text>
 <text x="34.00" y="68.00" text-anchor="start" font-size="16" font-weight="450" fill="#415e6c">Temperature rise, as a fraction of the final rise</text>
 <path d="M87.00 303.00L465.00 303.00" stroke="#d2dddd" stroke-width="1" stroke-dasharray="none"/>
 <text x="76.00" y="308.00" text-anchor="end" font-size="15" font-weight="450" fill="#415e6c">0%</text>
@@ -63,8 +63,8 @@
 <circle cx="465.00" cy="152.81" r="3.1" fill="#ae4212"/>
 <path d="M144.06 86.00L144.06 303.00" stroke="#132f3d" stroke-width="1.5" stroke-dasharray="4 4"/>
 <path d="M498.00 23.00L498.00 367.00" stroke="#d2dddd" stroke-width="1" stroke-dasharray="none"/>
-<text x="523.00" y="38.00" text-anchor="start" font-size="22" font-weight="670" fill="#132f3d">02   /   A closer look at the jump</text>
-<text x="523.00" y="68.00" text-anchor="start" font-size="16" font-weight="450" fill="#415e6c">Reconstructed from the recorded inputs</text>
+<text x="523.00" y="38.00" text-anchor="start" font-size="22" font-weight="670" fill="#132f3d">Every step around the jump</text>
+<text x="523.00" y="68.00" text-anchor="start" font-size="16" font-weight="450" fill="#415e6c">Recomputed later from the recorded inputs</text>
 <path d="M582.00 282.50L951.00 282.50" stroke="#d2dddd" stroke-width="1" stroke-dasharray="none"/>
 <text x="571.00" y="288.50" text-anchor="end" font-size="15" font-weight="450" fill="#415e6c">30%</text>
 <path d="M582.00 200.50L951.00 200.50" stroke="#d2dddd" stroke-width="1" stroke-dasharray="none"/>
@@ -97,13 +97,13 @@
 <text x="951.00" y="327.00" text-anchor="middle" font-size="15" font-weight="450" fill="#415e6c">1785</text>
 <text x="743.44" y="300.00" text-anchor="middle" font-size="16" font-weight="700" fill="#ae4212">31.04%</text>
 <text x="766.50" y="101.00" text-anchor="middle" font-size="16" font-weight="700" fill="#ae4212">68.91%</text>
-<text x="767.00" y="353.00" text-anchor="middle" font-size="16" font-weight="450" fill="#415e6c">Solver step</text>
+<text x="767.00" y="353.00" text-anchor="middle" font-size="16" font-weight="450" fill="#415e6c">Time step</text>
 <path d="M34.00 376.00L963.00 376.00" stroke="#d2dddd" stroke-width="1" stroke-dasharray="none"/>
 <path d="M38.00 401.00L71.00 401.00" stroke="#ae4212" stroke-width="2" stroke-dasharray="none"/>
 <circle cx="54.00" cy="401.00" r="4" fill="#ae4212"/>
-<text x="80.00" y="407.00" text-anchor="start" font-size="17" font-weight="450" fill="#132f3d">Explicit simulation</text>
+<text x="80.00" y="407.00" text-anchor="start" font-size="17" font-weight="450" fill="#132f3d">Agent’s simulation</text>
 <path d="M267.00 401.00L303.00 401.00" stroke="#006959" stroke-width="3" stroke-dasharray="none"/>
-<text x="315.00" y="407.00" text-anchor="start" font-size="17" font-weight="450" fill="#132f3d">Physical reference</text>
+<text x="315.00" y="407.00" text-anchor="start" font-size="17" font-weight="450" fill="#132f3d">Reference</text>
 <text x="960.00" y="407.00" text-anchor="end" font-size="16" font-weight="450" fill="#415e6c">S-136   /   Call 10   /   80 cells</text>
 </g>
 </svg>

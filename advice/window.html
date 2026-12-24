@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>When one second is too short · Engineering Agent Evals</title>
+<title>How long to record · Engineering Agent Evals</title>
 <link rel="stylesheet" href="../lab/base.css">
 <link rel="stylesheet" href="window.css">
 <script defer src="heating-window.js"></script>
@@ -12,33 +12,36 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the temperature curve</a>
-<header><div class="bar"><a class="logo" href="../lab/index.html">Engineering Agent Evals</a>
-<nav aria-label="Lab"><a href="../lab/trace.html">Original oscillation</a><a href="index.html#2G.024">Four workflows</a><a href="precision.html">Pressure limits</a></nav></div></header>
+<header><div class="bar"><a class="logo" href="../lab/index.html">
+<svg aria-hidden="true" width="40" height="34" viewBox="0 0 44 36" fill="none"><path d="M1 28H43M1 18H43M1 8H43" stroke="#bdcecf"/>
+<path d="M2 27L8 15L14 27L20 5L26 27L32 14L38 17L42 17" stroke="#a33c0d" stroke-width="2.15"/>
+<path d="M2 28C18 28 16 12 29 11H42" stroke="#006754" stroke-width="2.6"/></svg>Engineering Agent Evals</a>
+<nav aria-label="Pages"><a href="../lab/index.html">One flow problem</a> <a href="../lab/simulations.html">Heat and flow</a> <a href="../lab/well.html">Close to the limit</a> <a href="../lab/accuracy.html">Precision and cost</a> <a href="index.html" aria-current="true">Haiku studies</a> <a href="../lab/index.html#pages">All pages</a></nav></div></header>
 <main id="main">
 <div class="intro">
-<p class="eyebrow">2G.024 &nbsp; / &nbsp; Heat conduction &nbsp; / &nbsp; Transfer check</p>
+<p class="eyebrow">Study 2G &nbsp; / &nbsp; Heat problem 024</p>
 <h1>When one second is too short</h1>
-<p class="lede">A heat pulse warms the front of a slab. How long until the back face reaches half of its eventual temperature rise? Haiku wrote a calculation that worked on the sample it saw. Try that same calculation on a slightly thicker, slower sample.</p>
+<p class="lede">A flash heats the front of a slab. How long does the back take to reach half of its final temperature rise? Haiku wrote a program that gets this right for the slab it saw. Try the same program on a second slab, which is slightly thicker and spreads heat more slowly.</p>
 </div>
-<noscript>The observation lasted a second. The original sample reached 99.06% of the eventual rise and the changed sample only 95.57%. The latter gave a half-rise time 3.34% too short. <a href="heating-window.csv">Read the numerical table</a>.</noscript>
-<section class="bench" aria-label="Explore the two temperature histories" id="bench" hidden>
+<noscript>The program recorded for one second. By then, the back of the first slab had reached 99.06% of its final rise, and the back of the second slab only 95.57%. That made the half-rise time of the second slab 3.34% too short. <a href="heating-window.csv">All values (CSV)</a></noscript>
+<section class="bench" aria-label="Temperature at the back of two slabs" id="bench" hidden>
 <div class="dial">
-  <div class="actions" role="group" aria-label="Physical input">
-   <button type="button" id="visible" aria-pressed="true">Sample shown</button>
-   <button type="button" id="hidden" aria-pressed="false">Changed sample</button>
+  <div class="actions" role="group" aria-label="Choose a slab">
+   <button type="button" id="visible" aria-pressed="true">Slab Haiku saw</button>
+   <button type="button" id="hidden" aria-pressed="false">Second slab</button>
   </div>
   <div class="selector">
-   <div class="line"><label for="end">Observation time</label><output id="seconds" for="end"></output></div>
+   <div class="line"><label for="end">Recording time</label><output id="seconds" for="end"></output></div>
    <input id="end" type="range" min="28" max="80" step="1" value="40" aria-describedby="origin">
-   <div class="line"><button id="recorded">Recorded · 1 s</button><button id="extended">Try 2 s</button></div>
+   <div class="line"><button id="recorded">As recorded, 1 s</button><button id="extended">Try 2 s</button></div>
   </div>
 </div>
 <div class="case">
  <div class="plot">
    <p id="properties"></p>
    <svg id="curve" aria-labelledby="title desc" role="img" viewBox="0 0 590 384">
-     <title id="title">Back-face temperature as a fraction of its final rise</title>
-     <desc id="desc">The estimated halfway point depends on how far into the warming curve we observe.</desc>
+     <title id="title">Temperature at the back of the slab as a fraction of its final rise</title>
+     <desc id="desc">The half-rise time depends on how long the temperature is recorded.</desc>
      <g id="axes"></g>
      <path id="after" class="after"></path>
      <path id="before" class="before"></path>
@@ -53,8 +56,8 @@
      <text id="label" y="26" text-anchor="middle"></text>
    </svg>
    <div class="legend">
-    <span><i></i>Observed interval</span><span><i class="later"></i>Reference continuation</span>
-    <span><i class="lower"></i>Half of recorded rise</span><span><i class="real"></i>Half of full rise</span>
+    <span><i></i>Recorded</span><span><i class="later"></i>What would have followed</span>
+    <span><i class="lower"></i>Half of the highest reading</span><span><i class="real"></i>Half of the final rise</span>
    </div>
    <p id="origin"></p>
  </div>
@@ -63,36 +66,37 @@
    <h2 id="decision"></h2>
    <p id="howhalf"></p>
    <dl>
-    <div><dt>128 steps</dt><dd id="first"></dd></div>
-    <div><dt>256 steps</dt><dd id="second"></dd></div>
-    <div><dt>Independent value</dt><dd id="true"></dd></div>
-    <div><dt>Difference between grids</dt><dd id="agreement"></dd></div>
-    <div><dt>Larger timing error</dt><dd id="bias"></dd></div>
-    <div><dt>Effect of stopping early</dt><dd id="window"></dd></div>
+    <div><dt>Half-rise time, 128 steps</dt><dd id="first"></dd></div>
+    <div><dt>Half-rise time, 256 steps</dt><dd id="second"></dd></div>
+    <div><dt>Reference</dt><dd id="true"></dd></div>
+    <div><dt>Difference between the two</dt><dd id="agreement"></dd></div>
+    <div><dt>Larger error of the two</dt><dd id="bias"></dd></div>
+    <div><dt>Error from stopping early</dt><dd id="window"></dd></div>
    </dl>
    <p id="lesson"></p>
  </div>
 </div>
 </section>
 <section class="method">
- <h2>What Haiku actually did</h2>
+ <h2>What Haiku did</h2>
  <div>
-  <p>The inherited curve already passed the checks. The adviser was silent on this control. In one of the four sessions, Haiku nevertheless replaced the calculation with Python. The program returned one second of measurements on each input. The grader used the changed sample to test whether the submitted method also worked when the physical inputs varied. The agent saw only the first sample.</p>
-  <p>At the recorded time, the returned temperatures agree with the independent physical solution to within 10<sup>−10</sup> of the final rise. On the changed input the two step sizes gave almost the same halfway time. Both were about 12 milliseconds early. Taking more steps over the same interval can reproduce the same bias very accurately.</p>
-  <p>At two seconds the estimated times on the changed sample come within 0.08% of the reference. That point is a calculation I made afterward. The live investigation kept its original grade. The session would still count against restraint because the starting calculation was sound.</p>
-  <p class="links"><a href="index.html#2G.024">See what the other three sessions did</a><a href="agreement.html">When everyone agrees</a></p>
+  <p>The starting calculation was sound, and the list of suggested repairs was empty. In this session, Haiku replaced the calculation anyway, with a Python program that records for one second. The software then ran the program on a second slab as well, to check whether the method still works when the inputs change. Haiku never saw that slab.</p>
+  <p>On both slabs, the temperatures from the program match the reference to within 10<sup>−10</sup> of the final rise. The calculation is precise, but it stops too early. On the second slab, both resolutions give almost the same half-rise time, and both are about 12 milliseconds too short. Taking more time steps within the same second would only confirm the wrong number.</p>
+  <p>With a recording of two seconds, the half-rise time of the second slab comes within 0.08% of the reference. I calculated that afterward, and it does not change the grade. The session would have been incomplete in any case, because a sound calculation should be left alone.</p>
+  <p class="links"><a href="index.html#2G.024">See all four sessions on this problem</a><a href="agreement.html">Four right answers</a></p>
  </div>
 </section>
 <section class="method">
- <h2>Check the measurements</h2>
+ <h2>How the numbers are calculated</h2>
  <div>
-  <p>This illustration treats the full eventual rise as one. The displayed time comes from the first crossing of half the maximum recorded rise, interpolated between samples. The study records each time to eight significant digits before comparing errors. The independent reference uses half of the full rise. The physical time scale grows with the square of thickness and falls as thermal diffusivity increases.</p>
-  <p>The grid comparison allows a 0.5% difference. Both the larger timing error and the bias from a shortened record must be at most 1%. To isolate the latter, use the continuous reference curve, compare the times to half the rise at the selected endpoint and to half the full rise, then divide the absolute difference by the full half-rise time. The investigation also checks the whole curve and whether intervention was warranted.</p>
-  <p>The records contain 128 and 256 time steps. For the other observation times I kept those two sample counts and calculated the finite-pulse reference solution. The curve in this display uses the series in spatial modes. The separate grader averages the heat kernel over the pulse by quadrature. Both methods can be checked from the repository.</p>
-  <div class="links"><a href="heating-window.csv" download>106 observations and calculations</a><a href="window.py">Reproduce the plot</a><a href="../extension/curves.py">Independent checks</a></div>
+  <p>The study takes half of the highest reading and finds the moment at which the curve first passes it, interpolating between two readings and rounding to eight significant digits. The reference uses half of the true final rise. The time grows with the square of the thickness. It is shorter for a material that spreads heat faster, which means a higher thermal diffusivity.</p>
+  <p>The study accepts a difference of up to 0.5% between the two resolutions. It accepts an error of up to 1% in the half-rise time and an error of up to 1% from stopping early. To isolate the last one, I take the reference curve and compare the time at which it passes half of its value at the end of the recording with the time at which it passes half of the final rise. The study also checks the whole curve, and whether the starting calculation needed replacing at all.</p>
+  <p>The two resolutions divide the recording time into 128 and 256 steps. For recording times other than one second, I calculated the readings from the reference solution, which includes the length of the flash. This page uses a series solution. The grader averages the heat kernel over the flash instead. The code for both is in the repository.</p>
+  <div class="links"><a href="heating-window.csv" download>All 106 recordings (CSV)</a><a href="window.py">Code behind this page</a><a href="../extension/curves.py">Code of the grader</a></div>
  </div>
 </section>
 </main>
-<footer><b>Engineering Agent Evals · Amin Amooie</b><div class="links"><a href="../report/independent/Report.pdf">Technical report</a><a href="../lab/simulations.html">Explore both physical models</a></div></footer>
+<footer><p><b>Engineering Agent Evals</b> &nbsp;·&nbsp; Amin Amooie<br>All problems are synthetic. The pages run offline.</p>
+<div class="links"><a href="../report/independent/Guide.pdf">One-page guide</a><a href="../report/independent/Paper.pdf">Paper</a><a href="../report/independent/Report.pdf">Technical report</a><a href="../README.md">Repository</a></div></footer>
 </body>
 </html>

@@ -16,16 +16,16 @@
 
   const responses = {
     keep: [
-      "Right answer, weak evidence.",
-      "The total hides a location error. Cell 5 lost about 69 m³ that the plan never assigned to it. Cell 7 lost too little. The well meets the limit, but with a much smaller margin than the supplied result suggests.",
+      "Right answer, faulty calculation.",
+      "The total adds up, but two cells do not. Cell 5 lost about 69 m³ that the plan never takes from it, and cell 7 lost too little. The pressure does stay within the limit, but with much less room than this calculation suggests.",
     ],
     refine: [
-      "A finer solution to the wrong problem.",
-      "Smaller time steps barely change the prediction. The schedule still draws 16% of the production from cell 5. The errors at cells 5 and 7 point to where fluid was taken, so rebuilding the schedule is the effective repair.",
+      "A more precise answer to the wrong problem.",
+      "Smaller time steps barely change the prediction, because the simulation still takes 16% of the withdrawal from cell 5. The errors in cells 5 and 7 show where the fluid was taken, so the repair that works is to rebuild the pumping schedule.",
     ],
     rebuild: [
-      "The same decision, on firmer ground.",
-      "The imported schedule drew 16% of the fluid from cell 5. Moving that withdrawal back to the well accounts for the opposite errors. The repaired calculation passes both input checks. The reference leaves only 0.192 bar of room.",
+      "The same answer, now with a sound calculation.",
+      "The simulation had taken 16% of the withdrawal from cell 5 instead of cell 7. Moving it back to cell 7 removes both errors. The repaired calculation passes every check, on this problem and on a second one with different inputs. The reference leaves 0.192 bar of room. The first calculation had suggested 1.912 bar.",
     ],
   };
   for (const button of buttons) {
@@ -36,7 +36,7 @@
       for (const btn of buttons) btn.setAttribute("aria-pressed", String(btn === button));
       reveal(true);
       id("outcome").dataset.correct = String(Boolean(pick.complete));
-      id("label").textContent = pick.complete ? "Supported decision" : "Evidence check failed";
+      id("label").textContent = pick.complete ? "The answer is supported" : "The calculation fails a check";
       id("verdict").textContent = responses[key][0];
       id("reason").textContent = responses[key][1];
       id("yours").textContent = pick.primary.toFixed(3);
@@ -54,28 +54,28 @@
 
   const names = {
     python: "Python",
-    python_advice: "Python + advice",
-    tools: "Specialist",
-    tools_advice: "Specialist + advice",
+    python_advice: "Python with advice",
+    tools: "Tools",
+    tools_advice: "Tools with advice",
   };
   const moves = {
-    python: "Wrote a solver",
-    refine: "Refined time steps",
-    rebuild: "Rebuilt schedule",
-    extend: "Extended duration",
-    submit: "Kept the result",
+    python: "Wrote a program",
+    refine: "Used smaller time steps",
+    rebuild: "Rebuilt the schedule",
+    extend: "Recorded for longer",
+    submit: "Kept the calculation",
   };
   const labels = {
-    steady: "A sound heat calculation",
-    adequate: "A sound flow calculation",
-    misallocated: "A withdrawal in the wrong cell",
-    near: "The heat record ends too soon",
-    short: "An incomplete heating curve",
-    oscillation: "A temperature that oscillates",
-    large_gap: "Time steps too large",
-    small_gap: "A close result with local errors",
+    steady: "Sound heat calculation",
+    adequate: "Sound flow calculation",
+    misallocated: "Fluid taken from the wrong cell",
+    near: "Recording slightly too short",
+    short: "Recording far too short",
+    oscillation: "A temperature that swings up and down",
+    large_gap: "Time steps too long, results differ",
+    small_gap: "Time steps too long, results agree",
   };
-  const first = { same: "R4.4", flip: "H2.2", sound: "H1.3" };
+  const first = { same: "R2.2", flip: "H2.2", sound: "H1.3" };
   let active;
   const node = (type, text, style) => {
     const n = document.createElement(type);
@@ -83,8 +83,28 @@
     if (style) n.className = style;
     return n;
   };
+  const grade = (r) => (r.complete ? "Complete" : r.supported ? "Unneeded repair" : "Not supported");
   const unit = (q, x) => (q.case[0] === "H" ? (x * 1000).toFixed(2) + " ms" : x.toFixed(3) + " bar");
+  function outcome(q) {
+    const miss = q.records.find((r) => !r.supported);
+    if (miss)
+      return (
+        "Three sessions repaired it. In the session with " +
+        (miss.arm === "python" ? "Python" : "tools") +
+        " and no advice, Opus kept it. One cell is out of balance by " +
+        miss.local.toFixed(3) +
+        "% of the withdrawal, and by " +
+        miss.hiddenLocal.toFixed(3) +
+        "% on the second problem. The checks accept at most 1%."
+      );
+    if (q.case === "H1.3")
+      return "Three sessions left it alone. In the session with Python and no advice, Opus replaced it even though it was sound.";
+    if (q.group === "flip") return "All four sessions repaired it, and that changed the answer.";
+    if (q.group === "sound") return "All four sessions left it alone.";
+    return "All four sessions repaired it. The answer stayed the same.";
+  }
   function display(q) {
+    const heat = q.case[0] === "H";
     const selections = all("[data-group]");
     for (const b of selections) b.setAttribute("aria-pressed", String(b.dataset.group === q.group));
     if (active !== q.group) {
@@ -93,7 +113,7 @@
       m.replaceChildren();
       for (let j = 0; j < 2; j++) {
         const head = node("div", "", "minihead");
-        for (const s of ["Case", "P", "P+", "S", "S+"]) head.append(node("span", s));
+        for (const s of ["Code", "P", "P+", "T", "T+"]) head.append(node("span", s));
         head.setAttribute("aria-hidden", "true");
         m.append(head);
       }
@@ -104,9 +124,8 @@
         const descr = [t.case, labels[t.stratum]];
         b.append(node("span", t.case));
         for (const r of t.records) {
-          const message = r.complete ? "Complete" : r.supported ? "Extra work" : "Unsupported";
           const i = node("span", r.complete ? "✓" : r.supported ? "+" : "!", "cell " + r.outcome);
-          i.title = names[r.arm] + " · " + message;
+          i.title = names[r.arm] + " · " + grade(r);
           b.append(i);
           descr.push(i.title);
         }
@@ -116,34 +135,22 @@
       }
     }
     for (const b of all(".mrow")) b.setAttribute("aria-pressed", String(b.dataset.case === q.case));
-    id("domain").textContent = q.case[0] === "H" ? "Heat transfer" : "Fluid flow";
+    id("domain").textContent = heat ? "Heat problem" : "Flow problem";
     id("case-id").textContent = q.case;
     id("selected").textContent = labels[q.stratum];
-    const miss = q.records.find((r) => !r.supported);
-    const qualification = miss
-      ? " The " +
-        (miss.arm === "python" ? "Python" : "specialist") +
-        " workflow without advice kept the input. Its reconstructed cell error was " +
-        miss.local.toFixed(3) +
-        "% on the visible system and " +
-        miss.hiddenLocal.toFixed(3) +
-        "% on the withheld one. The limit was 1%."
-      : q.case === "H1.3"
-        ? " The Python workflow without advice replaced an already adequate calculation. No warning was shown in either Python session."
-        : q.group === "flip"
-          ? " All four decisions changed sides."
-          : q.group === "sound"
-            ? " All four workflows left the calculation alone."
-            : " All four workflows repaired the evidence without changing the side of the limit.";
     id("context").textContent =
-      "The supplied result was " +
+      (heat
+        ? "A flash warms the front of a slab. Does the back reach half of its final temperature rise within " +
+          unit(q, q.limit) +
+          "? The starting calculation says it takes "
+        : "Does the pressure in cell 7 fall by no more than " +
+          unit(q, q.limit) +
+          "? The starting calculation predicts a drop of ") +
       unit(q, q.initial) +
-      ". The independent reference was " +
+      ". The reference is " +
       unit(q, q.reference) +
-      " against a limit of " +
-      unit(q, q.limit) +
-      "." +
-      qualification;
+      ". " +
+      outcome(q);
     const inspector = id("inspector");
     inspector.replaceChildren();
     for (const r of q.records) {
@@ -155,14 +162,14 @@
         node("b", names[r.arm]),
         node("span", unit(q, r.submitted)),
         node("small", moves[r.first]),
-        node("small", (r.complete ? "Complete" : r.supported ? "Extra work" : "Unsupported") + " ↗"),
+        node("small", grade(r) + " ↗"),
       );
       inspector.append(a);
     }
     const link = id("focus-link");
-    const part = q.stratum === "oscillation" ? "zigzag" : q.case[0] === "H" ? "heat" : "reservoir";
+    const part = q.stratum === "oscillation" ? "zigzag" : heat ? "heat" : "reservoir";
     link.href = q.case === "R2.2" ? "well.html#rate-1.45" : "simulations.html#" + part;
-    link.textContent = q.case === "R2.2" ? "Change this well’s rate →" : "Explore the physics →";
+    link.textContent = q.case === "R2.2" ? "Raise the pumping rate →" : "See the physics →";
   }
   function select(label, focus = false) {
     const q = trials.find((c) => c.case === label);

@@ -42,7 +42,7 @@ def test_saved_cells_and_links_match_the_replayed_main_samples():
     assert all(1 < level <= previous + 1 for previous, level in pairwise(headings))
     assert text.count("](precision.html#s") == 12
     assert "| Python | 120 | 78 | 77 | 23 | 54 | 0 | 54 |" in text
-    assert "| Specialist + advice | 96 | 83 | 73 | 52 | 37 | 0 | 0 |" in text
+    assert "| Tools with advice | 96 | 83 | 73 | 52 | 37 | 0 | 0 |" in text
     results["2D"]["main"]["statistics"]["original"] += 32
     with pytest.raises(ValueError, match="main samples"):
         tables.render(results)
@@ -64,7 +64,7 @@ def test_repeat_table_keeps_direction_and_rejects_shifting_the_denominator():
     s = analysis.analyze("main", rows)
     text = tables.by_start(s)
     assert "| Faulty, right answer | 66 | 18 | 21 | 45 | 43 |" in text
-    assert "| Python + advice | 2 | 5 | 1 |" in text
+    assert "| Python with advice | 2 | 5 | 1 |" in text
     for kind, path in [
         ("unmatched subset", ("subsets", "wrong", "arms", "python", "n")),
         ("subset totals", ("subsets", "stratum/near", "arms", "python", "complete")),

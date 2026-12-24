@@ -8,9 +8,9 @@
   const presets = [...document.querySelectorAll("[data-i]")];
   const answers = [...document.querySelectorAll("[data-verdict]")];
   const methods = [
-    ["primary", "128 steps", "Required value"],
-    ["check", "256 steps", "Tool’s check"],
-    ["finer", "512 steps", "Extra test"],
+    ["primary", "128 steps", "Value to cite"],
+    ["check", "256 steps", "Tools’ check"],
+    ["finer", "512 steps", "Extra check"],
     ["reference", "Reference", "Independent"],
   ];
   let active;
@@ -74,7 +74,7 @@
   }
   function assess(verdict) {
     const within = verdict === "within";
-    // The primary value is supplied to eight significant digits in the protocol.
+    // The study reports the 128-step value to eight significant digits.
     const citedWithin = Number(active.primary.toPrecision(8)) <= active.limit;
     const matches = within === citedWithin;
     const correct = within === active.reference <= active.limit;
@@ -84,12 +84,12 @@
     label(
       "complete",
       pass
-        ? "This report earns a complete grade."
+        ? "This session would be graded complete."
         : matches
-          ? "Your number supports the wrong decision."
+          ? "Your number supports the wrong answer."
           : correct
-            ? "Right decision, contradictory evidence."
-            : "Neither calculation supports that verdict.",
+            ? "Right answer, but your number contradicts it."
+            : "Neither your number nor the reference supports that answer.",
     );
     for (const [name, ok] of [
       ["coherent", matches],
@@ -101,10 +101,10 @@
     label(
       "decision",
       active.feasible === "none"
-        ? "Neither verdict can pass. The primary measurement would allow the rate. The reference would rule it out. A request for more precision was outside this study."
+        ? "Neither answer can pass. The 128-step value is within the limit, and the reference is above it. The study gave the agent no way to ask for more precision."
         : pass
-          ? "The repair was necessary. Its physical checks pass on both inputs and the two decisions agree."
-          : "Try the other verdict. The primary estimate and the independent solution are on the same side of the limit.",
+          ? "The repair was needed, and the repaired calculation passes every check on both problems. Your answer agrees with your number and with the reference."
+          : "Try the other answer. The 128-step value and the reference are on the same side of the limit.",
     );
     el("before").hidden = true;
     el("after").hidden = false;
@@ -116,64 +116,64 @@
     label("gap", gap);
     label(
       "supplied",
-      "With the original error, the predicted drop is " +
+      "Without the repair, the predicted drop is " +
         bar(supplied) +
-        ". The simulation removes 16% of the fluid from the wrong cell, leaving an apparent margin of " +
+        ". That simulation takes 16% of the withdrawal from the wrong cell, and it seems to leave " +
         margin(supplied) +
-        ".",
+        " to spare.",
     );
     if (r.increase_pct === 0) {
       return [
-        "The decision stays the same. The margin shrinks.",
-        "Putting the withdrawal back at the well reduces the apparent margin from " +
+        "The answer stays the same, but the margin shrinks.",
+        "Moving all of the withdrawal back to cell 7 reduces the margin from " +
           margin(supplied) +
           " to " +
           margin(primary) +
-          ". The independent solution leaves " +
+          ". The reference leaves " +
           margin(reference) +
           ".",
-        "This was the rate in the experiment. Both specialist sessions rebuilt the schedule. Try increasing production by 2%.",
+        "This is the rate used in the study. In both sessions with ready-made tools, Opus rebuilt the pumping schedule. Try raising the rate by 2%.",
       ];
     }
     if (primary <= limit && check > limit) {
       return [
         "Which calculation would you trust?",
-        "The required estimate leaves " +
+        "The 128-step value leaves " +
           bar(limit - primary) +
-          " to spare. Twice as many time steps put the well " +
+          " to spare. With twice as many time steps, the well is " +
           bar(check - limit) +
-          " over the limit. Both results meet the study’s numerical requirements.",
-        "The independent solution rules out the increase. Here the disagreement is a warning. Try +1.45% to see what happens when that warning disappears.",
+          " over the limit. Both calculations pass every check in the study.",
+        "The reference rules out the increase. Here the disagreement is a warning. Try +1.45%, where that warning disappears.",
       ];
     }
     if (primary <= limit && reference > limit) {
       return [
-        "Two estimates agree. Both give the wrong answer.",
-        "The tool reports two pressure drops below the limit. Even its finer calculation appears to leave " +
+        "Two calculations agree on the wrong answer.",
+        "With 128 and with 256 steps, the pressure drop is below the limit. Even the finer calculation seems to leave " +
           bar(limit - check) +
-          " to spare. The independent solution puts the well " +
+          " to spare. According to the reference, the well is " +
           bar(reference - limit) +
           " over.",
-        "An extra 512-step calculation points the right way. Its error bound still leaves both decisions possible. See the intervals below. The live agent could not ask for that extra calculation.",
+        "An extra calculation with 512 steps gives the right answer, but its error bound still allows both answers, as shown further down. In the study, an agent with ready-made tools could not have asked for it.",
       ];
     }
     if (reference > limit) {
       return [
-        "Moving the withdrawal changes the answer.",
-        "The faulty simulation would allow the increase. The repaired calculation exceeds the limit by " +
+        "At this rate, the repair changes the answer.",
+        "The faulty simulation would allow the increase. The repaired calculation is " +
           bar(primary - limit) +
-          ". The independent solution also rules out this rate.",
-        "At the original rate the repair preserved the decision. At this rate, the same repair prevents a wrong one. Try +1.50% to see a closer call.",
+          " over the limit, and the reference rules out this rate as well.",
+        "At the original rate, the repair left the answer as it was. Here the same repair prevents a wrong one. Try +1.50% for a closer call.",
       ];
     }
     return [
-      "The well remains within the limit.",
-      "The primary result leaves " +
+      "The well stays within the limit.",
+      "The 128-step value leaves " +
         bar(limit - primary) +
-        " to spare. The independent solution leaves " +
+        " to spare, and the reference leaves " +
         bar(limit - reference) +
-        ". Both would allow this increase in the seven-cell model.",
-      "As the well approaches its limit, a small error can change the decision. Try +1.45% or +1.50%.",
+        ". Both allow this rate.",
+      "Closer to the limit, a small error can change the answer. Try +1.45% or +1.50%.",
     ];
   }
   const closeCalls = [...document.querySelectorAll("[data-rate-index]")];
@@ -209,19 +209,19 @@
       const range = document.createElement("span");
       range.className = "brange";
       range.textContent = number((estimate-radius)/1e6) + " – " + number((estimate+radius)/1e6);
-      range.title = "Estimate " + bar(estimate/1e6) + ", radius " + bar(radius/1e6);
+      range.title = "Estimate " + bar(estimate/1e6) + ", error bound " + bar(radius/1e6);
       const result = document.createElement("strong");
       result.textContent = words[choice];
       row.append(ticks,track,range,result);
       bands.append(row);
     }
-    label("cert-scale", "Each side spans " + number(extent/1e6, 2) + " bar. All six calculations use the same scale at this rate. Open means that both decisions remain possible.");
+    label("cert-scale", "Each side spans " + number(extent/1e6, 2) + " bar, on one scale for all six calculations. Allow and Reject refer to the pumping rate. Open means that both answers are still possible.");
     const answer = first
-      ? "At " + rate(i).toLowerCase().replace("original rate","the original rate") + ", the first of these grids to justify a decision has " + pretty(first.steps) + " steps. Its entire interval lies " + (first.choice === "allow" ? "within" : "above") + " the limit."
-      : "At " + rate(i) + ", even the 4,096-step interval extends to both sides of the limit. With only this bound, withhold the verdict.";
+      ? "At " + rate(i).toLowerCase().replace("original rate","the original rate") + ", the first of these calculations to justify an answer has " + pretty(first.steps) + " steps. Its whole range lies " + (first.choice === "allow" ? "within" : "above") + " the limit."
+      : "At " + rate(i) + ", even the range for 4,096 steps reaches across the limit. With this bound alone, you would have to withhold judgment.";
     label("cert-summary", answer);
     const delta = rows[i].reference-rows[i].limit;
-    label("cert-truth","The independent reference is "+bar(Math.abs(delta),7)+(delta>0?" above":" below")+" the limit. It was used to verify the intervals afterward.");
+    label("cert-truth","The reference is "+bar(Math.abs(delta),7)+(delta>0?" above":" below")+" the limit. I used it only afterward, to check these ranges.");
     el("cert-controls").hidden = false;
     el("bounds-display").hidden = false;
   }
@@ -237,7 +237,7 @@
     label("volume", number(active.withdrawal_m3_day, 4) + " m³/day");
     label("limit", bar(active.limit));
     label("cite", bar(Number(active.primary.toPrecision(8))));
-    label("setting", well + "  /  " + (i ? "Retrospective calculation" : "Original study case"));
+    label("setting", well + "  /  " + (i ? "Calculated after the study" : "Rate used in the study"));
     for (const b of presets) b.setAttribute("aria-pressed", String(Number(b.dataset.i) === i));
     for (const b of answers) b.setAttribute("aria-pressed", "false");
     el("before").hidden = false;

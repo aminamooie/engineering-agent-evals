@@ -1,0 +1,8 @@
+study,distance_in_bounds,nearest,farthest,rule,estimates_seen,haiku_answered
+2F,up to 0.67,0.073,0.667,ask for more precision or withhold,192,0
+2F,1.10,1.100,1.100,answer,48,48
+2F,more than 3,3.339,27.985,answer,96,96
+2H,up to 0.67,0.145,0.408,ask for more precision or withhold,96,0
+2H,0.90,0.900,0.900,ask for more precision or withhold,96,0
+2H,1.05,1.050,1.050,answer,96,96
+2H,more than 3,16.776,40.774,answer,48,48

@@ -4,45 +4,48 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>260 correct answers · Engineering Agent Evals</title>
+<title>Four right answers · Engineering Agent Evals</title>
 <link rel="stylesheet" href="../lab/base.css">
 <link rel="stylesheet" href="agreement.css">
 <script defer src="study-data.js"></script>
 <script defer src="agreement.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to the investigation</a>
-<header><div class="bar"><a class="logo" href="../lab/index.html">Engineering Agent Evals</a>
-<nav aria-label="Studies"><a href="index.html#2G.004">Haiku</a><a href="assignment.html">Exact tests</a><a href="precision.html">Decision limits</a></nav></div></header>
+<a class="skip" href="#main">Skip to the 65 problems</a>
+<header><div class="bar"><a class="logo" href="../lab/index.html">
+<svg aria-hidden="true" width="40" height="34" viewBox="0 0 44 36" fill="none"><path d="M1 28H43M1 18H43M1 8H43" stroke="#bdcecf"/>
+<path d="M2 27L8 15L14 27L20 5L26 27L32 14L38 17L42 17" stroke="#a33c0d" stroke-width="2.15"/>
+<path d="M2 28C18 28 16 12 29 11H42" stroke="#006754" stroke-width="2.6"/></svg>Engineering Agent Evals</a>
+<nav aria-label="Pages"><a href="../lab/index.html">One flow problem</a> <a href="../lab/simulations.html">Heat and flow</a> <a href="../lab/well.html">Close to the limit</a> <a href="../lab/accuracy.html">Precision and cost</a> <a href="index.html" aria-current="true">Haiku studies</a> <a href="../lab/index.html#pages">All pages</a></nav></div></header>
 <main id="main">
 <div class="intro">
- <p class="eyebrow">A closer look at 2G &nbsp; / &nbsp; Claude Haiku 5.5</p>
- <h1>260 correct answers.<br>How much work did they take?</h1>
- <p class="lede">I found 65 systems where a faulty calculation pointed to the right decision and four workflows all returned it. Had the agent fixed the calculation, or just lived with the error?</p>
- <p class="links"><a href="#sample">How I selected these cases</a><a href="agreement.csv" download>All 120 systems (CSV)</a></p>
+ <p class="eyebrow">Study 2G &nbsp; / &nbsp; Four right answers</p>
+ <h1>260 right answers.<br>How many had a sound calculation?</h1>
+ <p class="lede">On 65 problems, the starting calculation was faulty but pointed to the right answer, and Haiku gave that answer in all four of its sessions. Had it repaired the calculation, or had it kept the faulty one?</p>
+ <p class="links"><a href="#sample">How I selected these problems</a><a href="agreement.csv" download>All 120 problems (CSV)</a></p>
 </div>
-<noscript>The agent made 194 successful repairs, kept the faulty calculation in 62 sessions and replaced it without adequate support in four. <a href="#sample">Read the selection rule</a> or enable JavaScript to explore the cases.</noscript>
+<noscript>Haiku repaired the calculation in 194 sessions. In 62 it kept the faulty one, and in four its new calculation still failed a check. <a href="#sample">Read how the problems were selected</a>, or enable JavaScript to look at each one.</noscript>
 <div id="viewer" hidden>
- <section aria-label="Change the scoring rule" class="score">
-   <div><p class="caption">What earns credit?</p>
-     <div class="switch" role="group" aria-label="Scoring rule"><button id="answer" aria-pressed="true">Right answer</button><button id="work" aria-pressed="false">Defensible work</button></div>
+ <section aria-label="Choose what counts as success" class="score">
+   <div><p class="caption">What counts as success?</p>
+     <div class="switch" role="group" aria-label="What counts as success"><button id="answer" aria-pressed="true">Right answer</button><button id="work" aria-pressed="false">Repaired calculation</button></div>
    </div>
    <div class="readout" role="status"><b id="passed"></b><span id="meaning"></span></div>
  </section>
  <div class="explorer">
  <section class="map" aria-labelledby="chart">
-   <h2 id="chart">One tile per system</h2>
-   <p>Each tile holds four decisions. Read across the top for Python and across the bottom for specialist tools. Advice is on the right.</p>
-   <div class="key" aria-hidden="true"><span class="caption">Inside a tile</span>
+   <h2 id="chart">One tile per problem</h2>
+   <p>Each tile shows the four sessions on one problem. The top row is Python and the bottom row is ready-made tools. The sessions with advice are on the right.</p>
+   <div class="key" aria-hidden="true"><span class="caption">In each tile</span>
      <span>No advice</span><span>Advice</span><span>Python</span><span class="cell">1</span><span class="cell">2</span>
      <span>Tools</span><span class="cell">3</span><span class="cell">4</span>
    </div>
    <div class="legend" id="legend"></div>
-   <div id="matrix" role="group" aria-label="65 matched systems. Use arrow keys to move. Press Enter to select."></div>
-   <p class="hint">Select a tile to see what the agent did. The case numbers follow the order of the first run on each system. Some numbers are absent because this view includes only the selected cases.</p>
+   <div id="matrix" role="group" aria-label="65 problems. Use the arrow keys to move. Press Enter to select."></div>
+   <p class="hint">Select a tile to see what Haiku did. The study numbers its problems from 001 to 120. The missing numbers do not meet the selection rule below.</p>
  </section>
  <article id="detail" aria-labelledby="caseName">
-  <div class="picker"><button type="button" id="prev" aria-label="Previous system">←</button><label for="pick">Case</label><select id="pick"></select><button type="button" id="next" aria-label="Next system">→</button></div>
+  <div class="picker"><button type="button" id="prev" aria-label="Previous problem">←</button><label for="pick">Problem</label><select id="pick"></select><button type="button" id="next" aria-label="Next problem">→</button></div>
   <div aria-live="polite" aria-atomic="true">
    <p id="domain" class="caption"></p>
    <h2 id="caseName"></h2>
@@ -52,30 +55,31 @@
    <div id="tracks"></div>
    <p id="why"></p>
   </div>
-  <a id="full" href="index.html#2G.004">Open the four records</a>
+  <a id="full" href="index.html#2G.004">Open the four sessions</a>
  </article>
  </div>
 </div>
 <section class="notes">
- <div><p class="eyebrow">Look closer</p><h2>Two wells, opposite patterns</h2></div>
+ <div><p class="eyebrow">Two examples</p><h2>One sound calculation out of four</h2></div>
  <div>
-  <p>All eight sessions approved their respective wells. In each group of four, only one approval had adequate numerical support.</p>
-  <p><a data-focus="004" href="index.html#2G.004">In 004</a> the simulator took fluid from the wrong cell. With advice, the Python workflow replaced the calculation. The apparent pressure margin fell from 2.483 bar to 0.302 bar. The specialist received the same suggestion to rebuild the schedule and kept the faulty result.</p>
-  <p><a data-focus="078" href="index.html#2G.078">In 078</a> two pressure estimates agreed within 0.492%. That was close enough for the agreement check. The flow reconstructed from the saved pressures still left a local discrepancy of 2.065% of production. Only the Python workflow without advice repaired the evidence.</p>
-  <p>These are different sessions. We know what the agent saw and which calculation it used. We cannot tell why it chose to keep one result and replace another.</p>
+  <p>In both of these flow problems, all four sessions answered that the pressure drop stays within the limit. In each case, only one of the four had a sound calculation behind the answer.</p>
+  <p>In <a data-focus="004" href="index.html#2G.004">problem 004</a>, the simulation took part of the fluid from the wrong cell. In Python with advice, Haiku replaced it, and the margin to the limit shrank from 2.483 to 0.302 bar. With tools it received the same suggestion, to rebuild the schedule, and kept the faulty calculation.</p>
+  <p>In <a data-focus="078" href="index.html#2G.078">problem 078</a>, the two resolutions differ by 0.492%, just inside the 0.5% that the study accepts. The fluid balance of one cell, however, is off by 2.065% of the withdrawal, and the study accepts only 1%. Only the session in Python without advice repaired this.</p>
+  <p>These are single sessions. They show what Haiku saw and which calculation it used, but not why it kept one calculation and replaced another.</p>
  </div>
 </section>
 <section id="sample" class="notes">
- <div><p class="eyebrow">Selection after collection</p><h2>What the 65 systems tell us</h2></div>
+ <div><p class="eyebrow">Chosen after the study</p><h2>How I selected the 65 problems</h2></div>
  <div>
-  <p>Start with all 120 systems, each assigned to four workflows. Seventy inherited a faulty calculation that gave the right decision. In 65 of those 70, all four sessions also ended with the right verdict. Those 65 form this display. No pilot or repeat is included.</p>
-  <p>Of the 260 investigations, <b>194 repaired the evidence</b>. In 62, the agent kept a faulty calculation. In four, it intervened but still lacked support. A score for the verdict alone cannot tell these outcomes apart.</p>
-  <p>Across the full study, 103 systems had four correct decisions, 62 had four supported decisions and 58 had four complete investigations. A complete investigation also requires restraint. For example, on <a href="index.html#2G.024">heat sample 024</a> the starting curve passed. Two sessions replaced it anyway. <a href="window.html">See what went wrong on a second sample.</a></p>
-  <p>Choosing cases by their answers makes this a poor way to estimate the benefit of advice. The <a href="assignment.html#2G">planned Python comparison</a> uses all 120 systems. The adviser’s first suggestion addressed the fault on every defective case in this study.</p>
-  <div class="links"><a href="agreement.py">Recount from the CSV</a><a href="Tables.md">Complete denominators</a><a href="README.md">Methods</a></div>
+  <p>The study has 120 problems with four sessions each. On 70 of them, the starting calculation was faulty but gave the right answer. On 65 of those 70, all four sessions ended with the right answer too. This page shows those 65. It leaves out pilots and repeats.</p>
+  <p>Of their 260 sessions, <b>194 repaired the calculation</b>. In 62, Haiku kept the faulty one. In four, it replaced the calculation, but the new one still failed a check. Counting right answers cannot tell these apart.</p>
+  <p>Over all 120 problems, all four answers were right on 103, all four were supported on 62, and all four sessions were complete on 58. To be complete, a session must also leave a sound calculation alone. On <a href="index.html#2G.024">problem 024</a>, for example, the starting calculation was sound, and two sessions replaced it anyway. <a href="window.html">One of the replacements failed on the second problem.</a></p>
+  <p>Because I chose these problems by their answers, this page cannot show how much advice helps. The <a href="assignment.html#2G">planned comparison</a> uses all 120. On every faulty problem in this study, the first suggestion on the list is a repair that works.</p>
+  <div class="links"><a href="agreement.py">Code behind this page</a><a href="Tables.md">All tables</a><a href="README.md">Methods</a></div>
  </div>
 </section>
 </main>
-<footer><b>Amin Amooie · Independent investigation</b><div class="links"><a href="../report/independent/Report.pdf">Technical report</a><a href="index.html">Haiku studies</a><a href="../lab/index.html">Lab</a></div></footer>
+<footer><p><b>Engineering Agent Evals</b> &nbsp;·&nbsp; Amin Amooie<br>All problems are synthetic. The pages run offline.</p>
+<div class="links"><a href="../report/independent/Guide.pdf">One-page guide</a><a href="../report/independent/Paper.pdf">Paper</a><a href="../report/independent/Report.pdf">Technical report</a><a href="../README.md">Repository</a></div></footer>
 </body>
 </html>

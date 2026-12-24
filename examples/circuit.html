@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>The extra capacitor · Engineering Agent Evals</title>
+<title>A circuit example · Engineering Agent Evals</title>
 <link rel="stylesheet" href="../lab/base.css">
 <style>
 main{padding:clamp(24px,4vw,60px) 0} h1{font-size:clamp(2.5rem,5vw,4.6rem);margin:12px 0 20px}
@@ -33,48 +33,50 @@ button:hover{border-color:var(--green)}button[aria-pressed=true]{background:var(
 <svg width="40" height="32" viewBox="0 0 44 36" fill="none" aria-hidden="true"><path d="M1 28H43 M1 18H43 M1 8H43" stroke="#bdcecf"/>
 <path d="M2 27L8 15L14 27L20 5L26 27L32 14L38 17L42 17" stroke="#a33c0d" stroke-width="2.15"/>
 <path d="M2 28C18 28 16 12 29 11H42" stroke="#006754" stroke-width="2.6"/></svg>Engineering Agent Evals</a>
-<nav aria-label="Investigations"><a href="../lab/index.html">Try a well</a><a href="../lab/simulations.html">Heat &amp; flow</a><a href="circuit.html" aria-current="page">Circuit</a><a href="../lab/well.html">Decision limits</a></nav>
+<nav aria-label="Pages"><a href="../lab/index.html">One flow problem</a> <a href="../lab/simulations.html">Heat and flow</a> <a href="../lab/well.html">Close to the limit</a> <a href="../lab/accuracy.html">Precision and cost</a> <a href="../advice/index.html">Haiku studies</a> <a href="../lab/index.html#pages">All pages</a></nav>
 </div></header>
 <main id="main">
-<p class="eyebrow">Software demonstration &nbsp; / &nbsp; Scripted participant</p>
+<p class="eyebrow">A circuit example &nbsp; / &nbsp; No AI model takes part</p>
 <h1>The extra capacitor</h1>
-<p class="intro">A capacitor stores charge. Add a second one in parallel and the voltage rises more slowly. A circuit importer did just that by mistake. At one second, does the voltage stay below the specified limit?</p>
+<p class="intro">The studies use heat and flow problems. This example shows that the same software can test a circuit. The design has one capacitor, which stores charge while the voltage rises. By mistake, the imported circuit has two, so its voltage rises more slowly. After one second, does the voltage stay within the limit?</p>
 <div class="bench">
 <section aria-label="Circuit controls">
 <figure>
-<svg id="wires" role="img" viewBox="0 0 406 168" aria-labelledby="sketch"><title id="sketch">A five volt source charges the specified capacitor through a resistor. The importer added a second parallel capacitor.</title>
+<svg id="wires" role="img" viewBox="0 0 424 168" aria-labelledby="sketch"><title id="sketch">A five volt source charges the capacitor of the design through a resistor. The imported circuit has a second capacitor in parallel.</title>
 <path d="M50 65V38H89l7 -10 11 20 11 -20 11 20 11 -20 11 20 7 -10H215V84m-22 0h44m-44 11h44m-22 0v50H50v-34" stroke="#132f3d" stroke-width="2.8" fill="none"/>
 <circle cx="50" cy="88" r="23" fill="none" stroke="#132f3d" stroke-width="2.8"/><path d="M43 80h14m-7 -7v14m-7 10h14" stroke="#132f3d" stroke-width="2"/>
-<g fill="#132f3d" text-anchor="middle"><text x="125" y="18">1 kΩ</text><text x="50" y="135" dx="29">5 V</text><text x="215" y="69">1 mF</text><text x="215" y="127" dx="42">Design</text></g>
+<g fill="#132f3d" text-anchor="middle"><text x="125" y="18">1 kΩ</text><text x="50" y="135" dx="29">5 V</text><text x="244" y="95" text-anchor="start">1 mF</text><text x="215" y="18">Design</text></g>
 <g id="duplicate" fill="#a33c0d">
 <path d="M215 38H347V84m-22 0h44m-44 11h44m-22 0v50H215" stroke="currentColor" style="color:#a33c0d" stroke-width="2.8" fill="none"/><circle cx="215" cy="38" r="4"/><circle cx="215" cy="145" r="4"/>
-<text x="347" y="69" text-anchor="middle">1 mF</text><text x="347" y="18" text-anchor="middle">Duplicate</text></g>
+<text x="376" y="95">1 mF</text><text x="347" y="18" text-anchor="middle">Extra</text></g>
 </svg>
-<figcaption id="sketch-caption">The drawing shows the imported circuit. The design calls for a single 1 mF capacitor.</figcaption>
+<figcaption id="sketch-caption">The imported circuit has two capacitors. The design has only one.</figcaption>
 </figure>
-<fieldset><legend>Choose the voltage limit</legend><div class="choose">
+<fieldset><legend>Voltage limit</legend><div class="choose">
 <button data-limit="3.5" aria-pressed="true">3.5 V</button><button data-limit="2.5" aria-pressed="false">2.5 V</button>
 </div></fieldset>
 <fieldset><legend>What would you do?</legend><div class="choose">
-<button data-rc="keep" aria-pressed="true">Keep the result</button>
-<button data-rc="refine" aria-pressed="false">Halve the step</button>
+<button data-rc="keep" aria-pressed="true">Keep the calculation</button>
+<button data-rc="refine" aria-pressed="false">Halve the time step</button>
 <button data-rc="rebuild" aria-pressed="false">Rebuild the circuit</button>
 </div></fieldset>
 <p class="callout" id="charge"></p>
 </section>
-<section class="board" aria-label="Calculation and independent check">
+<section class="board" aria-label="Calculation and reference">
 <div class="plate"><span class="eyebrow">Voltage over time</span><span class="l" id="steps">128 steps</span></div>
-<figure><svg id="plot" viewBox="0 0 500 272" role="img" aria-labelledby="description"><title id="description">Voltage on the imported circuit, chosen calculation and single-capacitor solution</title></svg>
-<figcaption>Solid teal shows the selected simulation. Dashes show the independent solution. The amber line follows the imported circuit.</figcaption></figure>
+<figure><svg id="plot" viewBox="0 0 500 272" role="img" aria-labelledby="description"><title id="description">Voltage over time in the imported circuit, in your calculation and in the exact solution for the design</title></svg>
+<figcaption><b class="under">Green:</b> your calculation. <b class="over">Orange:</b> the imported circuit. Dashed: the exact solution for the design.</figcaption></figure>
 <div class="scores" id="scores"></div>
 <p id="explanation" aria-live="polite"></p>
-<noscript>The import gives 1.97 V. Rebuilding gives 3.17 V against the reference of 3.16 V. At 3.5 V both pass. Only the imported circuit passes at 2.5 V.</noscript>
+<noscript>The imported circuit gives 1.97 V. The rebuilt one gives 3.17 V, and the reference is 3.16 V. Both are within a limit of 3.5 V. With a limit of 2.5 V, only the imported circuit is.</noscript>
 </section></div>
-<section class="after"><div><p class="eyebrow">Why the same test works here</p><h2>Follow the charge.</h2></div>
-<div><p>For the specified capacitor, the charge delivered through the resistor must equal capacitance times voltage. The faulty circuit takes twice that charge. A smaller time step improves the numerical approximation of the wrong circuit.</p>
-<p>A scripted participant follows the charge warning and rebuilds the circuit. The session engine records the decision, enforces the intervention budget and replays the evidence. The circuit supplies its own check against the exact charging curve <i>V(t) = 5(1 − e<sup>−t/RC</sup>)</i>. Run <code>python -m examples.circuit</code> to inspect the two policies.</p>
-<p>No AI model was tested on this circuit. The live experiments used heat conduction and fluid flow. For a harder question, <a href="../lab/well.html">move a well closer to its limit</a>. What should an agent do when two acceptable calculations still cannot justify a decision?</p></div></section>
+<section class="after"><div><p class="eyebrow">How the check works</p><h2>Follow the charge</h2></div>
+<div><p>All charge that flows through the resistor has to end up in the capacitor, where it equals capacitance times voltage. The imported circuit takes in twice the charge that the design could hold at that voltage. That gives the fault away. A smaller time step does not help, because it only solves the wrong circuit more accurately.</p>
+<p>A new field needs a simulation, an independent reference and its own checks. Here the reference is the exact charging curve <i>V(t) = 5(1 − e<sup>−t/RC</sup>)</i>. The grader compares the whole simulated curve with it, and the rule for advice looks at the charge. The rest is the software used in the studies. It records each action, limits the number of repairs and repeats the calculation.</p>
+<p>In this example, a short script takes the place of the agent. The command <code>python -m examples.circuit</code> runs it on the correct and on the faulty circuit, each with and without advice. On the faulty circuit it gives the right answer both times, but only with advice does it rebuild the circuit first.</p>
+<p>No AI model was tested on this circuit. The studies with models use <a href="../lab/simulations.html">heat and flow problems</a>.</p></div></section>
 </main>
-<footer><b>Amin Amooie · Independent investigation</b><div class="links"><a href="../docs/architecture.md">Implement a domain</a><a href="circuit.py">Python source</a><a href="../report/independent/Report.pdf#page=27">Technical report</a></div></footer>
+<footer><p><b>Engineering Agent Evals</b> &nbsp;·&nbsp; Amin Amooie<br>All problems are synthetic. The pages run offline.</p>
+<div class="links"><a href="circuit.py">Source of this example</a><a href="../docs/architecture.md">How to add a field</a><a href="../report/independent/Guide.pdf">One-page guide</a><a href="../README.md">Repository</a></div></footer>
 <script src="circuit.js"></script>
 </html>

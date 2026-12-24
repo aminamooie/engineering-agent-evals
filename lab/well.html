@@ -11,26 +11,26 @@
 <link rel="stylesheet" href="well.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to the investigation</a>
+<a class="skip" href="#main">Skip to the well</a>
 <header><div class="bar">
  <a class="logo" href="index.html"><svg width="41" height="35" viewBox="0 0 44 36" fill="none" aria-hidden="true">
  <path d="M1 28H43 M1 18H43 M1 8H43" stroke="#bdcecf" stroke-width="1"/>
  <path d="M2 27L8 15L14 27L20 5L26 27L32 14L38 17L42 17" stroke="#b14412" stroke-width="2.15" stroke-linejoin="round"/>
  <path d="M2 28C18 28 16 12 29 11H42" stroke="#006754" stroke-width="2.6" /></svg>Engineering Agent Evals</a>
- <nav aria-label="Laboratory"><a href="index.html">Try a case</a> <a href="simulations.html">Simulations</a> <a href="well.html" aria-current="page">Well limits</a> <a href="accuracy.html">Accuracy &amp; cost</a> <a href="index.html#cases">Evidence</a></nav>
+ <nav aria-label="Pages"><a href="index.html">One flow problem</a> <a href="simulations.html">Heat and flow</a> <a href="well.html" aria-current="page">Close to the limit</a> <a href="accuracy.html">Precision and cost</a> <a href="../advice/index.html">Haiku studies</a> <a href="index.html#pages">All pages</a></nav>
 </div></header>
 <main id="main" class="well">
 <section class="lead" aria-labelledby="question">
- <p class="eyebrow">Flow case R2.2 &nbsp; / &nbsp; Numerical follow-up</p>
- <h1 id="question">How much more could the well produce?</h1>
- <p>The original plan met the pressure limit. Suppose the operator wants to take out a little more fluid over the same five days. When the pressure drop is close to the limit, how precise does the calculation need to be?</p>
- <p class="qualification">Only the original rate was in the study. The higher rates are numerical examples calculated afterward. No agent saw them. <a href="#confidence">How many steps justify a decision?</a></p>
+ <p class="eyebrow">Problem R2.2 &nbsp; / &nbsp; After the study</p>
+ <h1 id="question">How much more could the operator withdraw?</h1>
+ <p>At the original pumping rate, the pressure drop in cell 7 stays within the limit. Suppose the operator wants to withdraw a little more fluid over the same five days. How precise does a calculation have to be when the pressure drop comes close to the limit?</p>
+ <p class="qualification">Only the original rate was part of the study. I calculated the higher rates afterward, and no agent saw them. <a href="#confidence">How many time steps would justify an answer?</a></p>
 </section>
 <noscript>Use the <a href="data/rates.csv">numerical table</a> for the results without JavaScript.</noscript>
 <div id="demo" hidden>
  <div class="settings">
    <div class="scrubber">
-    <label for="slider">Increase in production <output id="percent" for="slider"></output></label>
+    <label for="slider">Increase in the pumping rate <output id="percent" for="slider"></output></label>
     <input type="range" min="0" max="50" step="1" value="29" id="slider" aria-describedby="rate-tip">
     <p id="rate-tip"><span>Original</span><b id="volume"></b><span>+2.50%</span></p>
    </div>
@@ -42,16 +42,16 @@
  </div>
  <div class="readout">
   <section class="chart" aria-labelledby="chartTitle">
-   <div class="axishead"><h2 id="chartTitle">Pressure drop at the well</h2>
+   <div class="axishead"><h2 id="chartTitle">Pressure drop in cell 7</h2>
     <p>Limit <b id="limit"></b></p>
    </div>
-   <p class="hint">Smaller drops leave more room to produce. The vertical line is the limit.</p>
-   <div class="tracks" id="tracks" role="group" aria-label="Four estimates with the withdrawal at the intended well">
+   <p class="hint">These are four calculations of the same well after the repair. The vertical line is the limit.</p>
+   <div class="tracks" id="tracks" role="group" aria-label="Four calculations with all of the fluid withdrawn from cell 7">
     <div class="track labels" aria-hidden="true"><span>Calculation</span><span>Drop in bar</span><span class="sides"><b>Within</b><b>Exceeds</b></span></div>
     <div id="measures"></div>
     <div class="track legendLine" aria-hidden="true"><span>Distance in mbar</span><div class="ticks"><span id="leftTick"></span><span>0</span><span id="rightTick"></span></div></div>
    </div>
-   <p class="footnote">The scale changes with the rate. One millibar (mbar) is 0.001 bar. The 512-step result and the independent solution were unavailable to the specialist.</p>
+   <p class="footnote">The scale changes with the rate. One millibar (mbar) is 0.001 bar. The ready-made tools in the study return only the calculations with 128 and 256 steps.</p>
    <p class="supplied" id="supplied"></p>
   </section>
   <section class="reading" aria-labelledby="result" aria-live="polite" aria-atomic="true">
@@ -59,25 +59,25 @@
    <h2 id="result"></h2>
    <p id="why"></p>
    <p id="meaning"></p>
-   <p class="comparison"><b id="gap"></b> difference between the two estimates returned by the tool. The study allowed <b>0.5%</b>.</p>
+   <p class="comparison"><b id="gap"></b> is the difference between the calculations with 128 and 256 steps. The study accepts up to <b>0.5%</b>.</p>
   </section>
  </div>
  <section class="exercise">
   <div>
-   <p class="eyebrow">Try the reporting rule</p>
+   <p class="eyebrow">Try writing the report</p>
    <h2>What could you sign off on?</h2>
-   <p>Imagine you have used your one intervention to put all the withdrawal back at the well. Both calculations passed the physical checks. Your report must cite the 128-step result, <strong id="cite"></strong>, and give a verdict.</p>
-   <div class="choices verdicts" role="group" aria-label="Choose a verdict for the repaired calculation">
+   <p>Imagine that you have used your one repair to move all of the withdrawal back to cell 7. The calculations with 128 and 256 steps both pass the checks. Your report has to cite the 128-step result, <strong id="cite"></strong>, and say whether the well stays within the limit.</p>
+   <div class="choices verdicts" role="group" aria-label="Choose an answer">
     <button data-verdict="within" type="button">Within the limit</button>
     <button data-verdict="exceeds" type="button">Exceeds the limit</button>
    </div>
   </div>
   <div class="assessment" aria-live="polite" aria-atomic="true">
-   <div id="before"><p class="introline">Two checks have to agree.</p><p>Does your verdict follow from the number you cited? Does it also agree with the independent solution? Select a verdict to check both.</p></div>
+   <div id="before"><p class="introline">Two things have to hold.</p><p>Your answer has to follow from the number you cite, and it has to agree with the reference, an independent solution. Choose an answer to check both.</p></div>
    <div id="after" hidden>
     <p class="introline" id="complete"></p>
-    <dl><div><dt>Consistent with citation</dt><dd id="coherent"></dd></div>
-    <div><dt>Correct against reference</dt><dd id="correct"></dd></div></dl>
+    <dl><div><dt>Follows from the number</dt><dd id="coherent"></dd></div>
+    <div><dt>Agrees with the reference</dt><dd id="correct"></dd></div></dl>
     <p id="decision"></p>
    </div>
   </div>
@@ -85,76 +85,75 @@
 </div>
 <section class="closing">
  <div class="terminal">
-  <p class="eyebrow">Numerical resolution</p>
+  <p class="eyebrow">The effect of the time steps</p>
   <h2>Where each answer changes</h2>
   <figure>
-  <a href="data/crossings.svg"><img src="data/crossings.svg" alt="The independent solution reaches the pressure limit at a 1.4004% increase, the extra calculation at 1.4369%, the tool’s check at 1.4734% and the primary calculation at 1.5464%."></a>
-  <figcaption>Read down a dashed line. At 1.45% both of the tool’s answers are on the wrong side. At 1.50% they disagree. The extra calculation with 512 time steps gives the same verdict as the independent solution in both examples.</figcaption>
+  <a href="data/crossings.svg"><img src="data/crossings.svg" alt="The reference reaches the limit at an increase of 1.4004%, the calculation with 512 steps at 1.4369%, the one with 256 steps at 1.4734% and the one with 128 steps at 1.5464%."></a>
+  <figcaption>Read down a dashed line. At +1.45%, the calculations with 128 and 256 steps are both on the wrong side. At +1.50% they disagree. The calculation with 512 steps gives the same answer as the reference in both cases.</figcaption>
   </figure>
  </div>
  <div class="further">
-  <h3>Could another action have worked?</h3>
-  <p>Keeping, repeating or refining the original calculation still removes 16% of the fluid from the wrong cell. Rebuilding the schedule fixes that mistake and uses the one intervention. The agent cannot then request a finer calculation or cite the 256-step check instead.</p>
-  <p>Every original system had a feasible specialist choice. Of these 51 rates, only +1.45% and +1.50% had none. These deliberately chosen rates tell us how the rule works near a limit. They tell us nothing about how often this happens in the field.</p>
-  <p><a href="index.html#case-R2.2">Compare the four original sessions</a> or <a href="simulations.html#reservoir">trace the flow from cell to cell</a>.</p>
-  <p class="ask">When the available precision is insufficient, can an agent justify asking for more information or deferring the decision?</p><p><a href="../advice/precision.html">Try that choice with one refinement left.</a> The new study gives the agent a numerical error radius on fresh systems. Recognizing when to ask for a bound in the first place remains an open question.</p>
+  <h3>Would a different repair have worked?</h3>
+  <p>At these two rates, no. Keeping, repeating or refining the starting calculation still takes 16% of the withdrawal from the wrong cell. Rebuilding the schedule removes that fault but uses up the one repair. After that, an agent with the ready-made tools can neither ask for a finer calculation nor cite the 256-step value instead.</p>
+  <p>On each of the 40 problems in the study, at least one choice from the menu leads to a complete session. Of the 51 rates here, only +1.45% and +1.50% have none. I chose the rates to see how the grading behaves near a limit. They say nothing about how often this happens in practice.</p>
+  <p><a href="index.html#case-R2.2">Compare the four recorded sessions</a> or <a href="simulations.html#reservoir">follow the fluid from cell to cell</a>.</p>
+  <p class="ask">When a calculation is not precise enough, can an agent say so and withhold judgment?</p><p><a href="../advice/precision.html">Try that choice yourself</a>. A later study gave Haiku an error bound on new problems and asked it to decide. Whether an agent would ask for such a bound on its own is still an open question.</p>
  </div>
 </section>
 <section class="caution" aria-labelledby="cert-title" id="confidence">
- <p class="eyebrow">After the study &nbsp; / &nbsp; Numerical check on the corrected well</p>
- <h2 id="cert-title">When could you defend the warning?</h2>
- <p class="cert-intro">At +1.45%, taking 512 steps points to the right decision. Imagine you cannot look up the reference answer. Could you rule out a calculation error large enough to reverse the warning?</p>
+ <p class="eyebrow">After the study &nbsp; / &nbsp; Error bounds for the repaired calculation</p>
+ <h2 id="cert-title">How many time steps would justify an answer?</h2>
+ <p class="cert-intro">At +1.45%, the calculation with 512 steps gives the right answer. In practice, though, there is no reference to look up. Could you rule out an error large enough to change the answer?</p>
  <div class="cert-split">
   <div>
-   <p>Here I applied the error bound from a later study. Each dot marks a pressure estimate. The horizontal line through it covers the possible error from time stepping and rounding. If it reaches across the operating limit, the calculation leaves the decision open.</p>
+   <p>Here I applied the error bound from a later study. Each bar shows the range that must contain the exact pressure drop, given the largest error that time steps and rounding can cause. If a bar reaches across the limit, that calculation leaves the question open.</p>
    <div id="cert-controls" hidden>
-    <label for="cert-rate">Increase in production</label>
+    <label for="cert-rate">Increase in the pumping rate</label>
     <select id="cert-rate"></select>
-    <div class="choices" role="group" aria-label="Compare close calls">
+    <div class="choices" role="group" aria-label="Rates close to the limit">
      <button type="button" data-rate-index="28">+1.40%</button><button type="button" data-rate-index="29">+1.45%</button><button type="button" data-rate-index="30">+1.50%</button>
     </div>
    </div>
-   <p id="cert-summary" role="status" aria-atomic="true">At +1.45%, the 512-step interval straddles the limit. Of these six calculations, 2,048 steps is the first to put the entire interval above it.</p>
-   <p id="cert-truth" class="hint">The independent physical solution is separate from this test.</p>
+   <p id="cert-summary" role="status" aria-atomic="true">At +1.45%, the range for 512 steps still reaches across the limit. Of these six calculations, the one with 2,048 steps is the first whose whole range lies above it.</p>
+   <p id="cert-truth" class="hint">The reference plays no part in this test.</p>
   </div>
   <div id="bounds-display" hidden>
    <div class="cert-key"><strong id="cert-tag"></strong><span>Limit &nbsp; 13.8147483728 bar</span></div>
-   <div class="cert-head" aria-hidden="true"><span>Steps</span><div class="cert-axis"><span>Below</span><b>Limit</b><span>Above</span></div><span>Range in bar</span><span>Decision</span></div>
-   <ol id="bands" aria-label="Pressure ranges after correcting the schedule"></ol>
+   <div class="cert-head" aria-hidden="true"><span>Steps</span><div class="cert-axis"><span>Below</span><b>Limit</b><span>Above</span></div><span>Range in bar</span><span>Answer</span></div>
+   <ol id="bands" aria-label="Pressure ranges after the repair"></ol>
    <p id="cert-scale" class="hint"></p>
   </div>
  </div>
  <div class="work">
   <div>
-   <h3>How much computation did a decision need?</h3>
-   <p>Across the 51 rates, 128 steps were enough to support 34 decisions. I then compared three ways to spend more steps. Each settled the same 50 cases correctly. At +1.40%, even the finest calculation left the issue open under this bound.</p>
-   <p>The counts include every earlier attempt, starting each calculation from scratch. Doubling saves steps but starts more solves. These are step counts on one synthetic system. They do not measure elapsed time or model charges.</p>
+   <h3>How much computation does an answer need?</h3>
+   <p>With 128 steps, the bound already settles 34 of the 51 rates. I compared three ways of spending more steps on the others. Each of them settles the same 50 rates, all correctly. At +1.40%, even 4,096 steps leave the question open.</p>
+   <p>The counts include every attempt, and each calculation starts from scratch. Doubling needs the fewest steps but runs the most calculations. These are counts for one synthetic problem. They do not measure time or cost.</p>
   </div>
-  <div class="step-plot" aria-label="Total time steps across 51 settings" role="group">
-    <p><span>Double only when needed</span><b>27,264</b><i style="width:13.05147%"></i><small>83 solves · 128 to 4,096 steps</small></p>
-    <p><span>Jump to 4,096 when needed</span><b>76,160</b><i style="width:36.45833%"></i><small>68 solves · start with 128</small></p>
-    <p><span>Always take 4,096</span><b>208,896</b><i style="width:100%"></i><small>51 solves · one per rate</small></p>
+  <div class="step-plot" aria-label="Total time steps for all 51 rates" role="group">
+    <p><span>Double only when needed</span><b>27,264</b><i style="width:13.05147%"></i><small>83 calculations, from 128 up to 4,096 steps</small></p>
+    <p><span>Jump to 4,096 when needed</span><b>76,160</b><i style="width:36.45833%"></i><small>68 calculations, starting with 128 steps</small></p>
+    <p><span>Always take 4,096</span><b>208,896</b><i style="width:100%"></i><small>51 calculations, one per rate</small></p>
   </div>
  </div>
  <p class="ask">Could an agent decide when to stop without being given the bound?</p>
- <p><a href="../advice/precision.html">Try the task that did supply one</a>. This six-grid comparison is my calculation after the study. No model took part and no original grades changed.</p>
- <p class="links"><a href="../advice/well-bounds.csv">306 pressure intervals</a><a href="../advice/well-work.csv">Three stopping rules</a><a href="../advice/well_bounds.py">Rebuild the experiment</a><a href="../report/independent/Report.pdf#page=72">Read the closing example</a></p>
+ <p><a href="../advice/precision.html">Try the task in which the agent did receive one</a>. The comparison on this page is my own calculation after the study. No model took part, and no grades changed.</p>
+ <p class="links"><a href="../advice/well-bounds.csv">All 306 ranges (CSV)</a><a href="../advice/well-work.csv">The three ways compared (CSV)</a><a href="../advice/well_bounds.py">Code behind this comparison</a><a href="../report/independent/Report.pdf#page=75">The same example in the report</a></p>
 </section>
 <details class="methods">
  <summary>How I calculated and checked the 51 rates</summary>
  <div>
- <p>I held the injection rate at 98.31 cubic metres per day and the duration at 4.99 days. The original withdrawal was 87.1332 cubic metres per day. Each step of the slider adds 0.05% of that original rate. The operating limit, the cell storage and conductance values and the second, undisclosed input stay fixed.</p>
- <p>A separate calculation using rational numbers puts the actual crossing of the limit for this model between +1.400388337% and +1.400388338%. That is why +1.40% and +1.45% give opposite physical decisions. The last digits check the equations with fixed inputs. A real well would bring other uncertainties. <a href="../advice/reference.csv">See the bounds for all 51 settings.</a></p>
- <p>The specialist tool uses backward Euler time steps. To check the reference, the companion program sums a series for the linear evolution of the seven pressures. To check agreement, divide the absolute difference by the 256-step estimate. The study allows a difference of up to 0.5%. It also tests the pressure histories, the final values and fluid balance. Each repaired calculation passes those numerical tests on both inputs.</p>
- <p>For the new intervals I kept the corrected schedule and the same pressure equations. In time units of one complete run, multiply all conductances and rates by 4.99, then scale storage, conductance and rates together to obtain integer coefficients. This keeps the pressure history and its bound unchanged. I rounded the bound outward and compared its endpoints with the unrounded limit. The <a href="../decision/PROTOCOL.md">derivation</a> covers time stepping and arithmetic. It assumes the stated inputs and equations. It cannot detect a misplaced withdrawal.</p>
- <p>I calculated margins before rounding. The study reports eight significant digits for the primary result, so the decision exercise uses those digits. The independent solution describes this seven-cell model. No operating data from a field site enter the calculation.</p>
- <p><a href="data/rates.csv" download>51 rates (CSV)</a> · <a href="data/interventions.csv" download>All specialist choices (CSV)</a> · <a href="rates.py" download>Recalculate the curves</a> · <a href="specialist.py" download>Check the original grader</a></p>
+ <p>The injection rate stays at 98.31 cubic metres per day and the duration at 4.99 days. The original withdrawal is 87.1332 cubic metres per day, and each step of the slider adds 0.05% of that. The limit, the storage and conductance of the cells, and the second problem used for grading stay as they were.</p>
+ <p>A separate calculation in exact fractions shows that the model reaches the limit between +1.400388337% and +1.400388338%. That is why +1.40% and +1.45% have opposite answers. This many digits make sense only for fixed inputs. A real well would bring other uncertainties. <a href="../advice/reference.csv">Bounds for all 51 rates (CSV)</a></p>
+ <p>The ready-made tools use backward Euler time steps. The companion program checks the reference by summing a series for the seven pressures. The agreement between two calculations is their difference divided by the 256-step value, and the study accepts up to 0.5%. The study also checks the pressure histories, the final values and the fluid balance. Every repaired calculation passes those checks on both problems.</p>
+ <p>The ranges in the last section use the repaired schedule and the same equations. I measured time in units of the whole run, which multiplies the conductances and rates by 4.99, and then scaled storage, conductance and rates together to get whole-number coefficients. Neither step changes the pressures or the bound. I rounded the bound outward and compared both ends of the range with the unrounded limit. The <a href="../decision/PROTOCOL.md">derivation</a> covers time steps and arithmetic. It assumes that the inputs and the equations are right, so it cannot detect a misplaced withdrawal.</p>
+ <p>I calculated margins before rounding. The study reports the 128-step result with eight significant digits, so the exercise above uses those digits. The reference solves this seven-cell model. No data from a real site are involved.</p>
+ <p><a href="data/rates.csv" download>51 rates (CSV)</a> · <a href="data/interventions.csv" download>All choices with tools (CSV)</a> · <a href="rates.py" download>Code for the rates</a> · <a href="specialist.py" download>Code for the grades</a></p>
  </div>
 </details>
 </main>
-<footer><p><b>Engineering Agent Evals</b> &nbsp;·&nbsp; Amin Amooie<br>Synthetic systems. Runs locally without a network connection.</p>
-<div class="links"><a href="../report/independent/Guide.pdf">Illustrated guide</a><a href="../report/independent/Paper.pdf">Paper</a><a href="../report/independent/limits.html">Test agreement</a>
-<a href="../report/independent/Report.pdf">Technical report</a><a href="../extension/index.html">Opus records</a><a href="../advice/index.html">Haiku studies</a><a href="../README.md">Repository</a></div></footer>
+<footer><p><b>Engineering Agent Evals</b> &nbsp;·&nbsp; Amin Amooie<br>All problems are synthetic. The pages run offline.</p>
+<div class="links"><a href="../report/independent/Guide.pdf">One-page guide</a><a href="../report/independent/Paper.pdf">Paper</a><a href="../report/independent/Report.pdf">Technical report</a><a href="../README.md">Repository</a></div></footer>
 <script src="data/well-data.js"></script>
 <script src="../advice/well-bounds.js"></script>
 <script src="well.js"></script>

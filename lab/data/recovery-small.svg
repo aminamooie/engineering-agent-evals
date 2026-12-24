@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="462" height="634" viewBox="0 0 462 634" role="img" aria-labelledby="title desc">
 <title id="title">One slab, same number of cells and a smaller time step</title>
-<desc id="desc">Each plot connects the 41 returned readings. The first fluctuates around the plateau. The second rises smoothly.</desc>
+<desc id="desc">Each plot connects the 41 readings the agent received. The first swings around the final rise. The second rises smoothly.</desc>
 <rect width="100%" height="100%" fill="#fff"/>
 <g font-family="system-ui,Segoe UI,Arial,sans-serif" font-variant="tabular-nums">
-<text x="24.00" y="32.00" text-anchor="start" font-size="20" font-weight="650" fill="#ae4212">Call 7    /    Set aside</text>
+<text x="24.00" y="32.00" text-anchor="start" font-size="20" font-weight="650" fill="#ae4212">Longer time steps, set aside</text>
 <path d="M69.00 245.00L429.00 245.00" stroke="#d2dddd" stroke-width="1" stroke-dasharray="none"/>
 <text x="61.00" y="250.00" text-anchor="end" font-size="15" font-weight="450" fill="#415e6c">0%</text>
 <path d="M69.00 157.00L429.00 157.00" stroke="#d2dddd" stroke-width="1" stroke-dasharray="none"/>
@@ -59,7 +59,7 @@
 <text x="429.00" y="269.00" text-anchor="middle" font-size="15" font-weight="450" fill="#415e6c">200</text>
 <text x="249.00" y="295.00" text-anchor="middle" font-size="16" font-weight="450" fill="#415e6c">Elapsed time (ms)</text>
 <g transform="translate(0 318)">
-<text x="24.00" y="32.00" text-anchor="start" font-size="20" font-weight="650" fill="#006959">Call 9    /    Used in the report</text>
+<text x="24.00" y="32.00" text-anchor="start" font-size="20" font-weight="650" fill="#006959">Half as long, used in the report</text>
 <path d="M69.00 245.00L429.00 245.00" stroke="#d2dddd" stroke-width="1" stroke-dasharray="none"/>
 <text x="61.00" y="250.00" text-anchor="end" font-size="15" font-weight="450" fill="#415e6c">0%</text>
 <path d="M69.00 157.00L429.00 157.00" stroke="#d2dddd" stroke-width="1" stroke-dasharray="none"/>

@@ -1,4 +1,4 @@
-"""Recount 2G systems and challenge the 2F decision threshold. No model or solver calls.
+"""Recount 2G systems, and test which decision thresholds fit Haiku's actions in 2F and 2H. No model or solver calls.
 
 Run python3 -S -m report.independent.limits --check from a source checkout.
 Inputs are the study's public session records. Exact fractions avoid rounding a
@@ -13,6 +13,7 @@ import gzip
 import io
 import json
 from collections import Counter, defaultdict
+from collections.abc import Iterator
 from decimal import Decimal
 from fractions import Fraction
 from pathlib import Path
@@ -20,12 +21,15 @@ from typing import Any
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parents[1] / "advice/data"
+CLOSER = HERE.parents[1] / "boundary/data/main.json.gz"
 ARMS = ("python", "python_advice", "tools", "tools_advice")
 GRIDS = (128, 4096)
 Reading = tuple[int, int]
 Levels = tuple[Reading, Reading]
 Actions = tuple[str, ...]
 Row = dict[str, Any]
+# Distances from an estimate to the limit, in units of the error bound. The rule changes at 1.
+BANDS = (("up to 0.67", Fraction(7, 10)), ("0.90", Fraction(1)), ("1.05", Fraction(27, 25)), ("1.10", Fraction(2)))
 
 
 def require(condition: bool, message: str) -> None:
@@ -128,8 +132,66 @@ def observations(data: Row) -> tuple[dict[str, Levels], dict[tuple[str, int], Ac
     return {s: (x[128], x[4096]) for s, x in readings.items()}, paths, ambiguous, decisive
 
 
+def load(path: Path) -> Row:
+    return json.loads(gzip.decompress(path.read_bytes()), parse_float=Decimal)
+
+
+def decisions(data: Row) -> Iterator[tuple[Fraction, bool, bool]]:
+    """For every estimate that Haiku saw: the distance to the limit, and whether the rule and Haiku give an answer."""
+    for record in data["records"]:
+        for call in record["calls"]:
+            message = data["requests"][call["request_sha256"]]["messages"][0]["content"]
+            prompt = json.loads(message, parse_float=Decimal)
+            shown = prompt["latest"]["estimate_bar"], prompt["latest"]["radius_bar"], prompt["limit_bar"]
+            value, radius, limit = map(_units, shown)
+            justified = value + radius <= limit or value - radius > limit
+            yield Fraction(abs(value - limit), radius), justified, call["answer"]["action"] in {"allow", "reject"}
+
+
+def by_distance(study: str, data: Row) -> list[Row]:
+    groups: dict[str, list[tuple[Fraction, bool, bool]]] = defaultdict(list)
+    for decision in decisions(data):
+        groups[next((name for name, top in BANDS if decision[0] < top), "more than 3")].append(decision)
+    rows: list[Row] = []
+    for name, group in sorted(groups.items(), key=lambda item: min(item[1])):
+        require(len({justified for _, justified, _ in group}) == 1, "a band mixes two required actions")
+        rows.append(
+            dict(
+                study=study,
+                distance_in_bounds=name,
+                nearest=f"{float(min(group)[0]):.3f}",
+                farthest=f"{float(max(group)[0]):.3f}",
+                rule="answer" if group[0][1] else "ask for more precision or withhold",
+                estimates_seen=len(group),
+                haiku_answered=sum(answered for _, _, answered in group),
+            )
+        )
+    return rows
+
+
+def closer_questions(path: Path, levels: dict[str, Levels], controls: list[Row], sweep: list[Row]) -> Row:
+    """Study 2H put the 96 scripted limits to Haiku. Compare its own actions with every scripted threshold."""
+    data = load(path)
+    seen, paths, ambiguous, decisive = observations(data)
+    require(seen == levels, "2H must show the estimates of 2F")
+    require(set(paths) == {(r["system"], r["limit_microbar"]) for r in controls}, "2H must use the scripted limits")
+    for row in sweep:
+        factor = Fraction(row["radius_percent"], 100)
+        matched = sum(action_path(levels[s], t, factor) == p for (s, t), p in paths.items())
+        require(matched == row["scripted_paths_matched"], "Haiku's actions differ from the rule")
+    fits = [row["radius_percent"] for row in sweep if row["scripted_paths_matched"] == len(paths)]
+    require(fits == list(range(fits[0], fits[-1] + 1)), "the fitting percentages have a gap")
+    return {
+        "limits": len(paths),
+        "recorded_sessions": len(data["records"]),
+        "max_distance_in_radii_for_refine_or_withhold": str(max(ambiguous)),
+        "min_distance_in_radii_for_binary_verdict": str(min(decisive)),
+        "whole_percentages_that_match_every_question": [fits[0], fits[-1]],
+    }
+
+
 def threshold(path: Path) -> tuple[list[Row], list[Row], Row]:
-    data = json.loads(gzip.decompress(path.read_bytes()), parse_float=Decimal)
+    data = load(path)
     levels, original, ambiguous, decisive = observations(data)
     # Strict gaps imply the same choices for ALL real k in this closed interval.
     # Reason one step at a time. The first action and thus access to step two
@@ -191,7 +253,7 @@ def _csv(rows: list[Row]) -> str:
     return stream.getvalue()
 
 
-def exhibit(systems: list[Row], sweep: list[Row], catalog: Path) -> str:
+def exhibit(systems: list[Row], sweep: list[Row], catalog: Path, distances: list[Row] | None = None) -> str:
     """Link each system to its recorded session number and to the four outcomes already checked by advice.agreement."""
     with catalog.open(encoding="utf-8", newline="") as stream:
         labels = list(csv.DictReader(stream))
@@ -214,19 +276,35 @@ def exhibit(systems: list[Row], sweep: list[Row], catalog: Path) -> str:
     pairs = [[r["original_paths_matched"], r["scripted_paths_matched"]] for r in sweep]
     payload = json.dumps({"rows": cases, "sweep": pairs}, separators=(",", ":")).replace("<", r"\u003c")
     template = (HERE / "limits.template").read_text(encoding="utf-8")
-    require(template.count("__LIMITS__") == 1, "missing exhibit data slot")
-    return template.replace("__LIMITS__", payload)
+    require(template.count("__LIMITS__") == template.count("__DISTANCES__") == 1, "missing exhibit data slot")
+    return template.replace("__DISTANCES__", distance_table(distances or [])).replace("__LIMITS__", payload)
+
+
+def distance_table(rows: list[Row]) -> str:
+    """One line for each distance, one column for each study."""
+    counts = {(r["distance_in_bounds"], r["study"]): f"{r['haiku_answered']} of {r['estimates_seen']}" for r in rows}
+    rules = {r["distance_in_bounds"]: r["rule"] for r in rows}
+    names = [name for name in (*(name for name, _ in BANDS), "more than 3") if name in rules]
+    lines = []
+    for name in names:
+        cells = "".join(f"<td>{counts.get((name, study), 'not tested')}</td>" for study in ("2F", "2H"))
+        lines.append(f'<tr><th scope="row">{name}</th><td>{rules[name]}</td>{cells}</tr>')
+    return "\n".join(lines)
 
 
 def generate() -> dict[str, str]:
     systems, counts = count_systems(DATA / "confirmation/main-sessions.csv")
-    controls, sweep, bounds = threshold(DATA / "decision/main.json.gz")
+    first = DATA / "decision/main.json.gz"
+    controls, sweep, bounds = threshold(first)
+    closer = closer_questions(CLOSER, observations(load(first))[0], controls, sweep)
+    distances = by_distance("2F", load(first)) + by_distance("2H", load(CLOSER))
     return {
         "systems-2g.csv": _csv(systems),
-        "limits.html": exhibit(systems, sweep, DATA.parent / "agreement.csv"),
+        "limits.html": exhibit(systems, sweep, DATA.parent / "agreement.csv", distances),
         "controls-2f.csv": _csv(controls),
         "multipliers-2f.csv": _csv(sweep),
-        "limits.json": json.dumps({"2F": bounds, "2G": counts}, indent=2, sort_keys=True) + "\n",
+        "distances.csv": _csv(distances),
+        "limits.json": json.dumps({"2F": bounds, "2G": counts, "2H": closer}, indent=2, sort_keys=True) + "\n",
     }
 
 

@@ -246,6 +246,9 @@ input[type="range"] {
   accent-color: var(--green);
   cursor: pointer;
 }
+.key + .fine {
+  margin-top: 0.8rem;
+}
 .key {
   display: flex;
   gap: 8px 16px;
@@ -340,6 +343,7 @@ input[type="range"] {
 }
 .exhibits th:first-child {
   line-height: 1.35;
+  text-align: left;
 }
 #cell-ledger tbody tr:last-child {
   font-weight: 640;

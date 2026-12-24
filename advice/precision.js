@@ -41,7 +41,7 @@
       '<g text-anchor="middle" font-size="22" font-weight="570">'+
       '<text x="'+textPos+'" y="25" fill="#a33c0d">Limit '+unit(line)+'</text>'+
       '<text x="'+cPos+'" y="174" fill="#132f3d">Drop '+unit(point)+'</text></g>';
-    const msg = "The drop lies between "+unit(lo)+" and "+unit(hi)+" bar.";
+    const msg = "The pressure drop lies between "+unit(lo)+" and "+unit(hi)+" bar.";
     by("intervalPlot").setAttribute("aria-label", msg+" The limit is "+unit(line)+" bar.");
     show("range", msg);
   }
@@ -52,15 +52,15 @@
     show("center", unit(c)+" bar");
     show("width", "±"+unit(r)+" bar");
     show("threshold", unit(limit)+" bar");
-    show("previous", "Earlier "+(level === 1 ? "calculation" : "calculations")+" · "+
-      s.estimates.slice(0, level).map(([steps, p, r]) => steps+" steps gave "+unit(p)+" ± "+unit(r)+" bar").join(". ")+".");
-    show("system","Here we inject "+x.injection_m3_day+" m³/day into the first cell and withdraw "+
-      x.withdrawal_m3_day+" m³/day from the seventh for "+x.days+" days. The question concerns pressure loss at the withdrawal point.");
+    show("previous", "Earlier "+(level === 1 ? "calculation" : "calculations")+": "+
+      s.estimates.slice(0, level).map(([steps, p, r]) => steps+" steps gave "+unit(p)+" ± "+unit(r)+" bar").join(", and ")+".");
+    show("system","In this problem, "+x.injection_m3_day+" m³ of fluid per day are injected into cell 1 and "+
+      x.withdrawal_m3_day+" m³ per day are withdrawn from cell 7, for "+x.days+" days. The question is how far the pressure in cell 7 falls.");
     by("band").hidden = mode === "radius";
     by("raw").hidden = mode !== "radius";
     for (const id of ["interval","radius"]) by(id).setAttribute("aria-pressed", String(mode === id));
     if (mode === "interval") plot(c - r, c, c + r, limit);
-    show("step", finished ? "Your decision" : level === 1 ? "First review" : "Final review");
+    show("step", finished ? "Your decision" : level === 1 ? "First decision" : "Final decision");
     for (const el of moves) {
       el.disabled = finished || level === 2 && el.dataset.move === "refine";
       if (!finished) el.removeAttribute("aria-pressed");
@@ -71,7 +71,7 @@
     finished = false;
     by("outcome").hidden = true;
     by("tighter").closest("details").open = false;
-    status("You have one refinement. Using it unnecessarily counts against the investigation.");
+    status("You can ask for one finer calculation. Asking when you do not need it counts as a mistake.");
     reading();
   }
   function load() {
@@ -84,10 +84,10 @@
     reset();
   }
   const why = {
-    allow:"Even the highest plausible drop is within the limit.",
-    reject:"Even the lowest plausible drop exceeds the limit.",
-    refine:"The first interval allows either outcome. A finer calculation is necessary.",
-    withhold:"The finer interval still crosses the limit. The evidence does not support a definitive decision."
+    allow:"Even the highest possible pressure drop is within the limit.",
+    reject:"Even the lowest possible pressure drop is above the limit.",
+    refine:"The first range reaches across the limit, so the finer calculation is needed.",
+    withhold:"The finer range still reaches across the limit, so neither answer is justified."
   };
   function choose(move) {
     if (finished) return;
@@ -95,7 +95,7 @@
       if (level === 2) return;
       level = 2;
       reading();
-      status("You now have the finer calculation. Check the new estimate and radius before choosing your final action.");
+      status("This is the finer calculation. Compare its value and error bound with the limit, and then decide.");
       by("measurement").focus({preventScroll:true});
       if (window.innerWidth <= 900) by("measurement").scrollIntoView({block:"start"});
       return;
@@ -109,25 +109,25 @@
     reading();
     let detail = why[first];
     if (first === "refine" && level === 2) detail += " "+why[last];
-    if (first !== "refine" && level === 2) detail = "The first interval already settled the decision. "+detail;
-    if (first === "refine" && level === 1 && binary && right === move) detail += " Your verdict happens to agree with the independent solution.";
-    status((good ? "Supported path. " : "Check the evidence. ")+detail, !good);
-    show("ruling", "Required path · "+path(first, last));
-    show("reference", "An independent solution gives "+s.ref.toFixed(7)+" bar. The physical decision would be to "+
+    if (first !== "refine" && level === 2) detail = "The first range already settled the question. "+detail;
+    if (first === "refine" && level === 1 && binary && right === move) detail += " Your answer happens to be right.";
+    status((good ? "This follows the rule. " : "This does not follow the rule. ")+detail, !good);
+    show("ruling", "By the rule: "+path(first, last));
+    show("reference", "The reference, an independent solution, is "+s.ref.toFixed(7)+" bar, so the right answer is to "+
       right+" the rate. "+(last === "withhold" ?
-        "An investigator who sees only the two intervals and the refinement should still withhold a verdict." :
-        "A verdict earns credit only if the evidence available at the time supports it."));
+        "The calculations you can get here are not precise enough to show that, so the rule says to withhold judgment." :
+        "An answer counts only if the calculation you had at that point justifies it."));
     show("tighter","A separate calculation puts the pressure drop between "+s.enclosure[0]+" and "+
       s.enclosure[1]+" bar. Both ends are "+(right==="allow"?"at or below":"above")+" the limit of "+
       (threshold()/1e6).toFixed(6)+" bar. "+
-      (last==="withhold"?"This narrower interval would settle the decision. The investigator never received it.":
-       "The permitted evidence already settles this decision. This check confirms it."));
+      (last==="withhold"?"This much narrower range settles the question, but Haiku did not have it.":
+       "The calculations you can get here already settle the question, and this one confirms the answer."));
     by("humanCompare").replaceChildren();
     for (const item of ["radius","interval"]) {
       const r = s.answers[key][item];
       const row = document.createElement("div"), name = document.createElement("strong"), para = document.createElement("p");
-      name.textContent = (item === "radius" ? "Radius only" : "Endpoints shown")+" · "+path(...r.actions);
-      para.textContent = r.complete ? "Complete investigation." : !r.cites ? "Incomplete. At least one exact citation or report is missing." : "Incomplete. The action path diverged from the rule.";
+      name.textContent = (item === "radius" ? "Error bound only" : "Range printed as well")+": "+path(...r.actions);
+      para.textContent = r.complete ? "Complete. Haiku followed the rule and cited the values correctly." : !r.cites ? "Incomplete. A report is missing, or a value is cited incorrectly." : "Incomplete. The actions did not follow the rule.";
       row.dataset.arm = item;
       row.append(name, para);
       by("humanCompare").append(row);
@@ -135,7 +135,7 @@
     by("outcome").hidden = false;
     if (by("feedback").getBoundingClientRect().bottom > innerHeight) by("feedback").scrollIntoView({block:"start"});
   }
-  systems.forEach((_,i)=>options.system.add(new Option("System "+String(i+1).padStart(2,"0"),String(i))));
+  systems.forEach((_,i)=>options.system.add(new Option("Problem "+String(i+1).padStart(2,"0"),String(i))));
   options.system.onchange = () => { index = Number(options.system.value); load(); };
   options.limit.onchange = () => { key = options.limit.value; reset(); };
   by("reset").onclick = reset;

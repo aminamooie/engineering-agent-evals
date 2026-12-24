@@ -28,5 +28,15 @@
       62
     ],
     "systems": 120
+  },
+  "2H": {
+    "limits": 96,
+    "max_distance_in_radii_for_refine_or_withhold": "1022/1135",
+    "min_distance_in_radii_for_binary_verdict": "2067/1969",
+    "recorded_sessions": 192,
+    "whole_percentages_that_match_every_question": [
+      91,
+      104
+    ]
   }
 }

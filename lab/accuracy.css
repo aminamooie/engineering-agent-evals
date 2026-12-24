@@ -200,8 +200,12 @@ tbody tr:nth-child(3) {
 .methods p + p {
   margin-top: 0.8rem;
 }
+.recovery p {
+  max-width: 86ch;
+  margin-bottom: 0.9rem;
+}
 .data-links {
-  margin-bottom: 2.3rem;
+  margin: 1.4rem 0 2.3rem;
 }
 @media (max-width: 950px) {
   .precision,

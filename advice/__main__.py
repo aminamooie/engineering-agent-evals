@@ -12,6 +12,7 @@ from extension.curves import Row, require
 
 from . import analysis, audit, ceiling, resolution
 from .audit import DATA
+from .tally import DISPLAYS, WORKFLOWS
 
 STUDIES = ("2D", "2E", "2F", "2G")
 STAGES = ("pilot", "main")
@@ -60,32 +61,33 @@ def reproduce_all() -> Row:
 
 
 def display(study: str, stage: str, result: dict[str, Any]) -> None:
-    print(study, stage, result["proof"])
+    checked = {k.replace("_", " "): f"{v:.1e}" if isinstance(v, float) else v for k, v in result["proof"].items()}
+    print(f"\nStudy {study}, {stage} sessions. Checked: " + ", ".join(f"{k} {v}" for k, v in checked.items()))
     out = result["statistics"]
     if study == "2F":
         for arm, a in out["arms"].items():
             print(
-                f"{arm} {a['complete']}/{a['n']} complete. Warranted deferrals {a['warranted_withholding']}/{a['should_withhold']}. "
-                f"Unsupported binary verdicts {a['unsupported_binary']}."
+                f"{DISPLAYS[arm]}: {a['complete']}/{a['n']} complete. Judgment withheld where the rule asks for it: "
+                f"{a['warranted_withholding']}/{a['should_withhold']}. Answers without justification: {a['unsupported_binary']}."
             )
         return
-    print("complete   answered   supported   extra   truncated   seconds (median)   workflow")
+    print("complete   answered   supported   unneeded   cut off   seconds (median)   workflow")
     for arm, a in out["arms"].items():
         sec = a["times"]["phases"].get("decision", {}).get("p50", float("nan"))
         print(
-            f"{a['complete']:3d}/{a['n']:<3d} {a['answered']:9d} {a['supported']:11d} {a['extra']:7d} {a['cut_short']:11d} "
-            f"{sec:18.2f}   {arm}"
+            f"{a['complete']:3d}/{a['n']:<3d} {a['answered']:9d} {a['supported']:11d} {a['extra']:10d} {a['cut_short']:9d} "
+            f"{sec:18.2f}   {WORKFLOWS[arm]}"
         )
     if out["inference"]:
-        print("Primary investigations only")
+        print("Comparisons, main sessions only:")
         print(json.dumps(out["inference"], indent=2))
     if out["repeats"]:
-        print("Repeated grades", out["stability"]["same_grade"], "of", out["repeats"], "unchanged")
+        print("Repeats that received the same grade:", out["stability"]["same_grade"], "of", out["repeats"])
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--json", action="store_true", help="Include paired contrasts, timing phases, intervals and error screens")
+    parser.add_argument("--json", action="store_true", help="print every comparison, time, interval and error count as JSON")
     args = parser.parse_args()
     results = reproduce_all()
     if args.json:
@@ -94,7 +96,9 @@ def main() -> None:
     for study in STUDIES:
         for stage in STAGES:
             display(study, stage, results[study][stage])
-    print("All eight stages, including pilots and repetitions, with estimated model charges", results["totals"])
+    total = results["totals"]
+    size = f"{total['sessions']:,} sessions, {total['messages']:,} replies"
+    print(f"\nStudies 2D to 2G with pilots and repeats: {size}, ${total['cost_usd']:.2f}.")
 
 
 if __name__ == "__main__":

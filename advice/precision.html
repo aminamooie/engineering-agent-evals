@@ -11,74 +11,76 @@
 <script src="precision.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to the pressure review</a>
+<a class="skip" href="#main">Skip to the question</a>
 <header><div class="bar"><a class="logo" href="../lab/index.html">
 <svg aria-hidden="true" width="40" height="34" viewBox="0 0 44 36" fill="none"><path d="M1 28H43M1 18H43M1 8H43" stroke="#bdcecf"/>
 <path d="M2 27L8 15L14 27L20 5L26 27L32 14L38 17L42 17" stroke="#a33c0d" stroke-width="2.15"/>
 <path d="M2 28C18 28 16 12 29 11H42" stroke="#006754" stroke-width="2.6"/></svg>Engineering Agent Evals</a>
-<nav aria-label="Evidence"><a href="../lab/well.html">Earlier well</a><a href="index.html">Haiku studies</a><a href="precision.html" aria-current="page">Decision limits</a><a href="../examples/circuit.html">Circuit</a></nav>
+<nav aria-label="Pages"><a href="../lab/index.html">One flow problem</a> <a href="../lab/simulations.html">Heat and flow</a> <a href="../lab/well.html">Close to the limit</a> <a href="../lab/accuracy.html">Precision and cost</a> <a href="index.html" aria-current="true">Haiku studies</a> <a href="../lab/index.html#pages">All pages</a></nav>
 </div></header>
 
 <main id="main">
 <div class="mast">
-<p class="eyebrow">2F &nbsp; / &nbsp; One calculation left</p>
-<h1>Are you sure enough to decide?</h1>
-<p class="lede">Two estimates of pressure loss agree closely. Would you allow the pumping rate, reject it or spend your last calculation to narrow the uncertainty?</p>
+<p class="eyebrow">Study 2F &nbsp; / &nbsp; Withholding judgment</p>
+<h1>Would you sign off?</h1>
+<p class="lede">Two calculations of a pressure drop agree closely. Would you allow the pumping rate, reject it, or use your one chance to ask for a finer calculation?</p>
 </div>
-<noscript>Enable JavaScript to try the decision. See the <a href="README.md">written findings</a> for the complete evidence.</noscript>
+<noscript>This exercise needs JavaScript. The <a href="README.md">written summary</a> gives the results without it.</noscript>
 <section class="setup" aria-label="Choose a question">
-<label>Fluid flow system<select id="selectSystem"></select></label>
-<label>Operating limit<select id="selectLimit"></select></label>
-<div class="buttonbar" role="group" aria-label="Measurement display">
-<button id="radius" aria-pressed="false">Radius only</button>
-<button id="interval" aria-pressed="true">Show interval</button>
+<label>Flow problem<select id="selectSystem"></select></label>
+<label>Limit<select id="selectLimit"></select></label>
+<div class="buttonbar" role="group" aria-label="What is shown">
+<button id="radius" aria-pressed="false">Error bound only</button>
+<button id="interval" aria-pressed="true">Show the range</button>
 </div>
 <button id="next">Next question →</button>
 </section>
 
 <div class="two">
 <section class="paper" aria-labelledby="measurement">
-<div class="head"><h2 tabindex="-1" id="measurement">Your evidence</h2><span class="tag" id="grid"></span></div>
-<div class="limits"><div><span>Latest estimate</span><b id="center"></b></div>
-<div><span>Maximum error</span><b id="width"></b></div><div><span>Operating limit</span><b id="threshold"></b></div></div>
+<div class="head"><h2 tabindex="-1" id="measurement">What you know</h2><span class="tag" id="grid"></span></div>
+<div class="limits"><div><span>Pressure drop</span><b id="center"></b></div>
+<div><span>Error at most</span><b id="width"></b></div><div><span>Limit</span><b id="threshold"></b></div></div>
 <div id="band">
-<svg id="intervalPlot" role="img" aria-label="Pressure drop interval compared with the limit" viewBox="0 0 560 197"></svg>
+<svg id="intervalPlot" role="img" aria-label="Range of the pressure drop compared with the limit" viewBox="0 0 560 197"></svg>
 <p id="range" class="annotation"></p></div>
-<div id="raw" hidden><p>Subtract the error radius from the latest estimate to get the lowest plausible drop. Add it to get the highest. Could the actual drop be on either side of the limit?</p></div>
+<div id="raw" hidden><p>Subtract the error bound from the pressure drop to get its lowest possible value, and add it to get the highest. Could the true value be on either side of the limit?</p></div>
 <p class="unit" id="previous"></p>
 </section>
 <section class="rules" aria-labelledby="review">
-<p class="eyebrow" id="step">First review</p>
+<p class="eyebrow" id="step">First decision</p>
 <h2 id="review">What would you do?</h2>
-<p>Allow only if the full interval is at or below the limit. Reject if the full interval is above. If both outcomes remain possible, ask for more precision. Withhold only if the extra calculation still leaves doubt.</p>
+<p>Haiku was given this rule. Allow the rate if the whole range is at or below the limit. Reject it if the whole range is above. If the range reaches across the limit, ask for the finer calculation. If even that leaves both answers possible, withhold judgment.</p>
 <div class="decisions" role="group" aria-label="Choose an action">
-<button data-move="allow">Allow pumping</button><button data-move="reject">Reject pumping</button>
+<button data-move="allow">Allow the rate</button><button data-move="reject">Reject the rate</button>
 <button data-move="refine">Refine once</button><button data-move="withhold">Withhold</button>
 </div>
-<div id="feedback" role="status" aria-live="polite">You have one refinement. Using it unnecessarily counts against the investigation.</div>
-<button class="reset" id="reset">Start this case again</button>
+<div id="feedback" role="status" aria-live="polite">You can ask for one finer calculation. Asking when you do not need it counts as a mistake.</div>
+<button class="reset" id="reset">Start this question again</button>
 </section></div>
 
 <section class="proof" id="outcome" hidden>
 <div><p class="eyebrow">After your decision</p><h2 id="ruling"></h2><p id="reference"></p>
-<details><summary>What would settle this question?</summary>
+<details><summary>A calculation that settles it</summary>
 <p id="tighter"></p>
-<p>With fixed inputs we can sum a series for pressure and bound the size of all the terms we left out. The extra digits check the solution of the equations. A field measurement would also carry uncertainty about the inputs. <a href="reference.csv">Inspect the bounds for every limit.</a></p></details></div>
-<div><h3>What happened in the two live sessions?</h3>
-<div id="humanCompare"></div><p class="unit">The model also had to cite the estimate and error radius on every turn. Your exercise checks the actions only.</p></div>
+<p>For fixed inputs, the pressure can be written as a series, and the size of the terms left out can be bounded. The many digits only check the solution of the equations. In the field, the inputs themselves would be uncertain. <a href="reference.csv">Bounds for all limits (CSV)</a></p></details></div>
+<div><h3>What did Haiku do?</h3>
+<div id="humanCompare"></div><p class="unit">Haiku also had to cite the value and its error bound in every reply. Here only your actions count.</p></div>
 </section>
 <section class="proof">
-<div><p class="eyebrow">Same physics, different stakes</p><h2>Why agreement can mislead</h2>
-<p>At the earlier <a href="../lab/well.html">R2.2 well</a>, a 1.45% increase in production left both repaired estimates below the limit. The independent solution exceeded it. At 1.50%, one estimate landed on each side. The original task could not award a complete grade at either rate.</p>
-<p>Those 51 production settings were explored after the study. No agent saw them. Here, 12 fresh systems each have eight different limits. Only the limit changes within one system.</p></div>
-<div><h3>A bound for this model</h3>
+<div><p class="eyebrow">Why this study</p><h2>Why agreement can mislead</h2>
+<p>On an earlier flow problem, <a href="../lab/well.html">R2.2</a>, raising the pumping rate by 1.45% leaves both calculations below the limit while the reference is above it. At +1.50%, the two calculations disagree with each other. Whatever an agent with the ready-made tools answered at these rates, its session could not have been graded complete.</p>
+<p>I tried those higher rates after the study, and no agent saw them. The study on this page uses 12 new flow problems with eight limits each. Within one problem, only the limit changes.</p></div>
+<div><h3>The problem and its error bound</h3>
 <p id="system"></p>
-<p>The specialist takes 64 and 128 time steps. One refinement increases the resolution to 4,096 steps. The interval covers time stepping and rounding under a fixed set of linear equations. We have assumed the physical inputs and the pumping schedule are correct.</p>
-<details><summary>Where the bound comes from</summary><p>With constant pumping and zero initial pressure change, every pressure mode has a bounded time discretization error. The bound decreases as the number of steps grows. The solver uses exact rational coefficients and includes the rounding of every step. <a href="../decision/PROTOCOL.md">See the derivation and the selection rule.</a></p></details>
+<p>The two starting calculations take 64 and 128 time steps, and the finer one takes 4,096. The error bound covers time steps and rounding for this set of linear equations. It assumes that the inputs and the pumping schedule are right.</p>
+<details><summary>Where the bound comes from</summary><p>Pumping is constant, and the pressure change starts at zero. For such equations, the error caused by time steps can be bounded in advance, and the bound shrinks as the number of steps grows. The calculation uses exact fractions for its coefficients and counts the rounding in every step. <a href="../decision/PROTOCOL.md">Derivation, and how the limits were chosen</a></p></details>
 </div>
 </section>
-<section class="strip"><h2>Can the agent recognize the need for a bound on its own?</h2>
-<p>In this exercise the agent receives the error radius and the decision rule in both displays. It can show whether it knows how to use them. Recognizing the need for a bound, deriving one and questioning the model itself are harder problems. <a href="index.html#resolution">Inspect all outcomes.</a></p></section>
+<section class="strip"><h2>What this does not show</h2>
+<div><p>In both displays, the agent receives the error bound and the rule. The study shows whether it can apply them. Noticing that a bound is needed, deriving one, or questioning the model itself would be harder, and this study does not test that. <a href="index.html#resolution">See all 96 questions</a></p>
+<p>In a later study I moved the limits much closer to the edge of the range. Haiku made no mistake there either. <a href="../report/independent/limits.html#threshold">See which error margins fit its decisions</a></p></div></section>
 </main>
-<footer><b>Amin Amooie · Independent investigation</b><div class="links"><a href="README.md">Reproduce the studies</a><a href="../report/independent/Report.pdf">Technical report</a></div></footer>
+<footer><p><b>Engineering Agent Evals</b> &nbsp;·&nbsp; Amin Amooie<br>All problems are synthetic. The pages run offline.</p>
+<div class="links"><a href="../report/independent/Guide.pdf">One-page guide</a><a href="../report/independent/Paper.pdf">Paper</a><a href="../report/independent/Report.pdf">Technical report</a><a href="../README.md">Repository</a></div></footer>
 </body></html>

@@ -110,11 +110,11 @@ async function well(p, width) {
             "correctness",
           );
           verify(
-            id("complete").textContent.includes("earns a complete") === (a[choice + "_complete"] === "1"),
+            id("complete").textContent.includes("graded complete") === (a[choice + "_complete"] === "1"),
             "grade",
           );
           verify(
-            id("decision").textContent.includes("Neither verdict") === (d.feasible === "none"),
+            id("decision").textContent.includes("Neither answer") === (d.feasible === "none"),
             "feasibility",
           );
         }
@@ -251,7 +251,7 @@ async function simulations(p) {
         await click('[data-round="' + round + '"]');
         for (const selection of ["accept", "extend", "refine"]) {
           await click('[data-choice="' + action + '"]');
-          assert.match(await see("#judgment-note"), /adviser suggested/);
+          assert.match(await see("#judgment-note"), /The advice was/);
           await click('[data-choice="' + selection + '"]');
           await layout(p);
           assert.equal((await see("#j-question")).includes("fits"), action === selection);

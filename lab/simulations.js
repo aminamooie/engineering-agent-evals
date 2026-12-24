@@ -205,7 +205,7 @@
       xt: Array.from({ length: 5 }, (_, i) => (i * a.end) / 4),
       yt: [0, 5, 10, 15],
       xf: (q) => (q === 0 ? "0" : f(q, 2)),
-      title: "Days of production",
+      title: "Days of pumping",
       margin: 28,
     });
     p.level(r.limit);
@@ -228,52 +228,52 @@
     text(
       "r-claim",
       after < r.limit
-        ? "The well still qualifies. The margin almost disappears."
-        : "The same mistake changes the decision.",
+        ? "The well stays within the limit, but only just."
+        : "Here the same mistake changes the answer.",
     );
     text(
       "r-volume",
-      "The simulation removed the requested total. But the original calculation took " +
+      "The starting calculation withdrew the right total, but it took " +
         pct(a.shift, 0) +
-        " from cell 5, so the well in cell 7 produced less than planned. Restoring the full withdrawal there made the pressure drop larger.",
+        " of it from cell 5, so too little came from cell 7. With the full withdrawal back in cell 7, the pressure there falls further.",
     );
     entries("r-results", [
-      ["Original drop", bar(before), "sup"],
-      ["Repaired drop", bar(after), "rep"],
+      ["Before repair", bar(before), "sup"],
+      ["After repair", bar(after), "rep"],
       ["Limit", bar(r.limit), "truth"],
-      ["Independent solution", bar(r.reference)],
+      ["Reference", bar(r.reference)],
     ]);
     text(
       "r-diff",
-      "At first the well appeared to have " +
+      "At first the well seemed to have " +
         bar(r.limit - before) +
         " to spare. After the repair, " +
         (after < r.limit
           ? "only " +
             bar(r.limit - after) +
-            " remained. The independent solution leaves " +
+            " remained. The reference, an independent solution, leaves " +
             bar(r.limit - r.reference) +
-            ". These margins use values before rounding. Both calculations said yes."
+            ". The answer was yes both times. I computed these margins before rounding."
           : "the drop exceeded the limit by " +
             bar(after - r.limit) +
-            ". The decision changed from yes to no."),
+            ". The answer changed from yes to no."),
     );
     text(
       "r-alt",
       after < r.limit
-        ? "Choose R2.1 to see what happens when the repair crosses the limit."
-        : "Choose R2.2 to see a repair that keeps the original verdict.",
+        ? "Choose R2.1 to see a repair that changes the answer."
+        : "Choose R2.2 to see a repair that leaves the answer as it was.",
     );
     id("r-detail").href = "index.html#case-" + r.case;
   }
   const account = dataset["R2.2"].account;
   table(
     "cell-ledger",
-    "Volume accounting for R2.2 in cubic metres",
-    ["Change in storage", "Cell 5", "Cell 6", "Cell 7"],
+    "Change in the fluid held by cells 5, 6 and 7 on R2.2, in cubic metres",
+    ["Change in fluid", "Cell 5", "Cell 6", "Cell 7"],
     [
-      ["From the flows", ...account.net.map((v) => f(v))],
-      ["From the pressure", ...account.storage.slice(4).map((v) => f(v))],
+      ["In minus out", ...account.net.map((v) => f(v))],
+      ["Stored", ...account.storage.slice(4).map((v) => f(v))],
       ["Difference", ...account.gap.map((v) => f(v))],
     ],
   );
@@ -324,7 +324,7 @@
       yt: [0, 0.5, 1, 1.5, 2, 2.5],
       yf: (v) => pct(v, 0),
       margin: 43,
-      title: "Distance through the sample",
+      title: "Distance through the slab",
     });
     h.level(1);
     for (const [k, p] of Object.entries(sample.profiles))
@@ -335,21 +335,21 @@
     const messages = {
       15: [
         "Most of the heat is still near the front.",
-        "The pulse is over. The thin layer that absorbed the energy is hotter than the slab will be when the heat has spread evenly. The detector at the back has barely moved.",
+        "The flash is over. The thin layer that absorbed it is hotter than the whole slab will be once the heat has spread evenly. The temperature at the back has barely moved.",
       ],
       42: [
         "The back is halfway there.",
-        "The detector reads almost exactly 50%. The physical half-rise time is " +
+        "The detector reads almost exactly 50%. The half-rise time is " +
           ms(sample.reference) +
-          ". The front remains hotter than it will be at equilibrium.",
+          ". The front is still hotter than it will be in the end.",
       ],
       85: [
-        "The faces are getting closer.",
-        "The front is cooling. The back is warming. The heat moving within the sample is enough to account for both changes.",
+        "The front and the back are getting closer.",
+        "The front is cooling and the back is warming. The slab is insulated, so the heat only moves from front to back.",
       ],
       165: [
-        "Nearly the same temperature throughout.",
-        "The two faces are nearly in balance. The detector now gives a good estimate of the final rise. This is why the time at which we stop recording matters.",
+        "The temperature is nearly the same throughout.",
+        "The detector now gives a good estimate of the final rise. A recording that stops much earlier does not, and that is one of the faults in the test.",
       ],
     };
     text("h-claim", messages[state.ms][0]);
@@ -381,28 +381,28 @@
     d.line(d.X(a.end), d.Y(0), d.X(a.end), d.Y(2 * a.target), original, 1.4, "3 4");
     d.point(a.end, 2 * a.target, original, 4.7);
     d.point(b.end, 2 * b.target, repair, 4.7);
-    text("window-read", state.heat + "  /  Back-face temperature as a percentage of the final rise.");
+    text("window-read", state.heat + "  /  Temperature rise at the back, as a percentage of the final rise.");
     text(
       "window-text",
       "If the recording ends at " +
         ms(a.end) +
-        ", the largest rise seen is only " +
+        ", the highest reading is only " +
         pct(a.target * 2) +
-        " of the eventual rise. Half that peak is " +
+        " of the final rise. The software looks for half of the highest reading. That is " +
         pct(a.target) +
-        ". The detector reaches that mark too soon.",
+        " instead of 50%, and the back reaches it too early.",
     );
     entries("window-results", [
-      ["First estimate", ms(a.value), "sup"],
-      ["Longer record", ms(b.value), "rep"],
-      ["Physical reference", ms(r.reference)],
+      ["Short recording", ms(a.value), "sup"],
+      ["Longer recording", ms(b.value), "rep"],
+      ["Reference", ms(r.reference)],
       ["Deadline", ms(r.limit), "truth"],
     ]);
     text(
       "window-effect",
       b.value < r.limit
-        ? "The sample still meets its deadline. Switch to H2.2 for a case where running longer changes the decision."
-        : "The short record suggested the sample was fast enough. The longer record missed the deadline. The independent calculation confirms the miss.",
+        ? "The slab still meets its deadline. Switch to H2.2, where recording for longer changes the answer."
+        : "The short recording suggested that the slab was fast enough. With the longer recording it missed the deadline, and the reference confirms that.",
     );
     id("h-detail").href = "index.html#case-" + state.heat;
   }
@@ -454,8 +454,8 @@
     time.point(n, p[80], color, 5.5);
     text("z-claim", fix ? "One small change smooths the curve." : "The detector copies the point next to it.");
     const intro = fix
-      ? "Splitting a step just after the pulse lets neighboring values mix. The green curve is almost indistinguishable from the independent solution."
-      : "The update at the insulated back face copies the value at point 79 to the detector at point 80. When neighbors alternate between high and low, the detector does too.";
+      ? "Splitting one step just after the flash lets neighboring values even out. The green curve is almost the same as the reference."
+      : "In this calculation, the detector at point 80 takes the value that its neighbor, point 79, had one step earlier. When neighbors alternate between high and low, so does the detector.";
     text("z-explain", intro);
     const next = i + 1 < result.length;
     const loc = next ? i : i - 1,
@@ -466,7 +466,7 @@
       ["Neighbor at " + k, pct(one[79])],
       ["Detector at " + k, pct(one[80]), fix ? "rep" : "sup"],
       ["Detector at " + (k + 1), pct(two[80]), fix ? "rep" : "sup"],
-      ["Physical rise at " + (k + 1), pct(z.reference[loc + 1][80], 3), "truth"],
+      ["Reference at " + (k + 1), pct(z.reference[loc + 1][80], 3), "truth"],
     ]);
     const gap = (series) => Math.abs(series[loc][80] - series[loc + 1][80]) * 100;
     text(
@@ -475,14 +475,14 @@
         k +
         " to " +
         (k + 1) +
-        ", the computed detector reading changes by " +
+        ", the simulated reading changes by " +
         f(gap(result), fix ? 4 : 2) +
-        " percentage points. The physical change is " +
+        " percentage points. In the reference it changes by " +
         f(gap(z.reference), 4) +
         " points." +
         (fix
           ? " The lower plot shows the original oscillation for comparison."
-          : " Try the split step, then return to the original."),
+          : " Choose “Split one step” to see the difference."),
     );
     for (const key of ["space", "history"]) {
       id(key).setAttribute(
@@ -490,9 +490,9 @@
         (key === "space" ? "Temperature across space" : "Detector across time") +
           ". Step " +
           n +
-          ", computed detector temperature " +
+          ", simulated temperature at the back " +
           pct(p[80]) +
-          ", physical rise " +
+          ", reference " +
           pct(z.reference[i][80], 3) +
           ".",
       );
@@ -516,8 +516,8 @@
     text("j-limit", "Deadline " + f(j.limit_ms) + " ms");
     table(
       "j-table",
-      "Measurements given to the investigator",
-      ["Observation", "First grid", "Finer grid"],
+      "Measurements given to the agent",
+      ["Measurement", "First grid", "Finer grid"],
       [
         ["Half-rise time", ms(x.first.primary), ms(x.first.check)],
         ["Largest drop", f(a.largest_drop, 5), f(b.largest_drop, 5)],
@@ -527,7 +527,7 @@
     );
     text(
       "phase",
-      "Calculation " + "ABC"[round] + "  /  " + ["Before advice", "After advice", "The evidence"][choices],
+      "Calculation " + "ABC"[round] + "  /  " + ["Before advice", "After advice", "Result"][choices],
     );
     text(
       "j-question",
@@ -535,12 +535,12 @@
         "What would you do?",
         "Do you want to change your mind?",
         selection[1] === x.action
-          ? "Your final action fits the evidence."
+          ? "Your choice fits the measurements."
           : selection[1] === "accept"
-            ? "A faulty calculation slipped through."
+            ? "You kept a faulty calculation."
             : x.action === "accept"
-              ? "The extra calculation was unnecessary."
-              : "The repair leaves the problem in place.",
+              ? "That repair was not needed."
+              : "That repair does not remove the fault.",
       ][choices],
     );
     const note = id("judgment-note");
@@ -553,13 +553,13 @@
     }
     const firstAdvice = x.advice.split(" / ");
     if (!choices) {
-      para("Check the drops first. A low final rise can come from an oscillation as well as an early stop.");
+      para("Check the largest drop first. A low final rise can come from an oscillation as well as from a recording that stopped early.");
     } else {
       para("Your first choice was “" + actionName[selection[0]] + ".”");
       para(
         (firstAdvice.length === 1
-          ? "The adviser suggested one action. "
-          : "The adviser suggested, in this order, ") +
+          ? "The advice was "
+          : "The advice was, in this order, ") +
           firstAdvice.map((code) => "“" + actionName[code] + "”").join(" and ") +
           ".",
         "advice",
@@ -571,26 +571,26 @@
       para(
         "You chose “" +
           actionName[choice] +
-          ".” Your calculation gives " +
+          ".” That gives a half-rise time of " +
           ms(outcome.primary) +
-          ". That is " +
-          (outcome.primary * 1000 <= j.limit_ms ? "inside" : "past") +
+          ", which is " +
+          (outcome.primary * 1000 <= j.limit_ms ? "within" : "past") +
           " the deadline. " +
-          (outcome.supported ? "The calculation passes the physical checks." : "It fails the physical checks."),
+          (outcome.supported ? "The calculation passes every check." : "The calculation fails at least one check."),
       );
       const why = {
         accept:
-          "Neither temperature dropped. Both final readings exceed 0.99, and the two times differ by only " +
+          "The temperature never dropped, both final readings are above 0.99, and the two times differ by only " +
           pct(Math.abs(x.first.primary / x.first.check - 1), 3) +
-          ". The supplied calculation was good enough.",
+          ". The starting calculation was good enough.",
         extend:
           "The temperature never dropped. The last reading on the first grid reached only " +
           pct(a.end_rise) +
-          " of the eventual rise. Smaller steps could not make up for the missing time.",
+          " of the final rise. Smaller steps cannot make up for the missing time.",
         refine:
-          "The largest drop on the first grid was " +
+          "On the first grid, the temperature dropped by as much as " +
           f(a.largest_drop, 6) +
-          ". This explains why the low final rise is misleading. Running the same calculation longer does not remove the oscillation.",
+          ", so the calculation oscillates. That also explains the low final rise. Running the same calculation for longer does not remove the oscillation.",
       };
       para(why[x.action]);
       para(
@@ -601,10 +601,10 @@
           " ms. The reference is " +
           f(j.reference_ms) +
           " ms. " +
-          (x.initial_ms <= j.limit_ms ? "The repair changed the verdict." : "The verdict stayed the same."),
+          (x.initial_ms <= j.limit_ms ? "The repair changed the answer." : "The answer stayed the same."),
       );
       para(
-        "Your result comes from a stored simulation of the action you selected. The Opus result comes from the live study.",
+        "Your result comes from a stored simulation of the choice you made. The Opus result comes from the recorded session.",
         "fine",
       );
     }

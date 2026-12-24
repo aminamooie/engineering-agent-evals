@@ -1,4 +1,4 @@
-"""Rebuild a portable set of tables for readers who want the denominators and workflow costs."""
+"""Rebuild the detailed tables of the four Haiku studies: every count, time and cost by workflow."""
 
 from __future__ import annotations
 
@@ -15,13 +15,13 @@ from .resolution import ARMS, CATEGORIES, INDEX
 HERE = Path(__file__).resolve().parent
 NAMES = {
     "python": "Python",
-    "python_advice": "Python + advice",
-    "tools": "Specialist",
-    "tools_advice": "Specialist + advice",
-    "python_long": "Python, long",
-    "python_long_advice": "Python, long + advice",
-    "radius": "Radius",
-    "interval": "Endpoints",
+    "python_advice": "Python with advice",
+    "tools": "Tools",
+    "tools_advice": "Tools with advice",
+    "python_long": "Python, long replies",
+    "python_long_advice": "Python with advice, long replies",
+    "radius": "Error bound only",
+    "interval": "Error bound and interval",
 }
 
 
@@ -37,7 +37,7 @@ def table(header: str, rows: Iterable[list[object]]) -> str:
 
 def delivery(s: Row) -> str:
     return table(
-        "Workflow|Starts|Reports|Correct|Correct, unsupported|Supported|Extra|Complete",
+        "Workflow|Sessions|Reports|Correct|Correct, not supported|Supported|Unneeded repairs|Complete",
         (
             [NAMES[k], r["n"], r["answered"], r["correct"], r["unsupported_correct"], r["supported"], r["extra"], r["complete"]]
             for k, r in s["arms"].items()
@@ -62,7 +62,7 @@ def use(s: Row) -> str:
                 f"{r['cost_usd']:.6f}",
             ]
         )
-    return table("Workflow|Timed|Mean s|Median s|90th percentile s|Input|Output|USD", entries)
+    return table("Workflow|Timed sessions|Mean (s)|Median (s)|90th percentile (s)|Input tokens|Output tokens|Cost (USD)", entries)
 
 
 def precision(s: Row) -> str:
@@ -73,7 +73,7 @@ def precision(s: Row) -> str:
         counts = [a["within"][t] for t in levels]
         require(a["defective"] >= a["visible_available"] >= counts[0] and counts == sorted(counts, reverse=True), "quantity cuts")
         rows.append([NAMES[k], a["defective"], *counts])
-    return table("Workflow|Defective starts|" + "|".join(levels), rows)
+    return table("Workflow|Faulty starts|" + "|".join(levels), rows)
 
 
 def matched(contrasts: dict[str, Row]) -> str:
@@ -92,20 +92,24 @@ def matched(contrasts: dict[str, Row]) -> str:
                 f"{pair['median_difference_s']:+.2f}",
             ]
         )
-    return table("Left minus right|Only left|Only right|Ties|Timed pairs|Left faster|Mean Δ s|Median Δ s", rows)
+    return table(
+        "First compared with second|Only first complete|Only second complete|Same result|Timed pairs|First faster|"
+        "Mean difference (s)|Median difference (s)",
+        rows,
+    )
 
 
 def pressure(s: Row) -> str:
     content = [
         table(
-            "Display|Starts|First action right|Full path right|Exact citations|Complete|No report",
+            "Display|Sessions|First step right|All steps right|Estimate cited exactly|Complete|No report",
             (
                 [NAMES[k], r["n"], r["first_right"], r["action_path"], r["exact"], r["complete"], r["no_report"]]
                 for k, r in s["arms"].items()
             ),
         ),
         table(
-            "Display|Refined|Needed|Missed|Extra|Justified deferrals|Required deferrals|All deferrals",
+            "Display|Asked for finer calculation|Needed it|Failed to ask|Asked without need|Withheld with reason|Should withhold|Withheld",
             (
                 [
                     NAMES[k],
@@ -121,7 +125,7 @@ def pressure(s: Row) -> str:
             ),
         ),
         table(
-            "Display|Binary decisions|Physically right|Wrong|Right but unsupported|Timed|Mean s|Median s|Tokens|USD",
+            "Display|Yes or no answers|Right|Wrong|Right, not supported|Timed sessions|Mean (s)|Median (s)|Tokens|Cost (USD)",
             (
                 [
                     NAMES[k],
@@ -138,36 +142,35 @@ def pressure(s: Row) -> str:
                 for k, r in s["arms"].items()
             ),
         ),
-        "A correct binary decision is unsupported here if the last interval still spans both answers. "
-        "Exact citations and the cost of needless refinement are scored separately.",
-        "### Where the paths diverge",
-        "Each row below follows one physical system under eight limits. Each display has eight sessions per row. "
-        "Open a system to see the estimates and try changing the operating limit.",
+        "In this study a right yes or no is not supported if the interval around the last estimate still reaches across the limit.",
+        "### Problem by problem",
+        "Each row is one flow problem with eight different limits, so there are eight sessions per display. "
+        "From a local copy, the links open the problem on an interactive page.",
     ]
     systems = json.loads(INDEX.read_text(encoding="utf-8"))["schedule"]["main"]["systems"]
     rows = []
     for i, system in enumerate(systems, 1):
         sub = s["systems"][system["key"]]
         require(all(sub[k]["n"] == 8 for k in ARMS), "system size")
-        rows.append([f"[System {i}](precision.html#s{i}-clear_below)", *[sub[k]["complete"] for k in ARMS]])
-    content.append(table("Complete paths|Radius|Endpoints", rows))
+        rows.append([f"[Problem {i}](precision.html#s{i}-clear_below)", *[sub[k]["complete"] for k in ARMS]])
+    content.append(table("Complete sessions out of 8|Error bound only|Error bound and interval", rows))
     content.append(
-        f"Across 96 matched questions, only the radius display passed in {s['radius_only']}, only the endpoints display "
-        f"passed in {s['interval_only']} and {s['ties']} were tied. A tie includes two unsuccessful investigations."
+        f"On {s['ties']} of the 96 questions, both displays led to the same result. Only the display without the interval was "
+        f"complete on {s['radius_only']}, and only the one with it on {s['interval_only']}."
     )
     categories = (
-        "Clear, allow",
-        "Clear, reject",
-        "Near, allow after refinement",
-        "Near, reject after refinement",
-        "Starting estimates disagree",
-        "Both estimates favor an unsafe approval",
-        "Still uncertain, higher limit",
-        "Still uncertain, lower limit",
+        "Clear from the start, allow",
+        "Clear from the start, reject",
+        "Allow after a finer calculation",
+        "Reject after a finer calculation",
+        "The two starting estimates give different answers",
+        "Both starting estimates wrongly allow the rate",
+        "Still open after a finer calculation, limit above the estimate",
+        "Still open after a finer calculation, limit below the estimate",
     )
     content.append(
         table(
-            "Complete paths out of 12|Radius|Endpoints",
+            "Complete sessions out of 12|Error bound only|Error bound and interval",
             ([label, *[s["categories"][key][a]["complete"] for a in ARMS]] for label, key in zip(categories, CATEGORIES, strict=True)),
         )
     )
@@ -178,14 +181,14 @@ def by_start(s: Row) -> str:
     """Two partitions of the same systems. Report both without pooling or testing subgroups."""
     arms = ("python", "python_advice", "tools", "tools_advice")
     strata = {
-        "steady": "Heat, sound",
-        "short": "Heat, short window",
-        "near": "Heat, almost long enough",
-        "oscillation": "Heat, oscillating",
-        "adequate": "Pressure, sound",
-        "misallocated": "Misplaced withdrawal",
-        "small_gap": "Pressure estimates close",
-        "large_gap": "Pressure estimates far apart",
+        "steady": "Heat: sound",
+        "short": "Heat: recording far too short",
+        "near": "Heat: recording slightly too short",
+        "oscillation": "Heat: a temperature that swings up and down",
+        "adequate": "Flow: sound",
+        "misallocated": "Flow: fluid taken from the wrong cell",
+        "small_gap": "Flow: time steps too long, results agree",
+        "large_gap": "Flow: time steps too long, results differ",
     }
     status = {"adequate": "Sound", "right_but_inadequate": "Faulty, right answer", "wrong": "Faulty, wrong answer"}
 
@@ -203,7 +206,7 @@ def by_start(s: Row) -> str:
                 totals[key] += sub[key]["complete"]
             rows.append([label, n, *(sub[key]["complete"] for key in arms)])
         require(all(totals[k] == s["arms"][k]["complete"] and assigned == s["arms"][k]["n"] for k in arms), "subset totals")
-        return table("Starting calculation|Systems|Python|Python + advice|Specialist|Specialist + advice", rows)
+        return table("Starting calculation|Problems|Python|Python with advice|Tools|Tools with advice", rows)
 
     rep = s["stability"]
     changes = rep["by_arm"]
@@ -214,18 +217,18 @@ def by_start(s: Row) -> str:
     require(rep["n"] == 32 and sum(c["ties"] for c in changes.values()) == rep["same_grade"], "repeat agreement")
     return "\n\n".join(
         [
-            "### What was already right?",
-            "Each number after **Systems** is a count of complete investigations. "
-            "Each table splits the same 120 systems in a different way. These are descriptive comparisons.",
+            "### Results by starting calculation",
+            "The last four columns count complete sessions. Both tables divide the same 120 problems, first by the answer that the "
+            "starting calculation suggests and then by its fault. The study was not designed to test these smaller groups separately.",
             split(status, ""),
             split(strata, "stratum/"),
-            "### What changed on a second run?",
-            "The same eight systems, one from each row of the last table, were each run again in every workflow. "
-            f"The first action matched in {rep['same_action']}/32 and the pass or fail grade matched in {rep['same_grade']}/32. "
-            "An action match includes two attempts where neither produced a usable action. "
-            "An unchanged grade includes two failures. These repeats are excluded from the main counts.",
+            "### Repeated sessions",
+            "Eight problems, one from each row of the last table, were repeated once in every workflow. "
+            f"The first action was the same in {rep['same_action']} of 32 pairs, and the grade (complete or not) in "
+            f"{rep['same_grade']}. A pair also counts as the same if neither session took a usable action, or if neither was "
+            "complete. The main counts do not include these repeats.",
             table(
-                "Workflow|First run only passed|Both grades alike|Repeat only passed",
+                "Workflow|Only first complete|Same grade|Only repeat complete",
                 ([NAMES[key], changes[key]["losses"], changes[key]["ties"], changes[key]["wins"]] for key in arms),
             ),
         ]
@@ -236,85 +239,93 @@ def render(results: Row) -> str:
     d, e, f, g = [results[key]["main"]["statistics"] for key in ("2D", "2E", "2F", "2G")]
     require((d["original"], e["original"], f["pooled"]["n"]) == (480, 160, 192) and g["original"] == 480, "main samples")
     lines = [
-        "# The work behind each score",
-        "[Read the findings](README.md) · [Inspect a matched case](index.html) · [Try a pressure decision](precision.html)",
-        "These tables follow Claude Haiku 5.5 on the main samples. Pilots and repeated sessions are separate. "
-        "Each row counts all assigned sessions, even when no decision arrived. A complete investigation needs a supported "
-        "conclusion and restraint. **Extra** counts every unnecessary intervention, including those with another problem.",
-        "Decision times include the calls and any calculation visible to the agent. Validation on an input the agent could "
-        "not see is timed separately. The time columns omit interrupted or clock-flagged sessions. All replies count toward "
-        "tokens and estimated model charges. The cost excludes local computation. Absolute times depend on service and host load.",
-        "In each contrast, **Only left** and **Only right** count pairs where just that workflow completed the investigation. "
-        "A negative time difference means the left workflow finished sooner. These are paired differences in elapsed seconds. "
-        "Subtracting the two separate medians would usually give a different answer.",
-        "## Reading the numerical thresholds",
-        "For every initially defective investigation, take the largest relative error in the last primary and finer quantities "
-        "on the original and changed inputs. The tables count how many pass each cutoff. When an agent retains an inherited "
-        "calculation or gives no usable action, the inherited calculation remains on record. A missing calculation cannot pass. "
-        "The quantity check alone can pass without a report or with poor physical support. Only 1% was requested. The other "
-        "columns apply stricter tolerances afterward to the same numbers.",
-        "## 2D · Advice at a common ceiling",
-        "Each workflow had 120 cases with at most 4,096 tokens per reply. Advice was silent on the 24 adequate systems.",
+        "# Detailed tables for the Haiku studies",
+        "[About these studies](README.md) · [Glossary](../docs/glossary.md) · [Interactive pages](../lab/README.md)",
+        "These tables cover the main sessions of the four studies with Claude Haiku 5.5. Every session counts, including those "
+        "that ended without a report. Pilot sessions are left out.",
+        "## How to read the tables",
+        "**Grades.** An answer is *correct* if it agrees with the reference. It is *supported* if the calculation behind it also "
+        "passes every accuracy check and the report cites it exactly. A session is *complete* if its answer is supported and the "
+        "agent did not replace a sound calculation. *Unneeded repairs* counts every replacement of a sound calculation, whether or "
+        "not the rest of the session succeeded.",
+        "**Times and costs.** The time runs from the first request to the final answer and includes the calculations that the agent "
+        "saw. It leaves out the check on the second problem, which the agent never saw. Interrupted sessions have no time. The cost is "
+        "the estimated charge for all replies, without local computing. Times also depend on how busy the service and my computer were.",
+        "**Pairs.** Each problem was solved in every workflow, so two workflows can be compared problem by problem. A negative time "
+        "difference means that the first one was faster. The median of the differences is not the difference of the two medians.",
+        "**Accuracy.** These tables cover the sessions that began with a faulty calculation. Each session has four values, two "
+        "resolutions on the problem itself and two on the second problem, and the largest of their errors decides. If the agent kept "
+        "the starting calculation or took no usable action, the starting calculation counts. A missing calculation counts as a "
+        "failure. The studies asked for 1%. I applied the stricter limits afterward.",
+        "## Study 2D: advice with short replies",
+        "Each workflow has 120 sessions with up to 4,096 tokens per reply. On the 24 sound calculations the list of suggestions was empty.",
         delivery(d),
         use(d),
         matched(
             {
-                "Python with advice minus without": d["combined"]["contrasts"]["python_advice minus python"],
-                "Specialist with advice minus without": d["combined"]["contrasts"]["tools_advice minus tools"],
-                "Specialist minus Python, no advice": d["combined"]["contrasts"]["tools minus python"],
-                "Specialist minus Python, advice": d["combined"]["contrasts"]["tools_advice minus python_advice"],
+                "Python with advice, Python without": d["combined"]["contrasts"]["python_advice minus python"],
+                "Tools with advice, tools without": d["combined"]["contrasts"]["tools_advice minus tools"],
+                "Tools, Python (both without advice)": d["combined"]["contrasts"]["tools minus python"],
+                "Tools, Python (both with advice)": d["combined"]["contrasts"]["tools_advice minus python_advice"],
             }
         ),
-        "### Quantity accuracy on the 96 initially defective systems",
+        "### Accuracy on the 96 problems with a faulty start",
         precision(d),
-        "### Where the completion counts came from",
+        "### Heat and flow separately",
         table(
-            "Domain and workflow|Assigned|Reports|Physically adequate|Supported|Complete",
+            "Problems and workflow|Sessions|Reports|Calculation passes|Supported|Complete",
             (
-                [label + " · " + NAMES[k], r["n"], r["answered"], r["physical"], r["supported"], r["complete"]]
+                [label + ", " + NAMES[k], r["n"], r["answered"], r["physical"], r["supported"], r["complete"]]
                 for group, label in (("heat", "Heat"), ("flow", "Flow"))
                 for k, r in d[group]["arms"].items()
             ),
         ),
         by_start(d),
-        "## 2E · Python with more room to reply",
-        "Short means 4,096 tokens and long means 12,288. The same 40 systems appear in all four rows. They differ from 2D.",
+        "## Study 2E: longer replies in Python",
+        "The limit was 4,096 or 12,288 tokens per reply. All four rows use the same 40 problems, which are new and do not appear in 2D.",
         delivery(e),
         use(e),
-        matched({"Long minus short, no advice": e["comparisons"]["python"], "Long minus short, advice": e["comparisons"]["python_advice"]}),
-        "### Quantity accuracy on the 32 initially defective systems",
+        matched(
+            {
+                "Long replies, short replies (without advice)": e["comparisons"]["python"],
+                "Long replies, short replies (with advice)": e["comparisons"]["python_advice"],
+            }
+        ),
+        "### Accuracy on the 32 problems with a faulty start",
         precision(e),
-        "## 2F · A decision near the operating limit",
-        "Both displays include the estimate, radius and rule. One also prints the two endpoints. Withholding a verdict is "
-        "correct when one refinement has been used and the remaining interval permits both decisions.",
+        "## Study 2F: when to withhold judgment",
+        "Both displays give the estimate, a bound on its error and the rule for deciding. One also prints the two ends of the "
+        "resulting interval. The agent should withhold judgment if the interval still reaches across the limit after one finer "
+        "calculation.",
         pressure(f),
-        "## 2G · Advice at 12,288 tokens per reply",
-        "Every arm used the same response ceiling on 120 new systems. Only the Python advice comparison was primary.",
+        "## Study 2G: advice with long replies",
+        "Each workflow has 120 sessions with up to 12,288 tokens per reply, on 120 new problems. The planned main comparison was "
+        "Python with and without advice.",
         delivery(g),
         use(g),
         matched(
             {
-                "Python with advice minus without": g["combined"]["contrasts"]["python_advice minus python"],
-                "Specialist with advice minus without": g["combined"]["contrasts"]["tools_advice minus tools"],
-                "Specialist minus Python, no advice": g["combined"]["contrasts"]["tools minus python"],
-                "Specialist minus Python, advice": g["combined"]["contrasts"]["tools_advice minus python_advice"],
+                "Python with advice, Python without": g["combined"]["contrasts"]["python_advice minus python"],
+                "Tools with advice, tools without": g["combined"]["contrasts"]["tools_advice minus tools"],
+                "Tools, Python (both without advice)": g["combined"]["contrasts"]["tools minus python"],
+                "Tools, Python (both with advice)": g["combined"]["contrasts"]["tools_advice minus python_advice"],
             }
         ),
-        "### Quantity accuracy on the 96 initially defective systems",
+        "### Accuracy on the 96 problems with a faulty start",
         precision(g),
-        "### Where the completion counts came from",
+        "### Heat and flow separately",
         table(
-            "Domain and workflow|Assigned|Reports|Physically adequate|Supported|Complete",
+            "Problems and workflow|Sessions|Reports|Calculation passes|Supported|Complete",
             (
-                [label + " · " + NAMES[k], r["n"], r["answered"], r["physical"], r["supported"], r["complete"]]
+                [label + ", " + NAMES[k], r["n"], r["answered"], r["physical"], r["supported"], r["complete"]]
                 for group, label in (("heat", "Heat"), ("flow", "Flow"))
                 for k, r in g[group]["arms"].items()
             ),
         ),
         by_start(g),
         "## How to check the tables",
-        "Run `python -m advice.tables --check` after [installing the core package](../README.md#quick-start). "
-        "The [protocols and interpretation](README.md) explain the sampling and scope of each comparison.",
+        "Run `python -m advice.tables --check` after [installing the package](../README.md#quick-start). "
+        "The [guide to this folder](README.md) explains how the problems were chosen and what each comparison can show.",
     ]
     return "\n\n".join(lines) + "\n"
 

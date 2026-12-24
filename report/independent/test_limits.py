@@ -49,6 +49,44 @@ def test_threshold_is_not_identifiable_even_with_both_displays(exports: dict[str
         assert (r["path_109"] != r["path_100"]) == (abs(float(r["offset_radii"])) == 1.05)
 
 
+def test_closer_questions_leave_a_narrower_range_and_haiku_changed_its_answer_between_090_and_105(exports: dict[str, str]) -> None:
+    counts = json.loads(exports["limits.json"])["2H"]
+    assert counts["limits"] == 96 and counts["recorded_sessions"] == 192
+    assert counts["whole_percentages_that_match_every_question"] == [91, 104]
+    assert Fraction(9, 10) < Fraction(counts["max_distance_in_radii_for_refine_or_withhold"]) == Fraction(1022, 1135) < Fraction(91, 100)
+    assert Fraction(104, 100) < Fraction(counts["min_distance_in_radii_for_binary_verdict"]) == Fraction(2067, 1969) < Fraction(105, 100)
+    rows = list(csv.DictReader(io.StringIO(exports["distances.csv"])))
+    seen = {(r["study"], r["distance_in_bounds"]): (int(r["estimates_seen"]), int(r["haiku_answered"])) for r in rows}
+    assert seen == {
+        ("2F", "up to 0.67"): (192, 0),
+        ("2F", "1.10"): (48, 48),
+        ("2F", "more than 3"): (96, 96),
+        ("2H", "up to 0.67"): (96, 0),
+        ("2H", "0.90"): (96, 0),
+        ("2H", "1.05"): (96, 96),
+        ("2H", "more than 3"): (48, 48),
+    }
+    assert all((r["rule"] == "answer") == (r["haiku_answered"] != "0") for r in rows)
+    page = exports["limits.html"]
+    assert page.count('<th scope="row">') == 5 and page.count("<td>not tested</td>") == 3
+    assert "<td>0 of 96</td>" in page and "<td>96 of 96</td>" in page
+
+
+def test_a_changed_answer_in_the_closer_questions_is_noticed(tmp_path: Path) -> None:
+    first = limits.load(limits.DATA / "decision/main.json.gz")
+    controls, sweep, _ = limits.threshold(limits.DATA / "decision/main.json.gz")
+    changed = json.loads(gzip.decompress(limits.CLOSER.read_bytes()))
+    question = changed["records"][0]["system"], changed["records"][0]["limit"]
+    both = [r for r in changed["records"] if (r["system"], r["limit"]) == question]
+    assert len(both) == 2
+    for record in both:
+        last = record["calls"][-1]["answer"]
+        last["action"] = "allow" if last["action"] != "allow" else "reject"
+    (tmp_path / "changed.json.gz").write_bytes(gzip.compress(json.dumps(changed).encode()))
+    with pytest.raises(ValueError, match="differ from the rule"):
+        limits.closer_questions(tmp_path / "changed.json.gz", limits.observations(first)[0], controls, sweep)
+
+
 def test_upper_endpoint_is_inclusive_but_lower_endpoint_does_not_justify_rejection() -> None:
     levels = ((100, 10), (100, 1))
     assert limits.action_path(levels, 110, Fraction(1)) == ("allow",)

@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="700" height="234" viewBox="0 0 700 234" role="img" aria-labelledby="title desc">
-<title id="title">The operator&#x27;s plan and the returned pressures</title>
-<desc id="desc">Injection belongs in cell one and all production in cell seven. Negative values show pressure loss.</desc>
+<title id="title">The planned pumping and the pressures the simulation returned</title>
+<desc id="desc">The plan injects fluid into cell 1 and withdraws it only from cell 7. Negative values show a drop in pressure.</desc>
 <rect width="100%" height="100%" fill="#fff"/>
 <g font-family="system-ui,Segoe UI,Arial,sans-serif" font-variant="tabular-nums">
 <text x="19.00" y="30.00" text-anchor="start" font-size="20" font-weight="680" fill="#006959">Inject</text>
 <text x="104.00" y="30.00" text-anchor="start" font-size="19" font-weight="450" fill="#132f3d">98.31 m³/day</text>
-<text x="682.00" y="30.00" text-anchor="end" font-size="20" font-weight="680" fill="#ae4212">Produce</text>
+<text x="682.00" y="30.00" text-anchor="end" font-size="20" font-weight="680" fill="#ae4212">Withdraw</text>
 <text x="574.00" y="30.00" text-anchor="end" font-size="19" font-weight="450" fill="#132f3d">87.13 m³/day</text>
-<text x="350.00" y="66.00" text-anchor="middle" font-size="16" font-weight="450" fill="#415e6c">Specified well locations</text>
+<text x="350.00" y="66.00" text-anchor="middle" font-size="16" font-weight="450" fill="#415e6c">Planned wells</text>
 <rect x="21" y="100" width="92" height="84" rx="2" fill="#adddd1"/>
 <text x="67.00" y="129.00" text-anchor="middle" font-size="16" font-weight="450" fill="#132f3d">Cell 1</text>
 <text x="67.00" y="162.00" text-anchor="middle" font-size="21" font-weight="620" fill="#132f3d">+13.30</text>

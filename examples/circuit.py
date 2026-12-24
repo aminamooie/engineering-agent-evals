@@ -110,7 +110,7 @@ def policy(obs: Row) -> Row:
 
 def main() -> None:
     domain = Circuit()
-    print("Scripted circuit example. Voltage limit 3.500 V.")
+    print("Scripted example, no AI model involved. Is the voltage after one second at most 3.5 V?")
     for condition in ("sound", "duplicate"):
         case = example(condition)
         for side in ("plain", "advice"):
@@ -118,7 +118,7 @@ def main() -> None:
             grade = replay(case, session.record(), domain).result()
             print(
                 f"{condition:9s}  {side:6s}  {session.actions[-1]['value']:.4f} V  "
-                f"right={grade['decision_correct']}  supported={grade['supported']}  retries={grade['retries']}"
+                f"right={grade['decision_correct']}  supported={grade['supported']}  repairs={grade['retries']}"
             )
 
 

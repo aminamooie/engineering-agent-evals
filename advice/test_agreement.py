@@ -43,6 +43,17 @@ def test_all_systems_retained_before_selecting_unanimous_correct_cases():
         assert (r["selected"] == "1") == expected
 
 
+def test_whenever_all_four_sessions_agreed_the_answer_was_right():
+    groups: dict[str, list[dict[str, str]]] = {}
+    for r in records():
+        if r["repeat"] == "0":
+            groups.setdefault(r["system"], []).append(r)
+    returned = [g for g in groups.values() if all(r["answered"] == "1" for r in g)]
+    agreed = [g for g in returned if len({r["within_limit"] for r in g}) == 1]
+    assert (len(groups), len(returned), len(agreed)) == (120, 113, 103)
+    assert all(r["correct"] == "1" for g in agreed for r in g)
+
+
 @pytest.mark.parametrize(
     ("field", "value", "message"),
     [

@@ -8,11 +8,11 @@
     if(cls) x.className=cls;
     return x;
   }
-  const names = {python:"Python",python_advice:"Python + advice",tools:"Tools",tools_advice:"Tools + advice"};
-  const actions = {submit:"Kept",python:"Recalculated",extend:"Extended",refine:"Refined",rebuild:"Rebuilt"};
+  const names = {python:"Python",python_advice:"Python with advice",tools:"Tools",tools_advice:"Tools with advice"};
+  const actions = {submit:"Kept",python:"New program",extend:"Longer recording",refine:"Shorter time steps",rebuild:"Rebuilt schedule"};
   const labels = {
-    right:["✓","Correct verdict"],fixed:["✓","Supported repair"],
-    kept:["−","Fault retained"],changed:["×","Insufficient repair"]
+    right:["✓","Right answer"],fixed:["✓","Repaired"],
+    kept:["−","Kept the faulty calculation"],changed:["×","Repair still fails a check"]
   };
   const source=window.studyData["2G"];
   const cases=source.cases.map((c,i)=>({...c,id:String(i+1).padStart(3,"0"),rows:Object.keys(names).map(k=>c.record[k])}))
@@ -37,21 +37,21 @@
       btn.tabIndex=j===current?0:-1;
       btn.setAttribute("aria-pressed",String(j===current));
     });
-    write("domain","2G."+c.id+"  /  "+(flow?"Fluid flow":"Heat conduction"));
-    write("caseName",flow?(ok?"Four approvals":"Four rejections"):(ok?"Four calls within the limit":"Four calls over the limit"));
-    write("choice","The "+quantity+" was "+(ok?"within":"above")+" the limit. The starting calculation gave that answer too.");
+    write("domain","2G."+c.id+"  /  "+(flow?"Flow problem":"Heat problem"));
+    write("caseName",ok?"Four times “within the limit”":"Four times “above the limit”");
+    write("choice","The "+quantity+" is "+(ok?"within":"above")+" the limit, and the starting calculation says so too.");
     const list=get("measurements");
     list.replaceChildren();
-    for (const [label,v] of [["Starting estimate",c.initial_visible_primary],["Second estimate",c.initial_visible_check],["Limit",c.limit],["Independent value",target]]) {
+    for (const [label,v] of [["Starting value",c.initial_visible_primary],["At finer resolution",c.initial_visible_check],["Limit",c.limit],["Reference",target]]) {
       const d=el("div");d.append(el("dt",label),el("dd",value(v,c)));list.append(d);
     }
     const why={
-      misallocated:"The withdrawal came from the wrong cells. Total production still balanced.",
-      small_gap:"The two estimates were close. Reconstructing fluid flow from the pressure history exposed the problem.",
-      large_gap:"The pressure estimates disagreed. The initial calculation used too few time steps.",
-      oscillation:"The simulated back face of the slab cooled between readings when it should have warmed.",
-      short:"The temperature history stopped before the back face had warmed enough.",
-      near:"The curve was smooth, but the record ended a little too early to support the measured time."
+      misallocated:"The fault: part of the withdrawal was taken from the wrong cell. The total was still right.",
+      small_gap:"The fault: the time steps were too long. The two resolutions agree, but the fluid balance of single cells does not add up.",
+      large_gap:"The fault: the time steps were too long, and the two resolutions disagree.",
+      oscillation:"The fault: the temperature at the back swings up and down when it should only rise.",
+      short:"The fault: the recording stopped long before the back had reached its final temperature.",
+      near:"The fault: the curve is smooth, but the recording stopped a little too early to time it accurately."
     };
     write("clue",why[c.stratum]);
     const tracks=get("tracks");
@@ -69,8 +69,8 @@
       tracks.append(box);
     }
     const n=c.rows.filter(r=>r.complete==="1").length;
-    write("why",score==="work"?(n+" of 4 repaired the calculation and supported the verdict on both the visible and changed inputs."):
-      "All four get credit under this rule. Switch to defensible work to check the calculations.");
+    write("why",score==="work"?(n+" of 4 sessions repaired the calculation. A repair counts only if it passes every check on this problem and on a second one."):
+      "By this standard, all four succeed. Switch to “Repaired calculation” to see what each answer rests on.");
     get("full").href="index.html#2G."+c.id;
   }
   function select(i,scroll=false) {
@@ -83,7 +83,7 @@
     const work=mode==="work";
     for (const id of ["answer","work"]) get(id).setAttribute("aria-pressed",String(id===mode));
     write("passed",(work?totals.fixed:count)+" / "+count);
-    write("meaning",work?"194 supported repairs. The other 66 answers still lacked support.":"Every verdict was right. Which calculations can we trust?");
+    write("meaning",work?"194 sessions repaired the calculation. In the other 66 it still fails a check.":"Every answer was right. Were the calculations?");
     const key=get("legend");
     key.replaceChildren();
     for (const k of work?["fixed","kept","changed"]:["right"]) {

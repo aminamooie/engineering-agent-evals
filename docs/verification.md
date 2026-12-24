@@ -1,23 +1,24 @@
 # Verify a checkout
 
-The [lab](../lab/README.md) runs from extracted files. The computational checks below use a terminal at the repository root. They require no service account, API key, live model session or running container. Package installation, the first Pyright setup and optional browser setup may need the network. The examples use a POSIX shell.
+This page lists the commands that check the results, the code and the interactive pages. Run them in a terminal from the top folder of the repository. They need no account, API key, live model or running container. Installing packages may need the network. The examples use a POSIX shell.
 
 ## Pick the question you want to check
 
-| Question | Command | Required installation |
+| Question | Command | What it needs |
 |---|---|---|
-| Are the historical files intact? | `python3 -S -m lab.provenance` | Python 3.11–3.13 |
-| Can I reproduce the physical targets, plotted data and paired counts? | `python3 -S -m lab` | Same, standard library only |
-| Do the earlier tables add up? | `python3 -S results/recount.py` | Same |
-| Can I check the 2C pilot, primary and repeat records and the three model configurations? | `python -m extension` | Core (NumPy) |
-| Can I check the recorded literature search? | `python3 -S -m literature.check` | Standard library |
-| Can I execute the actual specialist menu and grade each verdict? | `python -m lab --full` | Core |
-| Can I run a different engineering case? | `python -m examples.circuit` | Core |
-| Can I reproduce the original grades and numerical tables? | See the original study checks below. | Developer |
+| Are the historical files intact? | `python3 -S -m lab.provenance` | Python 3.11 to 3.13 |
+| Can I reproduce the references, plotted data and paired counts of the four-workflow study? | `python3 -S -m lab` | Python only |
+| Do the earlier tables add up? | `python3 -S results/recount.py` | Python only |
+| Do the Haiku tables add up? | `python3 -S -m advice.tally` | Python only |
+| Can I check the recorded literature search? | `python3 -S -m literature.check` | Python only |
+| Can I rebuild the grades of the four-workflow study and the comparison of three models? | `python -m extension` | The package |
+| Can I run every tool repair again and grade both possible answers? | `python -m lab --full` | The package |
+| Can I run a different engineering example? | `python -m examples.circuit` | The package |
+| Can I reproduce the original grades and numerical tables? | [Original study checks](#check-the-original-study) | The developer install |
 
-## Install the core
+## Install the package
 
-Use a fresh checkout with Python 3.11, 3.12 or 3.13. The package includes `engevals`, `checked_flash`, `engrecovery` and `engjudgment`. The lab, examples, original evidence and later studies live in the source checkout. Keep the whole folder together.
+Use a fresh checkout with Python 3.11, 3.12 or 3.13. The package contains `engevals`, `checked_flash`, `engrecovery` and `engjudgment`. The lab, examples and later studies are in the source folder, so keep the whole folder together.
 
 ```bash
 python3 -m venv .venv
@@ -29,11 +30,11 @@ python -m examples.circuit
 python -m checked_flash < followup/input.json
 ```
 
-Expect 40 original systems, 160 primary sessions, 90 of 92 repairs in the right-verdict group, 80 independent physical targets and 364 specialist choices graded both ways. To regenerate the visualization inputs separately, use `python -m lab --export new-directory` with an unused path. Reproducibility checks compare integers and decisions exactly. For recomputed floats they allow small differences in numerical rounding.
+`python -m lab --full` should report 40 problems, 160 main sessions, 90 of 92 repairs in the group with a right starting answer, 80 independent references and 364 tool results graded both ways. The checks compare counts and decisions exactly. For recomputed decimal numbers they allow small rounding differences.
 
-## Reproduce the independent report and Haiku studies
+## Reproduce the Haiku studies and the report's exhibits
 
-From the root of an extracted checkout, the historical recount needs only Python. The advice trace uses the installed project. The numerical follow-up analyses use NumPy. None of the commands below calls a provider or runs a submitted program.
+The first five commands need only Python. The others use the installed package. None of them calls a provider or runs an agent's program.
 
 ```bash
 python -S -m advice.tally
@@ -49,19 +50,44 @@ python -m advice.site --check
 python -m advice.tables --check
 ```
 
-The first two commands recount the planned contrasts and the retrospective group of 65 systems from saved physical flags. The next two use independent heat and pressure calculations. They check the one-second histories on heat sample 024, 104 alternative windows, the 51 settings on well R2.2 and 104 pilot and main limits on 13 pressure systems. The report commands rebuild the historical exhibit and trace 72 recommendation lists. The last five reconstruct outcomes, compare [306 numerical intervals](../advice/well-bounds.csv) and [three stopping rules](../advice/well-work.csv) on the earlier well, run the scripted pressure controls and check the offline readers and [workflow tables](../advice/Tables.md). See [what can be verified](provenance.md#follow-up-records).
+| Command | What it checks |
+|---|---|
+| `advice.tally` | The planned comparisons of studies 2D to 2G |
+| `advice.agreement` | The 65 problems on which four right answers rested on different calculations |
+| `advice.window` | One heat problem with 104 other recording times |
+| `advice.certificate` | Precise solutions for 51 pumping rates on problem R2.2 and 104 limits in study 2F |
+| `report.independent.recount` | The exhibit on the one-repair study |
+| `report.independent.trace_advice` | All 72 lists of advice in that study |
+| `advice` | Every recorded grade, rebuilt from the simulated histories |
+| `advice.well_bounds` | [306 error bounds](../advice/well-bounds.csv) and [three rules for adding time steps](../advice/well-work.csv) |
+| `advice.controls` | The scripted rules in study 2F |
+| `advice.site` and `advice.tables` | The interactive pages and the [detailed tables](../advice/Tables.md) |
+
+[What can be verified](provenance.md#follow-up-records) lists the records behind these checks.
 
 ### Check agreement and uncertainty
 
-From the repository root run `python3 -S -m report.independent.limits --check`. Python's standard library suffices. The check reads the four workflow records on each system, verifies their outcome labels against `advice/agreement.csv` and excludes repeats. For the pressure study it checks each estimate and radius against the recorded citation, verifies both displays and constructs 96 scripted questions. Each path includes the first decision and any second action. The script checks the [data files](../report/independent/limits.json) and [reader](../report/independent/limits.html) without rewriting them. Omit `--check` to rebuild them after an intentional change.
+```bash
+python3 -S -m report.independent.limits --check
+```
+
+This command needs only Python. It reads the four sessions on each of the 120 problems in study 2G and compares their grades with `advice/agreement.csv`. For study 2F, it checks each estimate and error bound, compares both display formats and rebuilds the 96 additional questions. It then compares the results with the [data file](../report/independent/limits.json) and the [interactive page](../report/independent/limits.html). Leave out `--check` to rebuild them after a deliberate change.
+
+### Count the close-limits study again
+
+```bash
+python3 -S -m boundary.records --check
+```
+
+This command needs only Python. It reads every request and reply of study 2H, works out what the rule asks for from the numbers that Haiku saw, and compares the counts with [boundary/results.json](../boundary/results.json). With the package installed, `python -m boundary verify` also solves the twelve problems again with an independent method and compares the 96 questions with the list published before the study.
 
 ### Rebuild the paper and its companion report
 
-[Download the source ZIP](../report/independent/Source.zip), extract it in a new directory and run `bash build.sh` there. The included README identifies the TeX packages. The script invokes pdfLaTeX with shell escape disabled. It builds `Article/Paper.pdf`, `Report/main.pdf` and `Guide/Guide.pdf`. The distributed copies are [Paper.pdf](../report/independent/Paper.pdf), [Report.pdf](../report/independent/Report.pdf) and [Guide.pdf](../report/independent/Guide.pdf). The full report has a [linked appendix guide](../report/independent/Report.pdf#page=26). A different TeX installation may affect pagination and PDF metadata. This build does not execute generated programs or contact a provider.
+Extract [Source.zip](../report/independent/Source.zip) into a new folder and run `bash build.sh`. The README inside lists the TeX packages. The script runs pdfLaTeX with shell escape turned off and writes `Article/Paper.pdf`, `Report/main.pdf` and `Guide/Guide.pdf`. The released copies are [Paper.pdf](../report/independent/Paper.pdf), [Report.pdf](../report/independent/Report.pdf) and [Guide.pdf](../report/independent/Guide.pdf). Another TeX installation may break pages differently.
 
 ## Test the implementation
 
-Activate the same virtual environment. The historical `paid` extra provides the SDK for tests of the interface against offline fixtures. Installing it does not authorize or initiate a paid run.
+Use the same virtual environment. The `paid` extra installs the provider's SDK for tests that use saved responses. It does not start a paid run.
 
 ```bash
 python -m pip install -e ".[dev,paid]"
@@ -69,17 +95,17 @@ python -m pip check
 ruff check .
 ruff format --check .
 pyright
-pyright lab examples replication allowance decision confirmation advice report
+pyright lab examples replication allowance decision confirmation boundary advice report
 python -m pytest tests followup recovery study1b investigations environments \
   modelcost diagnostics triage results factorial literature extension lab examples \
-  replication allowance decision confirmation advice report
+  replication allowance decision confirmation boundary advice report
 ```
 
-Bare `pytest` follows the original `testpaths` setting and collects only `tests/`. Use the explicit directory list for the full suite. On memory-constrained machines run those directories individually in sequence. The original macOS isolation tests use `sandbox-exec`, expect a checkout under `/Users/` and must be able to start a child sandbox. Platform-specific tests skip where their operating system is unavailable. A skipped test is outside the coverage of that run.
+A plain `pytest` collects only `tests/`, so use the full list of folders. On a machine with little memory, run the folders one at a time. The macOS isolation tests use `sandbox-exec` and expect a checkout under `/Users/`. Tests for another operating system are skipped, and a skipped test checks nothing in that run.
 
 ## Check the original study
 
-The scripted arms have 160 transcripts. The original model's 160 main runs are a separate set. The first two commands below check the scripts. The third checks all frozen files and the preregistered dry run.
+The original study has 160 scripted transcripts and 160 main runs with Opus. The first two commands check the scripted ones, and the third checks the recorded digests and the dry run.
 
 ```bash
 python -m engevals.harness regrade
@@ -89,9 +115,9 @@ python scripts/validate.py --check
 python scripts/report.py --check
 ```
 
-In a clean Git checkout, `python -m engevals.prereg findings` rewrites the generated `FINDINGS.md` using the collected runs. Follow it with `git diff --exit-code -- FINDINGS.md`. For a direct numerical replay of all 1,467 model-requested calls, use `python -m engevals.harness replay runs/main`. It fixes the decisions and re-executes the tools.
+To replay all 1,467 tool calls of the main runs, use `python -m engevals.harness replay runs/main`. It keeps the model's decisions and runs the tools again. In a clean Git checkout, `python -m engevals.prereg findings` rewrites `FINDINGS.md` from the recorded runs. Follow it with `git diff --exit-code -- FINDINGS.md`.
 
-The original [environment lock](../pylock.toml) describes a specific Python 3.14 Intel macOS setup. The CI matrix uses the dependency ranges in [pyproject.toml](../pyproject.toml). The [earlier record](../prereg/after-74/README.md.txt) reports differences in three ungraded peak times on OpenBLAS. A transcript replay discrepancy must be reported separately from the grade and table checks. The numerical report checks do not claim cross-platform byte identity of every rendered figure.
+The [environment lock](../pylock.toml) describes the original setup, Python 3.14 on an Intel Mac. The CI workflow uses the version ranges in [pyproject.toml](../pyproject.toml). An [earlier record](../prereg/after-74/README.md.txt) describes differences in three ungraded peak times with another linear algebra library. The numerical checks do not promise that every figure is identical, byte for byte, on every platform.
 
 ## Check the other studies
 
@@ -114,11 +140,11 @@ python -m literature.check
 python -m literature.site --check
 ```
 
-Registration checks, exercises with programmed participants and numerical checks of released observations answer different questions. The [source and evidence guide](provenance.md) identifies the records available for each study. The [CI workflow](../.github/workflows/ci.yml) contains the exact platform matrix, additional type checks, offline rehearsals and clean wheel check. Its Ubuntu jobs run the common checks on each Python version and the extended studies on 3.12.
+The [CI workflow](../.github/workflows/ci.yml) holds the exact list of platforms, type checks, rehearsals and installation checks. It runs the common checks on every supported Python version and the later studies on Python 3.12.
 
 ## Check the browser interactions
 
-With Node.js, npm and Google Chrome installed, use the exact Playwright dependency recorded in [the lockfile](../lab/package-lock.json).
+This needs Node.js, npm and Google Chrome. The [lockfile](../lab/package-lock.json) fixes the version of Playwright.
 
 ```bash
 cd lab
@@ -127,12 +153,10 @@ npm test
 node check-evidence.cjs
 ```
 
-If Chrome is unavailable, install Playwright's browser with `./node_modules/.bin/playwright install chromium` and run `export LAB_BROWSER=chromium` before the two browser commands. On a fresh Linux host the browser may also require system dependencies. The workflow includes a Linux fallback.
+Without Chrome, install Playwright's own browser with `./node_modules/.bin/playwright install chromium` and run `export LAB_BROWSER=chromium` before the last two commands. A fresh Linux machine may need further system packages.
 
-The first check opens the five original pages from disk in an offline browser context. It exercises 320, 390, 768, 1,024 and 1,320 pixel widths, tests both verdicts on all 51 well settings, verifies 306 error intervals and their decisions, compares threshold counts, checks the plots and visits the 192 linked sessions. The test fails on external requests and JavaScript errors.
+The first script opens the five lab pages from disk, without a network, at five screen widths from 320 to 1,320 pixels. It tries both answers at all 51 pumping rates, checks 306 error intervals and visits the 192 linked sessions. The second covers the circuit page, the one-repair exhibit and the Haiku pages. It compares what they show with the exported records, session by session. Both fail on any external request or JavaScript error.
 
-The second check exercises the electrical circuit, the historical comparison, 1,120 primary Haiku sessions under four grading views, 260 assignment reversals, the two scoring rules on all 65 selected cases, 106 thermal windows, six views of the 96 pressure limits and 1,152 paths through the pressure exercise. It compares the interface with the exported records and rejects external requests.
+## Rebuild the two-page introduction
 
-## Rebuild the original two-page introduction
-
-The two-page PDF is already included. To draw another copy, install ReportLab 4.4.9 and the DejaVu Sans, Sans Bold, Serif and Sans Mono TrueType fonts. Set `DEJAVU_DIR` if the fonts are outside the usual Linux or macOS locations. From the repository root run `python -m presentation.build_evidence guide.pdf`. It writes only to a new path. Font and library differences can affect the PDF bytes.
+The repository already includes this PDF. To draw another copy, install ReportLab 4.4.9 and the DejaVu Sans, Sans Bold, Serif and Sans Mono fonts, and set `DEJAVU_DIR` if they are not in a usual location. Then run `python -m presentation.build_evidence guide.pdf` from the top folder. It writes only to a new path.

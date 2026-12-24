@@ -40,12 +40,12 @@ def curve(xs, ys, color, width: float = 3):
 def thermal(t, frames, *, stacked=False):
     """The same call at two different sampling intervals."""
     first = [
-        text(34, 38, "01   /   The 41 returned samples", 22, INK, weight=670),
+        text(34, 38, "What the agent saw (41 readings)", 22, INK, weight=670),
         text(34, 68, "Temperature rise, as a fraction of the final rise", 16, MUTED),
     ]
     second = [
-        text(523, 38, "02   /   A closer look at the jump", 22, INK, weight=670),
-        text(523, 68, "Reconstructed from the recorded inputs", 16, MUTED),
+        text(523, 38, "Every step around the jump", 22, INK, weight=670),
+        text(523, 68, "Recomputed later from the recorded inputs", 16, MUTED),
     ]
     body = first
 
@@ -79,13 +79,13 @@ def thermal(t, frames, *, stacked=False):
             body.append(text(x, 327, j + 1769, 15, MUTED, "middle"))
     for i, label_y in ((7, 300), (8, 101)):
         body.append(text(xs[i], label_y, f"{100 * frames['original'][i][-1]:.2f}%", 16, RED, "middle", 700))
-    second.append(text(767, 353, "Solver step", 16, MUTED, "middle"))
+    second.append(text(767, 353, "Time step", 16, MUTED, "middle"))
     key = [
         line(38, 401, 71, 401, RED, 2),
         dot(54, 401, RED, 4),
-        text(80, 407, "Explicit simulation", 17),
+        text(80, 407, "Agent\u2019s simulation", 17),
         line(267, 401, 303, 401, GREEN, 3),
-        text(315, 407, "Physical reference", 17),
+        text(315, 407, "Reference", 17),
     ]
     if stacked:
         body = [*first, line(34, 376, 464, 376), *key, '<g transform="translate(-490 429)">', *second, "</g>"]
@@ -101,8 +101,8 @@ def thermal(t, frames, *, stacked=False):
     return document(
         498 if stacked else 993,
         808 if stacked else 432,
-        "A heating curve that passed the timing check",
-        "The rear-face temperature jumps from 31.04% to 68.91% of the expected rise in one time step. "
+        "An impossible heating curve that gave the right time",
+        "The temperature at the back of the slab jumps from 31.04% to 68.91% of the final rise in one time step. "
         "The smooth reference crosses 50% at nearly the same time.",
         body,
     )
@@ -116,9 +116,9 @@ def rock(r):
     body = [
         text(19, 30, "Inject", 20, GREEN, weight=680),
         text(104, 30, f"{x['injection_m3_day']:.2f} m³/day", 19),
-        text(682, 30, "Produce", 20, RED, "end", 680),
+        text(682, 30, "Withdraw", 20, RED, "end", 680),
         text(574, 30, f"{x['withdrawal_m3_day']:.2f} m³/day", 19, INK, "end"),
-        text(350, 66, "Specified well locations", 16, MUTED, "middle"),
+        text(350, 66, "Planned wells", 16, MUTED, "middle"),
     ]
     for i, v in enumerate(p):
         a = 21 + i * 94
@@ -137,8 +137,8 @@ def rock(r):
     return document(
         700,
         234,
-        "The operator's plan and the returned pressures",
-        "Injection belongs in cell one and all production in cell seven. Negative values show pressure loss.",
+        "The planned pumping and the pressures the simulation returned",
+        "The plan injects fluid into cell 1 and withdraws it only from cell 7. Negative values show a drop in pressure.",
         body,
     )
 
@@ -148,8 +148,8 @@ def crossings(cross):
         return 220 + 600 * (pct - 1.37) / 0.21
 
     body = [
-        text(21, 32, "Verdict as production increases", 21, INK, weight=650),
-        text(22, 65, "Change of verdict", 16, MUTED),
+        text(21, 32, "Where the answer changes as the pumping rate rises", 21, INK, weight=650),
+        text(22, 65, "Answer changes at", 16, MUTED),
         text(x(1.45), 65, "+1.45%", 18, INK, "middle", 650),
         text(x(1.5), 65, "+1.50%", 18, INK, "middle", 650),
     ]
@@ -180,8 +180,8 @@ def crossings(cross):
     return document(
         842,
         355,
-        "Operating thresholds calculated at three resolutions",
-        "Each bar switches from within to above the limit at its labelled production increase.",
+        "The pumping rate at which each calculation reaches the limit",
+        "Each bar changes from within the limit to above it at the labelled increase in the pumping rate.",
         body,
     )
 
@@ -190,7 +190,7 @@ def small_rock(r):
     values = r["initial"]["y"][-1]
     body = [
         text(12, 23, "Inject in cell 1", 16, GREEN, weight=630),
-        text(366, 23, "Produce in cell 7", 16, RED, "end", 630),
+        text(366, 23, "Withdraw from cell 7", 16, RED, "end", 630),
         text(12, 47, "98.31 m³/day", 15),
         text(366, 47, "87.13 m³/day", 15, INK, "end"),
         text(189, 79, "Cell number", 15, MUTED, "middle"),
@@ -209,7 +209,7 @@ def small_rock(r):
                 text(x + 25, 135, f"{v:+.1f}", 15, INK, "middle", 630),
             ]
         )
-    return document(378, 185, "Original pressure changes in R2.2", "Cell 7 is the only specified producing well.", body)
+    return document(378, 185, "Pressure changes in R2.2 before any repair", "The plan withdraws fluid only from cell 7.", body)
 
 
 def render(items, trace, well, groups):
@@ -226,8 +226,8 @@ def render(items, trace, well, groups):
 
 def repairs(same: dict[str, list[str]], *, stacked=False) -> str:
     """Show all 92 primary observations in the right-verdict group and the actions taken."""
-    descriptions = {"kept": "Kept !", "extend": "Extend", "refine": "Refine", "python": "Solver", "rebuild": "Rebuild"}
-    headers = ["System", "Python", "Python +", "Tools", "Tools +"]
+    descriptions = {"kept": "Kept !", "extend": "Extend", "refine": "Refine", "python": "Program", "rebuild": "Rebuild"}
+    headers = ["Problem", "Python", "Python +", "Tools", "Tools +"]
 
     def panel(prefix, domain):
         data = {key: row for key, row in sorted(same.items()) if key.startswith(prefix)}
@@ -251,13 +251,13 @@ def repairs(same: dict[str, list[str]], *, stacked=False) -> str:
         return body
 
     notes = [
-        text(20, 383, "Each row starts with the correct verdict", 18, INK, weight=650),
-        text(20, 406, "on inadequate evidence.", 18, INK, weight=650),
-        text(20, 437, "+ means the adviser was enabled.", 16, MUTED),
-        text(20, 459, "Solver means the agent wrote replacement code.", 16, MUTED),
-        text(20, 481, "Kept ! marks the two unsupported decisions.", 16, RED),
+        text(20, 383, "Each starting calculation was faulty", 18, INK, weight=650),
+        text(20, 406, "but gave the right answer.", 18, INK, weight=650),
+        text(20, 437, "+ means that the agent received advice.", 16, MUTED),
+        text(20, 459, "Program means that the agent wrote its own.", 16, MUTED),
+        text(20, 481, "Kept ! marks the two faulty calculations left in place.", 16, RED),
     ]
-    heat, flow = panel("H", "Heat transfer"), panel("R", "Fluid flow")
+    heat, flow = panel("H", "Heat"), panel("R", "Flow")
     if stacked:
         body = [*heat, '<g transform="translate(0 365)">', *flow, '</g><g transform="translate(0 505)">', *notes, "</g>"]
     else:
@@ -265,8 +265,8 @@ def repairs(same: dict[str, list[str]], *, stacked=False) -> str:
     return document(
         468 if stacked else 938,
         1008 if stacked else 513,
-        "Repairs on 23 systems that already pointed to the right verdict",
-        "The two unsupported results occurred in R4.4 with Python and R4.8 with the specialist tools. Both had advice disabled.",
+        "Repairs on the 23 problems where a faulty calculation gave the right answer",
+        "The agent kept the faulty calculation on R4.4 with Python and on R4.8 with tools. Neither session had advice.",
         body,
     )
 
@@ -289,13 +289,13 @@ def recorded_repair(observations: list[dict], *, stacked=False) -> str:
         return body
 
     first, second = observations
-    before = panel(first, "Call 7    /    Set aside", RED)
-    after = panel(second, "Call 9    /    Used in the report", GREEN)
+    before = panel(first, "Longer time steps, set aside", RED)
+    after = panel(second, "Half as long, used in the report", GREEN)
     offset = (0, 318) if stacked else (462, 0)
     return document(
         462 if stacked else 924,
         634 if stacked else 318,
         "One slab, same number of cells and a smaller time step",
-        "Each plot connects the 41 returned readings. The first fluctuates around the plateau. The second rises smoothly.",
+        "Each plot connects the 41 readings the agent received. The first swings around the final rise. The second rises smoothly.",
         [*before, f'<g transform="translate({offset[0]} {offset[1]})">', *after, "</g>"],
     )

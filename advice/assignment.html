@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>How much can three repairs tell us? · Engineering Agent Evals</title>
+<title>How the test works · Engineering Agent Evals</title>
 <link rel="stylesheet" href="../lab/base.css">
 <link rel="stylesheet" href="reader.css">
 <link rel="stylesheet" href="assignment.css">
@@ -12,62 +12,66 @@
 <script src="assignment.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to the evidence</a>
-<header><div class="bar"><a class="logo" href="../lab/index.html">Engineering Agent Evals</a>
-<nav aria-label="Studies"><a href="../lab/accuracy.html">Opus</a><a href="index.html">Haiku</a><a href="precision.html">Decision limits</a></nav></div></header>
+<a class="skip" href="#main">Skip to the exercise</a>
+<header><div class="bar"><a class="logo" href="../lab/index.html">
+<svg aria-hidden="true" width="40" height="34" viewBox="0 0 44 36" fill="none"><path d="M1 28H43M1 18H43M1 8H43" stroke="#bdcecf"/>
+<path d="M2 27L8 15L14 27L20 5L26 27L32 14L38 17L42 17" stroke="#a33c0d" stroke-width="2.15"/>
+<path d="M2 28C18 28 16 12 29 11H42" stroke="#006754" stroke-width="2.6"/></svg>Engineering Agent Evals</a>
+<nav aria-label="Pages"><a href="../lab/index.html">One flow problem</a> <a href="../lab/simulations.html">Heat and flow</a> <a href="../lab/well.html">Close to the limit</a> <a href="../lab/accuracy.html">Precision and cost</a> <a href="index.html" aria-current="true">Haiku studies</a> <a href="../lab/index.html#pages">All pages</a></nav></div></header>
 <main id="main">
 <div class="mast">
-<p class="eyebrow">Inside the evidence &nbsp; / &nbsp; Random assignment</p>
-<h1>How much can three repairs tell us?</h1>
-<p class="lede">Opus completed 80 of 80 investigations with advice and 77 of 80 without it. No investigation went the other way. Why was that still too little evidence to establish a benefit?</p>
-<p class="small">Of 40 independently assigned pairs of systems and workflows, just three contributed to the difference. If advice had no effect on any investigation, all three differences could still point the same way. Try changing which runs got advice.</p>
+<p class="eyebrow">Statistics &nbsp; / &nbsp; How the test works</p>
+<h1>How much can three sessions tell us?</h1>
+<p class="lede">With advice, Opus completed all 80 of its sessions. Without advice, it completed 77. Why is that not enough to show that advice helps?</p>
+<p class="small">Only three sessions made the difference. If advice had no effect at all, those three could still have ended up on the same side by chance. On this page you can swap which sessions had advice, and see how often chance alone gives a difference that large.</p>
 </div>
-<noscript>This exercise requires JavaScript. <a href="README.md">Read the methods and outcomes instead.</a></noscript>
-<label class="study">Choose the registered comparison<select id="sample">
-<option value="2C">2C · Opus, advice</option>
-<option value="2D">2D · Haiku, advice</option>
-<option value="2E">2E · Haiku, reply limit</option>
-<option value="2G">2G · Haiku, advice in Python</option></select></label>
+<noscript>This exercise needs JavaScript. The <a href="README.md">written summary</a> gives the methods and results without it.</noscript>
+<label class="study">Choose a comparison<select id="sample">
+<option value="2C">2C · Opus, with or without advice</option>
+<option value="2D">2D · Haiku, with or without advice</option>
+<option value="2E">2E · Haiku, long or short replies</option>
+<option value="2G">2G · Haiku in Python, with or without advice</option></select></label>
 <p id="intro"></p>
 <div class="sheet">
 <article>
-<p class="eyebrow">01 &nbsp; / &nbsp; Recorded investigations</p>
-<h2>What the model did</h2>
+<p class="eyebrow">Step 1 &nbsp; / &nbsp; Recorded sessions</p>
+<h2>What happened</h2>
 <p id="counts"></p>
-<label>Inspect a pair<select id="block"></select></label>
+<label>Look at a pair<select id="block"></select></label>
 <p id="order"></p>
 <div id="choices"></div>
-<p class="small">The links open the original grades. Each row is one physical system. Slot numbers show when a session ran in its group of four.</p>
+<p class="small">The links open the recorded sessions. The four sessions on a problem ran one after the other, and the slot is the position in that sequence.</p>
 </article>
 <article>
-<p class="eyebrow">02 &nbsp; / &nbsp; Thought experiment</p>
-<h2>Reverse the assignment</h2>
+<p class="eyebrow">Step 2 &nbsp; / &nbsp; Thought experiment</p>
+<h2>Swap the labels</h2>
 <p id="fliptext"></p>
-<div class="buttons"><button id="flip">Reverse this pair</button><button id="next">Next pair</button></div>
+<div class="buttons"><button id="flip">Swap this pair</button><button id="next">Next pair</button></div>
 <p id="contribution"></p>
-<p class="small">Assume that every outcome stays attached to its slot. Reversing both assignments swaps which condition gets credit. This preserves the way the conditions were allocated.</p>
+<p class="small">Every result stays in the slot where it was recorded, and only the labels move. This mirrors the study, in which chance decided which slot got which label.</p>
 </article>
 </div>
 <section class="chart">
-<div class="head"><h2>How often would a gap this large occur?</h2>
-<div class="buttons"><button id="opposite">Reverse all</button><button id="reset">Restore observed order</button></div></div>
-<div class="scale" aria-live="polite" aria-atomic="true"><p>Observed gap <b id="actual"></b></p><p>Trial gap <b id="hypothetical"></b></p><p>Pairs reversed <b id="count"></b></p></div>
+<div class="head"><h2>How often would chance give a difference this large?</h2>
+<div class="buttons"><button id="opposite">Swap all pairs</button><button id="reset">Restore the recorded labels</button></div></div>
+<div class="scale" aria-live="polite" aria-atomic="true"><p>Recorded difference <b id="actual"></b></p><p>After your swaps <b id="hypothetical"></b></p><p>Pairs swapped <b id="count"></b></p></div>
 <div id="bars" role="img"></div>
 <div class="axis"><span id="left"></span><span>Zero</span><span id="right"></span></div>
-<p class="key">The height of each column shows the share of assignments giving that difference. Striped columns count both tails. The pointer follows your trial. For legibility, rare events have a minimum bar height.</p>
+<p class="key">The taller a column, the more of the possible swaps give that difference. Striped columns are at least as far from zero as the recorded difference. The pointer follows your swaps. Very rare values are drawn slightly taller so that they stay visible.</p>
 <p class="out" id="probability"></p>
-<details><summary>Inspect every possible total</summary><table>
-<thead><tr><th scope="col">Difference</th><th scope="col">Assignments</th><th scope="col">In the tails?</th></tr></thead>
+<details><summary>Every possible difference</summary><table>
+<thead><tr><th scope="col">Difference</th><th scope="col">Number of ways</th><th scope="col">At least as large?</th></tr></thead>
 <tbody id="distribution"></tbody></table></details>
 </section>
 <section class="closing">
-<h2>What changes and what stays fixed</h2>
+<h2>How to read the result</h2>
 <p id="lesson"></p>
-<p>The calculation assumes that treatment changes no session’s outcome and that separate sessions do not influence one another. It asks how surprising the observed difference would be under those assumptions. A p-value does not give the probability that the treatment works.</p>
-<p>Pairs contributing zero double the number of assignments on each side of the fraction. They cancel. We display counts after this cancellation. Trying a different order here changes neither the observations nor the registered test.</p>
-<p><a href="assignment.py">Inspect the calculation</a> · <a href="Tables.md">See the matched comparisons</a> · <a href="index.html#evidence">Explore individual investigations</a></p>
+<p>The test supposes that the treatment changed no result at all, and that the sessions did not influence each other. It then asks how surprising the recorded difference would be. A small p makes “no effect” hard to believe. It is not the probability that the treatment works.</p>
+<p>Pairs that add zero would double both numbers in the fraction above, so I leave them out of the counts. The swaps you make here change neither the recorded results nor the test in the study.</p>
+<p><a href="assignment.py">Code behind this page</a> · <a href="Tables.md">Tables with all comparisons</a> · <a href="index.html#evidence">Look at single sessions</a></p>
 </section>
 </main>
-<footer><b>Amin Amooie · Independent investigation</b><a href="../report/independent/Report.pdf">Technical report</a></footer>
+<footer><p><b>Engineering Agent Evals</b> &nbsp;·&nbsp; Amin Amooie<br>All problems are synthetic. The pages run offline.</p>
+<div class="links"><a href="../report/independent/Guide.pdf">One-page guide</a><a href="../report/independent/Paper.pdf">Paper</a><a href="../report/independent/Report.pdf">Technical report</a><a href="../README.md">Repository</a></div></footer>
 </body>
 </html>

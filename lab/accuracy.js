@@ -8,13 +8,13 @@
   const repairs = pairs.filter((q) => q.advice && !q.adequate && !q.repeat);
   const names = {
     steady: "Sound heat calculation",
-    short: "Short observation window",
-    near: "Slightly short observation",
-    oscillation: "Oscillating temperature",
+    short: "Recording far too short",
+    near: "Recording slightly too short",
+    oscillation: "A temperature that swings up and down",
     adequate: "Sound flow calculation",
-    misallocated: "Misplaced production",
-    large_gap: "Coarse pressure steps",
-    small_gap: "Coarse steps near tolerance",
+    misallocated: "Fluid taken from the wrong cell",
+    large_gap: "Time steps too long, results differ",
+    small_gap: "Time steps too long, results agree",
   };
   function elem(type, text, cls = "") {
     const e = document.createElement(type);
@@ -35,9 +35,9 @@
       q.case + "  /  " + (q.advice ? "With advice" : "No advice") + (q.repeat ? "  /  Repeat" : "");
     byId("subject").textContent = names[q.stratum];
     byId("target").textContent =
-      "The physical reference is " +
+      "The reference is " +
       fmt(q, q.reference) +
-      ". The operating limit is " +
+      ". The limit is " +
       fmt(q, q.limit) +
       ".";
     const x = q.python_worst_pct,
@@ -45,11 +45,11 @@
     const missing = q.python_seconds === null || q.tools_seconds === null;
     byId("reading").textContent =
       (x === y
-        ? "Both workflows tied on maximum error. "
-        : (x < y ? "Python" : "The specialist") + " had the smaller maximum error. ") +
+        ? "Both had the same largest error. "
+        : (x < y ? "Python" : "Tools") + " had the smaller error. ") +
       (missing
-        ? "The cost is recorded, but timing was incomplete."
-        : (q.python_seconds > q.tools_seconds ? "The specialist" : "Python") +
+        ? "The time of one session was lost, but its cost was recorded."
+        : (q.python_seconds > q.tools_seconds ? "Tools" : "Python") +
           " finished " +
           Math.abs(q.python_seconds - q.tools_seconds).toFixed(2) +
           " seconds sooner.");
@@ -63,12 +63,12 @@
     };
     byId("scores").replaceChildren(
       add("Cited value", "value", (v) => fmt(q, v)),
-      add("Cited error", "visible_pct", pct),
-      add("Original input · worst", "visible_both_pct", pct),
-      add("Changed input · worst", "hidden_both_pct", pct),
-      add("Overall maximum", "worst_pct", pct),
-      add("Decision time", "seconds", time),
-      add("API cost", "usd", (v) => "$" + v.toFixed(6)),
+      add("Error of the cited value", "visible_pct", pct),
+      add("Largest error, this problem", "visible_both_pct", pct),
+      add("Largest error, second problem", "hidden_both_pct", pct),
+      add("Largest error, both", "worst_pct", pct),
+      add("Time to answer", "seconds", time),
+      add("Cost", "usd", (v) => "$" + v.toFixed(6)),
       add("Complete", "passed", (v) => (v ? "Yes" : "No")),
     );
     byId("open-py").href = log(q, "python");
@@ -90,7 +90,7 @@
         : pairs.filter((q) => q.repeat === (inputs.value === "repeat" ? 1 : 0));
     output.replaceChildren(
       ...available.map((q) => {
-        const opt = elem("option", q.case + " · " + (q.advice ? "Advice" : "No advice"));
+        const opt = elem("option", q.case + (q.advice ? ", with advice" : ", no advice"));
         opt.value = uid(q);
         return opt;
       }),
@@ -112,7 +112,7 @@
     result.replaceChildren();
     const counts = [];
     for (const agent of ["python", "tools"]) {
-      const name = agent === "python" ? "Python" : "Specialist tools";
+      const name = agent === "python" ? "Python" : "Tools";
       const line = elem("div", "", "line"),
         cells = elem("div", "", "squares " + agent);
       let total = 0;
@@ -136,10 +136,10 @@
     const difference = counts[0] - counts[1];
     byId("explain").textContent =
       difference === 0
-        ? "All 32 repairs in each workflow satisfy this quantity test."
-        : "At this precision " +
+        ? "All 32 repairs of each kind are within this error."
+        : "At this limit, " +
           difference +
-          " more Python repairs meet the cutoff. A cross marks a value above the threshold.";
+          " more repairs pass with Python than with tools. A cross marks a repair with a larger error.";
   }
   for (const [cut] of thresholds) {
     const btn = elem("button", cut + "%");

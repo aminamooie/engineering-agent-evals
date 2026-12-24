@@ -220,7 +220,7 @@ class Guide:
             43,
             437,
             "The solver jumped from 31.04% to 68.91% in a single step. It timed half of its own inflated peak, "
-            "a threshold of 68.9%. By chance, that jump happened just as the physical curve approached 50%. "
+            "a threshold of 68.9%. The high readings were inflated by almost the same factor, so the time was off by only 0.01%. "
             "The two reported times differed by 0.04 milliseconds.",
             rows=3,
         )

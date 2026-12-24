@@ -2330,3 +2330,111 @@ all underlying physical evidence remain in their prior entries.
 `report/independent/multipliers-2f.csv SHA-256 = f502953ee24668380500c8ce9f2c6bf23ed2e8065722c0a4c79767d8ab915d40`
 
 `report/independent/What-the-checks-caught.html SHA-256 = 904da0ee476d1be1af780d0571d50321a1f49ddcceb0a5e54307e4c112cc74a9`
+
+## 83. 2026-12-24 UTC, before asking Haiku about limits close to the end of the range
+
+In study 2F Haiku followed the rule for withholding judgment in all 192
+sessions. A script that uses any whole percentage of the error bound
+from 67% to 109% would have taken the same actions (entry 82). Study 2H
+gives Haiku the 96 questions that I wrote for scripts in that entry.
+Their limits lie at 0.90 and 1.05 times the error bound from an
+estimate. The problems, instructions, displays, model settings and
+grades are those of 2F.
+
+The [plan](../boundary/PROTOCOL.md) fixes 16 pilot sessions, 192 main
+sessions, the counts that I will report and how I will read them. It
+contains no significance test. The analysis was written and tried on
+scripted agents before the first session.
+
+Unlike the earlier plans, this one was not committed to Git before the
+run, because the revised documents around it are still under review. The
+digest below fixes it. The journal of the run records the same digest
+before the first request.
+
+`prereg/haiku-boundary-83.json SHA-256 = 5edc89e3670eb7a3a4ff105a8fca9bd6bf903ed5ac8829948311b84b919174d7`
+
+## 84. 2026-12-24 UTC, after study 2H, a plainer edition with two corrected explanations
+
+I revised the documents and the interactive pages in plainer language and
+added study 2H (entry 83). The sessions, grades, data files, protocols
+and numerical results of the earlier studies are unchanged.
+
+In 2H Haiku followed the rule in all 192 main sessions, 96 with each
+display. It never answered at distances up to 0.90 error bounds from the
+limit, and it always answered from 1.05 bounds on. Among whole
+percentages of the bound, only 91% to 104% give the same actions on all
+96 questions. Worked out afterward, the exact range lies between
+1022/1135 and 2067/1969 of the bound (90.0441% and 104.9771%), both
+excluded. The plan was followed without a change. The
+[results](../boundary/README.md) list the counts that it asks for.
+
+Two explanations were wrong or missing.
+
+- In sample S-136 the half-rise time was right to 0.01% although the
+  temperature oscillated. Earlier editions called this chance. Near the
+  crossing, every second reading is about 1.378 times the true
+  temperature. The software looks for half of the highest reading, so
+  its target is too high by almost the same factor, and the two errors
+  nearly cancel. The original rules compared the two times with each
+  other and the reported one with the analytical solution. Neither
+  comparison looks at the temperatures. The older two-page guide in
+  `results/` said the same, and I drew it again with that sentence
+  corrected.
+- In studies 1A and 1B the cell volumes shown to the agent came from the
+  solver's own update, which balances in every cell. From study 2 on
+  they are computed from the saved pressures, as in the grader. Long
+  time steps then upset the balance of single cells, as a wrong pumping
+  schedule does. This is why the original advice rule suggested
+  rebuilding the schedule when the time steps were too long. It may help
+  explain why the agent often made the same choice, also without advice.
+  The records show what it chose but not why.
+
+For case B5, the documents now also say that the original advice had
+listed the unsuitable repair first, and that afterwards no report could
+follow every instruction.
+
+All documents use one set of terms. The [glossary](../docs/glossary.md)
+lists them with the older names that remain in the protocols and data
+files. The [paper](../report/independent/Paper.pdf) now has 14 pages and
+the [report](../report/independent/Report.pdf) 76. Figure S60 of entry 82
+is now Figure S53. Figure 10 of the report is drawn again from the
+recorded calculations. Figure 4 of the paper now shows the seven cells
+of the flow problem and where fluid enters and leaves.
+
+The verification commands print clearer messages. Their calculations are
+the same. Tests that quote the old wording were updated, and three tests
+were added. They check the sample output in the README, the report
+sections cited in the paper and the 103 problems on which all four
+sessions agreed. Study 2H has its own tests, and two more compare its
+answers with the scripted rules.
+
+As before, only the README, this log and the CI workflow differ from the
+historical freeze.
+
+`results/SHA256SUMS SHA-256 = 541fc3e4f45d227e100c68892bccebafba959b725e8242d3b49efc4004273f91`
+
+`report/independent/Guide.pdf SHA-256 = f18dae1b9d67ec6a2f2e627601c5f2eedb7d979ad73f322fad57bc16a56c9fcb`
+
+`report/independent/Paper.pdf SHA-256 = abf81d1c3b4cb9ff38f42eaa503e5984457c7bffdde4d198c719cb748c80d5e6`
+
+`report/independent/Report.pdf SHA-256 = a163e11c81704586c7b5f95e10c943c492e6b68b8df834d5997b2bd48f342294`
+
+`report/independent/Source.zip SHA-256 = d093172abd1f4df68b3eaf535071fce6a50119caac59557027774f9f2c8b8715`
+
+`report/independent/limits.py SHA-256 = 4d0b15bd34fef9e26c04a9ace7e23ca7ae6fba2b778fe89438ec16e5a042c29a`
+
+`report/independent/limits.json SHA-256 = 69a392db229ff529549de229e0e580c5386777c8d4c615b1f78be95c4be49230`
+
+`report/independent/limits.html SHA-256 = ad540616a5abb5978dfd7f019bc59f8565925183984f3a20e766240e251a2894`
+
+`report/independent/limits.template SHA-256 = 7725b16d74a8e97e112aab02c3448e3f23831fd1ceb70b02cc5988783e2f4a6e`
+
+`report/independent/systems-2g.csv SHA-256 = ac15854f683af397c781c62542fae7c6f9df94b0e31236d0f29cc9df354c08c4`
+
+`report/independent/controls-2f.csv SHA-256 = f2a927d192cc356043b2dc36003eeaa7fb9579a7b8332e9ffc8cb83c575579ad`
+
+`report/independent/multipliers-2f.csv SHA-256 = f502953ee24668380500c8ce9f2c6bf23ed2e8065722c0a4c79767d8ab915d40`
+
+`report/independent/distances.csv SHA-256 = 781c7950e3996e9f5795e4961692426321c78ffa4e00d917d66e6984dfea31c6`
+
+`report/independent/What-the-checks-caught.html SHA-256 = 43fcbbdf18d853063de457bcf8634dcb654e0333d6032b42a7158eed761153a1`

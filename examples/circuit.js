@@ -26,7 +26,7 @@
       const path = values.map((v, i) => (i ? "L" : "M") + x(i/(values.length-1)).toFixed(2) + " " + y(v).toFixed(2)).join("");
       return '<path fill="none" d="'+path+'" stroke="'+color+'" stroke-width="'+weight+'" stroke-dasharray="'+dashed+'"/>';
     }
-    let result = '<title id="description">At one second the selected simulation gives '+volts(selected.v)+'. The design gives '+volts(ref(1))+'.</title>';
+    let result = '<title id="description">After one second your calculation gives '+volts(selected.v)+', and the exact solution for the design is '+volts(ref(1))+'.</title>';
     for(let i=0; i<=4; i++) {
       result += '<path d="M42 '+y(i)+'H463" stroke="#d6dede"/><text x="31" y="'+(y(i)+6)+'" text-anchor="end" fill="'+ink+'">'+i+'</text>';
     }
@@ -49,16 +49,16 @@
     document.querySelectorAll("[data-limit]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.limit===limit)));
     document.querySelectorAll("[data-rc]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.rc===action)));
     get("duplicate").style.display=fixed?"none":"";
-    get("sketch").textContent = fixed?"A source charges the single designed capacitor through the resistor.":"The imported circuit has two identical capacitors in parallel.";
-    get("sketch-caption").textContent=fixed?"The circuit now matches the single-capacitor design.":"The imported circuit has two capacitors. The design calls for only one.";
+    get("sketch").textContent = fixed?"A source charges the one capacitor of the design through the resistor.":"The imported circuit has two identical capacitors in parallel.";
+    get("sketch-caption").textContent=fixed?"The rebuilt circuit has one capacitor, as in the design.":"The imported circuit has two capacitors. The design has only one.";
     get("steps").textContent = r.n+" time steps · 1 second";
-    get("scores").innerHTML=[["Imported",faulty.v],["Selected",r.v],["Reference",truth]].map(([label,v])=>
+    get("scores").innerHTML=[["Imported",faulty.v],["Your result",r.v],["Reference",truth]].map(([label,v])=>
       '<div data-v="'+v+'">'+label+'<b>'+volts(v)+'</b><span class="'+(v<=limit?"under":"over")+'">'+(v<=limit?"Within limit":"Over limit")+'</span></div>').join("");
-    get("charge").textContent="Charge through the resistor is "+(1000*r.charge).toFixed(3)+" mC. The design capacitor at this voltage holds "+(r.v).toFixed(3)+" mC.";
+    get("charge").textContent="The charge that flowed through the resistor is "+(1000*r.charge).toFixed(3)+" mC. At this voltage, the capacitor of the design holds "+(r.v).toFixed(3)+" mC.";
     get("explanation").textContent = fixed
-      ? (truth<=limit?"The verdict stayed the same. You fixed an error that the verdict concealed.":"The decision reversed. The intended circuit exceeds 2.5 V.") + " Charge and voltage now agree with the design."
-      : (r.v<=limit && truth>limit?"The faulty calculation would approve a design that exceeds the limit.":"The decision looks right, yet the voltage is more than a volt too low.")+
-        (action==="refine"?" Smaller time steps still simulate the extra capacitor.":" The circuit stores twice the intended charge at this voltage.");
+      ? (truth<=limit?"The answer stays the same. You repaired a fault that the answer did not show.":"The answer changes. The voltage in the design exceeds 2.5 V.") + " Charge and voltage now match the design."
+      : (r.v<=limit && truth>limit?"This calculation says that the voltage stays within the limit. In the design it does not.":"The answer is right, but the voltage is more than a volt too low.")+
+        (action==="refine"?" Smaller time steps still simulate two capacitors.":" The circuit holds twice the charge that the design would hold at this voltage.");
     chart(faulty,r);
   }
   document.querySelectorAll("[data-limit]").forEach(b=>b.addEventListener("click",()=>{limit=+b.dataset.limit; update();}));

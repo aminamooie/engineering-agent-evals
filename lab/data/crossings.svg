@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="842" height="355" viewBox="0 0 842 355" role="img" aria-labelledby="title desc">
-<title id="title">Operating thresholds calculated at three resolutions</title>
-<desc id="desc">Each bar switches from within to above the limit at its labelled production increase.</desc>
+<title id="title">The pumping rate at which each calculation reaches the limit</title>
+<desc id="desc">Each bar changes from within the limit to above it at the labelled increase in the pumping rate.</desc>
 <rect width="100%" height="100%" fill="#fff"/>
 <g font-family="system-ui,Segoe UI,Arial,sans-serif" font-variant="tabular-nums">
-<text x="21.00" y="32.00" text-anchor="start" font-size="21" font-weight="650" fill="#132f3d">Verdict as production increases</text>
-<text x="22.00" y="65.00" text-anchor="start" font-size="16" font-weight="450" fill="#415e6c">Change of verdict</text>
+<text x="21.00" y="32.00" text-anchor="start" font-size="21" font-weight="650" fill="#132f3d">Where the answer changes as the pumping rate rises</text>
+<text x="22.00" y="65.00" text-anchor="start" font-size="16" font-weight="450" fill="#415e6c">Answer changes at</text>
 <text x="448.57" y="65.00" text-anchor="middle" font-size="18" font-weight="650" fill="#132f3d">+1.45%</text>
 <text x="591.43" y="65.00" text-anchor="middle" font-size="18" font-weight="650" fill="#132f3d">+1.50%</text>
 <text x="21.00" y="107.00" text-anchor="start" font-size="18" font-weight="450" fill="#132f3d">Reference</text>

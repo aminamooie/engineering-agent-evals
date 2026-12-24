@@ -410,35 +410,40 @@ tbody tr {
   font-size: 1.73rem;
   margin-bottom: 0.7rem;
 }
-.other {
+.about {
+  font-size: 1.02rem;
+  color: var(--muted);
+  max-width: 78ch;
+  margin-top: 26px;
+}
+#pages {
+  padding: 2.6rem 0 0;
+  border-block: 1px solid var(--line);
+}
+.shelves {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 5%;
-  padding: 38px 0 48px;
-  border-block: 1px solid var(--line);
+  margin: 1.5rem 0 1.3rem;
 }
-.other a {
-  text-decoration: none;
-  color: var(--text);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+.shelves h3 {
+  font-size: 1.45rem;
 }
-.other h3 {
-  margin: 0.7rem 0;
-  font-size: clamp(1.6rem, 2.37vw, 2rem);
+.shelves ul {
+  list-style: none;
+  margin: 0.8rem 0 0;
+  padding: 0;
 }
-.other p {
+.shelves li {
+  border-top: 1px solid var(--line);
+  padding: 0.7rem 0;
+  font-size: 0.93rem;
   color: var(--muted);
-  margin: 0 0 12px;
 }
-.other strong {
-  color: var(--green);
-  margin-top: auto;
-  font-size: 0.96rem;
-}
-.other a:hover strong {
-  text-decoration: underline;
+.shelves a {
+  display: block;
+  font-size: 1rem;
+  font-weight: 640;
 }
 .work {
   display: grid;
@@ -511,9 +516,12 @@ code {
   .lead {
     max-width: none;
   }
-  .other {
+  .about {
+    margin-top: 18px;
+  }
+  .shelves {
     grid-template-columns: 1fr;
-    gap: 30px;
+    gap: 22px;
   }
   .case-grid {
     margin: 1.2rem 0;

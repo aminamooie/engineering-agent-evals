@@ -12,11 +12,21 @@ from xml.etree import ElementTree
 import pytest
 
 from . import compute, provenance
-from .__main__ import export
+from .__main__ import export, main
 from .lessons import ROOT
 
 LAB = ROOT / "lab"
 SNAPSHOT = ROOT / "prereg/after-74"
+
+
+def test_sample_output_in_the_readme_matches_the_command(capsys, monkeypatch):
+    monkeypatch.setattr("sys.argv", ["lab"])
+    main()
+    printed = capsys.readouterr().out
+    sample = (ROOT / "README.md").read_text(encoding="utf-8").split("```text\n", 1)[1].split("```", 1)[0]
+    results, ending = sample.split("...\n")
+    assert results.count("\n") == 5 and results in printed
+    assert ending and printed.endswith(ending)
 
 
 def test_original_files_and_dashboard_payload_survive_export():
@@ -139,7 +149,7 @@ def test_plots_are_standalone_and_mobile_repairs_keep_every_cell():
         if svg.stem.startswith("repairs"):
             text = [e.text for e in root.findall(".//{*}text")]
             assert text.count("Kept !") == 2
-            assert sum(t in {"Kept !", "Solver", "Rebuild", "Extend", "Refine"} for t in text) == 92
+            assert sum(t in {"Kept !", "Program", "Rebuild", "Extend", "Refine"} for t in text) == 92
 
 
 class Page(HTMLParser):

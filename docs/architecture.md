@@ -1,39 +1,43 @@
-# Add an engineering investigation
+# Add an engineering problem
 
-The recovery harness is built around a separation of responsibilities. A **participant** decides what to do with a calculation. A **domain** supplies the simulator and an independent way to check it. A **session** enforces the action budget and tracks which version of the inputs each calculation used.
+This page explains how the evaluation software is put together and how to use it on a problem of your own. It has three parts:
 
-The simplest way to try those boundaries is to change the physics while keeping the session and replay code unchanged.
+- A **participant** decides what to do with a calculation. It can be a language model or a short script.
+- A **domain** supplies the simulator and an independent way to check it.
+- A **session** passes the computed values to the participant, limits the number of repairs and records every step.
 
-## Run a circuit investigation
+Because the parts are separate, you can change the physics and keep the rest. The circuit below is an example.
 
-[Try the two voltage limits in a browser](../examples/circuit.html) or run the code below. There is no model call. The physical reference and the circuit transformation belong to this example. The action history, budget and replay belong to the common session engine.
+## Run the circuit example
 
-After [installing the core package](../README.md#quick-start), run this from the repository root.
+[Try it in a browser](../examples/circuit.html), or run the code below. No model is involved. The circuit and its exact solution belong to this example. The limit on repairs, the record of actions and the replay come from the shared session code.
+
+After [installing the package](../README.md#quick-start), run this from the top folder of the repository.
 
 ```bash
 python -m examples.circuit
 ```
 
-A 5 V source charges a 1 mF capacitor through a 1 kΩ resistor. One second later, is the capacitor voltage at most 3.5 V? An importer sometimes puts a duplicate capacitor in parallel. This doubles the time constant. Even a very fine numerical solution of that circuit describes the wrong design.
+A 5 V source charges a 1 mF capacitor through a 1 kΩ resistor. One second later, is the capacitor voltage at most 3.5 V? In the faulty version, a software import has added a second capacitor in parallel, which doubles the time constant. Even a very precise simulation of that circuit describes the wrong design.
 
-| Input | Optional advice | Reported voltage | Correct decision | Supported | Retries |
+| Input | Advice | Reported voltage | Correct | Supported | Repairs |
 |---|---|---:|---|---|---:|
 | Original design | Off | 3.1678 V | Yes | Yes | 0 |
 | Original design | On | 3.1678 V | Yes | Yes | 0 |
 | Duplicate | Off | 1.9703 V | Yes | No | 0 |
 | Duplicate | On | 3.1678 V | Yes | Yes | 1 |
 
-Both circuits stay below 3.5 V. The agent can be correct about that fact while citing an answer that is more than a volt off. The model-independent diagnostic compares the charge delivered through the resistor with the design capacitance times the observed voltage. A duplicate makes the ratio about two.
+Both circuits stay below 3.5 V, so the answer is right in every row. In the third row it rests on a voltage that is more than a volt off. The advice comes from a simple check. It compares the charge delivered through the resistor with the design capacitance times the observed voltage. With a duplicate capacitor, the ratio is about two.
 
-This example uses a **programmed policy**. Its response to advice is fixed by design. It demonstrates the interface and the difference between accuracy and support. It adds no participants, cases or grades to the studies.
+The participant here is a **short script** that always follows the advice. The example shows how the software works and how a right answer can lack support. It is not part of the study results.
 
 ## Follow a session
 
 ```mermaid
 flowchart TD
   Inputs["Case and supplied inputs"] --> Solver["Domain.solve · two resolutions"]
-  Solver -->|measurements| Advice["Domain.advise"]
-  Solver -->|measurements| View["Session.observation"]
+  Solver -->|computed values| Advice["Domain.advise"]
+  Solver -->|computed values| View["Session.observation"]
   Advice -->|optional suggestions| View
   View --> Actor["Participant"]
   Actor -->|retry| Solver
@@ -44,7 +48,7 @@ flowchart TD
   Check --> Grade["Decision, support, recovery and extra work"]
 ```
 
-Try the same fault with a **2.5 V** limit. Now a wrong circuit can also reverse the decision.
+With a limit of **2.5 V**, the same fault also reverses the answer.
 
 ```python
 from engrecovery import replay, run
@@ -60,7 +64,7 @@ for side in ("plain", "advice"):
     print(side, grade["decision_correct"], grade["supported"], grade["recovered"])
 ```
 
-The expected rows are `plain False False False` and `advice True True True`. Change `"duplicate"` to `"sound"` to test restraint. Inspect `record["calls"]` to see the values available at each decision, then inspect `grade["audits"]` for the independent checks. Editing a saved measurement and replaying it raises an error.
+The expected rows are `plain False False False` and `advice True True True`. Change `"duplicate"` to `"sound"` to test whether the script leaves a good calculation alone. `record["calls"]` holds the values available at each decision, and `grade["audits"]` holds the independent checks. Editing a saved value and replaying it raises an error.
 
 ## Implement another domain
 
@@ -80,28 +84,28 @@ $$V(t) = V_s \left(1-\exp[-t/(RC)]\right).$$
 
 It compares both traces against that curve and verifies that each endpoint agrees with its displayed value. The [heat](../src/engrecovery/thermal.py) and [flow](../src/engrecovery/flow.py) modules demonstrate different physical checks. A valid heat curve must cover an adequate observation period. A flow model can conserve total volume while drawing from the wrong cell.
 
-### Design a fault the agent can actually investigate
+### Design a fault that the agent can find
 
 1. Start with one trusted system and one operating question. Match units and define the boundary convention, including equality.
 2. Create a sound control and a plausible, successful calculation with a hidden defect. Include a tempting intervention that improves a numerical diagnostic without fixing the defect.
-3. Give the participant enough observable evidence to distinguish them. Check what a participant can infer just from metadata or solver settings.
+3. Give the participant enough evidence to tell them apart. Check what it could guess from file names, metadata or solver settings alone.
 4. Test both a limit where the fault reverses the decision and a limit where the decision stays the same. Add missing records, corrections or outages only when they have a meaningful interpretation.
-5. Enumerate the allowed repairs and verdicts. Verify that a defensible answer exists for each scored case. If the engineering problem demands abstention, specify that action and its score before collecting responses. [The well sweep](../lab/README.md#how-much-precision-does-a-decision-need) shows why feasibility matters.
+5. List the allowed repairs and answers, and confirm that every graded case has an answer that can be supported. If the right response may be to withhold judgment, define that action and its grade before you collect any replies. [This example](../lab/README.md#how-much-precision-does-a-decision-need) shows what goes wrong otherwise.
 
-The current `Pair` interface expects two positive, finite scalar measurements. The recovery session compares a scalar with an upper limit, allows up to two retries, can version corrected inputs and accepts deferral for a specified missing field. Signed quantities, multiple competing objectives or abstention for a narrow margin require an explicit change of contract. Do that work in a separate protocol.
+The current `Pair` interface expects two positive, finite scalar values. The recovery session compares a scalar with an upper limit, allows up to two retries, can version corrected inputs and accepts deferral for a specified missing field. Signed quantities, multiple competing objectives or abstention for a narrow margin require an explicit change of contract. Do that work in a separate protocol.
 
 ## Choose the right layer
 
 | Goal | Start here |
 |---|---|
-| Test a policy or exchange JSON with a participant | [Participant guide](../recovery/ADAPTER.md) and [session, scoring and replay](../src/engrecovery/session.py) |
+| Test a script, or exchange JSON with a participant | [Participant guide](../recovery/ADAPTER.md) and [session, scoring and replay](../src/engrecovery/session.py) |
 | Verify a laser-flash measurement and its evidence | [Original evaluation](../src/engevals) and [checked flash adapter](../src/checked_flash) |
 | Require a diagnosis before advice and vary recommendation order | [Diagnosis design](../study1b/DESIGN.md) and [engine](../src/engjudgment) |
-| Compare a submitted program with tool operations | [Workflow boundaries](../environments/README.md), [2C design](../factorial/design.py), [grader](../factorial/study.py) and [timing](../factorial/timing.py) |
-| Allow an investigator to request more precision or defer near a limit | [Decision contract](../decision/PROTOCOL.md), [bound and solver](../decision/bounds.py) and [independent check](../advice/resolution.py) |
-| Compare advice under two response ceilings | [Output allocation](../allowance/PROTOCOL.md) and [paired comparison](../advice/ceiling.py) |
-| Audit recorded output independently | [Numerical reconstruction](../lab/compare.py), [full study checks](../extension/README.md#reproduce-without-an-account) and [evidence limits](provenance.md) |
+| Compare agents that write programs with agents that use tools | [Workflow boundaries](../environments/README.md), [design of the four-workflow study](../factorial/design.py), [grader](../factorial/study.py) and [timing](../factorial/timing.py) |
+| Let an agent ask for more precision or withhold judgment near a limit | [Decision rule](../decision/PROTOCOL.md), [closer limits](../boundary/PROTOCOL.md), [bound and solver](../decision/bounds.py) and [independent check](../advice/resolution.py) |
+| Compare advice under two reply limits | [Reply-length plan](../allowance/PROTOCOL.md) and [paired comparison](../advice/ceiling.py) |
+| Check recorded results independently | [Numerical reconstruction](../lab/compare.py), [full study checks](../extension/README.md#reproduce-without-an-account) and [evidence limits](provenance.md) |
 
-The later studies use their own schedules, budgets, interfaces and grades. Adding a domain to the recovery harness never enrolls it in those experiments. To make a new comparison, freeze new inputs, assignment rules, fault prevalence, controls, scoring, cost and time boundaries, and planned contrasts in advance.
+The later studies have their own schedules, limits, interfaces and grades. Adding a domain does not add it to any of them. Before you run a new comparison, fix its inputs, the order of sessions, the share of faulty problems, the controls, the grading, the cost and time limits and the planned tests.
 
 A local callback runs in the evaluator's process. Use trusted code there. Session replay checks a transcript against regenerated outputs, but cannot establish authorship or isolate untrusted code. The browser lab only reads derived data. It never executes submitted solver programs.
