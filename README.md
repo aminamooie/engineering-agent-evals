@@ -1,18 +1,21 @@
 # Engineering Agent Evals
 
-**Can an AI agent tell when an engineering simulation is wrong, repair it and support its answer?**
+**Can AI agents be trusted with engineering simulations?**
 
-This repository contains tests for AI agents that work with engineering simulations, the recorded results for three Claude models, and the software that checks those results. You can reproduce the findings on your own computer without an account, an API key or any model calls.
+Engineers use simulations to decide whether a design is safe. AI agents can now run these simulations, repair them and report the result. But an agent can also reach the right answer from a faulty calculation, and on a real project nobody has the right answer to compare with. The calculation is all there is to judge by.
 
-In a typical test, an agent receives a finished simulation of heat conduction or fluid flow and must decide whether a design limit is met. Some of the simulations contain a fault. In most of the studies, the agent may keep the calculation or replace it once. It then reports its answer with the number that supports it. Software reruns the agent's work, compares it with an independent solution and assigns three grades.
+This benchmark therefore checks the work as well as the answer. In a typical test, an agent receives a finished simulation of heat conduction or fluid flow, which may contain a fault. It decides whether a design limit is met, repairs the calculation if needed and supports its decision with a number. Software then reruns the agent's work and compares it with an independent solution.
 
-| Grade | What it requires |
-|---|---|
-| **Correct** | The yes-or-no answer is right. |
-| **Supported** | The answer is correct, the report quotes the latest calculation accurately, and the quoted number agrees with the answer. The method also passes the physical checks, both on this problem and on a second one that the agent never sees. |
-| **Complete** | The answer is supported, and the agent did not replace a calculation that was already sound. |
+[Paper, to be submitted (14 pages)](report/independent/Paper.pdf) · [Full report (76 pages)](report/independent/Report.pdf) · [One-page guide](report/independent/Guide.pdf) · [Findings](docs/findings.md) · [Glossary](docs/glossary.md)
 
-[Paper (14 pages)](report/independent/Paper.pdf) · [Technical report (76 pages)](report/independent/Report.pdf) · [One-page guide](report/independent/Guide.pdf) · [Findings](docs/findings.md) · [Glossary](docs/glossary.md)
+**What you will find here**
+
+- **A benchmark** with eleven studies on three Claude models and their recorded results.
+- **A grading method** that separates a right answer from a well-supported one. You can [use it on your own problem](#use-it-on-your-own-problem).
+- **[Interactive pages](#interactive-pages)** on which you can choose a repair yourself and compare it with the agent's.
+- **Lessons** for anyone who builds or tests agents for technical work, listed under [main findings](#main-findings).
+
+You can reproduce the findings on your own computer, without an account, an API key or any model calls.
 
 ## Why grade more than the answer?
 
@@ -23,17 +26,23 @@ A pump draws fluid from the last of seven connected cells. Will the pressure the
   <img src="report/independent/pressure.svg" alt="The agent cited a pressure drop of 16.14 bar, below a limit of 17.08 bar. The independent solution was 17.63 bar, above the limit.">
 </picture>
 
-A grader that looks only at the answer would give full marks. It would also miss the opposite case, in which an agent repairs a faulty calculation and the answer stays the same.
+A grader that looks only at the answer would give full marks. It would also miss the opposite case, in which an agent repairs a faulty calculation and the answer stays the same. That is why the software assigns three grades.
+
+| Grade | What it requires |
+|---|---|
+| **Correct** | The yes-or-no answer is right. |
+| **Supported** | The answer is correct, the report quotes the latest calculation accurately, and the quoted number agrees with the answer. The method also passes the physical checks, both on this problem and on a second one that the agent never sees. |
+| **Complete** | The answer is supported, and the agent did not replace a calculation that was already sound. |
 
 ## Main findings
 
-- **Right answers can lack support.** In 72 sessions on fluid flow, Opus gave 70 answers. The other two replies were cut off. All 70 answers were right, and ten of them were not supported by the calculation they cited. [Data](results/2b-main-cases.csv)
-- **Useful repairs can leave the answer unchanged.** On 23 of 40 problems, the starting calculation was faulty but pointed to the right answer. Opus worked on each of them four times and repaired the calculation in 90 of these 92 sessions. [Data](extension/data/2c-main-sessions.csv)
-- **A smaller model needed longer replies.** Claude Haiku 5.5 often reached the limit on the length of a reply before its Python program was finished. When I raised this limit from 4,096 to 12,288 tokens, complete sessions rose from 36 to 58 of 80 (p = 0.0002). [Data](advice/data/allowance/main-sessions.csv)
-- **Suggested repairs gave no statistically clear gain.** In half of the sessions the agent received *advice*, a list of suggested repairs from a fixed rule in the software. With advice, Opus completed 80 of 80 sessions, and without it 77 of 80 (p = 0.25). Haiku, working in Python, completed 97 and 87 of 120 (p = 0.18). [Data for Haiku](advice/data/confirmation/main-sessions.csv)
-- **With Opus, ready-made tools were faster and cheaper, and Python was more precise.** Tools finished first in 69 of 79 timed pairs and cost 23% less. Python had the smaller error in all 32 repairs made with advice. [Data](lab/data/paired-precision.csv)
-- **Four right answers do not mean four sound calculations.** Haiku gave the right answer in all four sessions on 103 of 120 problems. On 41 of those 103, at least one of the four answers was not supported. [Data](report/independent/systems-2g.csv)
-- **One of my tests was too easy.** Haiku was told to withhold judgment if the possible numerical error left the answer open even after one refinement. It followed this rule in all 192 sessions. But a script that uses anywhere from 67% to 109% of the stated error bound takes exactly the same decisions, so the perfect score did not show that Haiku used the bound it was given. I asked again with limits much closer to the edge. Haiku made no mistake in another 192 sessions, and of the whole percentages only 91 to 104 still give the same decisions. [Data](report/independent/multipliers-2f.csv)
+- **A right answer can rest on faulty work.** In a study of fluid flow, Claude Opus 5.5 gave 70 answers and all of them were right. Ten were not supported by the calculation they cited. [Data](results/2b-main-cases.csv)
+- **A good repair can be invisible in the answer.** On 23 problems the starting calculation was faulty but happened to point to the right answer. Opus repaired it in 90 of 92 sessions, and a test that reads only the answers would never show it. [Data](extension/data/2c-main-sessions.csv)
+- **Ready-made tools save time and money, and code written by the agent can be more precise.** With Opus, tools finished first in 69 of 79 timed pairs and cost 23% less. Python had the smaller error in all 32 repairs made with suggestions. [Data](lab/data/paired-precision.csv)
+- **A smaller model needs room to finish.** Claude Haiku 5.5 often reached the limit on the length of a reply before its Python program was complete. With a limit three times as long, complete sessions rose from 36 to 58 of 80. [Data](advice/data/allowance/main-sessions.csv)
+- **Four right answers do not mean four sound calculations.** Haiku answered 103 of 120 problems correctly in all four sessions. On 41 of these, at least one of the four answers was not supported. [Data](report/independent/systems-2g.csv)
+- **Suggested repairs gave no statistically clear gain.** With a list of suggestions, Opus completed 80 of 80 sessions instead of 77, and Haiku 97 of 120 instead of 87. [Data for Haiku](advice/data/confirmation/main-sessions.csv)
+- **A perfect score can mean that the test is too easy.** Haiku was told to withhold judgment when the numerical error left the answer open, and it made no mistake in 192 sessions. But a script that uses only 70% of the stated error margin passes the same test. I asked again with limits much closer to the edge, and Haiku still made no mistake. [Data](report/independent/multipliers-2f.csv)
 
 [The findings page](docs/findings.md) explains each result, with the numbers and records behind it. These are results for particular models on synthetic, one-dimensional problems. See the [limitations](#limitations) before applying them elsewhere.
 
@@ -187,6 +196,7 @@ The [architecture guide](docs/architecture.md) explains the interfaces and how t
   title  = {When Should an {AI} Agent Repair a Simulation? Evaluating {AI} Agents in Heat Transfer and Fluid Flow},
   year   = {2026},
   month  = dec,
+  note   = {To be submitted},
   url    = {https://github.com/aminamooie/engineering-agent-evals}
 }
 ```
