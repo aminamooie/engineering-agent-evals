@@ -3,6 +3,7 @@
 import csv
 import io
 import json
+import re
 
 import numpy as np
 import pytest
@@ -48,6 +49,12 @@ def test_independent_images_check_both_inputs_at_every_endpoint_and_grid():
                 assert bool(actual["passed"]) == (role == "visible")
             if end == 2.0:
                 assert actual["passed"] and actual["quantity"] < 0.0008
+
+
+def test_a_rounded_zero_has_no_sign():
+    # Whether a tiny value rounds to 0.0 or to -0.0 depends on the processor.
+    for text in w.build():
+        assert not re.search(r"-0\.0(?!\d)", text)
 
 
 def test_one_second_is_the_only_recorded_window():

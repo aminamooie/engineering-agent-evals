@@ -25,7 +25,7 @@
   tick(x(1),378,"Time (seconds)","middle");
   for (const r of [0,.25,.5,.75,1]) {
     get("axes").append(svg("line",{x1:x(0),x2:x(2),y1:y(r),y2:y(r)}));
-    tick(x(0)-9,y(r)+6,percent(r,0),"end");
+    tick(x(0)-6,y(r)+6,percent(r,0),"end");
   }
   const switcher=get("end");
   let sample="visible";

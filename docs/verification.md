@@ -101,7 +101,7 @@ python -m pytest tests followup recovery study1b investigations environments \
   replication allowance decision confirmation boundary advice report
 ```
 
-A plain `pytest` collects only `tests/`, so use the full list of folders. On a machine with little memory, run the folders one at a time. The macOS isolation tests use `sandbox-exec` and expect a checkout under `/Users/`. Tests for another operating system are skipped, and a skipped test checks nothing in that run.
+A plain `pytest` collects only `tests/`, so use the full list of folders. On a machine with little memory, run the folders one at a time. The macOS isolation tests use `sandbox-exec` and expect a checkout under `/Users/`. Tests for another operating system are skipped, and a skipped test checks nothing in that run. On Linux that includes one [exact comparison](#exact-comparisons-on-another-computer).
 
 ## Check the original study
 
@@ -140,7 +140,21 @@ python -m literature.check
 python -m literature.site --check
 ```
 
-The [CI workflow](../.github/workflows/ci.yml) holds the exact list of platforms, type checks, rehearsals and installation checks. It runs the common checks on every supported Python version and the later studies on Python 3.12.
+The [CI workflow](../.github/workflows/ci.yml) holds the exact list of type checks, rehearsals and installation checks. On Linux it runs the common checks with every supported Python version and the later studies with Python 3.12. An Intel Mac runs all of them with Python 3.12, together with the exact comparisons below.
+
+### Exact comparisons on another computer
+
+I recorded the studies on an Intel Mac. A different processor or operating system can round the last digit of a calculated number differently. No grade depends on that digit. But a command that compares digests, whole tables or every logged number then stops and reports a difference, although the records are intact.
+
+| Command | Linux | Mac with Apple silicon |
+|---|---|---|
+| `python -m engevals.harness replay runs/main` | Stops | Passes |
+| `python -m recovery.history --check` | Stops | Stops |
+| `python -m results.choices --check` | Stops | Stops |
+| `python -m recovery.transfer --check` | Stops | Passes |
+| `check`, `verify` and `practice` in `factorial`, `replication`, `allowance`, `decision`, `confirmation` and `boundary` | Stop | Pass |
+
+On Linux, for example, two of the 3,116 decimal numbers in the problem list of study 2D differ, each by less than one part in 10¹⁵. All other Python checks on this page passed on both systems on 24 December 2026, with Python 3.12.
 
 ## Check the browser interactions
 

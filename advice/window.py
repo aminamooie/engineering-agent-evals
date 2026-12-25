@@ -28,6 +28,11 @@ def require(ok: bool, why: str) -> None:
         raise ValueError(why)
 
 
+def rounded(value: float) -> float:
+    """Round to ten decimals. Adding zero drops the sign of -0.0, which differs between processors."""
+    return round(value, 10) + 0.0
+
+
 def response(x: Physical, seconds: float) -> float:
     """Normalized rear-face temperature for the two samples, at zero or after the pulse."""
     if seconds == 0:
@@ -127,11 +132,11 @@ def build(root: Path = DATA) -> tuple[str, str]:
             if end == 1.0:
                 require(max(abs(live[k] - simulated[k]) for k in live) < 1e-10, "calculated and observed")
                 simulated = live
-            row = {k: round(v, 10) for k, v in simulated.items()}
+            row = {k: rounded(v) for k, v in simulated.items()}
             points.append(row)
             table.append(dict(input=key, source="recorded" if end == 1.0 else "reference", **row))
         catalog[key] = dict(
-            physical=x, values=points, trace=[round(response(x, i / 256), 10) for i in range(513)], recorded=[round(v, 10) for v in data[1]]
+            physical=x, values=points, trace=[rounded(response(x, i / 256)) for i in range(513)], recorded=[rounded(v) for v in data[1]]
         )
     buf = io.StringIO()
     w = csv.DictWriter(buf, fieldnames=list(table[0]), lineterminator="\n")

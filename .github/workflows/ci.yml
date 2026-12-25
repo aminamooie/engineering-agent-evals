@@ -9,11 +9,16 @@ permissions:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
+        os: [ubuntu-latest]
         python-version: ["3.11", "3.12", "3.13"]
+        include:
+          # The studies were recorded on an Intel Mac. Elsewhere a recomputed number can differ in its last digit.
+          - os: macos-15-intel
+            python-version: "3.12"
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -100,8 +105,6 @@ jobs:
           OMP_NUM_THREADS: "1"
         run: |
           pyright recovery
-          python -m recovery.history --check
-          python -m recovery.transfer --check
           python -m recovery.schedules --check
           python -m recovery.demo --check
           python -m recovery.overview --check
@@ -167,13 +170,9 @@ jobs:
           python -m triage check
           python -m triage practice
           python -m diagnostics.independent
-          python -m results.choices --check
           python results/recount.py
           python -m literature.check
           python -m literature.site --check
-          python -m factorial check
-          python -m factorial verify
-          python -m factorial practice
           python -m extension
           python -m extension.site --check
       - name: Open the lab from disk and verify all 192 session links
@@ -206,6 +205,19 @@ jobs:
           python -m advice.site --check
           python -m advice.tables --check
           python -S -m boundary.records --check
+      - name: Exact comparisons, on the system that recorded the studies
+        if: runner.os == 'macOS'
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: |
+          python -m engevals.harness replay runs/main
+          python -m recovery.history --check
+          python -m recovery.transfer --check
+          python -m results.choices --check
+          python -m factorial check
+          python -m factorial verify
+          python -m factorial practice
           for study in replication allowance decision confirmation boundary; do
             python -m "$study" verify
             python -m "$study" practice

@@ -22,6 +22,17 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def same_inputs(generated, recorded):
+    """Compare two sets of inputs. The last digit can differ between macOS, where they were recorded, and Linux."""
+    if isinstance(recorded, dict):
+        return generated.keys() == recorded.keys() and all(same_inputs(generated[k], v) for k, v in recorded.items())
+    if isinstance(recorded, list):
+        return len(generated) == len(recorded) and all(map(same_inputs, generated, recorded))
+    if isinstance(recorded, float):
+        return math.isclose(generated, recorded, rel_tol=1e-12)
+    return generated == recorded
+
+
 def grade_menu():
     """Try every specialist action with the required citation and both verdicts."""
     from environments.physics import physical
@@ -76,8 +87,8 @@ def grade_menu():
     require(len(records) == len(labels) == 40, "system count")
     for c in records:
         inputs = physical_inputs[c.key]
-        require(physical(c.domain, c.x) == inputs["visible"], "original input")
-        require(physical(c.domain, c.other) == inputs["hidden"], "undisclosed input")
+        require(same_inputs(physical(c.domain, c.x), inputs["visible"]), "original input")
+        require(same_inputs(physical(c.domain, c.other), inputs["hidden"]), "undisclosed input")
         yield from menu(c, "main")
         if labels[c.key] == "R2.2":
             well = c

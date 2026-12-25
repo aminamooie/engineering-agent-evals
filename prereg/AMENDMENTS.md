@@ -2408,6 +2408,26 @@ sections cited in the paper and the 103 problems on which all four
 sessions agreed. Study 2H has its own tests, and two more compare its
 answers with the scripted rules.
 
+Before publishing I also ran the tests and the documented commands on
+Linux and on a Mac with Apple silicon. Three small faults showed, and I
+corrected them.
+
+- `python -m lab --full` compared the regenerated inputs with the
+  recorded ones exactly. It stopped on Linux, where one of them differs
+  in its last digit. It now allows for rounding.
+- The data file behind the page about recording times had five rounded
+  zeros with a minus sign, and an Apple processor writes one of them
+  without it. They have no sign now. The values are the same.
+- On the same page, a common Linux font cut off the first digit of an
+  axis label on narrow screens. I moved the labels.
+
+Three more tests cover the first two. Checks that compare digests or
+whole tables can still stop on another kind of computer, although the
+records are intact. The CI workflow now runs them on an Intel Mac, the
+kind that recorded the studies, and the
+[verification page](../docs/verification.md#exact-comparisons-on-another-computer)
+lists them.
+
 As before, only the README, this log and the CI workflow differ from the
 historical freeze.
 
