@@ -6,7 +6,7 @@ This page explains which records this repository contains, what you can check wi
 
 - The protocols, scoring code and results of every study are here, together with a [chronological log](../prereg/AMENDMENTS.md) of all changes.
 - For the original flash measurement, the full transcripts are included. For the later studies, the released files hold the inputs, actions, computed values, simulated histories, grades, times and token counts. The provider's full transcripts, the programs that agents wrote and the billing records are kept privately.
-- The plans were recorded locally before each study began. They have no independent timestamp, and there has been no independent human review.
+- The plans were recorded locally before each study began. They have no independent timestamp, and no one outside the project has reviewed this work yet.
 
 ## What can be checked from this copy?
 
@@ -27,7 +27,7 @@ A recount can show that the released numbers are consistent with each other and 
 
 ## Attribution
 
-Amin Amooie defined the research questions, directed the experimental design, selected the scientific comparisons and interpreted the findings. Claude and Codex assisted with implementation, analysis, testing, visualization and writing. Each study names the model that produced the evaluated responses. Fixed code makes every grading decision, with no model involved. The [license](../LICENSE) covers the software and its documentation. The literature review links to external research, which belongs to its authors and publishers.
+Amin Amooie defined the research questions, directed the experimental design, selected the scientific comparisons and interpreted the findings. Claude and Codex assisted with implementation, analysis, testing, visualization and writing. Each study names the model that produced the evaluated responses. Fixed code makes every grading decision, with no model involved. The [MIT license](../LICENSE) covers the software, the data and their documentation. The paper, the full report, the one-page guide and their source are © 2026 Amin Amooie, all rights reserved. The literature review links to external research, which belongs to its authors and publishers.
 
 ## How the historical files are protected
 

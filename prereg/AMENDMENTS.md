@@ -2428,18 +2428,24 @@ kind that recorded the studies, and the
 [verification page](../docs/verification.md#exact-comparisons-on-another-computer)
 lists them.
 
+After publication I reworded the sentences about outside review. They spoke
+of "no independent person" and "no independent human review", which a reader
+could take to include me. They now say "no one outside the project".
+I also reserved the rights to the paper, the report and the guide. The MIT
+license still covers everything else, including the code and the data.
+
 As before, only the README, this log and the CI workflow differ from the
 historical freeze.
 
 `results/SHA256SUMS SHA-256 = 541fc3e4f45d227e100c68892bccebafba959b725e8242d3b49efc4004273f91`
 
-`report/independent/Guide.pdf SHA-256 = f18dae1b9d67ec6a2f2e627601c5f2eedb7d979ad73f322fad57bc16a56c9fcb`
+`report/independent/Guide.pdf SHA-256 = c0ae41d3b2178cb5449a4dce1bd42200663a7439c5f015fa67a67311c817db44`
 
-`report/independent/Paper.pdf SHA-256 = abf81d1c3b4cb9ff38f42eaa503e5984457c7bffdde4d198c719cb748c80d5e6`
+`report/independent/Paper.pdf SHA-256 = 4608ab0d6931202f1d7a016c046dd0cddb597df0b453db9a7f61a189873c7d57`
 
-`report/independent/Report.pdf SHA-256 = a163e11c81704586c7b5f95e10c943c492e6b68b8df834d5997b2bd48f342294`
+`report/independent/Report.pdf SHA-256 = cc89ccaaf99df72288b4320012cab99e3ed79e2308a1fa3b47758ac395eaab96`
 
-`report/independent/Source.zip SHA-256 = d093172abd1f4df68b3eaf535071fce6a50119caac59557027774f9f2c8b8715`
+`report/independent/Source.zip SHA-256 = 0092e3fcc597b3bb0685b5a3c223f5812b9fa6d8b977e922a30ac9d6d8820900`
 
 `report/independent/limits.py SHA-256 = 4d0b15bd34fef9e26c04a9ace7e23ca7ae6fba2b778fe89438ec16e5a042c29a`
 

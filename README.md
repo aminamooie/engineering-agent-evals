@@ -185,7 +185,7 @@ The [architecture guide](docs/architecture.md) explains the interfaces and how t
 - Faulty calculations are far more common here than a user would normally meet. The proportions do not predict how often agents or simulations fail in practice.
 - All three models come from one provider and one generation.
 - In the main comparisons the first suggestion always worked, and I chose problems whose faults the rule can recognize. They do not test whether an agent would resist misleading advice, or notice a fault that no rule anticipates.
-- The study plans were fixed before data collection but have no independent timestamp. I cross-checked the calculations with the help of AI tools. No other person has reviewed the work independently.
+- The study plans were fixed before data collection but have no independent timestamp. I cross-checked the calculations with the help of AI tools. No one outside the project has reviewed this work yet.
 - The full provider transcripts and the programs written by the agents in the later studies are not included. The [provenance guide](docs/provenance.md) states what can and cannot be checked from this copy.
 
 ## Citation
@@ -211,7 +211,7 @@ I would be glad to hear from engineers who try this on a problem they know well,
 
 ## License
 
-[MIT](LICENSE)
+Everything in this repository is under the [MIT license](LICENSE), except the paper, the full report and the one-page guide. Those three and their source are © 2026 Amin Amooie, all rights reserved. They are `Paper.pdf`, `Report.pdf`, `Guide.pdf` and `Source.zip` in [report/independent](report/independent). You are welcome to read, cite and link to them. If you would like to republish any part of them, please open an issue first.
 
 <details>
 <summary>Historical review record and original study procedure</summary>

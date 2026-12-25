@@ -226,4 +226,4 @@ The same bound, applied to problem R2.2 at +1.45%, needs 2,048 time steps before
 - They do not test whether an agent would resist misleading advice, because the first suggestion always worked in the main comparisons.
 - Opus and Haiku worked on different repair problems, so those studies do not compare the two models.
 - They show what an agent saw, did and cited. They cannot show why it did so.
-- The study plans were fixed before the main sessions but have no independent timestamp. There has been no independent human review. The [provenance guide](provenance.md) explains what can be checked from this copy.
+- The study plans were fixed before the main sessions but have no independent timestamp. No one outside the project has reviewed this work yet. The [provenance guide](provenance.md) explains what can be checked from this copy.

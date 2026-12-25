@@ -13,6 +13,8 @@ This folder holds the written account of the project, two interactive exhibits a
 | [What-the-checks-caught.html](What-the-checks-caught.html) | An interactive exhibit. Regrade the 72 flow sessions of the one-repair study under different rules. |
 | [limits.html](limits.html) | An interactive exhibit. See what supports the answers when all four workflows agree, and test different rules for withholding judgment. |
 
+The paper, the report, the guide and their source are © 2026 Amin Amooie, all rights reserved. Everything else in this folder is under the [MIT license](../../LICENSE).
+
 GitHub shows the source code of HTML files. To use the exhibits, download the repository and open them in a browser. They work offline.
 
 ## Where to read about each question

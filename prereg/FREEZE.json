@@ -3,7 +3,7 @@
  "sha256": {
   "prereg/criteria.json": "31d85cdf0bce21106d6f7345e6c4b4176b757be16382eaec3d05abe87ee9f5bc",
   "prereg/DRYRUN.md": "8ac96242dfd1fdfdf7e214074afdfa35d4f031dfa432a0a2055d4d783a8c0e92",
-  "prereg/AMENDMENTS.md": "3371adf87a0c4504abc58fc3ce11f807a596f0198ec01a0863333ff22ff1d0b1",
+  "prereg/AMENDMENTS.md": "e01d77fb7c2149c4951ded6ab796c436fe214879555c2eae2a4ce74c9b55b8a0",
   "cases/flash-v1/cases.json": "8b14faca75af5df107f9b530062f0b15f220fd197e5596eb5b92da790bbe204d",
   "cases/flash-v1/SHA256": "5e9c4dfac23258d8d3c7e9f2ad878f637130bb934c1f5a33847b616c0b6dd917",
   "pyproject.toml": "a304df4f53da20f58b277c5280bc790fdc71c85f3c7228cad61ef38e112fcb3c",
@@ -35,7 +35,7 @@
   "scripts/report.py": "d65f3eccf85d3e926d42273c156037e4e1a89b4bf8cec03b1d62bf5b34ec0aa9",
   "scripts/validate.py": "dfebf7af1fb3c233cfd91288680dac8df6d9b4e422e93a4f8f2e17d0b2d47c2a",
   ".github/workflows/ci.yml": "62b16da8314732ba0fd493ad0eb43b19b9c07800dcdcc232d77a8e281ff2b082",
-  "README.md": "b1fd8faedcc7c99feafe8a9c5479a051bdd20a1c64cf68fce8aa3d7e672b68d0",
+  "README.md": "ef03c08e83e10fdcf2f3eeff8647991c200d93d168f6d837be0865d1ea4ad874",
   "VALIDATION.md": "f1f295aff0467249d0ec170d254d93913208ae7d61878724d75e7c3b10acf1cf",
   "validation/convergence.png": "d4ebc9f6b40e75f0fb86bf9caa903a165e58be9fcd32dc513f0110e9221054ed",
   "validation/monotonicity.png": "54313d18c563d94e264ea273e9aa4507ab0cb21d55384c01cc958548d693a35b",
